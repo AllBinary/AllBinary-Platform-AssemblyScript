@@ -35,7 +35,7 @@
     static getInstance2(abeClientInformation: AbeClientInformationInterface | null, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface | null): Object | null {
         let params: StaticArray<Object | null> | null = new StaticArray<Object | null>(1);
         let classes: StaticArray<JClass | null> | null = new StaticArray<JClass | null>(1);
-        classes![0] = JClass.forName("DatabaseConnectionInfoInterface");
+        classes![0] = JClass.ofName("DatabaseConnectionInfoInterface");
         params![0] = changetype<Object | null>(databaseConnectionInfoInterface);
         let anyType: Object | null = AbeFactory.getInstance()!.getInstance4(abeClientInformation, InitDbHelperFactory.CLASSNAME, classes, params); if (JThrowable.pending !== null) return null;
         return anyType;
