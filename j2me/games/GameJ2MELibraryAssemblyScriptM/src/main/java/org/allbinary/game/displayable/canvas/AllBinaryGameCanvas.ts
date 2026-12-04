@@ -143,7 +143,7 @@
 // import org.allbinary.util.BasicArrayListD
 // import org.allbinary.util.BasicArrayListUtil
 
-@global export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface {
+@global export class AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasInterface, GameCanvasRunnableInterface, MenuListener, IntermissionCompositeInterface, IntermissionEnableListenerInterface, PopupMenuInterface, DisplayChangeEventListener, UpdateMyFontInterface, PaintableInterface, ItemStateListener, GameStateCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.AllBinaryGameCanvas";
@@ -954,7 +954,7 @@
             } if (JThrowable.pending !== null) return;
             this.setInitialized(true); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (this.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENER) {
+        if (changetype<Object | null>(this.getCustomCommandListener()) == changetype<Object | null>(NullCommandListener.NULL_COMMAND_LISTENER)) {
             this.logUtil!.putF("Show Game Paintable in DemoCanvas Thread", this, this.BUILD_GAME); if (JThrowable.pending !== null) return;
             this.gameCanvasStartListener!.showGamePaintable(); if (JThrowable.pending !== null) return;
         } else {
@@ -1171,12 +1171,12 @@
             progressCanvas!.addNormalPortion(50, "Game Thread"); if (JThrowable.pending !== null) break;
             this.setCurrentThread(); if (JThrowable.pending !== null) break;
             this.setRunning(true); if (JThrowable.pending !== null) break;
-            if (this.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENER) {
+            if (changetype<Object | null>(this.getCustomCommandListener()) == changetype<Object | null>(NullCommandListener.NULL_COMMAND_LISTENER)) {
                 JThread.sleep(this.YIELD_SLEEP); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             this.shouldWait(); if (JThrowable.pending !== null) break;
             this.threadInit(); if (JThrowable.pending !== null) break;
-            if (this.getCustomCommandListener() == NullCommandListener.NULL_COMMAND_LISTENER) {
+            if (changetype<Object | null>(this.getCustomCommandListener()) == changetype<Object | null>(NullCommandListener.NULL_COMMAND_LISTENER)) {
                 JThread.sleep(this.YIELD_SLEEP); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             this.open(); if (JThrowable.pending !== null) break;

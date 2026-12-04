@@ -70,7 +70,7 @@
     
 
     getImage(resourceId: Object | null): Image | null {
-        let imageCanBeNull: Object | null = this.hashtable!.get(resourceId); if (JThrowable.pending !== null) return null;
+        let imageCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(resourceId)); if (JThrowable.pending !== null) return null;
         if (imageCanBeNull == null) {
             return NullImage.NULL_IMAGE;
         }

@@ -70,7 +70,7 @@
 
     initCommands(cmdListener: CommandListener | null): void {
         this.removeAllCommands(); if (JThrowable.pending !== null) return;
-        PostGameCommandFactory.getInstance()!.addCommands_1_MyCanvas(this); if (JThrowable.pending !== null) return;
+        PostGameCommandFactory.getInstance()!.addCommands(this); if (JThrowable.pending !== null) return;
         this.addCommand(HighScoreUtil.SUBMIT_TEXTBOX_COMMAND); if (JThrowable.pending !== null) return;
         this.setCommandListener(cmdListener); if (JThrowable.pending !== null) return;
     }

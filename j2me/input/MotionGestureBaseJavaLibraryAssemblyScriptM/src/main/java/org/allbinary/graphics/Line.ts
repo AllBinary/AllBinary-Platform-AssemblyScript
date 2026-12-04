@@ -50,8 +50,8 @@
     
 
     update(): void {
-        this.deltaX = (<f64>(this.getP1()!.getX())) - (<f64>(this.getP2()!.getX())); if (JThrowable.pending !== null) return;
-        this.deltaY = (<f64>(this.getP1()!.getY())) - (<f64>(this.getP2()!.getY())); if (JThrowable.pending !== null) return;
+        this.deltaX = (<f64>(this.getP1()!.getX())) - (<f64>((<f64>(this.getP2()!.getX())))); if (JThrowable.pending !== null) return;
+        this.deltaY = (<f64>(this.getP1()!.getY())) - (<f64>((<f64>(this.getP2()!.getY())))); if (JThrowable.pending !== null) return;
     }
     
 

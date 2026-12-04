@@ -43,7 +43,7 @@
     }
     gameTickTimeDelayHelper: GameTickTimeDelayHelper | null = null;
     EMPTY_STRING: string | null = null;
-    displayInfo: DisplayInfoSingleton | null = null;
+    displayInfo_PlayerGameNotificationHud: DisplayInfoSingleton | null = null;
     timeDelayHelper: TimeDelayHelper | null = null;
     circularIndexUtil: CircularIndexUtil | null = null;
     gameNotification: GameNotification | null = null;
@@ -60,7 +60,7 @@
     jfields_PlayerGameNotificationHud(): void {
     this.gameTickTimeDelayHelper = GameTickTimeDelayHelperFactory.getInstance();
     this.EMPTY_STRING = StringUtil.getInstance()!.EMPTY_STRING;
-    this.displayInfo = DisplayInfoSingleton.getInstance();
+    this.displayInfo_PlayerGameNotificationHud = DisplayInfoSingleton.getInstance();
     this.timeDelayHelper = new TimeDelayHelper().jinit_TimeDelayHelper_1(0);
     
     this.gameNotification = new GameNotification().jinit_GameNotification_0();
@@ -151,7 +151,7 @@
     
 
     setAndRemoveProcess(): void {
-        this.setX((this.displayInfo!.getLastWidth() - this.width) >> 1); if (JThrowable.pending !== null) return;
+        this.setX((this.displayInfo_PlayerGameNotificationHud!.getLastWidth() - this.width) >> 1); if (JThrowable.pending !== null) return;
         this.point!.setX(this.getX()); if (JThrowable.pending !== null) return;
         this.point!.setY(this.getY()); if (JThrowable.pending !== null) return;
         let time: JInteger | null = changetype<JInteger | null>(this.gameNotification!.timeList!.removeAt(0)); if (JThrowable.pending !== null) return;
@@ -173,7 +173,7 @@
 
     setNextUnremoveableProcess(): void {
         let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        this.setX((this.displayInfo!.getLastWidth() - this.width) >> 1); if (JThrowable.pending !== null) return;
+        this.setX((this.displayInfo_PlayerGameNotificationHud!.getLastWidth() - this.width) >> 1); if (JThrowable.pending !== null) return;
         this.point!.setX(this.getX()); if (JThrowable.pending !== null) return;
         this.point!.setY(this.getY()); if (JThrowable.pending !== null) return;
         let time: JInteger | null = changetype<JInteger | null>(this.permanentGameNotification!.timeList!.objectArray![index]);

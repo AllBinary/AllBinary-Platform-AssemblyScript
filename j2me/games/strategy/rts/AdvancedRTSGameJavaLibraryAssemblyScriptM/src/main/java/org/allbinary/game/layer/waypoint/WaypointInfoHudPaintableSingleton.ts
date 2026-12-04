@@ -1,0 +1,47 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
+
+@global export class WaypointInfoHudPaintableSingleton extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton";
+    }
+    @lazy static jv_instance: WaypointInfoHudPaintable | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): WaypointInfoHudPaintable | null {
+        if (!WaypointInfoHudPaintableSingleton.js_instance) {
+            WaypointInfoHudPaintableSingleton.js_instance = true;
+            WaypointInfoHudPaintableSingleton.jv_instance = new WaypointInfoHudPaintable().jinit_WaypointInfoHudPaintable_0();
+        }
+        return WaypointInfoHudPaintableSingleton.jv_instance;
+    }
+    static set instance(value: WaypointInfoHudPaintable | null) {
+        WaypointInfoHudPaintableSingleton.js_instance = true;
+        WaypointInfoHudPaintableSingleton.jv_instance = value;
+    }
+
+    jinit_WaypointInfoHudPaintableSingleton_0(): WaypointInfoHudPaintableSingleton {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    static getInstance(): WaypointInfoHudPaintable | null {
+        return WaypointInfoHudPaintableSingleton.instance;
+    }
+}
+

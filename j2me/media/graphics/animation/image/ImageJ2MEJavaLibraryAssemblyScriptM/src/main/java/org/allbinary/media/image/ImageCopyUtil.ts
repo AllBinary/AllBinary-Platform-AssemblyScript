@@ -97,8 +97,8 @@
             this.logUtil!.put(this.NO_COPY, this, this.commonStrings!.CONSTRUCTOR, new JException().jinit_JException_0()); if (JThrowable.pending !== null) return null;
             return originalImage;
         } if (JThrowable.pending !== null) return null;
-        let newWidth: i32 = JMath.toInt(((<f32>(originalImage!.getWidth())) * canvasScale)); if (JThrowable.pending !== null) return null;
-        let newHeight: i32 = JMath.toInt(((<f32>(originalImage!.getHeight())) * canvasScale)); if (JThrowable.pending !== null) return null;
+        let newWidth: i32 = JMath.toInt(((<f32>((<f32>(originalImage!.getWidth())))) * canvasScale)); if (JThrowable.pending !== null) return null;
+        let newHeight: i32 = JMath.toInt(((<f32>((<f32>(originalImage!.getHeight())))) * canvasScale)); if (JThrowable.pending !== null) return null;
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;

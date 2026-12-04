@@ -27,7 +27,7 @@
 // import org.allbinary.string.CommonStrings
 // import org.allbinary.view.ViewPositionBase
 
-@global export class BasicWeaponPart extends JObject implements PartInterface, SalvoInterface {
+@global export class BasicWeaponPart extends JObject implements PartInterface, SalvoInterface, AnimationInterfaceCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.game.part.weapon.BasicWeaponPart";

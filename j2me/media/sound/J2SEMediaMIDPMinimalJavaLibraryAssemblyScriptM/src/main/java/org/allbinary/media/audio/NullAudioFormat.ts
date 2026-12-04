@@ -1,0 +1,43 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.audio
+// import javax.sound.sampled.AudioFormat
+
+@global export class NullAudioFormat extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.media.audio.NullAudioFormat";
+    }
+    @lazy static jv_NULL_AUDIO_FORMAT: AudioFormat | null = null;
+    @lazy static js_NULL_AUDIO_FORMAT: bool = false;
+    static get NULL_AUDIO_FORMAT(): AudioFormat | null {
+        if (!NullAudioFormat.js_NULL_AUDIO_FORMAT) {
+            NullAudioFormat.js_NULL_AUDIO_FORMAT = true;
+            NullAudioFormat.jv_NULL_AUDIO_FORMAT = new AudioFormat().jinit_AudioFormat_7(AudioFormat.Encoding!.PCM_UNSIGNED, (<f32>0.0), 0, 0, 0, (<f32>0.0), false);
+        }
+        return NullAudioFormat.jv_NULL_AUDIO_FORMAT;
+    }
+    static set NULL_AUDIO_FORMAT(value: AudioFormat | null) {
+        NullAudioFormat.js_NULL_AUDIO_FORMAT = true;
+        NullAudioFormat.jv_NULL_AUDIO_FORMAT = value;
+    }
+
+    jinit_NullAudioFormat_0(): NullAudioFormat {
+        super.jinit_JObject_0();
+        return this;
+    }
+}
+

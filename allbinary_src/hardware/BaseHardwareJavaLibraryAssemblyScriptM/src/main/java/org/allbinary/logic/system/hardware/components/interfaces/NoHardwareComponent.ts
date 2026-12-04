@@ -47,7 +47,7 @@
     
 
     compareTo_1_HardwareComponentInterface(componentInterface: HardwareComponentInterface | null): bool {
-        if (this == componentInterface) {
+        if (changetype<Object | null>(this) == changetype<Object | null>(componentInterface)) {
             return true;
         }
         return false;

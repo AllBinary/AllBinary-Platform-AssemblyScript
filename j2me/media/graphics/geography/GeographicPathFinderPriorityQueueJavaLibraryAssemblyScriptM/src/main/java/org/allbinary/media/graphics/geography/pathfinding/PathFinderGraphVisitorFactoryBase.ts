@@ -1,0 +1,36 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.pathfinding
+// import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+
+@global export class PathFinderGraphVisitorFactoryBase extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase";
+    }
+
+    jinit_PathFinderGraphVisitorFactoryBase_0(): PathFinderGraphVisitorFactoryBase {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    getInstance1(geographicMapInterface: BasicGeographicMap | null): PathFinderGraphVisitorBase | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+}
+

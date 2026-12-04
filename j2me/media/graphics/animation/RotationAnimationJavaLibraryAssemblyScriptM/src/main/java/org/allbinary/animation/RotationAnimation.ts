@@ -22,7 +22,7 @@
 // import org.allbinary.math.FrameUtil
 // import org.allbinary.util.CircularIndexUtil
 
-@global export class RotationAnimation extends IndexedAnimation implements RotationAnimationInterface {
+@global export class RotationAnimation extends IndexedAnimation implements RotationAnimationInterface, DirectionalInterface {
 
     jclassName(): string {
         return "org.allbinary.animation.RotationAnimation";

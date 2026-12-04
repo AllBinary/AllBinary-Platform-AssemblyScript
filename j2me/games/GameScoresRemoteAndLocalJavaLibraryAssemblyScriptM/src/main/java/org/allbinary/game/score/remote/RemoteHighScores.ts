@@ -123,7 +123,7 @@
         } else {
             let NEXT_ELEMENT: string | null = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.NEXT)!.append("Element: ")); if (JThrowable.pending !== null) return;
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-            let enumeration: JEnumeration | null = hashtable!.elements(); if (JThrowable.pending !== null) return;
+            let enumeration: JEnumeration | null = changetype<JEnumeration | null>(hashtable!.elements()); if (JThrowable.pending !== null) return;
             let nextElement: Object | null = null;
             while (this.enumerationUtil!.hasMoreElements(enumeration)) {
                 nextElement = this.enumerationUtil!.nextElement(enumeration); if (JThrowable.pending !== null) return;

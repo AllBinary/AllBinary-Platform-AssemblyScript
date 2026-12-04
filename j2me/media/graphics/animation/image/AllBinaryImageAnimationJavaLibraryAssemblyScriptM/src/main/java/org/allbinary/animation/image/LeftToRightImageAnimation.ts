@@ -26,11 +26,11 @@
         return "org.allbinary.animation.image.LeftToRightImageAnimation";
     }
     currentWidth: i32 = 0;
-    anchor: i32 = 0;
+    anchor_LeftToRightImageAnimation: i32 = 0;
 
     jfields_LeftToRightImageAnimation(): void {
     
-    this.anchor = Anchor.TOP_LEFT;
+    this.anchor_LeftToRightImageAnimation = Anchor.TOP_LEFT;
     }
     
 
@@ -77,7 +77,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
-        graphics!.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x, y, this.anchor); if (JThrowable.pending !== null) return;
+        graphics!.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x, y, this.anchor_LeftToRightImageAnimation); if (JThrowable.pending !== null) return;
     }
 }
 

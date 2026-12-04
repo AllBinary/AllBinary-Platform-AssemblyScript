@@ -76,7 +76,7 @@
         let key: string | null = OrientationData.getInstance()!.ORIENTATION_SENSOR_INPUT; if (JThrowable.pending !== null) return;
         let hashtable: ABHashtable | null = GameFeatureChoiceGroups.getExclusiveInstance()!.get(); if (JThrowable.pending !== null) return;
         if (hashtable != null) {
-            let listCanBeNull: Object | null = hashtable!.get(key); if (JThrowable.pending !== null) return;
+            let listCanBeNull: Object | null = changetype<Object | null>(hashtable!.get(key)); if (JThrowable.pending !== null) return;
             if (listCanBeNull != null) {
                 let list: BasicArrayList | null = changetype<BasicArrayList | null>(listCanBeNull);
                 if (list!.contains(SensorFeatureFactory.getInstance()!.SIMULATED_ORIENTATION_SENSORS)) {

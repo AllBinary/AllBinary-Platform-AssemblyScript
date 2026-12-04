@@ -142,7 +142,7 @@
         let gameActionInput: Input | null = null;
         for (let index: i32 = 0; index < size; index++) {
             hashtable = changetype<ABHashtable | null>(list!.objectArray![index]);
-            enumeration = hashtable!.keys(); if (JThrowable.pending !== null) return;
+            enumeration = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return;
             while (this.enumerationUtil!.hasMoreElements(enumeration)) {
                 mappedToInput = changetype<Input | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return;
                 gameActionInput = changetype<Input | null>(hashtable!.get(mappedToInput)); if (JThrowable.pending !== null) return;

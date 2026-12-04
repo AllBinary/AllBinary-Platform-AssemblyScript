@@ -120,7 +120,7 @@
     
 
     getMappedInput(id: Input | null): BasicArrayList | null {
-        let mappingInputCanBeNullList: Object | null = this.hashtable!.get(id); if (JThrowable.pending !== null) return null;
+        let mappingInputCanBeNullList: Object | null = changetype<Object | null>(this.hashtable!.get(id)); if (JThrowable.pending !== null) return null;
         if (mappingInputCanBeNullList == null) {
             let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
             this.hashtable!.put(id, list); if (JThrowable.pending !== null) return null;

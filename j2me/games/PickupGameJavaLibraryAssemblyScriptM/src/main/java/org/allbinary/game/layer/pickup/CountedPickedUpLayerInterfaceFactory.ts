@@ -21,7 +21,7 @@
 // import org.allbinary.util.ABHashtable
 // import org.allbinary.util.BasicArrayList
 
-@global export class CountedPickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFactory implements CountedPickedUpLayerInterfaceFactoryInterface {
+@global export class CountedPickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFactory implements CountedPickedUpLayerInterfaceFactoryInterface, LayerInterfaceFactoryInterface {
 
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory";

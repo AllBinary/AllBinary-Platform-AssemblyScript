@@ -32,7 +32,7 @@
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
         if (this.getFilterStringBasicArrayList()!.size() == 0) {
-            return changetype<JBoolean | null>(jbox<bool>(true));
+            return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
         return super.visit_1_AbFile(file);
     }
@@ -44,10 +44,10 @@
             let startIndex: i32 = JString.length0(fileNameAndExtension) - JString.length0(fileNameString); if (JThrowable.pending !== null) return null;
             let fileName: string | null = JString.substring1(fileNameAndExtension, startIndex); if (JThrowable.pending !== null) return null;
             if (JString.compareTo1(fileName, fileNameString) == 0) {
-                return changetype<JBoolean | null>(jbox<bool>(false));
+                return JBoolean.FALSE;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return changetype<JBoolean | null>(jbox<bool>(true));
+        return JBoolean.TRUE;
     }
 }
 

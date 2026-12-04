@@ -1,0 +1,76 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+@global export class RaceTrackGeographicMapCellTypes extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypes";
+    }
+    @lazy static jv_instance: RaceTrackGeographicMapCellTypes | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): RaceTrackGeographicMapCellTypes | null {
+        if (!RaceTrackGeographicMapCellTypes.js_instance) {
+            RaceTrackGeographicMapCellTypes.js_instance = true;
+            RaceTrackGeographicMapCellTypes.jv_instance = new RaceTrackGeographicMapCellTypes().jinit_RaceTrackGeographicMapCellTypes_0();
+        }
+        return RaceTrackGeographicMapCellTypes.jv_instance;
+    }
+    static set instance(value: RaceTrackGeographicMapCellTypes | null) {
+        RaceTrackGeographicMapCellTypes.js_instance = true;
+        RaceTrackGeographicMapCellTypes.jv_instance = value;
+    }
+    BOTTOM_LEFT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    TOP_LEFT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    TOP_RIGHT_TURN_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    VERTICAL_STRAIGHT_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    START_LINE_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+    DEFAULT_FINISH_LINE_ROAD_CELL_TYPE: RaceTrackGeographicMapCellType | null = null;
+
+    jfields_RaceTrackGeographicMapCellTypes(): void {
+    
+    
+    
+    
+    
+    
+    
+    
+    }
+    
+
+    static getInstance(): RaceTrackGeographicMapCellTypes | null {
+        return RaceTrackGeographicMapCellTypes.instance;
+    }
+    
+
+    jinit_RaceTrackGeographicMapCellTypes_0(): RaceTrackGeographicMapCellTypes {
+        super.jinit_JObject_0();
+        this.jfields_RaceTrackGeographicMapCellTypes();
+        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Left Turn", 1, 1, 0); if (JThrowable.pending !== null) return this;
+        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Right Turn", 2, 1, 0); if (JThrowable.pending !== null) return this;
+        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Top Left Turn", 3, 1, 0); if (JThrowable.pending !== null) return this;
+        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Top Right Turne", 4, 1, 0); if (JThrowable.pending !== null) return this;
+        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Horizontal Straight", 5, 1, 0); if (JThrowable.pending !== null) return this;
+        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Vertical Straight", 6, 1, 0); if (JThrowable.pending !== null) return this;
+        this.START_LINE_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Start Line", 7, 1, 0); if (JThrowable.pending !== null) return this;
+        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Finish Line", 8, 1, 0); if (JThrowable.pending !== null) return this;
+        return this;
+    }
+}
+

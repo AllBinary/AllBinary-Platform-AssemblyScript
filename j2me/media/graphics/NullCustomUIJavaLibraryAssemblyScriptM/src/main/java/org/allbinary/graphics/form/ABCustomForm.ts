@@ -7,7 +7,7 @@
 // import org.allbinary.logic.string.StringUtil
 // import org.allbinary.string.CommonStrings
 
-@global export class ABCustomForm extends CustomScreen {
+@global export class ABCustomForm extends AllBinaryCustomScreen {
 
     jclassName(): string {
         return "org.allbinary.graphics.form.ABCustomForm";
@@ -22,7 +22,7 @@
     
 
     jinit_ABCustomForm_4(title: string | null, items: StaticArray<ABCustomItem | null> | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABCustomForm {
-        super.jinit_CustomScreen_0();
+        super.jinit_AllBinaryCustomScreen_0();
         this.jfields_ABCustomForm();
         return this;
     }

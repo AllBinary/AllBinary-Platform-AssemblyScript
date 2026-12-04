@@ -32,7 +32,7 @@
     }
     NAME: string | null = null;
     NOTHING: string | null = null;
-    tableName: string | null = null;
+    tableName_InitInfoEntity: string | null = null;
     tableData: string | null = null;
     NOT_IN_DB: string | null = null;
     METHOD_GET: string | null = null;
@@ -44,7 +44,7 @@
     jfields_InitInfoEntity(): void {
     this.NAME = "InitInfoEntity";
     this.NOTHING = "NOTHING";
-    this.tableName = "initdata";
+    this.tableName_InitInfoEntity = "initdata";
     
     this.NOT_IN_DB = "Not In DB";
     this.METHOD_GET = "get()";
@@ -60,7 +60,7 @@
         this.jfields_InitInfoEntity();
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.sqlStrings!.CREATE_TABLE); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(this.tableName); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(this.tableName_InitInfoEntity); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.sqlStrings!.START); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.NOTHING); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.sqlTypeStrings!.MAX_CHAR_COLUMN_NOT_NULL); if (JThrowable.pending !== null) return this;
@@ -74,7 +74,7 @@
         stringBuffer!.append(this.NOTHING); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.sqlStrings!.END); if (JThrowable.pending !== null) return this;
         this.tableData = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this;
-        this.setTable(this.tableName); if (JThrowable.pending !== null) return this;
+        this.setTable(this.tableName_InitInfoEntity); if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -152,7 +152,7 @@
 
     createTable_0(): string | null {
         if (super.createTable(this.tableData)) {
-            return jstr(this.tableName) + jstr(this.CREATED_SUCCESS);
+            return jstr(this.tableName_InitInfoEntity) + jstr(this.CREATED_SUCCESS);
         } else {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
             stringBuffer!.append(this.FAILED_TO_CREATE); if (JThrowable.pending !== null) return null;

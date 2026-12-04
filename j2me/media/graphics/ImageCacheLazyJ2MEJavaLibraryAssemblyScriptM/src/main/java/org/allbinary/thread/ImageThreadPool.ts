@@ -1,0 +1,72 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.thread
+// import org.allbinary.string.CommonLabels
+// import org.allbinary.string.CommonStrings
+// import org.allbinary.logic.string.StringMaker
+// import org.allbinary.logic.communication.log.LogUtil
+
+//This is mainly for network communications.
+@global export class ImageThreadPool extends ThreadPool {
+
+    jclassName(): string {
+        return "org.allbinary.thread.ImageThreadPool";
+    }
+    @lazy static jv_instance: ThreadPool | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): ThreadPool | null {
+        if (!ImageThreadPool.js_instance) {
+            ImageThreadPool.js_instance = true;
+            ImageThreadPool.jv_instance = new ImageThreadPool().jinit_ImageThreadPool_3("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY);
+        }
+        return ImageThreadPool.jv_instance;
+    }
+    static set instance(value: ThreadPool | null) {
+        ImageThreadPool.js_instance = true;
+        ImageThreadPool.jv_instance = value;
+    }
+    logUtil: LogUtil | null = null;
+
+    jfields_ImageThreadPool(): void {
+    this.logUtil = LogUtil.getInstance();
+    }
+    
+
+    static getInstance(): ThreadPool | null {
+        return ImageThreadPool.instance;
+    }
+    
+
+    jinit_ImageThreadPool_3(poolName: string | null, numThreads: i32, priority: i32): ImageThreadPool {
+        super.jinit_ThreadPool_3(poolName, numThreads, priority);
+        this.jfields_ImageThreadPool();
+        return this;
+    }
+    
+
+    runTask(task: JRunnable | null): void {
+        super.runTask(task); if (JThrowable.pending !== null) return;
+    }
+    
+
+    startTask(task: JRunnable | null): void {
+    }
+    
+
+    completedTask(task: JRunnable | null): void {
+    }
+}
+

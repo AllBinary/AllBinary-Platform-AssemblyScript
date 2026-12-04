@@ -114,7 +114,7 @@
 // import org.allbinary.util.BasicArrayList
 // import org.allbinary.util.BasicArrayListD
 
-@global export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, DemoPaintableInterface {
+@global export class DemoCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, DemoPaintableInterface, PaintableInterface, ItemStateListener, GameStateCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.DemoCanvas";
@@ -567,7 +567,7 @@
     start(): void {
         let gameCanvas: AllBinaryGameCanvas | null = this.gameCanvas;
         PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Game Thread in DemoCanvas: ")!.append(this.stringUtil!.toString1(gameCanvas))), this, this.commonStrings!.START); if (JThrowable.pending !== null) return;
-        this.canvasThread = this.threadFactoryUtil!.getInstanceGameCanvasRunnable(gameCanvas); if (JThrowable.pending !== null) return;
+        this.canvasThread = this.threadFactoryUtil!.getInstanceGameCanvasRunnable(changetype<GameCanvasRunnableInterface | null>(gameCanvas)); if (JThrowable.pending !== null) return;
         this.gameCanvas!.setThread(this.canvasThread); if (JThrowable.pending !== null) return;
         this.threadFactoryUtil!.start(this.canvasThread); if (JThrowable.pending !== null) return;
         if (this.getWait() == NullWaitGameRunnable.getInstance()!.WAIT) {

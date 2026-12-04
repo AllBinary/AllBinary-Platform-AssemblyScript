@@ -15,7 +15,7 @@
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.paint
 
-@global export class InitUpdatePaintable extends Paintable implements InitUpdatePaintableInterface {
+@global export class InitUpdatePaintable extends Paintable implements InitUpdatePaintableInterface, UpdateInterface, PaintableInterface {
 
     jclassName(): string {
         return "org.allbinary.graphics.paint.InitUpdatePaintable";

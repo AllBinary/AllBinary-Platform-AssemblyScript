@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.business.init
-// import java.sql.Connection
+// import java.sql.SqlConnection
 // import java.sql.DriverManager
 // import java.sql.ResultSet
 // import java.sql.ResultSetMetaData
@@ -54,7 +54,7 @@
     userid: string | null = null;
     password: string | null = null;
     tableName: string | null = null;
-    conn: Connection | null = null;
+    conn: SqlConnection | null = null;
     useridAndPassword: bool = false;
     SUCCESS_SQL_STATEMENT: string | null = null;
     FAILED_SQL_STATEMENT: string | null = null;

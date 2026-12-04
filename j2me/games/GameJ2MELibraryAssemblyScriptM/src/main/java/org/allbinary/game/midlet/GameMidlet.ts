@@ -217,7 +217,7 @@
 
     pauseAppBackground(background: bool): void {
         this.logUtil!.putF(this.commonStrings!.START, this, this.PAUSE_APP_BACKGROUND); if (JThrowable.pending !== null) return;
-        if (this.allbinaryGameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
+        if (changetype<Object | null>(this.allbinaryGameCanvasRunnableInterface) != changetype<Object | null>(NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE)) {
             this.allbinaryGameCanvasRunnableInterface!.pause(); if (JThrowable.pending !== null) return;
         } else {
             this.logUtil!.putF("<<<<<< Null", this, this.PAUSE_APP_BACKGROUND); if (JThrowable.pending !== null) return;
@@ -237,7 +237,7 @@
         this.logUtil!.putF(this.commonStrings!.START, this, this.UN_PAUSE_APP_BACKGROUND); if (JThrowable.pending !== null) return;
         AllBinarySensorManager.getInstance()!.init(); if (JThrowable.pending !== null) return;
         let gameCanvasRunnableInterface: GameCanvasRunnableInterface | null = this.allbinaryGameCanvasRunnableInterface;
-        if (gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
+        if (changetype<Object | null>(gameCanvasRunnableInterface) != changetype<Object | null>(NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE)) {
             gameCanvasRunnableInterface!.unPause(); if (JThrowable.pending !== null) return;
         } else {
             this.logUtil!.putF("<<<<<< Null", this, this.UN_PAUSE_APP_BACKGROUND); if (JThrowable.pending !== null) return;
@@ -441,7 +441,7 @@
                 let inGameOptionsFormFactory: InGameOptionsFormFactory | null = InGameOptionsFormFactory.getInstance(); if (JThrowable.pending !== null) break;
                 inGameOptionsFormFactory!.init(this, new InGameFeatures().jinit_InGameFeatures_0(), "Options In Game", layerManager!.getBackgroundBasicColor(), layerManager!.getForegroundBasicColor()); if (JThrowable.pending !== null) break;
                 let inGameOptionsForm: CommandForm | null = inGameOptionsFormFactory!.get(); if (JThrowable.pending !== null) break;
-                inGameOptionsForm!.setItemStateListener(allbinaryGameCanvasRunnableInterface); if (JThrowable.pending !== null) break;
+                inGameOptionsForm!.setItemStateListener(changetype<ItemStateListener | null>(allbinaryGameCanvasRunnableInterface)); if (JThrowable.pending !== null) break;
                 this.commandAction(gameCommandsFactory!.SET_MENU_DISPLAYABLE, inGameOptionsForm); if (JThrowable.pending !== null) break;
             } else if (command == InGameOptionsForm.DEFAULT) {
                 let inGameOptionsForm: InGameOptionsForm | null = changetype<InGameOptionsForm | null>(InGameOptionsFormFactory.getInstance()!.get()); if (JThrowable.pending !== null) break;
@@ -600,7 +600,7 @@
         ColorChangeEventHandler.getInstance()!.removeAllListeners(); if (JThrowable.pending !== null) return;
         GameEventHandlerUtil.removeAllListeners(); if (JThrowable.pending !== null) return;
         let gameCanvasRunnableInterface: GameCanvasRunnableInterface | null = this.allbinaryGameCanvasRunnableInterface;
-        if (gameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
+        if (changetype<Object | null>(gameCanvasRunnableInterface) != changetype<Object | null>(NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE)) {
             this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Set Running False: ")!.append(JObject.jtoString(gameCanvasRunnableInterface))), this, this.gameStrings!.STOP_GAME_CANVAS_RUNNABLE_INTERFACE); if (JThrowable.pending !== null) return;
             gameCanvasRunnableInterface!.setRunning(false); if (JThrowable.pending !== null) return;
         } else {
@@ -649,9 +649,9 @@
     getCurrentStateHashtable(): ABHashtable | null {
         this.logUtil!.putF(this.commonStrings!.START, this, "getCurrentStateHashtable"); if (JThrowable.pending !== null) return null;
         let hashtable: ABHashtable | null = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return null;
-        if (this.allbinaryGameCanvasRunnableInterface != NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE) {
+        if (changetype<Object | null>(this.allbinaryGameCanvasRunnableInterface) != changetype<Object | null>(NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE)) {
             let currentHashtable: ABHashtable | null = this.allbinaryGameCanvasRunnableInterface!.getCurrentStateHashtable(); if (JThrowable.pending !== null) return null;
-            let enumeration: JEnumeration | null = currentHashtable!.keys(); if (JThrowable.pending !== null) return null;
+            let enumeration: JEnumeration | null = changetype<JEnumeration | null>(currentHashtable!.keys()); if (JThrowable.pending !== null) return null;
             let key: Object | null = null;
             while (this.enumerationUtil!.hasMoreElements(enumeration)) {
                 key = this.enumerationUtil!.nextElement(enumeration); if (JThrowable.pending !== null) return null;

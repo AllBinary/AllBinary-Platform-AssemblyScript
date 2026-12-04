@@ -69,7 +69,7 @@
 
     paintThreed(p0: Graphics | null): void;
 
-    itemStateChanged(p0: Item | null): void;
+    itemStateChanged(p0: LcduiItem | null): void;
 
     setGameState(p0: GameState | null): void;
 

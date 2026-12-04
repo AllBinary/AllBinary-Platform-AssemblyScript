@@ -59,7 +59,7 @@
             eventListenerInterface = changetype<EventListenerInterface | null>(list!.objectArray![0]);
         } if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
-        if (eventListenerInterface != NullEventListener.NULL_EVENT_LISTENER) {
+        if (changetype<Object | null>(eventListenerInterface) != changetype<Object | null>(NullEventListener.NULL_EVENT_LISTENER)) {
             this.addListenerInterface(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

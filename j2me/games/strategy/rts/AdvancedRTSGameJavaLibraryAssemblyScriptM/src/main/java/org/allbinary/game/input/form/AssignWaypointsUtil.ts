@@ -1,0 +1,87 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
+// import org.allbinary.game.layer.AdvancedRTSGameLayer
+// import org.allbinary.game.layer.NullPathFindingLayer
+// import org.allbinary.game.layer.PathFindingLayerInterface
+// import org.allbinary.game.layer.RTSLayer
+// import org.allbinary.game.layer.RTSLayerEvent
+// import org.allbinary.game.layer.unit.UnitLayer
+// import org.allbinary.game.layer.unit.UnitWaypointBehavior
+// import org.allbinary.util.BasicArrayList
+// import org.allbinary.string.CommonStrings
+// import org.allbinary.logic.communication.log.LogUtil
+
+@global export class AssignWaypointsUtil extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.form.AssignWaypointsUtil";
+    }
+    @lazy static jv_instance: AssignWaypointsUtil | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): AssignWaypointsUtil | null {
+        if (!AssignWaypointsUtil.js_instance) {
+            AssignWaypointsUtil.js_instance = true;
+            AssignWaypointsUtil.jv_instance = new AssignWaypointsUtil().jinit_AssignWaypointsUtil_0();
+        }
+        return AssignWaypointsUtil.jv_instance;
+    }
+    static set instance(value: AssignWaypointsUtil | null) {
+        AssignWaypointsUtil.js_instance = true;
+        AssignWaypointsUtil.jv_instance = value;
+    }
+    logUtil: LogUtil | null = null;
+    WAYPOINT_EVENT: RTSLayerEvent | null = null;
+
+    jfields_AssignWaypointsUtil(): void {
+    this.logUtil = LogUtil.getInstance();
+    this.WAYPOINT_EVENT = new RTSLayerEvent().jinit_RTSLayerEvent_1(NullPathFindingLayer.NULL_PATH_FINDING_LAYER);
+    }
+
+    jinit_AssignWaypointsUtil_0(): AssignWaypointsUtil {
+        super.jinit_JObject_0();
+        this.jfields_AssignWaypointsUtil();
+        return this;
+    }
+    
+
+    static getInstance(): AssignWaypointsUtil | null {
+        return AssignWaypointsUtil.instance;
+    }
+    
+
+    set(unitLayer: UnitLayer | null, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer | null): void {
+        do {
+            let list: BasicArrayList | null = ownerAdvancedRTSGameLayer!.getWaypointBehavior()!.getOwnedWaypointList(); if (JThrowable.pending !== null) break;
+            let unitWaypointBehavior: UnitWaypointBehavior | null = changetype<UnitWaypointBehavior | null>(unitLayer!.getWaypointBehavior()); if (JThrowable.pending !== null) break;
+            for (let index: i32 = list!.size() - 1; index >= 0; index--) {
+                let ownedWaypointLayer: RTSLayer | null = changetype<RTSLayer | null>(list!.get(index)); if (JThrowable.pending !== null) break;
+                this.WAYPOINT_EVENT!.setRtsLayer(changetype<PathFindingLayerInterface | null>(ownedWaypointLayer)); if (JThrowable.pending !== null) break;
+                unitWaypointBehavior!.onWaypointEvent(this.WAYPOINT_EVENT); if (JThrowable.pending !== null) break;
+            } if (JThrowable.pending !== null) break;
+            let waypointLayer: PathFindingLayerInterface | null = PrimaryWaypointHelper.getInstance()!.getWaypointLayer(); if (JThrowable.pending !== null) break;
+            if (changetype<Object | null>(waypointLayer) != changetype<Object | null>(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)) {
+                this.WAYPOINT_EVENT!.setRtsLayer(waypointLayer); if (JThrowable.pending !== null) break;
+                unitWaypointBehavior!.onWaypointEvent(this.WAYPOINT_EVENT); if (JThrowable.pending !== null) break;
+            } if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null) {
+            let e: JException | null = changetype<JException | null>(JThrowable.take());
+            let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
+            this.logUtil!.put(commonStrings!.EXCEPTION, this, "set", e); if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
+    }
+}
+

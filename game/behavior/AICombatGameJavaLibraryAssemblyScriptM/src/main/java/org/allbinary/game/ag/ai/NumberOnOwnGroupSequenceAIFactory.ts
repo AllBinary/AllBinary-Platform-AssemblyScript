@@ -46,7 +46,7 @@
         let integerArray: StaticArray<JInteger | null> | null = NumberInSameGroupSequence.getInstance()!.NUMBER_ON_SAME_TEAM_SEQUENCE; if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < integerArray!.length; index++) {
-            let integerCanBeNull: Object | null = hashtable!.get(changetype<Object | null>(integerArray![index])); if (JThrowable.pending !== null) return null;
+            let integerCanBeNull: Object | null = changetype<Object | null>(hashtable!.get(changetype<Object | null>(integerArray![index]))); if (JThrowable.pending !== null) return null;
             if (integerCanBeNull == null) {
                 break;
             }

@@ -21,7 +21,7 @@
 // import org.allbinary.logic.math.PrimitiveIntUtil
 // import org.allbinary.util.CircularIndexUtil
 
-@global export class VectorAnimation extends IndexedAnimation implements VectorAnimationInterface {
+@global export class VectorAnimation extends IndexedAnimation implements VectorAnimationInterface, ColorCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.animation.VectorAnimation";

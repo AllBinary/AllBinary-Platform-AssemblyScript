@@ -102,7 +102,7 @@
             if (featureInterface!.isFeature()) {
                 resourceTypeAvailableList!.add(featureInterface); if (JThrowable.pending !== null) return null;
                 animationInterfaceFactoryInterface = featureInterface!.getBasicAnimationInterfaceFactoryInstance(resource); if (JThrowable.pending !== null) return null;
-                if (animationInterfaceFactoryInterface != NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY) {
+                if (changetype<Object | null>(animationInterfaceFactoryInterface) != changetype<Object | null>(NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY)) {
                     return animationInterfaceFactoryInterface;
                 }
             } if (JThrowable.pending !== null) return null;

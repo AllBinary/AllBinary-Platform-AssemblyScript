@@ -62,7 +62,7 @@
                 logUtil!.putF(this.INTERRUPT_EXCEPTION, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
                 break;
             } if (JThrowable.pending !== null) return;
-            if (task2 == this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE) {
+            if (changetype<Object | null>(task2) == changetype<Object | null>(this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE)) {
                 break;
             }
             do {

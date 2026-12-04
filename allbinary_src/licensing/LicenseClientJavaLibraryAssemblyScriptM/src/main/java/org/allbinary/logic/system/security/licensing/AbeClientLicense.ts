@@ -47,7 +47,7 @@
         this.jfields_AbeClientLicense();
         this.hashtable = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return this;
         let abeClientInformationData: AbeClientInformationData | null = AbeClientInformationData.getInstance(); if (JThrowable.pending !== null) return this;
-        let keyValue: Object | null = hashtable!.get(abeClientInformationData!.KEY); if (JThrowable.pending !== null) return this;
+        let keyValue: Object | null = changetype<Object | null>(hashtable!.get(abeClientInformationData!.KEY)); if (JThrowable.pending !== null) return this;
         if (keyValue != null) {
             if ((keyValue instanceof String)) {
                 this.hashtable!.put(abeClientInformationData!.KEY, keyValue); if (JThrowable.pending !== null) return this;

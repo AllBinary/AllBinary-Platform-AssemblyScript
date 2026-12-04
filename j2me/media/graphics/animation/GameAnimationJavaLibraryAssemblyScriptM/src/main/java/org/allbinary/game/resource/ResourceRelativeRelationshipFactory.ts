@@ -49,7 +49,7 @@
     
 
     getResourceRelativeRelationshipList(resource: string | null): BasicArrayList | null {
-        let listCanBeNull: Object | null = this.hashtable!.get(resource); if (JThrowable.pending !== null) return null;
+        let listCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (listCanBeNull == null) {
             return this.basicArrayListUtil!.getImmutableInstance();
         } if (JThrowable.pending !== null) return null;

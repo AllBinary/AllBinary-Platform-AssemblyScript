@@ -63,7 +63,7 @@
         let relativePoint: GPoint | null = this.getPoint(layerPlacementInterface); if (JThrowable.pending !== null) return;
         let layerInterfaceFactory: LayerInterfaceFactory | null = LayerInterfaceFactory.getInstance(); if (JThrowable.pending !== null) return;
         let hashtable: ABHashtable | null = layerPlacementInterface!.getInstance(); if (JThrowable.pending !== null) return;
-        let enumeration: JEnumeration | null = hashtable!.keys(); if (JThrowable.pending !== null) return;
+        let enumeration: JEnumeration | null = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return;
         let point: GPoint | null = null;
         let layerHashtable: ABHashtable | null = null;
         let x: i32 = 0;

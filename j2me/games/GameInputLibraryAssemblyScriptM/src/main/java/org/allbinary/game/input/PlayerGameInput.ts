@@ -24,7 +24,7 @@
 // import org.allbinary.string.CommonLabels
 // import org.allbinary.util.BasicArrayList
 
-@global export class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface {
+@global export class PlayerGameInput extends GameInput implements GameKeyEventListenerInterface, UpGameKeyEventListenerInterface, PressGameKeyEventListenerInterface {
 
     jclassName(): string {
         return "org.allbinary.game.input.PlayerGameInput";

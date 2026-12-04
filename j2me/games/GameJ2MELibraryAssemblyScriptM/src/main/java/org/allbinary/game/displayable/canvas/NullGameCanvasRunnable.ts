@@ -23,7 +23,7 @@
 // import org.allbinary.logic.string.StringUtil
 // import org.allbinary.util.ABHashtable
 
-@global export class NullGameCanvasRunnable extends JObject implements GameCanvasRunnableInterface {
+@global export class NullGameCanvasRunnable extends JObject implements GameCanvasRunnableInterface, PaintableInterface, ItemStateListener, GameStateCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullGameCanvasRunnable";

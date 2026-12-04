@@ -55,12 +55,12 @@
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
         if (file!.isDirectory()) {
-            return changetype<JBoolean | null>(jbox<bool>(true));
+            return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
         if (this.includesString == null || JString.indexOf1(file!.getAbsolutePath(), this.includesString) >= 0) {
             return super.visit_1_AbFile(file);
         } else {
-            return changetype<JBoolean | null>(jbox<bool>(false));
+            return JBoolean.FALSE;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
@@ -72,7 +72,7 @@
             if (!(JString.contains1(filePath, this.trackedStrings!.APPLICATION) || JString.contains1(filePath, this.trackedStrings!.APP) || JString.contains1(filePath, this.trackedStrings!.HTML_TEMP))) {
                 if (!(JString.contains1(filePath, this.trackedStrings!.TARGET_PATH_WINDOWS) || JString.contains1(filePath, this.trackedStrings!.TARGET_PATH_UNIX))) {
                     if (this.gitProcessHelper!.isTracked(file)) {
-                        return changetype<JBoolean | null>(jbox<bool>(true));
+                        return JBoolean.TRUE;
                     } else {
                     } if (JThrowable.pending !== null) return null;
                 } else {
@@ -80,7 +80,7 @@
             } else {
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return changetype<JBoolean | null>(jbox<bool>(false));
+        return JBoolean.FALSE;
     }
     
 

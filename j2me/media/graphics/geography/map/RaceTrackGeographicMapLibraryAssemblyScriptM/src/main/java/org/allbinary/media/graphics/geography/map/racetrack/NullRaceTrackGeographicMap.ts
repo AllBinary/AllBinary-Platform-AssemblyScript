@@ -1,0 +1,154 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2025 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+// import org.allbinary.game.layer.AllBinaryTiledLayer
+// import org.allbinary.graphics.color.BasicColor
+// import org.allbinary.layer.Layer
+// import org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory
+// import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+// import org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface
+// import org.allbinary.media.graphics.geography.map.GeographicMapCellType
+
+@global export class NullRaceTrackGeographicMap extends JObject implements RaceTrackGeographicMapInterface {
+
+    jclassName(): string {
+        return "org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap";
+    }
+    @lazy static jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP: NullRaceTrackGeographicMap | null = null;
+    @lazy static js_NULL_RACE_TRACK_GEOGRAPHIC_MAP: bool = false;
+    static get NULL_RACE_TRACK_GEOGRAPHIC_MAP(): NullRaceTrackGeographicMap | null {
+        if (!NullRaceTrackGeographicMap.js_NULL_RACE_TRACK_GEOGRAPHIC_MAP) {
+            NullRaceTrackGeographicMap.js_NULL_RACE_TRACK_GEOGRAPHIC_MAP = true;
+            NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP = new NullRaceTrackGeographicMap().jinit_NullRaceTrackGeographicMap_0();
+        }
+        return NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP;
+    }
+    static set NULL_RACE_TRACK_GEOGRAPHIC_MAP(value: NullRaceTrackGeographicMap | null) {
+        NullRaceTrackGeographicMap.js_NULL_RACE_TRACK_GEOGRAPHIC_MAP = true;
+        NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP = value;
+    }
+
+    jinit_NullRaceTrackGeographicMap_0(): NullRaceTrackGeographicMap {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    getId(): JInteger | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getName(): string | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    reset(): void {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
+    }
+    
+
+    getAllBinaryTiledLayer(): AllBinaryTiledLayer | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getCellPositionsAt(layer: Layer | null, currentCellPositionArray: StaticArray<StaticArray<GeographicMapCellPosition | null> | null> | null, cellPositionArray: StaticArray<StaticArray<GeographicMapCellPosition | null> | null> | null): bool {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
+        return false;
+    }
+    
+
+    getCellPositionAtXY(x: i32, y: i32): GeographicMapCellPosition | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getCellPositionAtXYNoThrow(x: i32, y: i32): GeographicMapCellPosition | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getCellTypeFromMapCellTypeInt(cellTypeId: i32): i32 {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
+        return 0;
+    }
+    
+
+    getCellTypeAtXY(x: i32, y: i32): GeographicMapCellType | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getCellTypeAt(geographicMapCellPosition: GeographicMapCellPosition | null): GeographicMapCellType | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getGeographicMapCellPositionFactory(): BasicGeographicMapCellPositionFactory | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getGeographicMapCellPositionFactoryInterface(): GeographicMapCellPositionFactoryInterface | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getForegroundBasicColor(): BasicColor | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getBackgroundBasicColor(): BasicColor | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    getRaceTrackInfo(): RaceTrackInfo | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    setRaceTrackInfo(aRaceTrackInfo: RaceTrackInfo | null): void {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
+    }
+    
+
+    getRaceTrackData(): RaceTrackData | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    setRaceTrackData(raceTrackData: RaceTrackData | null): void {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
+    }
+}
+

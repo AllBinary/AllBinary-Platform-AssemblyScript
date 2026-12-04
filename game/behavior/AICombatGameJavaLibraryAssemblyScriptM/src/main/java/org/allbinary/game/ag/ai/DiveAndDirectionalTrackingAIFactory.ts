@@ -36,7 +36,7 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
-        let visitorCanBeNull: Object | null = hashtable!.get(changetype<Object | null>(BasicAI.AI_VISITOR)); if (JThrowable.pending !== null) return null;
+        let visitorCanBeNull: Object | null = changetype<Object | null>(hashtable!.get(changetype<Object | null>(BasicAI.AI_VISITOR))); if (JThrowable.pending !== null) return null;
         if (visitorCanBeNull == null) {
             visitorCanBeNull = ThrustAIVisitorFactory.getInstance(); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

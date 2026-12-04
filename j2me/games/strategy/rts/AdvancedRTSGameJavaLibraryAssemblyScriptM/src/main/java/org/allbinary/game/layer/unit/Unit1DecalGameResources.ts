@@ -1,0 +1,79 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.unit
+// import org.allbinary.game.layer.resources.BasicGameResources
+// import org.allbinary.game.layer.resources.GameGraphicsResourceUtil
+// import org.allbinary.AndroidUtil
+// import org.allbinary.game.configuration.feature.GraphicsFeatureFactory
+// import org.allbinary.logic.NullUtil
+
+@global export class Unit1DecalGameResources extends BasicGameResources {
+
+    jclassName(): string {
+        return "org.allbinary.game.layer.unit.Unit1DecalGameResources";
+    }
+    @lazy static jv_instance: Object | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): Object | null {
+        if (!Unit1DecalGameResources.js_instance) {
+            Unit1DecalGameResources.js_instance = true;
+            Unit1DecalGameResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        }
+        return Unit1DecalGameResources.jv_instance;
+    }
+    static set instance(value: Object | null) {
+        Unit1DecalGameResources.js_instance = true;
+        Unit1DecalGameResources.jv_instance = value;
+    }
+    
+
+    static getInstance(): BasicGameResources | null {
+        if (Unit1DecalGameResources.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
+            Unit1DecalGameResources.instance = new Unit1DecalGameResources().jinit_Unit1DecalGameResources_0(); if (JThrowable.pending !== null) return null;
+        } if (JThrowable.pending !== null) return null;
+        return changetype<Unit1DecalGameResources | null>(Unit1DecalGameResources.instance);
+    }
+    
+
+    jinit_Unit1DecalGameResources_0(): Unit1DecalGameResources {
+        super.jinit_BasicGameResources_0();
+        let ROOT: string | null = "/unit_decal";
+        let SMALL: string | null = "_20_by_20.png";
+        let MEDIUM: string | null = SMALL;
+        let SIZE_FOUR: string | null = SMALL;
+        let SIZE_FIVE: string | null = SMALL;
+        let SIZE_SIX: string | null = SMALL;
+        let SIZE: StaticArray<string | null> | null = StaticArray.fromArray<string | null>([SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX]);
+        super.init(ROOT, SIZE); if (JThrowable.pending !== null) return this;
+        return this;
+    }
+    
+
+    append(ROOT: string | null, sizeString: string | null): void {
+        super.append(ROOT, sizeString); if (JThrowable.pending !== null) return;
+    }
+    
+
+    getString(): string | null {
+        if (AndroidUtil.isAndroid()) {
+            return GameGraphicsResourceUtil.getInstance()!.getStringForFeature(GraphicsFeatureFactory.getInstance()!.SPRITE_QUARTER_ROTATION_GRAPHICS);
+        } else {
+            return super.getString();
+        } if (JThrowable.pending !== null) return null;
+        return null;
+    }
+}
+

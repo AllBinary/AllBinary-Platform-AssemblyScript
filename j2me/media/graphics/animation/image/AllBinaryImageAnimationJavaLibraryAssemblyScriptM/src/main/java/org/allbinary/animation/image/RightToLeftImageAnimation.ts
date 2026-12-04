@@ -28,12 +28,12 @@
     }
     startWidth: i32 = 0;
     currentWidth: i32 = 0;
-    anchor: i32 = 0;
+    anchor_RightToLeftImageAnimation: i32 = 0;
 
     jfields_RightToLeftImageAnimation(): void {
     this.startWidth = 0;
     this.currentWidth = 0;
-    this.anchor = Anchor.TOP_LEFT;
+    this.anchor_RightToLeftImageAnimation = Anchor.TOP_LEFT;
     }
     
 
@@ -70,7 +70,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
-        graphics!.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x + this.startWidth, y, this.anchor); if (JThrowable.pending !== null) return;
+        graphics!.drawRegion(this.getImage(), this.startWidth, this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x + this.startWidth, y, this.anchor_RightToLeftImageAnimation); if (JThrowable.pending !== null) return;
     }
 }
 

@@ -1,0 +1,88 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map
+// import org.allbinary.logic.communication.log.LogUtil
+// import org.allbinary.logic.math.SmallIntegerSingletonFactory
+
+@global export class GeographicMapCellType extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.media.graphics.geography.map.GeographicMapCellType";
+    }
+    @lazy static jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: StaticArray<GeographicMapCellType | null> | null = null;
+    @lazy static js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: bool = false;
+    static get NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(): StaticArray<GeographicMapCellType | null> | null {
+        if (!GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY) {
+            GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = true;
+            GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = new StaticArray<GeographicMapCellType | null>(0);
+        }
+        return GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    }
+    static set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(value: StaticArray<GeographicMapCellType | null> | null) {
+        GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = true;
+        GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = value;
+    }
+    @lazy static jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE: GeographicMapCellType | null = null;
+    @lazy static js_NULL_GEOGRAPHIC_MAP_CELL_TYPE: bool = false;
+    static get NULL_GEOGRAPHIC_MAP_CELL_TYPE(): GeographicMapCellType | null {
+        if (!GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE) {
+            GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE = true;
+            GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = new GeographicMapCellType().jinit_GeographicMapCellType_2(JInteger.MIN_VALUE, 0);
+        }
+        return GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+    }
+    static set NULL_GEOGRAPHIC_MAP_CELL_TYPE(value: GeographicMapCellType | null) {
+        GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE = true;
+        GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = value;
+    }
+    logUtil: LogUtil | null = null;
+    type: i32 = 0;
+
+    jfields_GeographicMapCellType(): void {
+    this.logUtil = LogUtil.getInstance();
+    
+    }
+    
+
+    jinit_GeographicMapCellType_2(type: i32, reset: i32): GeographicMapCellType {
+        super.jinit_JObject_0();
+        this.jfields_GeographicMapCellType();
+        this.type = type;
+        if (type != JInteger.MIN_VALUE) {
+            let geographicMapCellTypeFactory: GeographicMapCellTypeFactory | null = GeographicMapCellTypeFactory.getInstance(); if (JThrowable.pending !== null) return this;
+            let geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null = geographicMapCellTypeFactory!.getGeographicMapCellTypeArray(); if (JThrowable.pending !== null) return this;
+            if (geographicMapCellTypeArray![type] == null || reset == 1) {
+                geographicMapCellTypeArray![type] = this;
+            } else {
+                if (reset != -1) {
+                    { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return this; }
+                } if (JThrowable.pending !== null) return this;
+            } if (JThrowable.pending !== null) return this;
+        } if (JThrowable.pending !== null) return this;
+        return this;
+    }
+    
+
+    getType(): i32 {
+        return this.type;
+    }
+    
+
+    toString(): string | null {
+        return JObject.jtoString(SmallIntegerSingletonFactory.getInstance()!.getAt(this.type));
+    }
+}
+

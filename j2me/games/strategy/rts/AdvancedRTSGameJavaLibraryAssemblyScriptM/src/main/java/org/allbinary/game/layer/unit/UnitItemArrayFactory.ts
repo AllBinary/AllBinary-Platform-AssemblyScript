@@ -1,0 +1,109 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.unit
+// import javax.microedition.lcdui.Image
+// import javax.microedition.lcdui.LcduiImageItem
+// import org.allbinary.game.layer.RTSGameStrings
+// import org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem
+// import org.allbinary.game.layer.item.RTSLayerTextAnimation
+// import org.allbinary.game.layer.resources.BasicGameResources
+// import org.allbinary.game.layer.waypoint.FlagGameResources
+// import org.allbinary.graphics.form.item.ABCustomItem
+// import org.allbinary.image.GameFeatureImageCacheFactory
+// import org.allbinary.string.CommonSeps
+// import org.allbinary.animation.Animation
+// import org.allbinary.graphics.color.BasicColor
+// import org.allbinary.graphics.color.BasicColorFactory
+// import org.allbinary.graphics.form.item.CustomItemUtil
+// import org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface
+// import org.allbinary.image.ImageCache
+// import org.allbinary.layer.LayerInterfaceFactoryInterface
+
+@global export class UnitItemArrayFactory extends JObject implements ItemArraySingletonFactoryInterface {
+
+    jclassName(): string {
+        return "org.allbinary.game.layer.unit.UnitItemArrayFactory";
+    }
+    @lazy static jv_ITEMS: StaticArray<ABCustomItem | null> | null = null;
+    @lazy static js_ITEMS: bool = false;
+    static get ITEMS(): StaticArray<ABCustomItem | null> | null {
+        if (!UnitItemArrayFactory.js_ITEMS) {
+            UnitItemArrayFactory.js_ITEMS = true;
+            UnitItemArrayFactory.jv_ITEMS = CustomItemUtil.getInstance()!.CUSTOM_ITEM_ARRAY;
+        }
+        return UnitItemArrayFactory.jv_ITEMS;
+    }
+    static set ITEMS(value: StaticArray<ABCustomItem | null> | null) {
+        UnitItemArrayFactory.js_ITEMS = true;
+        UnitItemArrayFactory.jv_ITEMS = value;
+    }
+    commonSeps: CommonSeps | null = null;
+    basicColor: BasicColor | null = null;
+    resources: StaticArray<BasicGameResources | null> | null = null;
+
+    jfields_UnitItemArrayFactory(): void {
+    this.commonSeps = CommonSeps.getInstance();
+    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    
+    }
+    
+
+    jinit_UnitItemArrayFactory_1(resources: StaticArray<BasicGameResources | null> | null): UnitItemArrayFactory {
+        super.jinit_JObject_0();
+        this.jfields_UnitItemArrayFactory();
+        this.resources = resources;
+        return this;
+    }
+    
+
+    createFlagItem(flagResources: FlagGameResources | null, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null): ABCustomItem | null {
+        let name: string | null = flagResources!.NAME;
+        let index: i32 = JString.indexOf1(name, this.commonSeps!.SPACE); if (JThrowable.pending !== null) return null;
+        if (index >= 0) {
+            name = JString.substring1(name, index); if (JThrowable.pending !== null) return null;
+        } if (JThrowable.pending !== null) return null;
+        return this.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface);
+    }
+    
+
+    createNamedFlagItem(flagResources: FlagGameResources | null, name: string | null, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null): ABCustomItem | null {
+        let IMAGE_CACHE: ImageCache | null = GameFeatureImageCacheFactory.getInstance(); if (JThrowable.pending !== null) return null;
+        let image: Image | null = IMAGE_CACHE!.getWithKey(flagResources!.RESOURCE_ICON); if (JThrowable.pending !== null) return null;
+        let item: ABCustomItem | null = new LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, LcduiImageItem.LAYOUT_DEFAULT, flagResources!.NAME, this.basicColor, StaticArray.fromArray<Animation | null>([new RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(RTSGameStrings.getInstance()!.DRAGGABLE, image)]), layerInterfaceFactoryInterface); if (JThrowable.pending !== null) return null;
+        return item;
+    }
+    
+
+    getItems(): StaticArray<ABCustomItem | null> | null {
+        return UnitItemArrayFactory.ITEMS;
+    }
+    
+
+    getResources(): StaticArray<BasicGameResources | null> | null {
+        return this.resources;
+    }
+    
+
+    indexOf(basicGameResources: BasicGameResources | null): i32 {
+        for (let index: i32 = this.resources!.length - 1; index >= 0; index--) {
+            if (this.resources![index] == basicGameResources) {
+                return index;
+            }
+        }
+        return -1;
+    }
+}
+

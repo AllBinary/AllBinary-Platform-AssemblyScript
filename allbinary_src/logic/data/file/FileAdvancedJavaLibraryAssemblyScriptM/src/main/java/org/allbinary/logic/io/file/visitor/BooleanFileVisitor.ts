@@ -55,10 +55,10 @@
         for (let index: i32 = 0; index < size; index++) {
             nextFileFilterString = changetype<string | null>(list!.get(index)); if (JThrowable.pending !== null) return null;
             if (this.visit_2(file, nextFileFilterString)!.booleanValue()) {
-                return changetype<JBoolean | null>(jbox<bool>(true));
+                return JBoolean.TRUE;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return changetype<JBoolean | null>(jbox<bool>(false));
+        return JBoolean.FALSE;
     }
     
 
@@ -73,7 +73,7 @@
     
 
     visit_2(file: AbFile | null, fileNameString: string | null): JBoolean | null {
-        return changetype<JBoolean | null>(jbox<bool>(false));
+        return JBoolean.FALSE;
     }
 }
 

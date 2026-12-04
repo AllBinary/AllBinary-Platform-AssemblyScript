@@ -27,7 +27,7 @@
 // import org.allbinary.logic.math.PrimitiveLongUtil
 // import org.allbinary.util.ABHashtable
 
-@global export class CountedLayerInterfaceFactoryPart extends JObject implements PartInterface, UpdateMyFontInterface {
+@global export class CountedLayerInterfaceFactoryPart extends JObject implements PartInterface, UpdateMyFontInterface, AnimationInterfaceCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.game.part.CountedLayerInterfaceFactoryPart";

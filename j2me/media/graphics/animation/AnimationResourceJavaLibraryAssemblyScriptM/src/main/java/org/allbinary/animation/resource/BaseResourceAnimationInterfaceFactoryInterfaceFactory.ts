@@ -26,7 +26,7 @@
 // import org.allbinary.string.CommonStrings
 // import org.allbinary.util.ABHashtable
 
-@global export class BaseResourceAnimationInterfaceFactoryInterfaceFactory extends JObject implements FeatureResourceAnimationInterfaceFactoryInterface {
+@global export class BaseResourceAnimationInterfaceFactoryInterfaceFactory extends JObject implements FeatureResourceAnimationInterfaceFactoryInterface, RectangleResourceFactoryInterface, GameFeatureControlledInterface {
 
     jclassName(): string {
         return "org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory";
@@ -86,7 +86,7 @@
     
 
     getBasicAnimationInterfaceFactoryInstance(resource: string | null): BasicAnimationInterfaceFactoryInterface | null {
-        let basicAnimationInterfaceFactoryInterfaceCanBeNull: Object | null = this.hashtable!.get(resource); if (JThrowable.pending !== null) return null;
+        let basicAnimationInterfaceFactoryInterfaceCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (basicAnimationInterfaceFactoryInterfaceCanBeNull == null) {
             return NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY;
         }
@@ -95,7 +95,7 @@
     
 
     getRectangle(resource: string | null): Rectangle | null {
-        let rectangleCanBeNull: Object | null = this.rectangleHashtable!.get(resource); if (JThrowable.pending !== null) return null;
+        let rectangleCanBeNull: Object | null = changetype<Object | null>(this.rectangleHashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (rectangleCanBeNull == null) {
             return RectangleFactory.SINGLETON;
         }
@@ -109,7 +109,7 @@
     
 
     getRectangleArrayOfArrays(resource: string | null): StaticArray<StaticArray<Rectangle | null> | null> | null {
-        let valueCanBeNull: Object | null = this.rectangleArrayOfArraysHashtable!.get(resource); if (JThrowable.pending !== null) return null;
+        let valueCanBeNull: Object | null = changetype<Object | null>(this.rectangleArrayOfArraysHashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (valueCanBeNull != null) {
             let rectangleArrayOfArrays: StaticArray<StaticArray<Rectangle | null> | null> | null = changetype<StaticArray<StaticArray<Rectangle | null> | null> | null>(valueCanBeNull);
             return rectangleArrayOfArrays;

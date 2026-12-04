@@ -39,7 +39,7 @@
         -->
 
         <module>../../sound/NotDeviceSpecificMIDP2JavaLibraryAssemblyScriptM</module>
-<!--        <module>../../sound/J2SEMediaMIDPMinimalJavaLibraryAssemblyScriptM</module>-->
+        <module>../../sound/J2SEMediaMIDPMinimalJavaLibraryAssemblyScriptM</module>
 <!--        <module>../../sound/MediaMIDP2ForHTMLJavaLibraryAssemblyScriptM</module>-->
         <!--<module>../../sound/AndroidMediaMIDPLibraryAssemblyScriptM</module>-->
         

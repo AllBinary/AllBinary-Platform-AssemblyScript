@@ -26,11 +26,11 @@
         return "org.allbinary.animation.image.TopToBottomImageAnimation";
     }
     currentHeight: i32 = 0;
-    anchor: i32 = 0;
+    anchor_TopToBottomImageAnimation: i32 = 0;
 
     jfields_TopToBottomImageAnimation(): void {
     
-    this.anchor = Anchor.TOP_LEFT;
+    this.anchor_TopToBottomImageAnimation = Anchor.TOP_LEFT;
     }
     
 
@@ -77,7 +77,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
-        graphics!.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y, this.anchor); if (JThrowable.pending !== null) return;
+        graphics!.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.getDrawWidth(), this.currentHeight, Sprite.TRANS_NONE, x, y, this.anchor_TopToBottomImageAnimation); if (JThrowable.pending !== null) return;
     }
 }
 

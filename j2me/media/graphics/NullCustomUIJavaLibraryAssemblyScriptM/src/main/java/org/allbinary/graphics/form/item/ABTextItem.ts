@@ -3,7 +3,7 @@
 // import javax.microedition.lcdui.Graphics
 // import org.allbinary.graphics.color.BasicColor
 
-@global export class ABTextItem extends CustomCustomItem implements ABCustomItemInterface {
+@global export class ABTextItem extends AllBinaryCustomCustomItem implements ABCustomItemInterface {
 
     jclassName(): string {
         return "org.allbinary.graphics.form.item.ABTextItem";
@@ -11,7 +11,7 @@
     
 
     jinit_ABTextItem_5(label: string | null, layout: i32, altText: string | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABTextItem {
-        super.jinit_CustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor);
+        super.jinit_AllBinaryCustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor);
         return this;
     }
     

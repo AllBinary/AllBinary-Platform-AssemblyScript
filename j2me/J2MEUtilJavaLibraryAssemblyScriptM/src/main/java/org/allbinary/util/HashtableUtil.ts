@@ -54,12 +54,12 @@
     
 
     putAll(fromHashtable: ABHashtable | null, hashtable: ABHashtable | null): void {
-        let enumeration: JEnumeration | null = fromHashtable!.keys(); if (JThrowable.pending !== null) return;
+        let enumeration: JEnumeration | null = changetype<JEnumeration | null>(fromHashtable!.keys()); if (JThrowable.pending !== null) return;
         let keyCanBeNull: Object | null = null;
         let valueCanBeNull: Object | null = null;
         while (this.enumerationUtil!.hasMoreElements(enumeration)) {
             keyCanBeNull = this.enumerationUtil!.nextElement(enumeration); if (JThrowable.pending !== null) return;
-            valueCanBeNull = hashtable!.get(keyCanBeNull); if (JThrowable.pending !== null) return;
+            valueCanBeNull = changetype<Object | null>(hashtable!.get(keyCanBeNull)); if (JThrowable.pending !== null) return;
             if (valueCanBeNull == null) {
             } else {
                 hashtable!.put(keyCanBeNull, valueCanBeNull); if (JThrowable.pending !== null) return;
@@ -71,7 +71,7 @@
     getKeysAsArray(hashtable: ABHashtable | null): StaticArray<Object | null> | null {
         let objectArray: StaticArray<Object | null> | null = new StaticArray<Object | null>(hashtable!.size()); if (JThrowable.pending !== null) return null;
         let index: i32 = 0;
-        let enumeration: JEnumeration | null = hashtable!.keys(); if (JThrowable.pending !== null) return null;
+        let enumeration: JEnumeration | null = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return null;
         while (this.enumerationUtil!.hasMoreElements(enumeration)) {
             objectArray![index++] = this.enumerationUtil!.nextElement(enumeration); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -81,7 +81,7 @@
 
     getKeysAsList(hashtable: ABHashtable | null): BasicArrayList | null {
         let list: BasicArrayList | null = new BasicArrayListS().jinit_BasicArrayListS_1(hashtable!.size()); if (JThrowable.pending !== null) return null;
-        let enumeration: JEnumeration | null = hashtable!.keys(); if (JThrowable.pending !== null) return null;
+        let enumeration: JEnumeration | null = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return null;
         while (this.enumerationUtil!.hasMoreElements(enumeration)) {
             list!.add(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

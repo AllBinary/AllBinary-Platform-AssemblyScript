@@ -37,9 +37,9 @@
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
         if (file!.isDirectory()) {
-            return changetype<JBoolean | null>(jbox<bool>(true));
+            return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
-        return changetype<JBoolean | null>(jbox<bool>(false));
+        return JBoolean.FALSE;
     }
 }
 

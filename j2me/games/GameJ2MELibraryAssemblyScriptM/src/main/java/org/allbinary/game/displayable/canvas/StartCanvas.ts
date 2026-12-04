@@ -100,7 +100,7 @@
 // import org.allbinary.util.BasicArrayList
 // import org.allbinary.util.BasicArrayListD
 
-@global export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener {
+@global export class StartCanvas extends RunnableCanvas implements GameCanvasRunnableInterface, MenuListener, DisplayChangeEventListener, PaintableInterface, ItemStateListener, GameStateCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.StartCanvas";

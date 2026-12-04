@@ -61,7 +61,7 @@
     get(hashtable: ABHashtable | null): BasicArrayList | null {
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
-        let enumeration: JEnumeration | null = hashtable!.keys(); if (JThrowable.pending !== null) return null;
+        let enumeration: JEnumeration | null = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return null;
         let layerHashtableCanBeNull: ABHashtable | null = null;
         let integerCanBeNull: JInteger | null = null;
         let cachedIntegerCanBeNull: JInteger | null = null;

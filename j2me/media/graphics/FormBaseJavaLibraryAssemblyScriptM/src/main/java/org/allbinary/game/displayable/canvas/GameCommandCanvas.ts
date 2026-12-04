@@ -124,7 +124,7 @@
         this.foregroundColor = this.foregroundBasicColor!.intValue(); if (JThrowable.pending !== null) return this;
         this.backgroundColor = this.backgroundBasicColor!.intValue(); if (JThrowable.pending !== null) return this;
         this.initCommands(cmdListener); if (JThrowable.pending !== null) return this;
-        if (cmdListener != NullCommandListener.NULL_COMMAND_LISTENER) {
+        if (changetype<Object | null>(cmdListener) != changetype<Object | null>(NullCommandListener.NULL_COMMAND_LISTENER)) {
             do {
                 this.initMenu(); if (JThrowable.pending !== null) break;
                 this.repaintProcessor!.process(); if (JThrowable.pending !== null) break;

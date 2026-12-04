@@ -1,0 +1,56 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
+// import org.allbinary.game.layer.PathFindingLayerInterface
+
+@global export class WaypointRunnableLogHelper extends JObject {
+
+    jclassName(): string {
+        return "org.allbinary.game.layer.waypoint.WaypointRunnableLogHelper";
+    }
+    @lazy static jv_instance: WaypointRunnableLogHelper | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): WaypointRunnableLogHelper | null {
+        if (!WaypointRunnableLogHelper.js_instance) {
+            WaypointRunnableLogHelper.js_instance = true;
+            WaypointRunnableLogHelper.jv_instance = new WaypointRunnableLogHelper().jinit_WaypointRunnableLogHelper_0();
+        }
+        return WaypointRunnableLogHelper.jv_instance;
+    }
+    static set instance(value: WaypointRunnableLogHelper | null) {
+        WaypointRunnableLogHelper.js_instance = true;
+        WaypointRunnableLogHelper.jv_instance = value;
+    }
+
+    jinit_WaypointRunnableLogHelper_0(): WaypointRunnableLogHelper {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    static getInstance(): WaypointRunnableLogHelper | null {
+        return WaypointRunnableLogHelper.instance;
+    }
+    
+
+    start(pathFindingLayerInterface: PathFindingLayerInterface | null): void {
+    }
+    
+
+    end(pathFindingLayerInterface: PathFindingLayerInterface | null): void {
+    }
+}
+

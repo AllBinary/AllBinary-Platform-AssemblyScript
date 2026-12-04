@@ -30,7 +30,7 @@
 // import org.allbinary.view.ViewPositionBase
 // import org.allbinary.view.event.ViewPositionEvent
 
-@global export class AllBinaryLayer extends Layer implements LayerInterface {
+@global export class AllBinaryLayer extends Layer implements LayerInterface, PaintableInterface, GroupInterfaceCompositeInterface, PositionInterface {
 
     jclassName(): string {
         return "org.allbinary.layer.AllBinaryLayer";

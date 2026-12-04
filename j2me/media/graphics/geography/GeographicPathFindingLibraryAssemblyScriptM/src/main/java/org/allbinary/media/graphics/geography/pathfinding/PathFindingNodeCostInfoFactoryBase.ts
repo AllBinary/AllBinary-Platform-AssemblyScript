@@ -1,0 +1,55 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2022 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.pathfinding
+// import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+// import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+
+@global export class PathFindingNodeCostInfoFactoryBase extends JObject implements PathFindingNodeCostInfoFactoryBaseInterface {
+
+    jclassName(): string {
+        return "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase";
+    }
+    @lazy static jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE: PathFindingNodeCostInfoFactoryBase | null = null;
+    @lazy static js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE: bool = false;
+    static get NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(): PathFindingNodeCostInfoFactoryBase | null {
+        if (!PathFindingNodeCostInfoFactoryBase.js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE) {
+            PathFindingNodeCostInfoFactoryBase.js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = true;
+            PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = new PathFindingNodeCostInfoFactoryBase().jinit_PathFindingNodeCostInfoFactoryBase_0();
+        }
+        return PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE;
+    }
+    static set NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(value: PathFindingNodeCostInfoFactoryBase | null) {
+        PathFindingNodeCostInfoFactoryBase.js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = true;
+        PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = value;
+    }
+
+    jinit_PathFindingNodeCostInfoFactoryBase_0(): PathFindingNodeCostInfoFactoryBase {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    create(geographicMapInterface: BasicGeographicMap | null, comingFromGeographicMapCellPosition: GeographicMapCellPosition | null, geographicMapCellPosition: GeographicMapCellPosition | null, costFromStart: i64, costToEnd: i64): void {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
+    }
+    
+
+    getTotalCost(geographicMapInterface: BasicGeographicMap | null, comingFromGeographicMapCellPosition: GeographicMapCellPosition | null, geographicMapCellPosition: GeographicMapCellPosition | null): i64 {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
+        return 0;
+    }
+}
+

@@ -21,7 +21,7 @@
 // import org.allbinary.math.AngleInfo
 // import org.allbinary.util.CircularIndexUtil
 
-@global export class VectorBaseRotationAnimation extends RotationAnimation implements VectorAnimationInterface {
+@global export class VectorBaseRotationAnimation extends RotationAnimation implements VectorAnimationInterface, ColorCompositeInterface {
 
     jclassName(): string {
         return "org.allbinary.animation.VectorBaseRotationAnimation";

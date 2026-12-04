@@ -1,0 +1,62 @@
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.input.form
+// import org.allbinary.game.input.LayerPositionFinderInterface
+// import org.allbinary.game.layer.waypoint.WaypointCellPositionHistory
+// import org.allbinary.layer.AllBinaryLayer
+// import org.allbinary.media.graphics.geography.map.GeographicMapCellPosition
+// import org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory
+
+@global export class AdvancedRTSGameLayerPositionFinder extends JObject implements LayerPositionFinderInterface {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.form.AdvancedRTSGameLayerPositionFinder";
+    }
+    @lazy static jv_instance: AdvancedRTSGameLayerPositionFinder | null = null;
+    @lazy static js_instance: bool = false;
+    static get instance(): AdvancedRTSGameLayerPositionFinder | null {
+        if (!AdvancedRTSGameLayerPositionFinder.js_instance) {
+            AdvancedRTSGameLayerPositionFinder.js_instance = true;
+            AdvancedRTSGameLayerPositionFinder.jv_instance = new AdvancedRTSGameLayerPositionFinder().jinit_AdvancedRTSGameLayerPositionFinder_0();
+        }
+        return AdvancedRTSGameLayerPositionFinder.jv_instance;
+    }
+    static set instance(value: AdvancedRTSGameLayerPositionFinder | null) {
+        AdvancedRTSGameLayerPositionFinder.js_instance = true;
+        AdvancedRTSGameLayerPositionFinder.jv_instance = value;
+    }
+    
+
+    static getInstance(): AdvancedRTSGameLayerPositionFinder | null {
+        return AdvancedRTSGameLayerPositionFinder.instance;
+    }
+    
+
+    jinit_AdvancedRTSGameLayerPositionFinder_0(): AdvancedRTSGameLayerPositionFinder {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    getLayerInterface(geographicMapCellPosition: GeographicMapCellPosition | null): AllBinaryLayer | null {
+        let layerInterface: AllBinaryLayer | null = DropCellPositionHistory.getInstance()!.getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
+        if (layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER) {
+            layerInterface = WaypointCellPositionHistory.getInstance()!.getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
+        } if (JThrowable.pending !== null) return null;
+        return layerInterface;
+    }
+}
+

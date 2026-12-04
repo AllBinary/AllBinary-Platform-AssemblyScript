@@ -40,10 +40,10 @@
         AlwaysRepaintBehavior.js_instanceC = true;
         AlwaysRepaintBehavior.jv_instanceC = value;
     }
-    NAME: string | null = null;
+    NAME_AlwaysRepaintBehavior: string | null = null;
 
     jfields_AlwaysRepaintBehavior(): void {
-    this.NAME = "AlwaysRepaintBehavior";
+    this.NAME_AlwaysRepaintBehavior = "AlwaysRepaintBehavior";
     }
 
     jinit_AlwaysRepaintBehavior_0(): AlwaysRepaintBehavior {
@@ -64,7 +64,7 @@
         if (features!.isFeature(openGLFeatureFactory!.OPENGL)) {
             DisplayInfoSingleton.getInstance()!.process(); if (JThrowable.pending !== null) return;
         } else {
-            let thread: JThread | null = new JThread().jinit_JThread_2(new RepaintRunnable().jinit_RepaintRunnable_1(canvas), this.NAME); if (JThrowable.pending !== null) return;
+            let thread: JThread | null = new JThread().jinit_JThread_2(new RepaintRunnable().jinit_RepaintRunnable_1(canvas), this.NAME_AlwaysRepaintBehavior); if (JThrowable.pending !== null) return;
             thread!.start(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

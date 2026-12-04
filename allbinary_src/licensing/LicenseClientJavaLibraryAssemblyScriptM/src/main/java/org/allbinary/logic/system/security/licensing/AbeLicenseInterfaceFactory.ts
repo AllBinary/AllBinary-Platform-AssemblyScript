@@ -103,7 +103,7 @@
     isTimeToGetKey(): bool {
         let calendar: JCalendar | null = JCalendar.getInstance(); if (JThrowable.pending !== null) return false;
         let currentTime: i64 = calendar!.getTimeInMillis(); if (JThrowable.pending !== null) return false;
-        if (this.abeLicenseInterface == null || this.abeLicenseInterface == AbeNoLicense.getInstance() || !this.abeLicenseInterface!.hasKey() || this.isCheck() || currentTime - (<i64>(this.checkPeriod)) > this.time) {
+        if (this.abeLicenseInterface == null || changetype<Object | null>(this.abeLicenseInterface) == changetype<Object | null>(AbeNoLicense.getInstance()) || !this.abeLicenseInterface!.hasKey() || this.isCheck() || currentTime - (<i64>(this.checkPeriod)) > this.time) {
             this.abeLicenseInterface = null;
             this.time = currentTime;
             return true;

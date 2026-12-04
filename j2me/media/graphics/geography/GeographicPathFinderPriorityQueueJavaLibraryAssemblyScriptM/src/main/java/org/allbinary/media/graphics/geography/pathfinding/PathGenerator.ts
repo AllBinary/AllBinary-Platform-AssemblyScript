@@ -1,0 +1,91 @@
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.pathfinding
+// import org.allbinary.media.graphics.geography.map.BasicGeographicMap
+// import org.allbinary.media.graphics.geography.map.GeographicMapCellHistory
+// import org.allbinary.util.BasicArrayList
+
+@global export class PathGenerator extends JObject implements PathGeneratorInterface {
+
+    jclassName(): string {
+        return "org.allbinary.media.graphics.geography.pathfinding.PathGenerator";
+    }
+    @lazy static jv_SINGLETON: PathGenerator | null = null;
+    @lazy static js_SINGLETON: bool = false;
+    static get SINGLETON(): PathGenerator | null {
+        if (!PathGenerator.js_SINGLETON) {
+            PathGenerator.js_SINGLETON = true;
+            PathGenerator.jv_SINGLETON = new PathGenerator().jinit_PathGenerator_0();
+        }
+        return PathGenerator.jv_SINGLETON;
+    }
+    static set SINGLETON(value: PathGenerator | null) {
+        PathGenerator.js_SINGLETON = true;
+        PathGenerator.jv_SINGLETON = value;
+    }
+    
+
+    static getInstance(): PathGenerator | null {
+        return PathGenerator.SINGLETON;
+    }
+    
+
+    jinit_PathGenerator_0(): PathGenerator {
+        super.jinit_JObject_0();
+        return this;
+    }
+    
+
+    init(geographicMapInterface: Object | null, totalPaths: i32): void {
+    }
+    
+
+    getInstanceNoCache(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32): BasicArrayList | null {
+        let geographicMapCellPositionBasicArrayList: BasicArrayList | null = this.create(geographicMapInterface, pathFindingInfo, totalPaths); if (JThrowable.pending !== null) return null;
+        return geographicMapCellPositionBasicArrayList;
+    }
+    
+
+    createList(geographicMapInterface: BasicGeographicMap | null, geographicMapCellHistory: GeographicMapCellHistory | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32): BasicArrayList | null {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
+        return null;
+    }
+    
+
+    create(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32): BasicArrayList | null {
+        let startPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getStartPathFindingNodeList(); if (JThrowable.pending !== null) return null;
+        let endPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getEndPathFindingNodeList(); if (JThrowable.pending !== null) return null;
+        let geographicPathFinderInterface: GeographicPathFinderBase | null = pathFindingInfo!.getPathFinder(); if (JThrowable.pending !== null) return null;
+        let geographicMapCellPositionBasicArrayList: BasicArrayList | null = geographicPathFinderInterface!.searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths); if (JThrowable.pending !== null) return null;
+        return geographicMapCellPositionBasicArrayList;
+    }
+    
+
+    createN(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32, multipassState: MultipassState | null): BasicArrayList | null {
+        let startPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getStartPathFindingNodeList(); if (JThrowable.pending !== null) return null;
+        let endPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getEndPathFindingNodeList(); if (JThrowable.pending !== null) return null;
+        let geographicPathFinderInterface: GeographicPathFinderBase | null = pathFindingInfo!.getPathFinder(); if (JThrowable.pending !== null) return null;
+        let geographicMapCellPositionBasicArrayList: BasicArrayList | null = geographicPathFinderInterface!.searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState); if (JThrowable.pending !== null) return null;
+        return geographicMapCellPositionBasicArrayList;
+    }
+    
+
+    isValid(pathList: BasicArrayList | null, geographicMapCellHistory: GeographicMapCellHistory | null): bool {
+        { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
+        return false;
+    }
+}
+
