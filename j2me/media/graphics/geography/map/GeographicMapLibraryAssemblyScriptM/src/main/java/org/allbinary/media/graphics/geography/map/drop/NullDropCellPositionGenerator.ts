@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.drop.NullDropCellPositionGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullDropCellPositionGenerator.jclinitDone) return;
+        NullDropCellPositionGenerator.jclinitDone = true;
+        NullDropCellPositionGenerator.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NullDropCellPositionGenerator | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NullDropCellPositionGenerator | null {
-        if (!NullDropCellPositionGenerator.js_instance) {
-            NullDropCellPositionGenerator.js_instance = true;
-            NullDropCellPositionGenerator.jv_instance = new NullDropCellPositionGenerator().jinit_NullDropCellPositionGenerator_0();
-        }
+        NullDropCellPositionGenerator.jclinit();
         return NullDropCellPositionGenerator.jv_instance;
     }
     static set instance(value: NullDropCellPositionGenerator | null) {
-        NullDropCellPositionGenerator.js_instance = true;
+        NullDropCellPositionGenerator.jclinit();
         NullDropCellPositionGenerator.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullDropCellPositionGenerator.jv_instance = new NullDropCellPositionGenerator().jinit_NullDropCellPositionGenerator_0();
     }
 
     jinit_NullDropCellPositionGenerator_0(): NullDropCellPositionGenerator {

@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.LocalPlayerInputIdFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LocalPlayerInputIdFactory.jclinitDone) return;
+        LocalPlayerInputIdFactory.jclinitDone = true;
+        LocalPlayerInputIdFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LocalPlayerInputIdFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LocalPlayerInputIdFactory | null {
-        if (!LocalPlayerInputIdFactory.js_instance) {
-            LocalPlayerInputIdFactory.js_instance = true;
-            LocalPlayerInputIdFactory.jv_instance = new LocalPlayerInputIdFactory().jinit_LocalPlayerInputIdFactory_0();
-        }
+        LocalPlayerInputIdFactory.jclinit();
         return LocalPlayerInputIdFactory.jv_instance;
     }
     static set instance(value: LocalPlayerInputIdFactory | null) {
-        LocalPlayerInputIdFactory.js_instance = true;
+        LocalPlayerInputIdFactory.jclinit();
         LocalPlayerInputIdFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LocalPlayerInputIdFactory.jv_instance = new LocalPlayerInputIdFactory().jinit_LocalPlayerInputIdFactory_0();
     }
     logUtil: LogUtil | null = null;
     MAX_NUMBER_OF_PLAYERS: i32 = 0;

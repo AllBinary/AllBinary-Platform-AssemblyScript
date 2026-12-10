@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.bool.BooleanUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BooleanUtil.jclinitDone) return;
+        BooleanUtil.jclinitDone = true;
+        BooleanUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BooleanUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BooleanUtil | null {
-        if (!BooleanUtil.js_instance) {
-            BooleanUtil.js_instance = true;
-            BooleanUtil.jv_instance = new BooleanUtil().jinit_BooleanUtil_0();
-        }
+        BooleanUtil.jclinit();
         return BooleanUtil.jv_instance;
     }
     static set instance(value: BooleanUtil | null) {
-        BooleanUtil.js_instance = true;
+        BooleanUtil.jclinit();
         BooleanUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BooleanUtil.jv_instance = new BooleanUtil().jinit_BooleanUtil_0();
     }
     tsUtil: TsUtil | null = null;
 

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MotionGestureConfigurationFactory.jclinitDone) return;
+        MotionGestureConfigurationFactory.jclinitDone = true;
+        MotionGestureConfigurationFactory.jclinit_config(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_config: MotionGestureConfiguration | null = null;
-    @lazy static js_config: bool = false;
     static get config(): MotionGestureConfiguration | null {
-        if (!MotionGestureConfigurationFactory.js_config) {
-            MotionGestureConfigurationFactory.js_config = true;
-            MotionGestureConfigurationFactory.jv_config = new MotionGestureConfiguration().jinit_MotionGestureConfiguration_0();
-        }
+        MotionGestureConfigurationFactory.jclinit();
         return MotionGestureConfigurationFactory.jv_config;
     }
     static set config(value: MotionGestureConfiguration | null) {
-        MotionGestureConfigurationFactory.js_config = true;
+        MotionGestureConfigurationFactory.jclinit();
         MotionGestureConfigurationFactory.jv_config = value;
+    }
+    static jclinit_config(): void {
+        MotionGestureConfigurationFactory.jv_config = new MotionGestureConfiguration().jinit_MotionGestureConfiguration_0();
     }
     
 

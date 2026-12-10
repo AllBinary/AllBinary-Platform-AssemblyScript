@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.color.ColorTemperatureUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ColorTemperatureUtil.jclinitDone) return;
+        ColorTemperatureUtil.jclinitDone = true;
+        ColorTemperatureUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ColorTemperatureUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ColorTemperatureUtil | null {
-        if (!ColorTemperatureUtil.js_instance) {
-            ColorTemperatureUtil.js_instance = true;
-            ColorTemperatureUtil.jv_instance = new ColorTemperatureUtil().jinit_ColorTemperatureUtil_0();
-        }
+        ColorTemperatureUtil.jclinit();
         return ColorTemperatureUtil.jv_instance;
     }
     static set instance(value: ColorTemperatureUtil | null) {
-        ColorTemperatureUtil.js_instance = true;
+        ColorTemperatureUtil.jclinit();
         ColorTemperatureUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ColorTemperatureUtil.jv_instance = new ColorTemperatureUtil().jinit_ColorTemperatureUtil_0();
     }
     basicColorFactory: BasicColorFactory | null = null;
 

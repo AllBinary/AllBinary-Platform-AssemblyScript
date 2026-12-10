@@ -21,18 +21,25 @@
     jclassName(): string {
         return "javax.microedition.lcdui.PostLoadPlatformImage";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PostLoadPlatformImage.jclinitDone) return;
+        PostLoadPlatformImage.jclinitDone = true;
+        PostLoadPlatformImage.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PostLoadPlatformImage | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PostLoadPlatformImage | null {
-        if (!PostLoadPlatformImage.js_instance) {
-            PostLoadPlatformImage.js_instance = true;
-            PostLoadPlatformImage.jv_instance = new PostLoadPlatformImage().jinit_PostLoadPlatformImage_0();
-        }
+        PostLoadPlatformImage.jclinit();
         return PostLoadPlatformImage.jv_instance;
     }
     static set instance(value: PostLoadPlatformImage | null) {
-        PostLoadPlatformImage.js_instance = true;
+        PostLoadPlatformImage.jclinit();
         PostLoadPlatformImage.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PostLoadPlatformImage.jv_instance = new PostLoadPlatformImage().jinit_PostLoadPlatformImage_0();
     }
 
     jinit_PostLoadPlatformImage_0(): PostLoadPlatformImage {

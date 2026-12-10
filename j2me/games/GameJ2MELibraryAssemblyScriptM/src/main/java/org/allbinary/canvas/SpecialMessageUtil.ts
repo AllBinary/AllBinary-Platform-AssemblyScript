@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.canvas.SpecialMessageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SpecialMessageUtil.jclinitDone) return;
+        SpecialMessageUtil.jclinitDone = true;
+        SpecialMessageUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: SpecialMessageUtil | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): SpecialMessageUtil | null {
-        if (!SpecialMessageUtil.js_SINGLETON) {
-            SpecialMessageUtil.js_SINGLETON = true;
-            SpecialMessageUtil.jv_SINGLETON = new SpecialMessageUtil().jinit_SpecialMessageUtil_0();
-        }
+        SpecialMessageUtil.jclinit();
         return SpecialMessageUtil.jv_SINGLETON;
     }
     static set SINGLETON(value: SpecialMessageUtil | null) {
-        SpecialMessageUtil.js_SINGLETON = true;
+        SpecialMessageUtil.jclinit();
         SpecialMessageUtil.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        SpecialMessageUtil.jv_SINGLETON = new SpecialMessageUtil().jinit_SpecialMessageUtil_0();
     }
 
     jinit_SpecialMessageUtil_0(): SpecialMessageUtil {

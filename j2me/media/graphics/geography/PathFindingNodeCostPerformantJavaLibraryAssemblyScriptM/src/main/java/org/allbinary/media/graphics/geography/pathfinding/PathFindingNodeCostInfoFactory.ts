@@ -26,7 +26,7 @@
     }
     
 
-    jinit_PathFindingNodeCostInfoFactory_1(max: i32): PathFindingNodeCostInfoFactory {
+    jinit_PathFindingNodeCostInfoFactory_1(max_: i32): PathFindingNodeCostInfoFactory {
         super.jinit_PathFindingNodeCostInfoFactoryBase_0();
         return this;
     }
@@ -41,7 +41,7 @@
         let geographicMapCellType2: GeographicMapCellType | null = geographicMapInterface!.getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return 0;
         let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType | null = changetype<RaceTrackGeographicMapCellType | null>(geographicMapCellType);
         let raceTrackGeographicMapCellType2: RaceTrackGeographicMapCellType | null = changetype<RaceTrackGeographicMapCellType | null>(geographicMapCellType2);
-        return (<i64>(raceTrackGeographicMapCellType!.getTravelCost())) + raceTrackGeographicMapCellType2!.getTravelCost();
+        return (<i64>(raceTrackGeographicMapCellType!.getTravelCost())) + (<i64>(raceTrackGeographicMapCellType2!.getTravelCost()));
     }
 }
 

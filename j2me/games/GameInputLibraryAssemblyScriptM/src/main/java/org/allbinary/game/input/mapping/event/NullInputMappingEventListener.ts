@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.mapping.event.NullInputMappingEventListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullInputMappingEventListener.jclinitDone) return;
+        NullInputMappingEventListener.jclinitDone = true;
+        NullInputMappingEventListener.jclinit_NULL_INPUT_MAPPING_EVENT_LISTENER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_INPUT_MAPPING_EVENT_LISTENER: NullInputMappingEventListener | null = null;
-    @lazy static js_NULL_INPUT_MAPPING_EVENT_LISTENER: bool = false;
     static get NULL_INPUT_MAPPING_EVENT_LISTENER(): NullInputMappingEventListener | null {
-        if (!NullInputMappingEventListener.js_NULL_INPUT_MAPPING_EVENT_LISTENER) {
-            NullInputMappingEventListener.js_NULL_INPUT_MAPPING_EVENT_LISTENER = true;
-            NullInputMappingEventListener.jv_NULL_INPUT_MAPPING_EVENT_LISTENER = new NullInputMappingEventListener().jinit_NullInputMappingEventListener_0();
-        }
+        NullInputMappingEventListener.jclinit();
         return NullInputMappingEventListener.jv_NULL_INPUT_MAPPING_EVENT_LISTENER;
     }
     static set NULL_INPUT_MAPPING_EVENT_LISTENER(value: NullInputMappingEventListener | null) {
-        NullInputMappingEventListener.js_NULL_INPUT_MAPPING_EVENT_LISTENER = true;
+        NullInputMappingEventListener.jclinit();
         NullInputMappingEventListener.jv_NULL_INPUT_MAPPING_EVENT_LISTENER = value;
+    }
+    static jclinit_NULL_INPUT_MAPPING_EVENT_LISTENER(): void {
+        NullInputMappingEventListener.jv_NULL_INPUT_MAPPING_EVENT_LISTENER = new NullInputMappingEventListener().jinit_NullInputMappingEventListener_0();
     }
 
     jinit_NullInputMappingEventListener_0(): NullInputMappingEventListener {

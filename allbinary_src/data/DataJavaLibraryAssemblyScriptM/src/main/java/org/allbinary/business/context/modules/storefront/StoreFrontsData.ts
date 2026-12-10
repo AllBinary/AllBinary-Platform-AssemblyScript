@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.context.modules.storefront.StoreFrontsData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StoreFrontsData.jclinitDone) return;
+        StoreFrontsData.jclinitDone = true;
+        StoreFrontsData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StoreFrontsData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StoreFrontsData | null {
-        if (!StoreFrontsData.js_instance) {
-            StoreFrontsData.js_instance = true;
-            StoreFrontsData.jv_instance = new StoreFrontsData().jinit_StoreFrontsData_0();
-        }
+        StoreFrontsData.jclinit();
         return StoreFrontsData.jv_instance;
     }
     static set instance(value: StoreFrontsData | null) {
-        StoreFrontsData.js_instance = true;
+        StoreFrontsData.jclinit();
         StoreFrontsData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StoreFrontsData.jv_instance = new StoreFrontsData().jinit_StoreFrontsData_0();
     }
     TYPE: string | null = null;
     RETAIL: string | null = null;

@@ -44,18 +44,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileUtil.jclinitDone) return;
+        FileUtil.jclinitDone = true;
+        FileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileUtil | null {
-        if (!FileUtil.js_instance) {
-            FileUtil.js_instance = true;
-            FileUtil.jv_instance = new FileUtil().jinit_FileUtil_0();
-        }
+        FileUtil.jclinit();
         return FileUtil.jv_instance;
     }
     static set instance(value: FileUtil | null) {
-        FileUtil.js_instance = true;
+        FileUtil.jclinit();
         FileUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileUtil.jv_instance = new FileUtil().jinit_FileUtil_0();
     }
     logUtil: LogUtil | null = null;
     directory: Directory | null = null;
@@ -538,8 +545,8 @@
     }
     
 
-    loadFileAsList(file: AbFile | null, max: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
-        return FileUtil2.getInstance()!.loadFileAsList(file, max, byteArray1);
+    loadFileAsList(file: AbFile | null, max_: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
+        return FileUtil2.getInstance()!.loadFileAsList(file, max_, byteArray1);
     }
 }
 

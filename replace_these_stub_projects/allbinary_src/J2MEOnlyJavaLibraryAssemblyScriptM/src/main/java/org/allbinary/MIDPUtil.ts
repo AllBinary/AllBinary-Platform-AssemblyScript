@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.MIDPUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MIDPUtil.jclinitDone) return;
+        MIDPUtil.jclinitDone = true;
+        MIDPUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MIDPUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MIDPUtil | null {
-        if (!MIDPUtil.js_instance) {
-            MIDPUtil.js_instance = true;
-            MIDPUtil.jv_instance = new MIDPUtil().jinit_MIDPUtil_0();
-        }
+        MIDPUtil.jclinit();
         return MIDPUtil.jv_instance;
     }
     static set instance(value: MIDPUtil | null) {
-        MIDPUtil.js_instance = true;
+        MIDPUtil.jclinit();
         MIDPUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MIDPUtil.jv_instance = new MIDPUtil().jinit_MIDPUtil_0();
     }
 
     jinit_MIDPUtil_0(): MIDPUtil {

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.AbeClientInformationData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbeClientInformationData.jclinitDone) return;
+        AbeClientInformationData.jclinitDone = true;
+        AbeClientInformationData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbeClientInformationData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbeClientInformationData | null {
-        if (!AbeClientInformationData.js_instance) {
-            AbeClientInformationData.js_instance = true;
-            AbeClientInformationData.jv_instance = new AbeClientInformationData().jinit_AbeClientInformationData_0();
-        }
+        AbeClientInformationData.jclinit();
         return AbeClientInformationData.jv_instance;
     }
     static set instance(value: AbeClientInformationData | null) {
-        AbeClientInformationData.js_instance = true;
+        AbeClientInformationData.jclinit();
         AbeClientInformationData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbeClientInformationData.jv_instance = new AbeClientInformationData().jinit_AbeClientInformationData_0();
     }
     KEY: string | null = null;
     NAME: string | null = null;

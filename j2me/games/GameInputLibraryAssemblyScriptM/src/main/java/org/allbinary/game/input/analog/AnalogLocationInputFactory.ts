@@ -8,18 +8,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.analog.AnalogLocationInputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnalogLocationInputFactory.jclinitDone) return;
+        AnalogLocationInputFactory.jclinitDone = true;
+        AnalogLocationInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnalogLocationInputFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnalogLocationInputFactory | null {
-        if (!AnalogLocationInputFactory.js_instance) {
-            AnalogLocationInputFactory.js_instance = true;
-            AnalogLocationInputFactory.jv_instance = new AnalogLocationInputFactory().jinit_AnalogLocationInputFactory_0();
-        }
+        AnalogLocationInputFactory.jclinit();
         return AnalogLocationInputFactory.jv_instance;
     }
     static set instance(value: AnalogLocationInputFactory | null) {
-        AnalogLocationInputFactory.js_instance = true;
+        AnalogLocationInputFactory.jclinit();
         AnalogLocationInputFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnalogLocationInputFactory.jv_instance = new AnalogLocationInputFactory().jinit_AnalogLocationInputFactory_0();
     }
     list: BasicArrayList | null = null;
 

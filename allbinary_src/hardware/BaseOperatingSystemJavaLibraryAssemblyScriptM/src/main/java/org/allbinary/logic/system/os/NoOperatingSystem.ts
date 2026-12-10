@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.os.NoOperatingSystem";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoOperatingSystem.jclinitDone) return;
+        NoOperatingSystem.jclinitDone = true;
+        NoOperatingSystem.jclinit_NO_OPERATING_SYSTEM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_OPERATING_SYSTEM: GenericOperatingSystem | null = null;
-    @lazy static js_NO_OPERATING_SYSTEM: bool = false;
     static get NO_OPERATING_SYSTEM(): GenericOperatingSystem | null {
-        if (!NoOperatingSystem.js_NO_OPERATING_SYSTEM) {
-            NoOperatingSystem.js_NO_OPERATING_SYSTEM = true;
-            NoOperatingSystem.jv_NO_OPERATING_SYSTEM = new GenericOperatingSystem().jinit_GenericOperatingSystem_0();
-        }
+        NoOperatingSystem.jclinit();
         return NoOperatingSystem.jv_NO_OPERATING_SYSTEM;
     }
     static set NO_OPERATING_SYSTEM(value: GenericOperatingSystem | null) {
-        NoOperatingSystem.js_NO_OPERATING_SYSTEM = true;
+        NoOperatingSystem.jclinit();
         NoOperatingSystem.jv_NO_OPERATING_SYSTEM = value;
+    }
+    static jclinit_NO_OPERATING_SYSTEM(): void {
+        NoOperatingSystem.jv_NO_OPERATING_SYSTEM = new GenericOperatingSystem().jinit_GenericOperatingSystem_0();
     }
     
 

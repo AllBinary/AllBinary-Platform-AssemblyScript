@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.GameKeyMappingFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameKeyMappingFactory.jclinitDone) return;
+        GameKeyMappingFactory.jclinitDone = true;
+        GameKeyMappingFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GameKeyMappingFactory.js_instance) {
-            GameKeyMappingFactory.js_instance = true;
-            GameKeyMappingFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GameKeyMappingFactory.jclinit();
         return GameKeyMappingFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        GameKeyMappingFactory.js_instance = true;
+        GameKeyMappingFactory.jclinit();
         GameKeyMappingFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameKeyMappingFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     intKeyToGameKey: StaticArray<GameKey | null> | null = null;
 

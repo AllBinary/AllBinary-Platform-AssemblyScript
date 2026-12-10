@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.ScreenListenerHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScreenListenerHandler.jclinitDone) return;
+        ScreenListenerHandler.jclinitDone = true;
+        ScreenListenerHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScreenListenerHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScreenListenerHandler | null {
-        if (!ScreenListenerHandler.js_instance) {
-            ScreenListenerHandler.js_instance = true;
-            ScreenListenerHandler.jv_instance = new ScreenListenerHandler().jinit_ScreenListenerHandler_0();
-        }
+        ScreenListenerHandler.jclinit();
         return ScreenListenerHandler.jv_instance;
     }
     static set instance(value: ScreenListenerHandler | null) {
-        ScreenListenerHandler.js_instance = true;
+        ScreenListenerHandler.jclinit();
         ScreenListenerHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScreenListenerHandler.jv_instance = new ScreenListenerHandler().jinit_ScreenListenerHandler_0();
     }
     screenListenerInterface: ScreenListenerInterface | null = null;
 

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathFindingNodeCostInfoData.jclinitDone) return;
+        PathFindingNodeCostInfoData.jclinitDone = true;
+        PathFindingNodeCostInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PathFindingNodeCostInfoData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PathFindingNodeCostInfoData | null {
-        if (!PathFindingNodeCostInfoData.js_instance) {
-            PathFindingNodeCostInfoData.js_instance = true;
-            PathFindingNodeCostInfoData.jv_instance = new PathFindingNodeCostInfoData().jinit_PathFindingNodeCostInfoData_0();
-        }
+        PathFindingNodeCostInfoData.jclinit();
         return PathFindingNodeCostInfoData.jv_instance;
     }
     static set instance(value: PathFindingNodeCostInfoData | null) {
-        PathFindingNodeCostInfoData.js_instance = true;
+        PathFindingNodeCostInfoData.jclinit();
         PathFindingNodeCostInfoData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PathFindingNodeCostInfoData.jv_instance = new PathFindingNodeCostInfoData().jinit_PathFindingNodeCostInfoData_0();
     }
     MAX_TOTAL_COST: i32 = 0;
     MAX_NODE_COST: i32 = 0;

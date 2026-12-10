@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.os.windows.WindowsOperatingSystemFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WindowsOperatingSystemFactory.jclinitDone) return;
+        WindowsOperatingSystemFactory.jclinitDone = true;
+        WindowsOperatingSystemFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WindowsOperatingSystemFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WindowsOperatingSystemFactory | null {
-        if (!WindowsOperatingSystemFactory.js_instance) {
-            WindowsOperatingSystemFactory.js_instance = true;
-            WindowsOperatingSystemFactory.jv_instance = new WindowsOperatingSystemFactory().jinit_WindowsOperatingSystemFactory_0();
-        }
+        WindowsOperatingSystemFactory.jclinit();
         return WindowsOperatingSystemFactory.jv_instance;
     }
     static set instance(value: WindowsOperatingSystemFactory | null) {
-        WindowsOperatingSystemFactory.js_instance = true;
+        WindowsOperatingSystemFactory.jclinit();
         WindowsOperatingSystemFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WindowsOperatingSystemFactory.jv_instance = new WindowsOperatingSystemFactory().jinit_WindowsOperatingSystemFactory_0();
     }
     logUtil: LogUtil | null = null;
 

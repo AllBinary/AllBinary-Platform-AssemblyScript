@@ -41,32 +41,39 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.GameInputMappingCanvas";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameInputMappingCanvas.jclinitDone) return;
+        GameInputMappingCanvas.jclinitDone = true;
+        GameInputMappingCanvas.jclinit_DISPLAY(); if (JThrowable.pending !== null) return;
+        GameInputMappingCanvas.jclinit_DEFAULT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static readonly NAME: string | null = "GameInputMappingCanvas";
     @lazy static jv_DISPLAY: Command | null = null;
-    @lazy static js_DISPLAY: bool = false;
     static get DISPLAY(): Command | null {
-        if (!GameInputMappingCanvas.js_DISPLAY) {
-            GameInputMappingCanvas.js_DISPLAY = true;
-            GameInputMappingCanvas.jv_DISPLAY = new Command().jinit_Command_4("Controls", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 2);
-        }
+        GameInputMappingCanvas.jclinit();
         return GameInputMappingCanvas.jv_DISPLAY;
     }
     static set DISPLAY(value: Command | null) {
-        GameInputMappingCanvas.js_DISPLAY = true;
+        GameInputMappingCanvas.jclinit();
         GameInputMappingCanvas.jv_DISPLAY = value;
     }
+    static jclinit_DISPLAY(): void {
+        GameInputMappingCanvas.jv_DISPLAY = new Command().jinit_Command_4("Controls", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 2);
+    }
     @lazy static jv_DEFAULT: Command | null = null;
-    @lazy static js_DEFAULT: bool = false;
     static get DEFAULT(): Command | null {
-        if (!GameInputMappingCanvas.js_DEFAULT) {
-            GameInputMappingCanvas.js_DEFAULT = true;
-            GameInputMappingCanvas.jv_DEFAULT = new Command().jinit_Command_4("Default", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 2);
-        }
+        GameInputMappingCanvas.jclinit();
         return GameInputMappingCanvas.jv_DEFAULT;
     }
     static set DEFAULT(value: Command | null) {
-        GameInputMappingCanvas.js_DEFAULT = true;
+        GameInputMappingCanvas.jclinit();
         GameInputMappingCanvas.jv_DEFAULT = value;
+    }
+    static jclinit_DEFAULT(): void {
+        GameInputMappingCanvas.jv_DEFAULT = new Command().jinit_Command_4("Default", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 2);
     }
     paintable: ProcessPaintable | null = null;
     helpPaintable: InputMappingHelpPaintable | null = null;

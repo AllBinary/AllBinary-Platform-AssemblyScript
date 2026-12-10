@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.event.WaypointEventHandlerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WaypointEventHandlerFactory.jclinitDone) return;
+        WaypointEventHandlerFactory.jclinitDone = true;
+        WaypointEventHandlerFactory.jclinit_eventHandlerArray(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_eventHandlerArray: StaticArray<WaypointEventHandler | null> | null = null;
-    @lazy static js_eventHandlerArray: bool = false;
     static get eventHandlerArray(): StaticArray<WaypointEventHandler | null> | null {
-        if (!WaypointEventHandlerFactory.js_eventHandlerArray) {
-            WaypointEventHandlerFactory.js_eventHandlerArray = true;
-            WaypointEventHandlerFactory.jv_eventHandlerArray = StaticArray.fromArray<WaypointEventHandler | null>([new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0()]);
-        }
+        WaypointEventHandlerFactory.jclinit();
         return WaypointEventHandlerFactory.jv_eventHandlerArray;
     }
     static set eventHandlerArray(value: StaticArray<WaypointEventHandler | null> | null) {
-        WaypointEventHandlerFactory.js_eventHandlerArray = true;
+        WaypointEventHandlerFactory.jclinit();
         WaypointEventHandlerFactory.jv_eventHandlerArray = value;
+    }
+    static jclinit_eventHandlerArray(): void {
+        WaypointEventHandlerFactory.jv_eventHandlerArray = StaticArray.fromArray<WaypointEventHandler | null>([new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0(), new WaypointEventHandler().jinit_WaypointEventHandler_0()]);
     }
 
     jinit_WaypointEventHandlerFactory_0(): WaypointEventHandlerFactory {

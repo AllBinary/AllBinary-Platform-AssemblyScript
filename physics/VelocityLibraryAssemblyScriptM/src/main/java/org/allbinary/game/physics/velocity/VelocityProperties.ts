@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.physics.velocity.VelocityProperties";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VelocityProperties.jclinitDone) return;
+        VelocityProperties.jclinitDone = true;
+        VelocityProperties.jclinit_NULL_VELOCITY_PROPERTIES(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_VELOCITY_PROPERTIES: VelocityProperties | null = null;
-    @lazy static js_NULL_VELOCITY_PROPERTIES: bool = false;
     static get NULL_VELOCITY_PROPERTIES(): VelocityProperties | null {
-        if (!VelocityProperties.js_NULL_VELOCITY_PROPERTIES) {
-            VelocityProperties.js_NULL_VELOCITY_PROPERTIES = true;
-            VelocityProperties.jv_NULL_VELOCITY_PROPERTIES = new VelocityProperties().jinit_VelocityProperties_2(0, 0);
-        }
+        VelocityProperties.jclinit();
         return VelocityProperties.jv_NULL_VELOCITY_PROPERTIES;
     }
     static set NULL_VELOCITY_PROPERTIES(value: VelocityProperties | null) {
-        VelocityProperties.js_NULL_VELOCITY_PROPERTIES = true;
+        VelocityProperties.jclinit();
         VelocityProperties.jv_NULL_VELOCITY_PROPERTIES = value;
+    }
+    static jclinit_NULL_VELOCITY_PROPERTIES(): void {
+        VelocityProperties.jv_NULL_VELOCITY_PROPERTIES = new VelocityProperties().jinit_VelocityProperties_2(0, 0);
     }
     maxForwardVelocity: i32 = 0;
     maxReverseVelocity: i32 = 0;

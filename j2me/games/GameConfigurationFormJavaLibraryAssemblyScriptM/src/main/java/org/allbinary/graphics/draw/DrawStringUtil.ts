@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.draw.DrawStringUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DrawStringUtil.jclinitDone) return;
+        DrawStringUtil.jclinitDone = true;
+        DrawStringUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DrawStringUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DrawStringUtil | null {
-        if (!DrawStringUtil.js_instance) {
-            DrawStringUtil.js_instance = true;
-            DrawStringUtil.jv_instance = new DrawStringUtil().jinit_DrawStringUtil_0();
-        }
+        DrawStringUtil.jclinit();
         return DrawStringUtil.jv_instance;
     }
     static set instance(value: DrawStringUtil | null) {
-        DrawStringUtil.js_instance = true;
+        DrawStringUtil.jclinit();
         DrawStringUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DrawStringUtil.jv_instance = new DrawStringUtil().jinit_DrawStringUtil_0();
     }
     EMPTY_STRING: string | null = null;
     anchor: i32 = 0;

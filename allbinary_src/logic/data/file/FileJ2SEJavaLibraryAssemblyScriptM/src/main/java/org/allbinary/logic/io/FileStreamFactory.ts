@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.FileStreamFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileStreamFactory.jclinitDone) return;
+        FileStreamFactory.jclinitDone = true;
+        FileStreamFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: Object | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): Object | null {
-        if (!FileStreamFactory.js_SINGLETON) {
-            FileStreamFactory.js_SINGLETON = true;
-            FileStreamFactory.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        FileStreamFactory.jclinit();
         return FileStreamFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: Object | null) {
-        FileStreamFactory.js_SINGLETON = true;
+        FileStreamFactory.jclinit();
         FileStreamFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        FileStreamFactory.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

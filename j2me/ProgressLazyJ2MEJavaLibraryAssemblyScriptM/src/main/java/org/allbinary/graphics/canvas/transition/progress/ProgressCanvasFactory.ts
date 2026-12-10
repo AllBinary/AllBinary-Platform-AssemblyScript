@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ProgressCanvasFactory.jclinitDone) return;
+        ProgressCanvasFactory.jclinitDone = true;
+        ProgressCanvasFactory.jclinit_PROGRESS_FORM_SCREEN(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_PROGRESS_FORM_SCREEN: Object | null = null;
-    @lazy static js_PROGRESS_FORM_SCREEN: bool = false;
     static get PROGRESS_FORM_SCREEN(): Object | null {
-        if (!ProgressCanvasFactory.js_PROGRESS_FORM_SCREEN) {
-            ProgressCanvasFactory.js_PROGRESS_FORM_SCREEN = true;
-            ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        ProgressCanvasFactory.jclinit();
         return ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN;
     }
     static set PROGRESS_FORM_SCREEN(value: Object | null) {
-        ProgressCanvasFactory.js_PROGRESS_FORM_SCREEN = true;
+        ProgressCanvasFactory.jclinit();
         ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN = value;
+    }
+    static jclinit_PROGRESS_FORM_SCREEN(): void {
+        ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN = NullUtil.getInstance()!.NULL_OBJECT;
     }
 
     jinit_ProgressCanvasFactory_0(): ProgressCanvasFactory {

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.business.installer.InitializerData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InitializerData.jclinitDone) return;
+        InitializerData.jclinitDone = true;
+        InitializerData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InitializerData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InitializerData | null {
-        if (!InitializerData.js_instance) {
-            InitializerData.js_instance = true;
-            InitializerData.jv_instance = new InitializerData().jinit_InitializerData_0();
-        }
+        InitializerData.jclinit();
         return InitializerData.jv_instance;
     }
     static set instance(value: InitializerData | null) {
-        InitializerData.js_instance = true;
+        InitializerData.jclinit();
         InitializerData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InitializerData.jv_instance = new InitializerData().jinit_InitializerData_0();
     }
     DBUSER: string | null = null;
     DBPASSWORD: string | null = null;

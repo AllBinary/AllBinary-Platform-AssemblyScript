@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.persistance.PersistanceStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PersistanceStrings.jclinitDone) return;
+        PersistanceStrings.jclinitDone = true;
+        PersistanceStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PersistanceStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PersistanceStrings | null {
-        if (!PersistanceStrings.js_instance) {
-            PersistanceStrings.js_instance = true;
-            PersistanceStrings.jv_instance = new PersistanceStrings().jinit_PersistanceStrings_0();
-        }
+        PersistanceStrings.jclinit();
         return PersistanceStrings.jv_instance;
     }
     static set instance(value: PersistanceStrings | null) {
-        PersistanceStrings.js_instance = true;
+        PersistanceStrings.jclinit();
         PersistanceStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PersistanceStrings.jv_instance = new PersistanceStrings().jinit_PersistanceStrings_0();
     }
     SAVING: string | null = null;
     NUMBER_OF_RECORDS: string | null = null;

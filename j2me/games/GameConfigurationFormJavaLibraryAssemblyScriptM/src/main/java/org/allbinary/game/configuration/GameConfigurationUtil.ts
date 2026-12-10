@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.GameConfigurationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameConfigurationUtil.jclinitDone) return;
+        GameConfigurationUtil.jclinitDone = true;
+        GameConfigurationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameConfigurationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameConfigurationUtil | null {
-        if (!GameConfigurationUtil.js_instance) {
-            GameConfigurationUtil.js_instance = true;
-            GameConfigurationUtil.jv_instance = new GameConfigurationUtil().jinit_GameConfigurationUtil_0();
-        }
+        GameConfigurationUtil.jclinit();
         return GameConfigurationUtil.jv_instance;
     }
     static set instance(value: GameConfigurationUtil | null) {
-        GameConfigurationUtil.js_instance = true;
+        GameConfigurationUtil.jclinit();
         GameConfigurationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameConfigurationUtil.jv_instance = new GameConfigurationUtil().jinit_GameConfigurationUtil_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

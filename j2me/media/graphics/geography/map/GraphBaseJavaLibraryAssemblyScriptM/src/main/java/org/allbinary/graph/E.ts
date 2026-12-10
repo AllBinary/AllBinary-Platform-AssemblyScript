@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.graph.E";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (E.jclinitDone) return;
+        E.jclinitDone = true;
+        E.jclinit_e(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_e: E | null = null;
-    @lazy static js_e: bool = false;
     static get e(): E | null {
-        if (!E.js_e) {
-            E.js_e = true;
-            E.jv_e = new E().jinit_E_0();
-        }
+        E.jclinit();
         return E.jv_e;
     }
     static set e(value: E | null) {
-        E.js_e = true;
+        E.jclinit();
         E.jv_e = value;
+    }
+    static jclinit_e(): void {
+        E.jv_e = new E().jinit_E_0();
     }
 
     jinit_E_0(): E {

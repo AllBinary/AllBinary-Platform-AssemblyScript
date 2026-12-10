@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.paint.ProcessPaintableSingletonFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ProcessPaintableSingletonFactory.jclinitDone) return;
+        ProcessPaintableSingletonFactory.jclinitDone = true;
+        ProcessPaintableSingletonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: ProcessPaintable | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): ProcessPaintable | null {
-        if (!ProcessPaintableSingletonFactory.js_SINGLETON) {
-            ProcessPaintableSingletonFactory.js_SINGLETON = true;
-            ProcessPaintableSingletonFactory.jv_SINGLETON = new ProcessPaintable().jinit_ProcessPaintable_0();
-        }
+        ProcessPaintableSingletonFactory.jclinit();
         return ProcessPaintableSingletonFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: ProcessPaintable | null) {
-        ProcessPaintableSingletonFactory.js_SINGLETON = true;
+        ProcessPaintableSingletonFactory.jclinit();
         ProcessPaintableSingletonFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        ProcessPaintableSingletonFactory.jv_SINGLETON = new ProcessPaintable().jinit_ProcessPaintable_0();
     }
     
 

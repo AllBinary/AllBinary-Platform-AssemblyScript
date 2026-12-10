@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.PointFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PointFactory.jclinitDone) return;
+        PointFactory.jclinitDone = true;
+        PointFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PointFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PointFactory | null {
-        if (!PointFactory.js_instance) {
-            PointFactory.js_instance = true;
-            PointFactory.jv_instance = new PointFactory().jinit_PointFactory_0();
-        }
+        PointFactory.jclinit();
         return PointFactory.jv_instance;
     }
     static set instance(value: PointFactory | null) {
-        PointFactory.js_instance = true;
+        PointFactory.jclinit();
         PointFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PointFactory.jv_instance = new PointFactory().jinit_PointFactory_0();
     }
     ZERO_ZERO: GPoint | null = null;
 

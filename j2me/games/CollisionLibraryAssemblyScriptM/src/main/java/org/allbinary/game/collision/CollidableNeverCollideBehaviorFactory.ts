@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CollidableNeverCollideBehaviorFactory.jclinitDone) return;
+        CollidableNeverCollideBehaviorFactory.jclinitDone = true;
+        CollidableNeverCollideBehaviorFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: CollidableNeverCollideBehaviorFactory | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): CollidableNeverCollideBehaviorFactory | null {
-        if (!CollidableNeverCollideBehaviorFactory.js_instanceC) {
-            CollidableNeverCollideBehaviorFactory.js_instanceC = true;
-            CollidableNeverCollideBehaviorFactory.jv_instanceC = new CollidableNeverCollideBehaviorFactory().jinit_CollidableNeverCollideBehaviorFactory_0();
-        }
+        CollidableNeverCollideBehaviorFactory.jclinit();
         return CollidableNeverCollideBehaviorFactory.jv_instanceC;
     }
     static set instanceC(value: CollidableNeverCollideBehaviorFactory | null) {
-        CollidableNeverCollideBehaviorFactory.js_instanceC = true;
+        CollidableNeverCollideBehaviorFactory.jclinit();
         CollidableNeverCollideBehaviorFactory.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        CollidableNeverCollideBehaviorFactory.jv_instanceC = new CollidableNeverCollideBehaviorFactory().jinit_CollidableNeverCollideBehaviorFactory_0();
     }
     instance: CollidableNeverCollideBehavior | null = null;
 

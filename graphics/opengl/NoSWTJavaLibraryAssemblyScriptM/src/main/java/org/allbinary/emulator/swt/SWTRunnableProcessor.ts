@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.emulator.swt.SWTRunnableProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SWTRunnableProcessor.jclinitDone) return;
+        SWTRunnableProcessor.jclinitDone = true;
+        SWTRunnableProcessor.jclinit_instanceR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceR: SWTRunnableProcessor | null = null;
-    @lazy static js_instanceR: bool = false;
     static get instanceR(): SWTRunnableProcessor | null {
-        if (!SWTRunnableProcessor.js_instanceR) {
-            SWTRunnableProcessor.js_instanceR = true;
-            SWTRunnableProcessor.jv_instanceR = new SWTRunnableProcessor().jinit_SWTRunnableProcessor_0();
-        }
+        SWTRunnableProcessor.jclinit();
         return SWTRunnableProcessor.jv_instanceR;
     }
     static set instanceR(value: SWTRunnableProcessor | null) {
-        SWTRunnableProcessor.js_instanceR = true;
+        SWTRunnableProcessor.jclinit();
         SWTRunnableProcessor.jv_instanceR = value;
+    }
+    static jclinit_instanceR(): void {
+        SWTRunnableProcessor.jv_instanceR = new SWTRunnableProcessor().jinit_SWTRunnableProcessor_0();
     }
 
     jinit_SWTRunnableProcessor_0(): SWTRunnableProcessor {

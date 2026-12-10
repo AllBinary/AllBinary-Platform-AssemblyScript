@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.TouchScreenTypesFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchScreenTypesFactory.jclinitDone) return;
+        TouchScreenTypesFactory.jclinitDone = true;
+        TouchScreenTypesFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TouchScreenTypesFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TouchScreenTypesFactory | null {
-        if (!TouchScreenTypesFactory.js_instance) {
-            TouchScreenTypesFactory.js_instance = true;
-            TouchScreenTypesFactory.jv_instance = new TouchScreenTypesFactory().jinit_TouchScreenTypesFactory_0();
-        }
+        TouchScreenTypesFactory.jclinit();
         return TouchScreenTypesFactory.jv_instance;
     }
     static set instance(value: TouchScreenTypesFactory | null) {
-        TouchScreenTypesFactory.js_instance = true;
+        TouchScreenTypesFactory.jclinit();
         TouchScreenTypesFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchScreenTypesFactory.jv_instance = new TouchScreenTypesFactory().jinit_TouchScreenTypesFactory_0();
     }
     FINGER: TouchScreenType | null = null;
     NOTOUCH: TouchScreenType | null = null;

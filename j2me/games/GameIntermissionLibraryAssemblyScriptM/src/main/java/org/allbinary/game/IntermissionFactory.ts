@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.IntermissionFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (IntermissionFactory.jclinitDone) return;
+        IntermissionFactory.jclinitDone = true;
+        IntermissionFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: IntermissionFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): IntermissionFactory | null {
-        if (!IntermissionFactory.js_instance) {
-            IntermissionFactory.js_instance = true;
-            IntermissionFactory.jv_instance = new IntermissionFactory().jinit_IntermissionFactory_0();
-        }
+        IntermissionFactory.jclinit();
         return IntermissionFactory.jv_instance;
     }
     static set instance(value: IntermissionFactory | null) {
-        IntermissionFactory.js_instance = true;
+        IntermissionFactory.jclinit();
         IntermissionFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        IntermissionFactory.jv_instance = new IntermissionFactory().jinit_IntermissionFactory_0();
     }
     START_LEVEL_INTERMISSION_GAME_STATE: GameState | null = null;
     WAIT_LEVEL_INTERMISSION_GAME_STATE: GameState | null = null;

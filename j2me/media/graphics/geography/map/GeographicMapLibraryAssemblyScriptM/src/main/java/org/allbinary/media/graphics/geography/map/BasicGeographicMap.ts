@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.BasicGeographicMap";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicGeographicMap.jclinitDone) return;
+        BasicGeographicMap.jclinitDone = true;
+        BasicGeographicMap.jclinit_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: StaticArray<BasicGeographicMap | null> | null = null;
-    @lazy static js_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: bool = false;
     static get NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(): StaticArray<BasicGeographicMap | null> | null {
-        if (!BasicGeographicMap.js_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY) {
-            BasicGeographicMap.js_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = true;
-            BasicGeographicMap.jv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = new StaticArray<BasicGeographicMap | null>(0);
-        }
+        BasicGeographicMap.jclinit();
         return BasicGeographicMap.jv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
     }
     static set NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(value: StaticArray<BasicGeographicMap | null> | null) {
-        BasicGeographicMap.js_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = true;
+        BasicGeographicMap.jclinit();
         BasicGeographicMap.jv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = value;
+    }
+    static jclinit_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(): void {
+        BasicGeographicMap.jv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = new StaticArray<BasicGeographicMap | null>(0);
     }
     mathUtil: MathUtil | null = null;
     geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = null;

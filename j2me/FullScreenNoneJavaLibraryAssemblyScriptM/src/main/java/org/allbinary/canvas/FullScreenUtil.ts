@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.canvas.FullScreenUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FullScreenUtil.jclinitDone) return;
+        FullScreenUtil.jclinitDone = true;
+        FullScreenUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FullScreenUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FullScreenUtil | null {
-        if (!FullScreenUtil.js_instance) {
-            FullScreenUtil.js_instance = true;
-            FullScreenUtil.jv_instance = new FullScreenUtil().jinit_FullScreenUtil_0();
-        }
+        FullScreenUtil.jclinit();
         return FullScreenUtil.jv_instance;
     }
     static set instance(value: FullScreenUtil | null) {
-        FullScreenUtil.js_instance = true;
+        FullScreenUtil.jclinit();
         FullScreenUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FullScreenUtil.jv_instance = new FullScreenUtil().jinit_FullScreenUtil_0();
     }
 
     jinit_FullScreenUtil_0(): FullScreenUtil {

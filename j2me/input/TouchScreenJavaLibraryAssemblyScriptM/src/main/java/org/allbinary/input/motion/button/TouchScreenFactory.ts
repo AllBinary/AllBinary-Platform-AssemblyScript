@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.TouchScreenFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchScreenFactory.jclinitDone) return;
+        TouchScreenFactory.jclinitDone = true;
+        TouchScreenFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: TouchScreenFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): TouchScreenFactory | null {
-        if (!TouchScreenFactory.js_SINGLETON) {
-            TouchScreenFactory.js_SINGLETON = true;
-            TouchScreenFactory.jv_SINGLETON = new TouchScreenFactory().jinit_TouchScreenFactory_0();
-        }
+        TouchScreenFactory.jclinit();
         return TouchScreenFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: TouchScreenFactory | null) {
-        TouchScreenFactory.js_SINGLETON = true;
+        TouchScreenFactory.jclinit();
         TouchScreenFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        TouchScreenFactory.jv_SINGLETON = new TouchScreenFactory().jinit_TouchScreenFactory_0();
     }
     logUtil: LogUtil | null = null;
     touch: bool = false;

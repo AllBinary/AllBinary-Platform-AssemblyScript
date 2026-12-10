@@ -47,18 +47,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.form.UnitRTSFormInput";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitRTSFormInput.jclinitDone) return;
+        UnitRTSFormInput.jclinitDone = true;
+        UnitRTSFormInput.jclinit_DECAL_ID(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_DECAL_ID: JInteger | null = null;
-    @lazy static js_DECAL_ID: bool = false;
     static get DECAL_ID(): JInteger | null {
-        if (!UnitRTSFormInput.js_DECAL_ID) {
-            UnitRTSFormInput.js_DECAL_ID = true;
-            UnitRTSFormInput.jv_DECAL_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(23);
-        }
+        UnitRTSFormInput.jclinit();
         return UnitRTSFormInput.jv_DECAL_ID;
     }
     static set DECAL_ID(value: JInteger | null) {
-        UnitRTSFormInput.js_DECAL_ID = true;
+        UnitRTSFormInput.jclinit();
         UnitRTSFormInput.jv_DECAL_ID = value;
+    }
+    static jclinit_DECAL_ID(): void {
+        UnitRTSFormInput.jv_DECAL_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(23);
     }
     noMoneyGameNotificationEvent: GameNotificationEvent | null = null;
     newUnitGameNotificationEvent: GameNotificationEvent | null = null;

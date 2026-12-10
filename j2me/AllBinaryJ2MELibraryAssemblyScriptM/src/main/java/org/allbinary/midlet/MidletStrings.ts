@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.midlet.MidletStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MidletStrings.jclinitDone) return;
+        MidletStrings.jclinitDone = true;
+        MidletStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MidletStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MidletStrings | null {
-        if (!MidletStrings.js_instance) {
-            MidletStrings.js_instance = true;
-            MidletStrings.jv_instance = new MidletStrings().jinit_MidletStrings_0();
-        }
+        MidletStrings.jclinit();
         return MidletStrings.jv_instance;
     }
     static set instance(value: MidletStrings | null) {
-        MidletStrings.js_instance = true;
+        MidletStrings.jclinit();
         MidletStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MidletStrings.jv_instance = new MidletStrings().jinit_MidletStrings_0();
     }
     COMMAND_ACTION: string | null = null;
 

@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.DecalAnimationInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DecalAnimationInterfaceFactory.jclinitDone) return;
+        DecalAnimationInterfaceFactory.jclinitDone = true;
+        DecalAnimationInterfaceFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DecalAnimationInterfaceFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DecalAnimationInterfaceFactory | null {
-        if (!DecalAnimationInterfaceFactory.js_instance) {
-            DecalAnimationInterfaceFactory.js_instance = true;
-            DecalAnimationInterfaceFactory.jv_instance = new DecalAnimationInterfaceFactory().jinit_DecalAnimationInterfaceFactory_0();
-        }
+        DecalAnimationInterfaceFactory.jclinit();
         return DecalAnimationInterfaceFactory.jv_instance;
     }
     static set instance(value: DecalAnimationInterfaceFactory | null) {
-        DecalAnimationInterfaceFactory.js_instance = true;
+        DecalAnimationInterfaceFactory.jclinit();
         DecalAnimationInterfaceFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DecalAnimationInterfaceFactory.jv_instance = new DecalAnimationInterfaceFactory().jinit_DecalAnimationInterfaceFactory_0();
     }
 
     jinit_DecalAnimationInterfaceFactory_0(): DecalAnimationInterfaceFactory {
@@ -54,7 +61,7 @@
     getAnimationFactory(basicGameResources: BasicGameResources | null, basicColor: BasicColor | null): AnimationInterfaceFactoryInterface | null {
         let animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null = null;
         if (basicColor == BasicColorFactory.getInstance()!.RED) {
-            animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(basicGameResources!.RESOURCE); if (JThrowable.pending !== null) return null;
+            animationInterfaceFactoryInterface = changetype<AnimationInterfaceFactoryInterface | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(basicGameResources!.RESOURCE)); if (JThrowable.pending !== null) return null;
         } else {
             animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance(); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

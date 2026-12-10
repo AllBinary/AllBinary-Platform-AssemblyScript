@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.CommonDataFileStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommonDataFileStrings.jclinitDone) return;
+        CommonDataFileStrings.jclinitDone = true;
+        CommonDataFileStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommonDataFileStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommonDataFileStrings | null {
-        if (!CommonDataFileStrings.js_instance) {
-            CommonDataFileStrings.js_instance = true;
-            CommonDataFileStrings.jv_instance = new CommonDataFileStrings().jinit_CommonDataFileStrings_0();
-        }
+        CommonDataFileStrings.jclinit();
         return CommonDataFileStrings.jv_instance;
     }
     static set instance(value: CommonDataFileStrings | null) {
-        CommonDataFileStrings.js_instance = true;
+        CommonDataFileStrings.jclinit();
         CommonDataFileStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommonDataFileStrings.jv_instance = new CommonDataFileStrings().jinit_CommonDataFileStrings_0();
     }
     XML: string | null = null;
     _XML: string | null = null;

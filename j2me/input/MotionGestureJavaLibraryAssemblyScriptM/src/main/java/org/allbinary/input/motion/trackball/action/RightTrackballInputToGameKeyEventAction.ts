@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RightTrackballInputToGameKeyEventAction.jclinitDone) return;
+        RightTrackballInputToGameKeyEventAction.jclinitDone = true;
+        RightTrackballInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!RightTrackballInputToGameKeyEventAction.js_instance) {
-            RightTrackballInputToGameKeyEventAction.js_instance = true;
-            RightTrackballInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        RightTrackballInputToGameKeyEventAction.jclinit();
         return RightTrackballInputToGameKeyEventAction.jv_instance;
     }
     static set instance(value: Object | null) {
-        RightTrackballInputToGameKeyEventAction.js_instance = true;
+        RightTrackballInputToGameKeyEventAction.jclinit();
         RightTrackballInputToGameKeyEventAction.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RightTrackballInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

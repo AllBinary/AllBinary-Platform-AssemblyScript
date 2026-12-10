@@ -33,22 +33,53 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.config.LoggingInitInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LoggingInitInfo.jclinitDone) return;
+        LoggingInitInfo.jclinitDone = true;
+        LoggingInitInfo.jclinit_PACKAGE(); if (JThrowable.pending !== null) return;
+        LoggingInitInfo.jclinit_logConfigInfoList(); if (JThrowable.pending !== null) return;
+        LoggingInitInfo.jclinit_hasRead(); if (JThrowable.pending !== null) return;
+    }
     @lazy static readonly INITFILENAME: string | null = "logConfig.xml";
     @lazy static jv_PACKAGE: string | null = null;
-    @lazy static js_PACKAGE: bool = false;
     static get PACKAGE(): string | null {
-        if (!LoggingInitInfo.js_PACKAGE) {
-            LoggingInitInfo.js_PACKAGE = true;
-            LoggingInitInfo.jv_PACKAGE = PATH_GLOBALS.getInstance()!.INIT_PATH;
-        }
+        LoggingInitInfo.jclinit();
         return LoggingInitInfo.jv_PACKAGE;
     }
     static set PACKAGE(value: string | null) {
-        LoggingInitInfo.js_PACKAGE = true;
+        LoggingInitInfo.jclinit();
         LoggingInitInfo.jv_PACKAGE = value;
     }
-    @lazy static logConfigInfoList: BasicArrayList | null = null;
-    @lazy static hasRead: bool = false;
+    static jclinit_PACKAGE(): void {
+        LoggingInitInfo.jv_PACKAGE = PATH_GLOBALS.getInstance()!.INIT_PATH;
+    }
+    @lazy static jv_logConfigInfoList: BasicArrayList | null = null;
+    static get logConfigInfoList(): BasicArrayList | null {
+        LoggingInitInfo.jclinit();
+        return LoggingInitInfo.jv_logConfigInfoList;
+    }
+    static set logConfigInfoList(value: BasicArrayList | null) {
+        LoggingInitInfo.jclinit();
+        LoggingInitInfo.jv_logConfigInfoList = value;
+    }
+    static jclinit_logConfigInfoList(): void {
+        LoggingInitInfo.jv_logConfigInfoList = null;
+    }
+    @lazy static jv_hasRead: bool = false;
+    static get hasRead(): bool {
+        LoggingInitInfo.jclinit();
+        return LoggingInitInfo.jv_hasRead;
+    }
+    static set hasRead(value: bool) {
+        LoggingInitInfo.jclinit();
+        LoggingInitInfo.jv_hasRead = value;
+    }
+    static jclinit_hasRead(): void {
+        LoggingInitInfo.jv_hasRead = false;
+    }
     
 
     jinit_LoggingInitInfo_0(): LoggingInitInfo {

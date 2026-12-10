@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.GeographicMapCellPositionAreaBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapCellPositionAreaBase.jclinitDone) return;
+        GeographicMapCellPositionAreaBase.jclinitDone = true;
+        GeographicMapCellPositionAreaBase.jclinit_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE: GeographicMapCellPositionAreaBase | null = null;
-    @lazy static js_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE: bool = false;
     static get NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(): GeographicMapCellPositionAreaBase | null {
-        if (!GeographicMapCellPositionAreaBase.js_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE) {
-            GeographicMapCellPositionAreaBase.js_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = true;
-            GeographicMapCellPositionAreaBase.jv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = new GeographicMapCellPositionAreaBase().jinit_GeographicMapCellPositionAreaBase_0();
-        }
+        GeographicMapCellPositionAreaBase.jclinit();
         return GeographicMapCellPositionAreaBase.jv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE;
     }
     static set NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(value: GeographicMapCellPositionAreaBase | null) {
-        GeographicMapCellPositionAreaBase.js_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = true;
+        GeographicMapCellPositionAreaBase.jclinit();
         GeographicMapCellPositionAreaBase.jv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = value;
+    }
+    static jclinit_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(): void {
+        GeographicMapCellPositionAreaBase.jv_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = new GeographicMapCellPositionAreaBase().jinit_GeographicMapCellPositionAreaBase_0();
     }
 
     jinit_GeographicMapCellPositionAreaBase_0(): GeographicMapCellPositionAreaBase {

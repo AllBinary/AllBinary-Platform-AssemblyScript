@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.color.BasicColorCacheFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicColorCacheFactory.jclinitDone) return;
+        BasicColorCacheFactory.jclinitDone = true;
+        BasicColorCacheFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicColorCacheFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicColorCacheFactory | null {
-        if (!BasicColorCacheFactory.js_instance) {
-            BasicColorCacheFactory.js_instance = true;
-            BasicColorCacheFactory.jv_instance = new BasicColorCacheFactory().jinit_BasicColorCacheFactory_0();
-        }
+        BasicColorCacheFactory.jclinit();
         return BasicColorCacheFactory.jv_instance;
     }
     static set instance(value: BasicColorCacheFactory | null) {
-        BasicColorCacheFactory.js_instance = true;
+        BasicColorCacheFactory.jclinit();
         BasicColorCacheFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicColorCacheFactory.jv_instance = new BasicColorCacheFactory().jinit_BasicColorCacheFactory_0();
     }
     hashtable: ABHashtable | null = null;
 

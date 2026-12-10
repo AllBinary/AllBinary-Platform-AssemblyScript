@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.init.crypt.jcehelper.BasicCryptUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicCryptUtil.jclinitDone) return;
+        BasicCryptUtil.jclinitDone = true;
+        BasicCryptUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicCryptUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicCryptUtil | null {
-        if (!BasicCryptUtil.js_instance) {
-            BasicCryptUtil.js_instance = true;
-            BasicCryptUtil.jv_instance = new BasicCryptUtil().jinit_BasicCryptUtil_0();
-        }
+        BasicCryptUtil.jclinit();
         return BasicCryptUtil.jv_instance;
     }
     static set instance(value: BasicCryptUtil | null) {
-        BasicCryptUtil.js_instance = true;
+        BasicCryptUtil.jclinit();
         BasicCryptUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicCryptUtil.jv_instance = new BasicCryptUtil().jinit_BasicCryptUtil_0();
     }
     logUtil: LogUtil | null = null;
     tsUtil: TsUtil | null = null;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.ResizableListenerHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ResizableListenerHandler.jclinitDone) return;
+        ResizableListenerHandler.jclinitDone = true;
+        ResizableListenerHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ResizableListenerHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ResizableListenerHandler | null {
-        if (!ResizableListenerHandler.js_instance) {
-            ResizableListenerHandler.js_instance = true;
-            ResizableListenerHandler.jv_instance = new ResizableListenerHandler().jinit_ResizableListenerHandler_0();
-        }
+        ResizableListenerHandler.jclinit();
         return ResizableListenerHandler.jv_instance;
     }
     static set instance(value: ResizableListenerHandler | null) {
-        ResizableListenerHandler.js_instance = true;
+        ResizableListenerHandler.jclinit();
         ResizableListenerHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ResizableListenerHandler.jv_instance = new ResizableListenerHandler().jinit_ResizableListenerHandler_0();
     }
 
     jinit_ResizableListenerHandler_0(): ResizableListenerHandler {

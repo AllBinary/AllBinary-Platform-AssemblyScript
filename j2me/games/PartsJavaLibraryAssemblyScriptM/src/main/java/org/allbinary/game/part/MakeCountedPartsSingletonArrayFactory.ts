@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MakeCountedPartsSingletonArrayFactory.jclinitDone) return;
+        MakeCountedPartsSingletonArrayFactory.jclinitDone = true;
+        MakeCountedPartsSingletonArrayFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MakeCountedPartsSingletonArrayFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MakeCountedPartsSingletonArrayFactory | null {
-        if (!MakeCountedPartsSingletonArrayFactory.js_instance) {
-            MakeCountedPartsSingletonArrayFactory.js_instance = true;
-            MakeCountedPartsSingletonArrayFactory.jv_instance = new MakeCountedPartsSingletonArrayFactory().jinit_MakeCountedPartsSingletonArrayFactory_0();
-        }
+        MakeCountedPartsSingletonArrayFactory.jclinit();
         return MakeCountedPartsSingletonArrayFactory.jv_instance;
     }
     static set instance(value: MakeCountedPartsSingletonArrayFactory | null) {
-        MakeCountedPartsSingletonArrayFactory.js_instance = true;
+        MakeCountedPartsSingletonArrayFactory.jclinit();
         MakeCountedPartsSingletonArrayFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MakeCountedPartsSingletonArrayFactory.jv_instance = new MakeCountedPartsSingletonArrayFactory().jinit_MakeCountedPartsSingletonArrayFactory_0();
     }
     logUtil: LogUtil | null = null;
     list: BasicArrayList | null = null;

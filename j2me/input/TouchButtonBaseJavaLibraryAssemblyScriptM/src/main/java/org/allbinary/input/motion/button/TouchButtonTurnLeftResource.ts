@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.TouchButtonTurnLeftResource";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchButtonTurnLeftResource.jclinitDone) return;
+        TouchButtonTurnLeftResource.jclinitDone = true;
+        TouchButtonTurnLeftResource.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TouchButtonResource | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TouchButtonResource | null {
-        if (!TouchButtonTurnLeftResource.js_instance) {
-            TouchButtonTurnLeftResource.js_instance = true;
-            TouchButtonTurnLeftResource.jv_instance = new TouchButtonTurnLeftResource().jinit_TouchButtonTurnLeftResource_0();
-        }
+        TouchButtonTurnLeftResource.jclinit();
         return TouchButtonTurnLeftResource.jv_instance;
     }
     static set instance(value: TouchButtonResource | null) {
-        TouchButtonTurnLeftResource.js_instance = true;
+        TouchButtonTurnLeftResource.jclinit();
         TouchButtonTurnLeftResource.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchButtonTurnLeftResource.jv_instance = new TouchButtonTurnLeftResource().jinit_TouchButtonTurnLeftResource_0();
     }
     
 

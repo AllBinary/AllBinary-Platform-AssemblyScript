@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.string.CommonSeps";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommonSeps.jclinitDone) return;
+        CommonSeps.jclinitDone = true;
+        CommonSeps.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommonSeps | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommonSeps | null {
-        if (!CommonSeps.js_instance) {
-            CommonSeps.js_instance = true;
-            CommonSeps.jv_instance = new CommonSeps().jinit_CommonSeps_0();
-        }
+        CommonSeps.jclinit();
         return CommonSeps.jv_instance;
     }
     static set instance(value: CommonSeps | null) {
-        CommonSeps.js_instance = true;
+        CommonSeps.jclinit();
         CommonSeps.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommonSeps.jv_instance = new CommonSeps().jinit_CommonSeps_0();
     }
     NEW_LINE: string | null = null;
     SEMICOLON: string | null = null;

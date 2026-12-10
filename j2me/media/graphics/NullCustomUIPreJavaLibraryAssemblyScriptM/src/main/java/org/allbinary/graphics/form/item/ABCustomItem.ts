@@ -12,18 +12,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.item.ABCustomItem";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ABCustomItem.jclinitDone) return;
+        ABCustomItem.jclinitDone = true;
+        ABCustomItem.jclinit_NULL_CUSTOM_ITEM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CUSTOM_ITEM: Object | null = null;
-    @lazy static js_NULL_CUSTOM_ITEM: bool = false;
     static get NULL_CUSTOM_ITEM(): Object | null {
-        if (!ABCustomItem.js_NULL_CUSTOM_ITEM) {
-            ABCustomItem.js_NULL_CUSTOM_ITEM = true;
-            ABCustomItem.jv_NULL_CUSTOM_ITEM = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        ABCustomItem.jclinit();
         return ABCustomItem.jv_NULL_CUSTOM_ITEM;
     }
     static set NULL_CUSTOM_ITEM(value: Object | null) {
-        ABCustomItem.js_NULL_CUSTOM_ITEM = true;
+        ABCustomItem.jclinit();
         ABCustomItem.jv_NULL_CUSTOM_ITEM = value;
+    }
+    static jclinit_NULL_CUSTOM_ITEM(): void {
+        ABCustomItem.jv_NULL_CUSTOM_ITEM = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

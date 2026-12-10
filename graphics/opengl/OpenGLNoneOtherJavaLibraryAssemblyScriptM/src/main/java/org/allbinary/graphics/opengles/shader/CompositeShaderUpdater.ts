@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.CompositeShaderUpdater";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CompositeShaderUpdater.jclinitDone) return;
+        CompositeShaderUpdater.jclinitDone = true;
+        CompositeShaderUpdater.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: CompositeShaderUpdater | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): CompositeShaderUpdater | null {
-        if (!CompositeShaderUpdater.js_instanceC) {
-            CompositeShaderUpdater.js_instanceC = true;
-            CompositeShaderUpdater.jv_instanceC = new CompositeShaderUpdater().jinit_CompositeShaderUpdater_4(StringUtil.getInstance()!.getArrayInstance(), StringUtil.getInstance()!.getArrayInstance(), StringUtil.getInstance()!.getArrayInstance(), NullUtil.getInstance()!.NULL_INT_ARRAY);
-        }
+        CompositeShaderUpdater.jclinit();
         return CompositeShaderUpdater.jv_instanceC;
     }
     static set instanceC(value: CompositeShaderUpdater | null) {
-        CompositeShaderUpdater.js_instanceC = true;
+        CompositeShaderUpdater.jclinit();
         CompositeShaderUpdater.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        CompositeShaderUpdater.jv_instanceC = new CompositeShaderUpdater().jinit_CompositeShaderUpdater_4(StringUtil.getInstance()!.getArrayInstance(), StringUtil.getInstance()!.getArrayInstance(), StringUtil.getInstance()!.getArrayInstance(), NullUtil.getInstance()!.NULL_INT_ARRAY);
     }
     commonSeps: CommonSeps | null = null;
 

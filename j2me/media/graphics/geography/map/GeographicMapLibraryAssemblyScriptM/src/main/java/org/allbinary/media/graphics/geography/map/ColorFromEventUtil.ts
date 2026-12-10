@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.ColorFromEventUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ColorFromEventUtil.jclinitDone) return;
+        ColorFromEventUtil.jclinitDone = true;
+        ColorFromEventUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ColorFromEventUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ColorFromEventUtil | null {
-        if (!ColorFromEventUtil.js_instance) {
-            ColorFromEventUtil.js_instance = true;
-            ColorFromEventUtil.jv_instance = new ColorFromEventUtil().jinit_ColorFromEventUtil_0();
-        }
+        ColorFromEventUtil.jclinit();
         return ColorFromEventUtil.jv_instance;
     }
     static set instance(value: ColorFromEventUtil | null) {
-        ColorFromEventUtil.js_instance = true;
+        ColorFromEventUtil.jclinit();
         ColorFromEventUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ColorFromEventUtil.jv_instance = new ColorFromEventUtil().jinit_ColorFromEventUtil_0();
     }
     YELLOW: BasicColor | null = null;
     COLOR_INT: i32 = 0;

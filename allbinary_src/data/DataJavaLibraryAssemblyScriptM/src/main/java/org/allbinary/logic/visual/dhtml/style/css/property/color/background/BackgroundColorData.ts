@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.style.css.property.color.background.BackgroundColorData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BackgroundColorData.jclinitDone) return;
+        BackgroundColorData.jclinitDone = true;
+        BackgroundColorData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BackgroundColorData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BackgroundColorData | null {
-        if (!BackgroundColorData.js_instance) {
-            BackgroundColorData.js_instance = true;
-            BackgroundColorData.jv_instance = new BackgroundColorData().jinit_BackgroundColorData_0();
-        }
+        BackgroundColorData.jclinit();
         return BackgroundColorData.jv_instance;
     }
     static set instance(value: BackgroundColorData | null) {
-        BackgroundColorData.js_instance = true;
+        BackgroundColorData.jclinit();
         BackgroundColorData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BackgroundColorData.jv_instance = new BackgroundColorData().jinit_BackgroundColorData_0();
     }
     VALUE: string | null = null;
 

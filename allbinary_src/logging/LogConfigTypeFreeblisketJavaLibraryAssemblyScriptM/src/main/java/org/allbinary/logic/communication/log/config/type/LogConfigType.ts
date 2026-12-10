@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.config.type.LogConfigType";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogConfigType.jclinitDone) return;
+        LogConfigType.jclinitDone = true;
+        LogConfigType.jclinit_availableLogConfigTypes(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_availableLogConfigTypes: BasicArrayList | null = null;
-    @lazy static js_availableLogConfigTypes: bool = false;
     static get availableLogConfigTypes(): BasicArrayList | null {
-        if (!LogConfigType.js_availableLogConfigTypes) {
-            LogConfigType.js_availableLogConfigTypes = true;
-            LogConfigType.jv_availableLogConfigTypes = new BasicArrayListD().jinit_BasicArrayListD_0();
-        }
+        LogConfigType.jclinit();
         return LogConfigType.jv_availableLogConfigTypes;
     }
     static set availableLogConfigTypes(value: BasicArrayList | null) {
-        LogConfigType.js_availableLogConfigTypes = true;
+        LogConfigType.jclinit();
         LogConfigType.jv_availableLogConfigTypes = value;
+    }
+    static jclinit_availableLogConfigTypes(): void {
+        LogConfigType.jv_availableLogConfigTypes = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     logUtil: LogUtil | null = null;
     name: string | null = null;

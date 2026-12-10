@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.resources.BasicGameResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicGameResources.jclinitDone) return;
+        BasicGameResources.jclinitDone = true;
+        BasicGameResources.jclinit_stringBuffer(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_stringBuffer: StringMaker | null = null;
-    @lazy static js_stringBuffer: bool = false;
     static get stringBuffer(): StringMaker | null {
-        if (!BasicGameResources.js_stringBuffer) {
-            BasicGameResources.js_stringBuffer = true;
-            BasicGameResources.jv_stringBuffer = new StringMaker().jinit_StringMaker_0();
-        }
+        BasicGameResources.jclinit();
         return BasicGameResources.jv_stringBuffer;
     }
     static set stringBuffer(value: StringMaker | null) {
-        BasicGameResources.js_stringBuffer = true;
+        BasicGameResources.jclinit();
         BasicGameResources.jv_stringBuffer = value;
+    }
+    static jclinit_stringBuffer(): void {
+        BasicGameResources.jv_stringBuffer = new StringMaker().jinit_StringMaker_0();
     }
     logUtil: LogUtil | null = null;
     RESOURCE: string | null = null;

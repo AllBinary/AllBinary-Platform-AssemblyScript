@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.quoterequest.QuoteRequestData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (QuoteRequestData.jclinitDone) return;
+        QuoteRequestData.jclinitDone = true;
+        QuoteRequestData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: QuoteRequestData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): QuoteRequestData | null {
-        if (!QuoteRequestData.js_instance) {
-            QuoteRequestData.js_instance = true;
-            QuoteRequestData.jv_instance = new QuoteRequestData().jinit_QuoteRequestData_0();
-        }
+        QuoteRequestData.jclinit();
         return QuoteRequestData.jv_instance;
     }
     static set instance(value: QuoteRequestData | null) {
-        QuoteRequestData.js_instance = true;
+        QuoteRequestData.jclinit();
         QuoteRequestData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        QuoteRequestData.jv_instance = new QuoteRequestData().jinit_QuoteRequestData_0();
     }
     ID: string | null = null;
     PROJECT_INFO: string | null = null;

@@ -25,31 +25,38 @@
     jclassName(): string {
         return "org.allbinary.game.view.StaticTileLayerIntoPositionViewPosition";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StaticTileLayerIntoPositionViewPosition.jclinitDone) return;
+        StaticTileLayerIntoPositionViewPosition.jclinitDone = true;
+        StaticTileLayerIntoPositionViewPosition.jclinit_tiledLayer(); if (JThrowable.pending !== null) return;
+        StaticTileLayerIntoPositionViewPosition.jclinit_layer(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_tiledLayer: Layer | null = null;
-    @lazy static js_tiledLayer: bool = false;
     static get tiledLayer(): Layer | null {
-        if (!StaticTileLayerIntoPositionViewPosition.js_tiledLayer) {
-            StaticTileLayerIntoPositionViewPosition.js_tiledLayer = true;
-            StaticTileLayerIntoPositionViewPosition.jv_tiledLayer = NullLayer.getInstance();
-        }
+        StaticTileLayerIntoPositionViewPosition.jclinit();
         return StaticTileLayerIntoPositionViewPosition.jv_tiledLayer;
     }
     static set tiledLayer(value: Layer | null) {
-        StaticTileLayerIntoPositionViewPosition.js_tiledLayer = true;
+        StaticTileLayerIntoPositionViewPosition.jclinit();
         StaticTileLayerIntoPositionViewPosition.jv_tiledLayer = value;
     }
+    static jclinit_tiledLayer(): void {
+        StaticTileLayerIntoPositionViewPosition.jv_tiledLayer = NullLayer.getInstance();
+    }
     @lazy static jv_layer: AllBinaryLayer | null = null;
-    @lazy static js_layer: bool = false;
     static get layer(): AllBinaryLayer | null {
-        if (!StaticTileLayerIntoPositionViewPosition.js_layer) {
-            StaticTileLayerIntoPositionViewPosition.js_layer = true;
-            StaticTileLayerIntoPositionViewPosition.jv_layer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
-        }
+        StaticTileLayerIntoPositionViewPosition.jclinit();
         return StaticTileLayerIntoPositionViewPosition.jv_layer;
     }
     static set layer(value: AllBinaryLayer | null) {
-        StaticTileLayerIntoPositionViewPosition.js_layer = true;
+        StaticTileLayerIntoPositionViewPosition.jclinit();
         StaticTileLayerIntoPositionViewPosition.jv_layer = value;
+    }
+    static jclinit_layer(): void {
+        StaticTileLayerIntoPositionViewPosition.jv_layer = AllBinaryLayer.NULL_ALLBINARY_LAYER;
     }
     
 

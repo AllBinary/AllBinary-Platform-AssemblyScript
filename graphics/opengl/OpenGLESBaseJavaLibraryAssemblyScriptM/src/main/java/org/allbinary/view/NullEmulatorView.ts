@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.view.NullEmulatorView";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullEmulatorView.jclinitDone) return;
+        NullEmulatorView.jclinitDone = true;
+        NullEmulatorView.jclinit_NULL_EMULATOR_VIEW(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_EMULATOR_VIEW: NullEmulatorView | null = null;
-    @lazy static js_NULL_EMULATOR_VIEW: bool = false;
     static get NULL_EMULATOR_VIEW(): NullEmulatorView | null {
-        if (!NullEmulatorView.js_NULL_EMULATOR_VIEW) {
-            NullEmulatorView.js_NULL_EMULATOR_VIEW = true;
-            NullEmulatorView.jv_NULL_EMULATOR_VIEW = new NullEmulatorView().jinit_NullEmulatorView_0();
-        }
+        NullEmulatorView.jclinit();
         return NullEmulatorView.jv_NULL_EMULATOR_VIEW;
     }
     static set NULL_EMULATOR_VIEW(value: NullEmulatorView | null) {
-        NullEmulatorView.js_NULL_EMULATOR_VIEW = true;
+        NullEmulatorView.jclinit();
         NullEmulatorView.jv_NULL_EMULATOR_VIEW = value;
+    }
+    static jclinit_NULL_EMULATOR_VIEW(): void {
+        NullEmulatorView.jv_NULL_EMULATOR_VIEW = new NullEmulatorView().jinit_NullEmulatorView_0();
     }
 
     jinit_NullEmulatorView_0(): NullEmulatorView {

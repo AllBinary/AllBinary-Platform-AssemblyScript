@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.platform.ThreedObjResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreedObjResources.jclinitDone) return;
+        ThreedObjResources.jclinitDone = true;
+        ThreedObjResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreedObjResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreedObjResources | null {
-        if (!ThreedObjResources.js_instance) {
-            ThreedObjResources.js_instance = true;
-            ThreedObjResources.jv_instance = new ThreedObjResources().jinit_ThreedObjResources_0();
-        }
+        ThreedObjResources.jclinit();
         return ThreedObjResources.jv_instance;
     }
     static set instance(value: ThreedObjResources | null) {
-        ThreedObjResources.js_instance = true;
+        ThreedObjResources.jclinit();
         ThreedObjResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThreedObjResources.jv_instance = new ThreedObjResources().jinit_ThreedObjResources_0();
     }
     hashtable: ABHashtable | null = null;
 

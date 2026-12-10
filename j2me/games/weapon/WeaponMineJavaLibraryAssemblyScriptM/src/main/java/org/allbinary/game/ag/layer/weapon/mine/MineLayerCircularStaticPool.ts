@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MineLayerCircularStaticPool.jclinitDone) return;
+        MineLayerCircularStaticPool.jclinitDone = true;
+        MineLayerCircularStaticPool.jclinit_WEAPON_LAYER_CIRCULAR_STATIC_POOL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_WEAPON_LAYER_CIRCULAR_STATIC_POOL: WeaponLayerCircularPool | null = null;
-    @lazy static js_WEAPON_LAYER_CIRCULAR_STATIC_POOL: bool = false;
     static get WEAPON_LAYER_CIRCULAR_STATIC_POOL(): WeaponLayerCircularPool | null {
-        if (!MineLayerCircularStaticPool.js_WEAPON_LAYER_CIRCULAR_STATIC_POOL) {
-            MineLayerCircularStaticPool.js_WEAPON_LAYER_CIRCULAR_STATIC_POOL = true;
-            MineLayerCircularStaticPool.jv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = new WeaponLayerCircularPool().jinit_WeaponLayerCircularPool_0();
-        }
+        MineLayerCircularStaticPool.jclinit();
         return MineLayerCircularStaticPool.jv_WEAPON_LAYER_CIRCULAR_STATIC_POOL;
     }
     static set WEAPON_LAYER_CIRCULAR_STATIC_POOL(value: WeaponLayerCircularPool | null) {
-        MineLayerCircularStaticPool.js_WEAPON_LAYER_CIRCULAR_STATIC_POOL = true;
+        MineLayerCircularStaticPool.jclinit();
         MineLayerCircularStaticPool.jv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = value;
+    }
+    static jclinit_WEAPON_LAYER_CIRCULAR_STATIC_POOL(): void {
+        MineLayerCircularStaticPool.jv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = new WeaponLayerCircularPool().jinit_WeaponLayerCircularPool_0();
     }
 
     jinit_MineLayerCircularStaticPool_0(): MineLayerCircularStaticPool {

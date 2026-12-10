@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.pipeline.RandomRotationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RandomRotationFactory.jclinitDone) return;
+        RandomRotationFactory.jclinitDone = true;
+        RandomRotationFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RandomRotationFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RandomRotationFactory | null {
-        if (!RandomRotationFactory.js_instance) {
-            RandomRotationFactory.js_instance = true;
-            RandomRotationFactory.jv_instance = new RandomRotationFactory().jinit_RandomRotationFactory_0();
-        }
+        RandomRotationFactory.jclinit();
         return RandomRotationFactory.jv_instance;
     }
     static set instance(value: RandomRotationFactory | null) {
-        RandomRotationFactory.js_instance = true;
+        RandomRotationFactory.jclinit();
         RandomRotationFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RandomRotationFactory.jv_instance = new RandomRotationFactory().jinit_RandomRotationFactory_0();
     }
     myRandomFactory: MyRandomFactory | null = null;
     angleFactory: AngleFactory | null = null;

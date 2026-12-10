@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.platform.OpenGLResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLResources.jclinitDone) return;
+        OpenGLResources.jclinitDone = true;
+        OpenGLResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLResources | null {
-        if (!OpenGLResources.js_instance) {
-            OpenGLResources.js_instance = true;
-            OpenGLResources.jv_instance = new OpenGLResources().jinit_OpenGLResources_0();
-        }
+        OpenGLResources.jclinit();
         return OpenGLResources.jv_instance;
     }
     static set instance(value: OpenGLResources | null) {
-        OpenGLResources.js_instance = true;
+        OpenGLResources.jclinit();
         OpenGLResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLResources.jv_instance = new OpenGLResources().jinit_OpenGLResources_0();
     }
 
     jinit_OpenGLResources_0(): OpenGLResources {

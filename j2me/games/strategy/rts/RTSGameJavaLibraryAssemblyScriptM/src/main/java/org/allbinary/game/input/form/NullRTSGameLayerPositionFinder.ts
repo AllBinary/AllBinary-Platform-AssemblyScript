@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.form.NullRTSGameLayerPositionFinder";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRTSGameLayerPositionFinder.jclinitDone) return;
+        NullRTSGameLayerPositionFinder.jclinitDone = true;
+        NullRTSGameLayerPositionFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NullRTSGameLayerPositionFinder | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NullRTSGameLayerPositionFinder | null {
-        if (!NullRTSGameLayerPositionFinder.js_instance) {
-            NullRTSGameLayerPositionFinder.js_instance = true;
-            NullRTSGameLayerPositionFinder.jv_instance = new NullRTSGameLayerPositionFinder().jinit_NullRTSGameLayerPositionFinder_0();
-        }
+        NullRTSGameLayerPositionFinder.jclinit();
         return NullRTSGameLayerPositionFinder.jv_instance;
     }
     static set instance(value: NullRTSGameLayerPositionFinder | null) {
-        NullRTSGameLayerPositionFinder.js_instance = true;
+        NullRTSGameLayerPositionFinder.jclinit();
         NullRTSGameLayerPositionFinder.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullRTSGameLayerPositionFinder.jv_instance = new NullRTSGameLayerPositionFinder().jinit_NullRTSGameLayerPositionFinder_0();
     }
     
 

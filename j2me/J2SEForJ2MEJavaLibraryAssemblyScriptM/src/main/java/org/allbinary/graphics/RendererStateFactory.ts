@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.RendererStateFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RendererStateFactory.jclinitDone) return;
+        RendererStateFactory.jclinitDone = true;
+        RendererStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RendererStateFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RendererStateFactory | null {
-        if (!RendererStateFactory.js_instance) {
-            RendererStateFactory.js_instance = true;
-            RendererStateFactory.jv_instance = new RendererStateFactory().jinit_RendererStateFactory_0();
-        }
+        RendererStateFactory.jclinit();
         return RendererStateFactory.jv_instance;
     }
     static set instance(value: RendererStateFactory | null) {
-        RendererStateFactory.js_instance = true;
+        RendererStateFactory.jclinit();
         RendererStateFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RendererStateFactory.jv_instance = new RendererStateFactory().jinit_RendererStateFactory_0();
     }
     loaded: bool = false;
     surfaceChanged: bool = false;

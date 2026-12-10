@@ -21,31 +21,38 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGameFeature";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RaceTrackGameFeature.jclinitDone) return;
+        RaceTrackGameFeature.jclinitDone = true;
+        RaceTrackGameFeature.jclinit_MINI_MAP(); if (JThrowable.pending !== null) return;
+        RaceTrackGameFeature.jclinit_AUTO_FINISH_AI(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_MINI_MAP: GameFeature | null = null;
-    @lazy static js_MINI_MAP: bool = false;
     static get MINI_MAP(): GameFeature | null {
-        if (!RaceTrackGameFeature.js_MINI_MAP) {
-            RaceTrackGameFeature.js_MINI_MAP = true;
-            RaceTrackGameFeature.jv_MINI_MAP = new RaceTrackGameFeature().jinit_RaceTrackGameFeature_1("Mini Map");
-        }
+        RaceTrackGameFeature.jclinit();
         return RaceTrackGameFeature.jv_MINI_MAP;
     }
     static set MINI_MAP(value: GameFeature | null) {
-        RaceTrackGameFeature.js_MINI_MAP = true;
+        RaceTrackGameFeature.jclinit();
         RaceTrackGameFeature.jv_MINI_MAP = value;
     }
+    static jclinit_MINI_MAP(): void {
+        RaceTrackGameFeature.jv_MINI_MAP = new RaceTrackGameFeature().jinit_RaceTrackGameFeature_1("Mini Map");
+    }
     @lazy static jv_AUTO_FINISH_AI: GameFeature | null = null;
-    @lazy static js_AUTO_FINISH_AI: bool = false;
     static get AUTO_FINISH_AI(): GameFeature | null {
-        if (!RaceTrackGameFeature.js_AUTO_FINISH_AI) {
-            RaceTrackGameFeature.js_AUTO_FINISH_AI = true;
-            RaceTrackGameFeature.jv_AUTO_FINISH_AI = new RaceTrackGameFeature().jinit_RaceTrackGameFeature_1("Auto Finish AI");
-        }
+        RaceTrackGameFeature.jclinit();
         return RaceTrackGameFeature.jv_AUTO_FINISH_AI;
     }
     static set AUTO_FINISH_AI(value: GameFeature | null) {
-        RaceTrackGameFeature.js_AUTO_FINISH_AI = true;
+        RaceTrackGameFeature.jclinit();
         RaceTrackGameFeature.jv_AUTO_FINISH_AI = value;
+    }
+    static jclinit_AUTO_FINISH_AI(): void {
+        RaceTrackGameFeature.jv_AUTO_FINISH_AI = new RaceTrackGameFeature().jinit_RaceTrackGameFeature_1("Auto Finish AI");
     }
     
 

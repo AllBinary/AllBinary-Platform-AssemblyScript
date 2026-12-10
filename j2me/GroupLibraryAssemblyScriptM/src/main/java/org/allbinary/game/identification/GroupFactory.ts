@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.identification.GroupFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GroupFactory.jclinitDone) return;
+        GroupFactory.jclinitDone = true;
+        GroupFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GroupFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GroupFactory | null {
-        if (!GroupFactory.js_instance) {
-            GroupFactory.js_instance = true;
-            GroupFactory.jv_instance = new GroupFactory().jinit_GroupFactory_0();
-        }
+        GroupFactory.jclinit();
         return GroupFactory.jv_instance;
     }
     static set instance(value: GroupFactory | null) {
-        GroupFactory.js_instance = true;
+        GroupFactory.jclinit();
         GroupFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GroupFactory.jv_instance = new GroupFactory().jinit_GroupFactory_0();
     }
     logUtil: LogUtil | null = null;
     NULL_GROUP_ARRAY: StaticArray<Group | null> | null = null;

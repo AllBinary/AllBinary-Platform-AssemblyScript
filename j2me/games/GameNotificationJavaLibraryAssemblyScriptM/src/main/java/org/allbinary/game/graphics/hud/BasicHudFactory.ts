@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.graphics.hud.BasicHudFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicHudFactory.jclinitDone) return;
+        BasicHudFactory.jclinitDone = true;
+        BasicHudFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicHudFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicHudFactory | null {
-        if (!BasicHudFactory.js_instance) {
-            BasicHudFactory.js_instance = true;
-            BasicHudFactory.jv_instance = new BasicHudFactory().jinit_BasicHudFactory_0();
-        }
+        BasicHudFactory.jclinit();
         return BasicHudFactory.jv_instance;
     }
     static set instance(value: BasicHudFactory | null) {
-        BasicHudFactory.js_instance = true;
+        BasicHudFactory.jclinit();
         BasicHudFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicHudFactory.jv_instance = new BasicHudFactory().jinit_BasicHudFactory_0();
     }
     DIRECTION_EXCEPTION: string | null = null;
     VERTICAL: i32 = 0;

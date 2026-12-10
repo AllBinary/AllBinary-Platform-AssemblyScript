@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.android.input.motion.AnalogControllerConfigurationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnalogControllerConfigurationFactory.jclinitDone) return;
+        AnalogControllerConfigurationFactory.jclinitDone = true;
+        AnalogControllerConfigurationFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnalogControllerConfigurationFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnalogControllerConfigurationFactory | null {
-        if (!AnalogControllerConfigurationFactory.js_instance) {
-            AnalogControllerConfigurationFactory.js_instance = true;
-            AnalogControllerConfigurationFactory.jv_instance = new AnalogControllerConfigurationFactory().jinit_AnalogControllerConfigurationFactory_0();
-        }
+        AnalogControllerConfigurationFactory.jclinit();
         return AnalogControllerConfigurationFactory.jv_instance;
     }
     static set instance(value: AnalogControllerConfigurationFactory | null) {
-        AnalogControllerConfigurationFactory.js_instance = true;
+        AnalogControllerConfigurationFactory.jclinit();
         AnalogControllerConfigurationFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnalogControllerConfigurationFactory.jv_instance = new AnalogControllerConfigurationFactory().jinit_AnalogControllerConfigurationFactory_0();
     }
     SCALE_FACTOR: i32 = 0;
     SCALE_VALUE: i32 = 0;

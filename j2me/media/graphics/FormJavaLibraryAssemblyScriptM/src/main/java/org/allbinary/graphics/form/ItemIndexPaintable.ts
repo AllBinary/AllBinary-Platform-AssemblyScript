@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.ItemIndexPaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ItemIndexPaintable.jclinitDone) return;
+        ItemIndexPaintable.jclinitDone = true;
+        ItemIndexPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ItemIndexPaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ItemIndexPaintable | null {
-        if (!ItemIndexPaintable.js_instance) {
-            ItemIndexPaintable.js_instance = true;
-            ItemIndexPaintable.jv_instance = new ItemIndexPaintable().jinit_ItemIndexPaintable_0();
-        }
+        ItemIndexPaintable.jclinit();
         return ItemIndexPaintable.jv_instance;
     }
     static set instance(value: ItemIndexPaintable | null) {
-        ItemIndexPaintable.js_instance = true;
+        ItemIndexPaintable.jclinit();
         ItemIndexPaintable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ItemIndexPaintable.jv_instance = new ItemIndexPaintable().jinit_ItemIndexPaintable_0();
     }
 
     jinit_ItemIndexPaintable_0(): ItemIndexPaintable {

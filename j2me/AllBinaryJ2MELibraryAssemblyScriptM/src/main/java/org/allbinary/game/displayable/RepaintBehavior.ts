@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.RepaintBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RepaintBehavior.jclinitDone) return;
+        RepaintBehavior.jclinitDone = true;
+        RepaintBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RepaintBehavior | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RepaintBehavior | null {
-        if (!RepaintBehavior.js_instance) {
-            RepaintBehavior.js_instance = true;
-            RepaintBehavior.jv_instance = new RepaintBehavior().jinit_RepaintBehavior_0();
-        }
+        RepaintBehavior.jclinit();
         return RepaintBehavior.jv_instance;
     }
     static set instance(value: RepaintBehavior | null) {
-        RepaintBehavior.js_instance = true;
+        RepaintBehavior.jclinit();
         RepaintBehavior.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RepaintBehavior.jv_instance = new RepaintBehavior().jinit_RepaintBehavior_0();
     }
     logUtil: LogUtil | null = null;
     NAME: string | null = null;

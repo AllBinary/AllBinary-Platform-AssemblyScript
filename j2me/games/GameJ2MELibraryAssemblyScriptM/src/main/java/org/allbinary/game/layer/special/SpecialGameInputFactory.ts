@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.special.SpecialGameInputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SpecialGameInputFactory.jclinitDone) return;
+        SpecialGameInputFactory.jclinitDone = true;
+        SpecialGameInputFactory.jclinit_NO_SPECIAL_GAME_INPUT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_SPECIAL_GAME_INPUT: SpecialGameInput | null = null;
-    @lazy static js_NO_SPECIAL_GAME_INPUT: bool = false;
     static get NO_SPECIAL_GAME_INPUT(): SpecialGameInput | null {
-        if (!SpecialGameInputFactory.js_NO_SPECIAL_GAME_INPUT) {
-            SpecialGameInputFactory.js_NO_SPECIAL_GAME_INPUT = true;
-            SpecialGameInputFactory.jv_NO_SPECIAL_GAME_INPUT = new SpecialGameInput().jinit_SpecialGameInput_0();
-        }
+        SpecialGameInputFactory.jclinit();
         return SpecialGameInputFactory.jv_NO_SPECIAL_GAME_INPUT;
     }
     static set NO_SPECIAL_GAME_INPUT(value: SpecialGameInput | null) {
-        SpecialGameInputFactory.js_NO_SPECIAL_GAME_INPUT = true;
+        SpecialGameInputFactory.jclinit();
         SpecialGameInputFactory.jv_NO_SPECIAL_GAME_INPUT = value;
+    }
+    static jclinit_NO_SPECIAL_GAME_INPUT(): void {
+        SpecialGameInputFactory.jv_NO_SPECIAL_GAME_INPUT = new SpecialGameInput().jinit_SpecialGameInput_0();
     }
 
     jinit_SpecialGameInputFactory_0(): SpecialGameInputFactory {

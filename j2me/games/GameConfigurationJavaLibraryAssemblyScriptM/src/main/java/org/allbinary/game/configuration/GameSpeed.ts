@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.GameSpeed";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameSpeed.jclinitDone) return;
+        GameSpeed.jclinitDone = true;
+        GameSpeed.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameSpeed | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameSpeed | null {
-        if (!GameSpeed.js_instance) {
-            GameSpeed.js_instance = true;
-            GameSpeed.jv_instance = new GameSpeed().jinit_GameSpeed_0();
-        }
+        GameSpeed.jclinit();
         return GameSpeed.jv_instance;
     }
     static set instance(value: GameSpeed | null) {
-        GameSpeed.js_instance = true;
+        GameSpeed.jclinit();
         GameSpeed.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameSpeed.jv_instance = new GameSpeed().jinit_GameSpeed_0();
     }
 
     jinit_GameSpeed_0(): GameSpeed {

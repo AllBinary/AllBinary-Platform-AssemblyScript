@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.HighScoreCommands";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HighScoreCommands.jclinitDone) return;
+        HighScoreCommands.jclinitDone = true;
+        HighScoreCommands.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HighScoreCommands | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HighScoreCommands | null {
-        if (!HighScoreCommands.js_instance) {
-            HighScoreCommands.js_instance = true;
-            HighScoreCommands.jv_instance = new HighScoreCommands().jinit_HighScoreCommands_0();
-        }
+        HighScoreCommands.jclinit();
         return HighScoreCommands.jv_instance;
     }
     static set instance(value: HighScoreCommands | null) {
-        HighScoreCommands.js_instance = true;
+        HighScoreCommands.jclinit();
         HighScoreCommands.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HighScoreCommands.jv_instance = new HighScoreCommands().jinit_HighScoreCommands_0();
     }
     DISPLAY: Command | null = null;
     PERSONAL: Command | null = null;

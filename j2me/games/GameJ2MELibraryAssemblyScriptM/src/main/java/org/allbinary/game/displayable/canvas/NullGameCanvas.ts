@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullGameCanvas";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullGameCanvas.jclinitDone) return;
+        NullGameCanvas.jclinitDone = true;
+        NullGameCanvas.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!NullGameCanvas.js_instance) {
-            NullGameCanvas.js_instance = true;
-            NullGameCanvas.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        NullGameCanvas.jclinit();
         return NullGameCanvas.jv_instance;
     }
     static set instance(value: Object | null) {
-        NullGameCanvas.js_instance = true;
+        NullGameCanvas.jclinit();
         NullGameCanvas.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullGameCanvas.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     @lazy static readonly NO_GAME: string | null = "No Background Game";
     static readonly TYPE: i32 = 1;

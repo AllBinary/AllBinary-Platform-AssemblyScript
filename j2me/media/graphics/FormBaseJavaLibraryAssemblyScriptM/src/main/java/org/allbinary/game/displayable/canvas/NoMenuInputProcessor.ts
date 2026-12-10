@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NoMenuInputProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoMenuInputProcessor.jclinitDone) return;
+        NoMenuInputProcessor.jclinitDone = true;
+        NoMenuInputProcessor.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NoMenuInputProcessor | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NoMenuInputProcessor | null {
-        if (!NoMenuInputProcessor.js_SINGLETON) {
-            NoMenuInputProcessor.js_SINGLETON = true;
-            NoMenuInputProcessor.jv_SINGLETON = new NoMenuInputProcessor().jinit_NoMenuInputProcessor_0();
-        }
+        NoMenuInputProcessor.jclinit();
         return NoMenuInputProcessor.jv_SINGLETON;
     }
     static set SINGLETON(value: NoMenuInputProcessor | null) {
-        NoMenuInputProcessor.js_SINGLETON = true;
+        NoMenuInputProcessor.jclinit();
         NoMenuInputProcessor.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NoMenuInputProcessor.jv_SINGLETON = new NoMenuInputProcessor().jinit_NoMenuInputProcessor_0();
     }
     
 

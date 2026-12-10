@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.life.Life";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Life.jclinitDone) return;
+        Life.jclinitDone = true;
+        Life.jclinit_NO_LIFE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_LIFE: Life | null = null;
-    @lazy static js_NO_LIFE: bool = false;
     static get NO_LIFE(): Life | null {
-        if (!Life.js_NO_LIFE) {
-            Life.js_NO_LIFE = true;
-            Life.jv_NO_LIFE = Life.createLife();
-        }
+        Life.jclinit();
         return Life.jv_NO_LIFE;
     }
     static set NO_LIFE(value: Life | null) {
-        Life.js_NO_LIFE = true;
+        Life.jclinit();
         Life.jv_NO_LIFE = value;
+    }
+    static jclinit_NO_LIFE(): void {
+        Life.jv_NO_LIFE = Life.createLife();
     }
     lives: i16 = 0;
     startLives: i16 = 0;

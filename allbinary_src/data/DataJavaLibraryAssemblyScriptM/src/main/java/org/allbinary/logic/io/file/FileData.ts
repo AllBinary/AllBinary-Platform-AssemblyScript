@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileData.jclinitDone) return;
+        FileData.jclinitDone = true;
+        FileData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileData | null {
-        if (!FileData.js_instance) {
-            FileData.js_instance = true;
-            FileData.jv_instance = new FileData().jinit_FileData_0();
-        }
+        FileData.jclinit();
         return FileData.jv_instance;
     }
     static set instance(value: FileData | null) {
-        FileData.js_instance = true;
+        FileData.jclinit();
         FileData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileData.jv_instance = new FileData().jinit_FileData_0();
     }
     NAME: string | null = null;
     ISFILE: string | null = null;

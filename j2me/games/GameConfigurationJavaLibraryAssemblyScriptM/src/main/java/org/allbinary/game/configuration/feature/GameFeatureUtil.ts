@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.GameFeatureUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameFeatureUtil.jclinitDone) return;
+        GameFeatureUtil.jclinitDone = true;
+        GameFeatureUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameFeatureUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameFeatureUtil | null {
-        if (!GameFeatureUtil.js_instance) {
-            GameFeatureUtil.js_instance = true;
-            GameFeatureUtil.jv_instance = new GameFeatureUtil().jinit_GameFeatureUtil_0();
-        }
+        GameFeatureUtil.jclinit();
         return GameFeatureUtil.jv_instance;
     }
     static set instance(value: GameFeatureUtil | null) {
-        GameFeatureUtil.js_instance = true;
+        GameFeatureUtil.jclinit();
         GameFeatureUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameFeatureUtil.jv_instance = new GameFeatureUtil().jinit_GameFeatureUtil_0();
     }
     logUtil: LogUtil | null = null;
     tsUtil: TsUtil | null = null;

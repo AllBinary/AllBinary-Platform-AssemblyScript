@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.PrimaryPlayerQueueFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PrimaryPlayerQueueFactory.jclinitDone) return;
+        PrimaryPlayerQueueFactory.jclinitDone = true;
+        PrimaryPlayerQueueFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: PlayerQueue | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): PlayerQueue | null {
-        if (!PrimaryPlayerQueueFactory.js_SINGLETON) {
-            PrimaryPlayerQueueFactory.js_SINGLETON = true;
-            PrimaryPlayerQueueFactory.jv_SINGLETON = new PlayerQueue().jinit_PlayerQueue_1(4);
-        }
+        PrimaryPlayerQueueFactory.jclinit();
         return PrimaryPlayerQueueFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: PlayerQueue | null) {
-        PrimaryPlayerQueueFactory.js_SINGLETON = true;
+        PrimaryPlayerQueueFactory.jclinit();
         PrimaryPlayerQueueFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        PrimaryPlayerQueueFactory.jv_SINGLETON = new PlayerQueue().jinit_PlayerQueue_1(4);
     }
 
     jinit_PrimaryPlayerQueueFactory_0(): PrimaryPlayerQueueFactory {

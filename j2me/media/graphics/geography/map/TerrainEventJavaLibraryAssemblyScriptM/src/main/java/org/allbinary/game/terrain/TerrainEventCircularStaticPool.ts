@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.terrain.TerrainEventCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TerrainEventCircularStaticPool.jclinitDone) return;
+        TerrainEventCircularStaticPool.jclinitDone = true;
+        TerrainEventCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TerrainEventCircularStaticPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TerrainEventCircularStaticPool | null {
-        if (!TerrainEventCircularStaticPool.js_instance) {
-            TerrainEventCircularStaticPool.js_instance = true;
-            TerrainEventCircularStaticPool.jv_instance = new TerrainEventCircularStaticPool().jinit_TerrainEventCircularStaticPool_0();
-        }
+        TerrainEventCircularStaticPool.jclinit();
         return TerrainEventCircularStaticPool.jv_instance;
     }
     static set instance(value: TerrainEventCircularStaticPool | null) {
-        TerrainEventCircularStaticPool.js_instance = true;
+        TerrainEventCircularStaticPool.jclinit();
         TerrainEventCircularStaticPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TerrainEventCircularStaticPool.jv_instance = new TerrainEventCircularStaticPool().jinit_TerrainEventCircularStaticPool_0();
     }
     EVENT_POOL: AllBinaryEventCircularPool | null = null;
 

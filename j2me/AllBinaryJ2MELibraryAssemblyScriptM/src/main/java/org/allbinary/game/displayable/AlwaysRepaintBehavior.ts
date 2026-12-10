@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.AlwaysRepaintBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AlwaysRepaintBehavior.jclinitDone) return;
+        AlwaysRepaintBehavior.jclinitDone = true;
+        AlwaysRepaintBehavior.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: AlwaysRepaintBehavior | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): AlwaysRepaintBehavior | null {
-        if (!AlwaysRepaintBehavior.js_instanceC) {
-            AlwaysRepaintBehavior.js_instanceC = true;
-            AlwaysRepaintBehavior.jv_instanceC = new AlwaysRepaintBehavior().jinit_AlwaysRepaintBehavior_0();
-        }
+        AlwaysRepaintBehavior.jclinit();
         return AlwaysRepaintBehavior.jv_instanceC;
     }
     static set instanceC(value: AlwaysRepaintBehavior | null) {
-        AlwaysRepaintBehavior.js_instanceC = true;
+        AlwaysRepaintBehavior.jclinit();
         AlwaysRepaintBehavior.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        AlwaysRepaintBehavior.jv_instanceC = new AlwaysRepaintBehavior().jinit_AlwaysRepaintBehavior_0();
     }
     NAME_AlwaysRepaintBehavior: string | null = null;
 

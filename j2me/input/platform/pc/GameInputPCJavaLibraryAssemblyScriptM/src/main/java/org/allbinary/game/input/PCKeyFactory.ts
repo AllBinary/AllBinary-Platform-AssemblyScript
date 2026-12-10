@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.PCKeyFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PCKeyFactory.jclinitDone) return;
+        PCKeyFactory.jclinitDone = true;
+        PCKeyFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: PCKeyFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): PCKeyFactory | null {
-        if (!PCKeyFactory.js_SINGLETON) {
-            PCKeyFactory.js_SINGLETON = true;
-            PCKeyFactory.jv_SINGLETON = new PCKeyFactory().jinit_PCKeyFactory_0();
-        }
+        PCKeyFactory.jclinit();
         return PCKeyFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: PCKeyFactory | null) {
-        PCKeyFactory.js_SINGLETON = true;
+        PCKeyFactory.jclinit();
         PCKeyFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        PCKeyFactory.jv_SINGLETON = new PCKeyFactory().jinit_PCKeyFactory_0();
     }
     keyEventWrapper: ABKeyEventWrapper | null = null;
     UNKNOWN: PCGameKey | null = null;

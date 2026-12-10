@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.SimpleFileUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SimpleFileUtil.jclinitDone) return;
+        SimpleFileUtil.jclinitDone = true;
+        SimpleFileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SimpleFileUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SimpleFileUtil | null {
-        if (!SimpleFileUtil.js_instance) {
-            SimpleFileUtil.js_instance = true;
-            SimpleFileUtil.jv_instance = new SimpleFileUtil().jinit_SimpleFileUtil_0();
-        }
+        SimpleFileUtil.jclinit();
         return SimpleFileUtil.jv_instance;
     }
     static set instance(value: SimpleFileUtil | null) {
-        SimpleFileUtil.js_instance = true;
+        SimpleFileUtil.jclinit();
         SimpleFileUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SimpleFileUtil.jv_instance = new SimpleFileUtil().jinit_SimpleFileUtil_0();
     }
     logUtil: LogUtil | null = null;
     NULL_WRITER: JWriter | null = null;
@@ -91,19 +98,19 @@
     }
     
 
-    loadFileAsList(inputStream: JInputStream | null, max: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
-        return this.loadFileAsListReturnLine(inputStream, max, byteArray1, 0);
+    loadFileAsList(inputStream: JInputStream | null, max_: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
+        return this.loadFileAsListReturnLine(inputStream, max_, byteArray1, 0);
     }
     
 
-    loadFileAsListReturnLine(inputStream: JInputStream | null, max: i32, byteArray1: StaticArray<i8> | null, includeReturnLine: i32): BasicArrayList | null {
+    loadFileAsListReturnLine(inputStream: JInputStream | null, max_: i32, byteArray1: StaticArray<i8> | null, includeReturnLine: i32): BasicArrayList | null {
         let stringList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         if (inputStream == null) {
             return stringList;
         }
         let byteArray: StaticArray<i8> | null = this.nullUtil!.NULL_BYTE_ARRAY;
         do {
-            let outputStream2: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_1(max); if (JThrowable.pending !== null) break;
+            let outputStream2: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_1(max_); if (JThrowable.pending !== null) break;
             byteArray = this.streamUtil!.getByteArray(inputStream, outputStream2, byteArray1); if (JThrowable.pending !== null) break;
             this.streamUtil!.close(inputStream); if (JThrowable.pending !== null) break;
         } while (false); if (JThrowable.pending != null) {

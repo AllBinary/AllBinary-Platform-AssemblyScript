@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.touch.action.DownTouchInputToGameKeyEventAction";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DownTouchInputToGameKeyEventAction.jclinitDone) return;
+        DownTouchInputToGameKeyEventAction.jclinitDone = true;
+        DownTouchInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!DownTouchInputToGameKeyEventAction.js_instance) {
-            DownTouchInputToGameKeyEventAction.js_instance = true;
-            DownTouchInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        DownTouchInputToGameKeyEventAction.jclinit();
         return DownTouchInputToGameKeyEventAction.jv_instance;
     }
     static set instance(value: Object | null) {
-        DownTouchInputToGameKeyEventAction.js_instance = true;
+        DownTouchInputToGameKeyEventAction.jclinit();
         DownTouchInputToGameKeyEventAction.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DownTouchInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

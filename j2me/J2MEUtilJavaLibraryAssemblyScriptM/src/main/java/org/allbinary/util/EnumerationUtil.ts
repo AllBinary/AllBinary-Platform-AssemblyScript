@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.util.EnumerationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (EnumerationUtil.jclinitDone) return;
+        EnumerationUtil.jclinitDone = true;
+        EnumerationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: EnumerationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): EnumerationUtil | null {
-        if (!EnumerationUtil.js_instance) {
-            EnumerationUtil.js_instance = true;
-            EnumerationUtil.jv_instance = new EnumerationUtil().jinit_EnumerationUtil_0();
-        }
+        EnumerationUtil.jclinit();
         return EnumerationUtil.jv_instance;
     }
     static set instance(value: EnumerationUtil | null) {
-        EnumerationUtil.js_instance = true;
+        EnumerationUtil.jclinit();
         EnumerationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        EnumerationUtil.jv_instance = new EnumerationUtil().jinit_EnumerationUtil_0();
     }
 
     jinit_EnumerationUtil_0(): EnumerationUtil {

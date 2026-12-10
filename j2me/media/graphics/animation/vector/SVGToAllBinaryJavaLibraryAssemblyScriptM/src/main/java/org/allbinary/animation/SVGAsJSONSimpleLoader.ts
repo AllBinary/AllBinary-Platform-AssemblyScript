@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.animation.SVGAsJSONSimpleLoader";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SVGAsJSONSimpleLoader.jclinitDone) return;
+        SVGAsJSONSimpleLoader.jclinitDone = true;
+        SVGAsJSONSimpleLoader.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SVGAsJSONSimpleLoader | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SVGAsJSONSimpleLoader | null {
-        if (!SVGAsJSONSimpleLoader.js_instance) {
-            SVGAsJSONSimpleLoader.js_instance = true;
-            SVGAsJSONSimpleLoader.jv_instance = new SVGAsJSONSimpleLoader().jinit_SVGAsJSONSimpleLoader_0();
-        }
+        SVGAsJSONSimpleLoader.jclinit();
         return SVGAsJSONSimpleLoader.jv_instance;
     }
     static set instance(value: SVGAsJSONSimpleLoader | null) {
-        SVGAsJSONSimpleLoader.js_instance = true;
+        SVGAsJSONSimpleLoader.jclinit();
         SVGAsJSONSimpleLoader.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SVGAsJSONSimpleLoader.jv_instance = new SVGAsJSONSimpleLoader().jinit_SVGAsJSONSimpleLoader_0();
     }
     graphicsStrings: GraphicsStrings | null = null;
     shapeTypeFactory: ShapeTypeFactory | null = null;

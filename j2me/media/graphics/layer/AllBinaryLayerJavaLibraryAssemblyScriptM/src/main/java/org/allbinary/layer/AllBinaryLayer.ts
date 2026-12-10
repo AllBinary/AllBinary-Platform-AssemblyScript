@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.layer.AllBinaryLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryLayer.jclinitDone) return;
+        AllBinaryLayer.jclinitDone = true;
+        AllBinaryLayer.jclinit_NULL_ALLBINARY_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ALLBINARY_LAYER: AllBinaryLayer | null = null;
-    @lazy static js_NULL_ALLBINARY_LAYER: bool = false;
     static get NULL_ALLBINARY_LAYER(): AllBinaryLayer | null {
-        if (!AllBinaryLayer.js_NULL_ALLBINARY_LAYER) {
-            AllBinaryLayer.js_NULL_ALLBINARY_LAYER = true;
-            AllBinaryLayer.jv_NULL_ALLBINARY_LAYER = new AllBinaryLayer().jinit_AllBinaryLayer_3(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
-        }
+        AllBinaryLayer.jclinit();
         return AllBinaryLayer.jv_NULL_ALLBINARY_LAYER;
     }
     static set NULL_ALLBINARY_LAYER(value: AllBinaryLayer | null) {
-        AllBinaryLayer.js_NULL_ALLBINARY_LAYER = true;
+        AllBinaryLayer.jclinit();
         AllBinaryLayer.jv_NULL_ALLBINARY_LAYER = value;
+    }
+    static jclinit_NULL_ALLBINARY_LAYER(): void {
+        AllBinaryLayer.jv_NULL_ALLBINARY_LAYER = new AllBinaryLayer().jinit_AllBinaryLayer_3(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
     }
     @lazy static readonly TYPE: string | null = "Type: ";
     viewPositionEvent: ViewPositionEvent | null = null;

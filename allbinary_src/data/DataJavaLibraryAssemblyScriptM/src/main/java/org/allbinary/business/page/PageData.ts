@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.page.PageData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PageData.jclinitDone) return;
+        PageData.jclinitDone = true;
+        PageData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PageData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PageData | null {
-        if (!PageData.js_instance) {
-            PageData.js_instance = true;
-            PageData.jv_instance = new PageData().jinit_PageData_0();
-        }
+        PageData.jclinit();
         return PageData.jv_instance;
     }
     static set instance(value: PageData | null) {
-        PageData.js_instance = true;
+        PageData.jclinit();
         PageData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PageData.jv_instance = new PageData().jinit_PageData_0();
     }
     NAME: string | null = null;
 

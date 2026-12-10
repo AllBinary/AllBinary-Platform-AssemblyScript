@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.loader.AbeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbeFactory.jclinitDone) return;
+        AbeFactory.jclinitDone = true;
+        AbeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbeFactory | null {
-        if (!AbeFactory.js_instance) {
-            AbeFactory.js_instance = true;
-            AbeFactory.jv_instance = new AbeFactory().jinit_AbeFactory_0();
-        }
+        AbeFactory.jclinit();
         return AbeFactory.jv_instance;
     }
     static set instance(value: AbeFactory | null) {
-        AbeFactory.js_instance = true;
+        AbeFactory.jclinit();
         AbeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbeFactory.jv_instance = new AbeFactory().jinit_AbeFactory_0();
     }
     logUtil: LogUtil | null = null;
     useCustomLoader: bool = false;
@@ -66,7 +73,7 @@
 
     getInstance2(abeClientInformation: AbeClientInformationInterface | null, className: string | null): Object | null {
         do {
-            return this.getClass(abeClientInformation, className)!.newInstance();
+            return this.getClass2(abeClientInformation, className)!.newInstance();
         } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof LicensingException) {
             let e: LicensingException | null = changetype<LicensingException | null>(JThrowable.take());
             if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR)) {
@@ -125,7 +132,7 @@
     }
     
 
-    getClass(abeClientInformation: AbeClientInformationInterface | null, className: string | null): JClass | null {
+    getClass2(abeClientInformation: AbeClientInformationInterface | null, className: string | null): JClass | null {
         do {
             let parent: JClassLoader | null = WebappClassLoaderInfo.getLoader(); if (JThrowable.pending !== null) break;
             if (this.useCustomLoader) {

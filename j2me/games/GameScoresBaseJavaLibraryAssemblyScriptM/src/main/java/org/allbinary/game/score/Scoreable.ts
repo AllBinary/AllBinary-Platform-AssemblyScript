@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.Scoreable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Scoreable.jclinitDone) return;
+        Scoreable.jclinitDone = true;
+        Scoreable.jclinit_ID(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_ID: JInteger | null = null;
-    @lazy static js_ID: bool = false;
     static get ID(): JInteger | null {
-        if (!Scoreable.js_ID) {
-            Scoreable.js_ID = true;
-            Scoreable.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(3);
-        }
+        Scoreable.jclinit();
         return Scoreable.jv_ID;
     }
     static set ID(value: JInteger | null) {
-        Scoreable.js_ID = true;
+        Scoreable.jclinit();
         Scoreable.jv_ID = value;
+    }
+    static jclinit_ID(): void {
+        Scoreable.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(3);
     }
     points: i32 = 0;
 

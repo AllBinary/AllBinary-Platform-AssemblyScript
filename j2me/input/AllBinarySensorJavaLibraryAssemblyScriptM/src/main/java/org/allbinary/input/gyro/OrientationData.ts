@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.gyro.OrientationData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OrientationData.jclinitDone) return;
+        OrientationData.jclinitDone = true;
+        OrientationData.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: OrientationData | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): OrientationData | null {
-        if (!OrientationData.js_SINGLETON) {
-            OrientationData.js_SINGLETON = true;
-            OrientationData.jv_SINGLETON = new OrientationData().jinit_OrientationData_0();
-        }
+        OrientationData.jclinit();
         return OrientationData.jv_SINGLETON;
     }
     static set SINGLETON(value: OrientationData | null) {
-        OrientationData.js_SINGLETON = true;
+        OrientationData.jclinit();
         OrientationData.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        OrientationData.jv_SINGLETON = new OrientationData().jinit_OrientationData_0();
     }
     ORIENTATION_SENSOR_INPUT: string | null = null;
     ORIENTATION_TYPE: string | null = null;

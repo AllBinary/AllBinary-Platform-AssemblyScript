@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.LogFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogFactory.jclinitDone) return;
+        LogFactory.jclinitDone = true;
+        LogFactory.jclinit_LOG(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_LOG: Log | null = null;
-    @lazy static js_LOG: bool = false;
     static get LOG(): Log | null {
-        if (!LogFactory.js_LOG) {
-            LogFactory.js_LOG = true;
-            LogFactory.jv_LOG = new Log().jinit_Log_4(StringUtil.getInstance()!.EMPTY_STRING, NullUtil.getInstance()!.NULL_OBJECT, StringUtil.getInstance()!.EMPTY_STRING, NullUtil.getInstance()!.NULL_OBJECT);
-        }
+        LogFactory.jclinit();
         return LogFactory.jv_LOG;
     }
     static set LOG(value: Log | null) {
-        LogFactory.js_LOG = true;
+        LogFactory.jclinit();
         LogFactory.jv_LOG = value;
+    }
+    static jclinit_LOG(): void {
+        LogFactory.jv_LOG = new Log().jinit_Log_4(StringUtil.getInstance()!.EMPTY_STRING, NullUtil.getInstance()!.NULL_OBJECT, StringUtil.getInstance()!.EMPTY_STRING, NullUtil.getInstance()!.NULL_OBJECT);
     }
 
     jinit_LogFactory_0(): LogFactory {

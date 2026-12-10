@@ -23,20 +23,39 @@
     jclassName(): string {
         return "org.allbinary.input.AllBinarySensor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinarySensor.jclinitDone) return;
+        AllBinarySensor.jclinitDone = true;
+        AllBinarySensor.jclinit_NULL_ALLBINARY_SENSOR(); if (JThrowable.pending !== null) return;
+        AllBinarySensor.jclinit_max(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ALLBINARY_SENSOR: AllBinarySensor | null = null;
-    @lazy static js_NULL_ALLBINARY_SENSOR: bool = false;
     static get NULL_ALLBINARY_SENSOR(): AllBinarySensor | null {
-        if (!AllBinarySensor.js_NULL_ALLBINARY_SENSOR) {
-            AllBinarySensor.js_NULL_ALLBINARY_SENSOR = true;
-            AllBinarySensor.jv_NULL_ALLBINARY_SENSOR = new AllBinarySensor().jinit_AllBinarySensor_0();
-        }
+        AllBinarySensor.jclinit();
         return AllBinarySensor.jv_NULL_ALLBINARY_SENSOR;
     }
     static set NULL_ALLBINARY_SENSOR(value: AllBinarySensor | null) {
-        AllBinarySensor.js_NULL_ALLBINARY_SENSOR = true;
+        AllBinarySensor.jclinit();
         AllBinarySensor.jv_NULL_ALLBINARY_SENSOR = value;
     }
-    @lazy static max: i32 = 100;
+    static jclinit_NULL_ALLBINARY_SENSOR(): void {
+        AllBinarySensor.jv_NULL_ALLBINARY_SENSOR = new AllBinarySensor().jinit_AllBinarySensor_0();
+    }
+    @lazy static jv_max: i32 = 0;
+    static get max(): i32 {
+        AllBinarySensor.jclinit();
+        return AllBinarySensor.jv_max;
+    }
+    static set max(value: i32) {
+        AllBinarySensor.jclinit();
+        AllBinarySensor.jv_max = value;
+    }
+    static jclinit_max(): void {
+        AllBinarySensor.jv_max = 100;
+    }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
 
@@ -61,8 +80,8 @@
     }
     
 
-    static setMax(max: i32): void {
-        AllBinarySensor.max = max;
+    static setMax(max_: i32): void {
+        AllBinarySensor.max = max_;
     }
     
 

@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.path.AbPathUtilOld";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbPathUtilOld.jclinitDone) return;
+        AbPathUtilOld.jclinitDone = true;
+        AbPathUtilOld.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbPathUtilOld | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbPathUtilOld | null {
-        if (!AbPathUtilOld.js_instance) {
-            AbPathUtilOld.js_instance = true;
-            AbPathUtilOld.jv_instance = new AbPathUtilOld().jinit_AbPathUtilOld_0();
-        }
+        AbPathUtilOld.jclinit();
         return AbPathUtilOld.jv_instance;
     }
     static set instance(value: AbPathUtilOld | null) {
-        AbPathUtilOld.js_instance = true;
+        AbPathUtilOld.jclinit();
         AbPathUtilOld.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbPathUtilOld.jv_instance = new AbPathUtilOld().jinit_AbPathUtilOld_0();
     }
     static readonly MIN: i32 = 4;
     logUtil: LogUtil | null = null;

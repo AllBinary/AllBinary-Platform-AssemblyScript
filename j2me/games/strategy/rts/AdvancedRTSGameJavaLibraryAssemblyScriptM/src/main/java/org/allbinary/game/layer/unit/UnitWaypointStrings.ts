@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.UnitWaypointStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitWaypointStrings.jclinitDone) return;
+        UnitWaypointStrings.jclinitDone = true;
+        UnitWaypointStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: UnitWaypointStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): UnitWaypointStrings | null {
-        if (!UnitWaypointStrings.js_instance) {
-            UnitWaypointStrings.js_instance = true;
-            UnitWaypointStrings.jv_instance = new UnitWaypointStrings().jinit_UnitWaypointStrings_0();
-        }
+        UnitWaypointStrings.jclinit();
         return UnitWaypointStrings.jv_instance;
     }
     static set instance(value: UnitWaypointStrings | null) {
-        UnitWaypointStrings.js_instance = true;
+        UnitWaypointStrings.jclinit();
         UnitWaypointStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        UnitWaypointStrings.jv_instance = new UnitWaypointStrings().jinit_UnitWaypointStrings_0();
     }
     PATHING: string | null = null;
     WANDERING: string | null = null;

@@ -74,18 +74,18 @@
             return this.primitiveLongSingleton!.UNK;
         } if (JThrowable.pending !== null) return null;
         let index: i32 = 0;
-        let div: i32 = this.powerOfTen;
+        let div_: i32 = this.powerOfTen;
         let lastValue: i32 = 0;
-        while (div >= 1) {
-            let digit: i32 = (value - lastValue) / div;
+        while (div_ >= 1) {
+            let digit: i32 = (value - lastValue) / div_;
             if (digit >= 0 && digit < 10) {
                 if (digit == 0 && index == 0) {
                 } else {
                     this.charArray![index++] = this.primitiveLongSingleton!.NUMBER_CHAR_ARRAY![digit];
                 }
-                lastValue += digit * div;
+                lastValue += digit * div_;
             }
-            div = div / 10;
+            div_ = div_ / 10;
         }
         this.setCurrentTotalDigits(index); if (JThrowable.pending !== null) return null;
         return this.charArray;

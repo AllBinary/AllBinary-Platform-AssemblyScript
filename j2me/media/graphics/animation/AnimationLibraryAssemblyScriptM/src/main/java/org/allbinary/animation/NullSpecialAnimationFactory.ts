@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.animation.NullSpecialAnimationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullSpecialAnimationFactory.jclinitDone) return;
+        NullSpecialAnimationFactory.jclinitDone = true;
+        NullSpecialAnimationFactory.jclinit_NULL_SPECIAL_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_SPECIAL_ANIMATION_FACTORY: NullSpecialAnimationFactory | null = null;
-    @lazy static js_NULL_SPECIAL_ANIMATION_FACTORY: bool = false;
     static get NULL_SPECIAL_ANIMATION_FACTORY(): NullSpecialAnimationFactory | null {
-        if (!NullSpecialAnimationFactory.js_NULL_SPECIAL_ANIMATION_FACTORY) {
-            NullSpecialAnimationFactory.js_NULL_SPECIAL_ANIMATION_FACTORY = true;
-            NullSpecialAnimationFactory.jv_NULL_SPECIAL_ANIMATION_FACTORY = new NullSpecialAnimationFactory().jinit_NullSpecialAnimationFactory_0();
-        }
+        NullSpecialAnimationFactory.jclinit();
         return NullSpecialAnimationFactory.jv_NULL_SPECIAL_ANIMATION_FACTORY;
     }
     static set NULL_SPECIAL_ANIMATION_FACTORY(value: NullSpecialAnimationFactory | null) {
-        NullSpecialAnimationFactory.js_NULL_SPECIAL_ANIMATION_FACTORY = true;
+        NullSpecialAnimationFactory.jclinit();
         NullSpecialAnimationFactory.jv_NULL_SPECIAL_ANIMATION_FACTORY = value;
+    }
+    static jclinit_NULL_SPECIAL_ANIMATION_FACTORY(): void {
+        NullSpecialAnimationFactory.jv_NULL_SPECIAL_ANIMATION_FACTORY = new NullSpecialAnimationFactory().jinit_NullSpecialAnimationFactory_0();
     }
     
 

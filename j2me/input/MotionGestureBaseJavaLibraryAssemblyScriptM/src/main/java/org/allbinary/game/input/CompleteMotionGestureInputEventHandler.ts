@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.CompleteMotionGestureInputEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CompleteMotionGestureInputEventHandler.jclinitDone) return;
+        CompleteMotionGestureInputEventHandler.jclinitDone = true;
+        CompleteMotionGestureInputEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: CompleteMotionGestureInputEventHandler | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): CompleteMotionGestureInputEventHandler | null {
-        if (!CompleteMotionGestureInputEventHandler.js_SINGLETON) {
-            CompleteMotionGestureInputEventHandler.js_SINGLETON = true;
-            CompleteMotionGestureInputEventHandler.jv_SINGLETON = new CompleteMotionGestureInputEventHandler().jinit_CompleteMotionGestureInputEventHandler_0();
-        }
+        CompleteMotionGestureInputEventHandler.jclinit();
         return CompleteMotionGestureInputEventHandler.jv_SINGLETON;
     }
     static set SINGLETON(value: CompleteMotionGestureInputEventHandler | null) {
-        CompleteMotionGestureInputEventHandler.js_SINGLETON = true;
+        CompleteMotionGestureInputEventHandler.jclinit();
         CompleteMotionGestureInputEventHandler.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        CompleteMotionGestureInputEventHandler.jv_SINGLETON = new CompleteMotionGestureInputEventHandler().jinit_CompleteMotionGestureInputEventHandler_0();
     }
     list: BasicArrayList | null = null;
 

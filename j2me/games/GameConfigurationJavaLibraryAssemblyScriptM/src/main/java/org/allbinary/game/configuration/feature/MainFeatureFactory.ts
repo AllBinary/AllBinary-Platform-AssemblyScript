@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.MainFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MainFeatureFactory.jclinitDone) return;
+        MainFeatureFactory.jclinitDone = true;
+        MainFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MainFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MainFeatureFactory | null {
-        if (!MainFeatureFactory.js_instance) {
-            MainFeatureFactory.js_instance = true;
-            MainFeatureFactory.jv_instance = new MainFeatureFactory().jinit_MainFeatureFactory_0();
-        }
+        MainFeatureFactory.jclinit();
         return MainFeatureFactory.jv_instance;
     }
     static set instance(value: MainFeatureFactory | null) {
-        MainFeatureFactory.js_instance = true;
+        MainFeatureFactory.jclinit();
         MainFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MainFeatureFactory.jv_instance = new MainFeatureFactory().jinit_MainFeatureFactory_0();
     }
     FULL_SCREEN: Feature | null = null;
     TITLE_BAR: Feature | null = null;

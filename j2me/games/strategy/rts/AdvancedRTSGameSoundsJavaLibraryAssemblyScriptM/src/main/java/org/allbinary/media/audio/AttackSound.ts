@@ -19,18 +19,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.AttackSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AttackSound.jclinitDone) return;
+        AttackSound.jclinitDone = true;
+        AttackSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!AttackSound.js_soundInterface) {
-            AttackSound.js_soundInterface = true;
-            AttackSound.jv_soundInterface = new AttackSound().jinit_AttackSound_0();
-        }
+        AttackSound.jclinit();
         return AttackSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        AttackSound.js_soundInterface = true;
+        AttackSound.jclinit();
         AttackSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        AttackSound.jv_soundInterface = new AttackSound().jinit_AttackSound_0();
     }
     
 

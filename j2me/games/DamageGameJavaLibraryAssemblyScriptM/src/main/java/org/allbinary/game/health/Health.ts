@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.health.Health";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Health.jclinitDone) return;
+        Health.jclinitDone = true;
+        Health.jclinit_NULL_HEALTH(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_HEALTH: Health | null = null;
-    @lazy static js_NULL_HEALTH: bool = false;
     static get NULL_HEALTH(): Health | null {
-        if (!Health.js_NULL_HEALTH) {
-            Health.js_NULL_HEALTH = true;
-            Health.jv_NULL_HEALTH = new Health().jinit_Health_1(0);
-        }
+        Health.jclinit();
         return Health.jv_NULL_HEALTH;
     }
     static set NULL_HEALTH(value: Health | null) {
-        Health.js_NULL_HEALTH = true;
+        Health.jclinit();
         Health.jv_NULL_HEALTH = value;
+    }
+    static jclinit_NULL_HEALTH(): void {
+        Health.jv_NULL_HEALTH = new Health().jinit_Health_1(0);
     }
     @lazy static readonly NAME: string | null = "Health Resource";
     @lazy static readonly HEALTH_LABEL: string | null = "Health: ";

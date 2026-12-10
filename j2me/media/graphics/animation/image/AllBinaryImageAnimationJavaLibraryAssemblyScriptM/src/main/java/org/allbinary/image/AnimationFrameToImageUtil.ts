@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.image.AnimationFrameToImageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnimationFrameToImageUtil.jclinitDone) return;
+        AnimationFrameToImageUtil.jclinitDone = true;
+        AnimationFrameToImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnimationFrameToImageUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnimationFrameToImageUtil | null {
-        if (!AnimationFrameToImageUtil.js_instance) {
-            AnimationFrameToImageUtil.js_instance = true;
-            AnimationFrameToImageUtil.jv_instance = new AnimationFrameToImageUtil().jinit_AnimationFrameToImageUtil_0();
-        }
+        AnimationFrameToImageUtil.jclinit();
         return AnimationFrameToImageUtil.jv_instance;
     }
     static set instance(value: AnimationFrameToImageUtil | null) {
-        AnimationFrameToImageUtil.js_instance = true;
+        AnimationFrameToImageUtil.jclinit();
         AnimationFrameToImageUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnimationFrameToImageUtil.jv_instance = new AnimationFrameToImageUtil().jinit_AnimationFrameToImageUtil_0();
     }
 
     jinit_AnimationFrameToImageUtil_0(): AnimationFrameToImageUtil {

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.view.ViewPositionBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ViewPositionBase.jclinitDone) return;
+        ViewPositionBase.jclinitDone = true;
+        ViewPositionBase.jclinit_NULL_VIEW_POSITION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_VIEW_POSITION: ViewPositionBase | null = null;
-    @lazy static js_NULL_VIEW_POSITION: bool = false;
     static get NULL_VIEW_POSITION(): ViewPositionBase | null {
-        if (!ViewPositionBase.js_NULL_VIEW_POSITION) {
-            ViewPositionBase.js_NULL_VIEW_POSITION = true;
-            ViewPositionBase.jv_NULL_VIEW_POSITION = new ViewPositionBase().jinit_ViewPositionBase_3(0, 0, 0);
-        }
+        ViewPositionBase.jclinit();
         return ViewPositionBase.jv_NULL_VIEW_POSITION;
     }
     static set NULL_VIEW_POSITION(value: ViewPositionBase | null) {
-        ViewPositionBase.js_NULL_VIEW_POSITION = true;
+        ViewPositionBase.jclinit();
         ViewPositionBase.jv_NULL_VIEW_POSITION = value;
+    }
+    static jclinit_NULL_VIEW_POSITION(): void {
+        ViewPositionBase.jv_NULL_VIEW_POSITION = new ViewPositionBase().jinit_ViewPositionBase_3(0, 0, 0);
     }
     
 

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.globals.FREEBLISKET_PATH_GLOBALS";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FREEBLISKET_PATH_GLOBALS.jclinitDone) return;
+        FREEBLISKET_PATH_GLOBALS.jclinitDone = true;
+        FREEBLISKET_PATH_GLOBALS.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FREEBLISKET_PATH_GLOBALS | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FREEBLISKET_PATH_GLOBALS | null {
-        if (!FREEBLISKET_PATH_GLOBALS.js_instance) {
-            FREEBLISKET_PATH_GLOBALS.js_instance = true;
-            FREEBLISKET_PATH_GLOBALS.jv_instance = new FREEBLISKET_PATH_GLOBALS().jinit_FREEBLISKET_PATH_GLOBALS_0();
-        }
+        FREEBLISKET_PATH_GLOBALS.jclinit();
         return FREEBLISKET_PATH_GLOBALS.jv_instance;
     }
     static set instance(value: FREEBLISKET_PATH_GLOBALS | null) {
-        FREEBLISKET_PATH_GLOBALS.js_instance = true;
+        FREEBLISKET_PATH_GLOBALS.jclinit();
         FREEBLISKET_PATH_GLOBALS.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FREEBLISKET_PATH_GLOBALS.jv_instance = new FREEBLISKET_PATH_GLOBALS().jinit_FREEBLISKET_PATH_GLOBALS_0();
     }
     INSTALLPATH: string | null = null;
     XSLPATH: string | null = null;

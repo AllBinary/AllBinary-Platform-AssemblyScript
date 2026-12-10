@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.canvas.transition.progress.ProgressEndListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ProgressEndListener.jclinitDone) return;
+        ProgressEndListener.jclinitDone = true;
+        ProgressEndListener.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ProgressEndListener | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ProgressEndListener | null {
-        if (!ProgressEndListener.js_instance) {
-            ProgressEndListener.js_instance = true;
-            ProgressEndListener.jv_instance = new ProgressEndListener().jinit_ProgressEndListener_0();
-        }
+        ProgressEndListener.jclinit();
         return ProgressEndListener.jv_instance;
     }
     static set instance(value: ProgressEndListener | null) {
-        ProgressEndListener.js_instance = true;
+        ProgressEndListener.jclinit();
         ProgressEndListener.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ProgressEndListener.jv_instance = new ProgressEndListener().jinit_ProgressEndListener_0();
     }
 
     jinit_ProgressEndListener_0(): ProgressEndListener {

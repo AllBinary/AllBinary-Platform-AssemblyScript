@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.directory.TrackedStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TrackedStrings.jclinitDone) return;
+        TrackedStrings.jclinitDone = true;
+        TrackedStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TrackedStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TrackedStrings | null {
-        if (!TrackedStrings.js_instance) {
-            TrackedStrings.js_instance = true;
-            TrackedStrings.jv_instance = new TrackedStrings().jinit_TrackedStrings_0();
-        }
+        TrackedStrings.jclinit();
         return TrackedStrings.jv_instance;
     }
     static set instance(value: TrackedStrings | null) {
-        TrackedStrings.js_instance = true;
+        TrackedStrings.jclinit();
         TrackedStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TrackedStrings.jv_instance = new TrackedStrings().jinit_TrackedStrings_0();
     }
     TARGET_PATH_WINDOWS: string | null = null;
     TARGET_PATH_UNIX: string | null = null;

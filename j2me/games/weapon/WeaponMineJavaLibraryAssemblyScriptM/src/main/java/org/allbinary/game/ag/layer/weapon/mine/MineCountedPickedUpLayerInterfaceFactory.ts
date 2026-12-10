@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.weapon.mine.MineCountedPickedUpLayerInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MineCountedPickedUpLayerInterfaceFactory.jclinitDone) return;
+        MineCountedPickedUpLayerInterfaceFactory.jclinitDone = true;
+        MineCountedPickedUpLayerInterfaceFactory.jclinit_pickedUpLayerInterfaceFactoryInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface | null = null;
-    @lazy static js_pickedUpLayerInterfaceFactoryInterface: bool = false;
     static get pickedUpLayerInterfaceFactoryInterface(): PickedUpLayerInterfaceFactoryInterface | null {
-        if (!MineCountedPickedUpLayerInterfaceFactory.js_pickedUpLayerInterfaceFactoryInterface) {
-            MineCountedPickedUpLayerInterfaceFactory.js_pickedUpLayerInterfaceFactoryInterface = true;
-            MineCountedPickedUpLayerInterfaceFactory.jv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
-        }
+        MineCountedPickedUpLayerInterfaceFactory.jclinit();
         return MineCountedPickedUpLayerInterfaceFactory.jv_pickedUpLayerInterfaceFactoryInterface;
     }
     static set pickedUpLayerInterfaceFactoryInterface(value: PickedUpLayerInterfaceFactoryInterface | null) {
-        MineCountedPickedUpLayerInterfaceFactory.js_pickedUpLayerInterfaceFactoryInterface = true;
+        MineCountedPickedUpLayerInterfaceFactory.jclinit();
         MineCountedPickedUpLayerInterfaceFactory.jv_pickedUpLayerInterfaceFactoryInterface = value;
+    }
+    static jclinit_pickedUpLayerInterfaceFactoryInterface(): void {
+        MineCountedPickedUpLayerInterfaceFactory.jv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
     }
     weaponLayerCircularStaticPool: WeaponLayerCircularPool | null = null;
     weaponProperties: WeaponProperties | null = null;

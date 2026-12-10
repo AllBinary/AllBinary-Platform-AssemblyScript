@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.view.event.ViewPositionEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ViewPositionEventHandler.jclinitDone) return;
+        ViewPositionEventHandler.jclinitDone = true;
+        ViewPositionEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: ViewPositionEventHandler | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): ViewPositionEventHandler | null {
-        if (!ViewPositionEventHandler.js_SINGLETON) {
-            ViewPositionEventHandler.js_SINGLETON = true;
-            ViewPositionEventHandler.jv_SINGLETON = new ViewPositionEventHandler().jinit_ViewPositionEventHandler_0();
-        }
+        ViewPositionEventHandler.jclinit();
         return ViewPositionEventHandler.jv_SINGLETON;
     }
     static set SINGLETON(value: ViewPositionEventHandler | null) {
-        ViewPositionEventHandler.js_SINGLETON = true;
+        ViewPositionEventHandler.jclinit();
         ViewPositionEventHandler.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        ViewPositionEventHandler.jv_SINGLETON = new ViewPositionEventHandler().jinit_ViewPositionEventHandler_0();
     }
     list: BasicArrayList | null = null;
 

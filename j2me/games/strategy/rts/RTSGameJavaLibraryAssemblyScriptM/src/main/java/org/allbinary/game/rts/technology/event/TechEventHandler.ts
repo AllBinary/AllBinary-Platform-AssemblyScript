@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.rts.technology.event.TechEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TechEventHandler.jclinitDone) return;
+        TechEventHandler.jclinitDone = true;
+        TechEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_eventHandler: TechEventHandler | null = null;
-    @lazy static js_eventHandler: bool = false;
     static get eventHandler(): TechEventHandler | null {
-        if (!TechEventHandler.js_eventHandler) {
-            TechEventHandler.js_eventHandler = true;
-            TechEventHandler.jv_eventHandler = new TechEventHandler().jinit_TechEventHandler_0();
-        }
+        TechEventHandler.jclinit();
         return TechEventHandler.jv_eventHandler;
     }
     static set eventHandler(value: TechEventHandler | null) {
-        TechEventHandler.js_eventHandler = true;
+        TechEventHandler.jclinit();
         TechEventHandler.jv_eventHandler = value;
+    }
+    static jclinit_eventHandler(): void {
+        TechEventHandler.jv_eventHandler = new TechEventHandler().jinit_TechEventHandler_0();
     }
     
 

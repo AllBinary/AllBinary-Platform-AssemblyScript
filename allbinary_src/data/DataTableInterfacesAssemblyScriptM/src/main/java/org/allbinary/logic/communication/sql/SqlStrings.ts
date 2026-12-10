@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.sql.SqlStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SqlStrings.jclinitDone) return;
+        SqlStrings.jclinitDone = true;
+        SqlStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SqlStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SqlStrings | null {
-        if (!SqlStrings.js_instance) {
-            SqlStrings.js_instance = true;
-            SqlStrings.jv_instance = new SqlStrings().jinit_SqlStrings_0();
-        }
+        SqlStrings.jclinit();
         return SqlStrings.jv_instance;
     }
     static set instance(value: SqlStrings | null) {
-        SqlStrings.js_instance = true;
+        SqlStrings.jclinit();
         SqlStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SqlStrings.jv_instance = new SqlStrings().jinit_SqlStrings_0();
     }
     CREATE_DATABASE: string | null = null;
     DROP_TABLE: string | null = null;

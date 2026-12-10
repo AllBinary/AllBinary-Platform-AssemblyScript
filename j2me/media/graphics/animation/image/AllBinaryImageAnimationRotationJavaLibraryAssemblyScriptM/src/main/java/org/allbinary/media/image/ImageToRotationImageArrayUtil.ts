@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageToRotationImageArrayUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageToRotationImageArrayUtil.jclinitDone) return;
+        ImageToRotationImageArrayUtil.jclinitDone = true;
+        ImageToRotationImageArrayUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageToRotationImageArrayUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageToRotationImageArrayUtil | null {
-        if (!ImageToRotationImageArrayUtil.js_instance) {
-            ImageToRotationImageArrayUtil.js_instance = true;
-            ImageToRotationImageArrayUtil.jv_instance = new ImageToRotationImageArrayUtil().jinit_ImageToRotationImageArrayUtil_0();
-        }
+        ImageToRotationImageArrayUtil.jclinit();
         return ImageToRotationImageArrayUtil.jv_instance;
     }
     static set instance(value: ImageToRotationImageArrayUtil | null) {
-        ImageToRotationImageArrayUtil.js_instance = true;
+        ImageToRotationImageArrayUtil.jclinit();
         ImageToRotationImageArrayUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageToRotationImageArrayUtil.jv_instance = new ImageToRotationImageArrayUtil().jinit_ImageToRotationImageArrayUtil_0();
     }
     
 

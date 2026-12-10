@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.advertisement.campaign.AdvertisementCampaignData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AdvertisementCampaignData.jclinitDone) return;
+        AdvertisementCampaignData.jclinitDone = true;
+        AdvertisementCampaignData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AdvertisementCampaignData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AdvertisementCampaignData | null {
-        if (!AdvertisementCampaignData.js_instance) {
-            AdvertisementCampaignData.js_instance = true;
-            AdvertisementCampaignData.jv_instance = new AdvertisementCampaignData().jinit_AdvertisementCampaignData_0();
-        }
+        AdvertisementCampaignData.jclinit();
         return AdvertisementCampaignData.jv_instance;
     }
     static set instance(value: AdvertisementCampaignData | null) {
-        AdvertisementCampaignData.js_instance = true;
+        AdvertisementCampaignData.jclinit();
         AdvertisementCampaignData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AdvertisementCampaignData.jv_instance = new AdvertisementCampaignData().jinit_AdvertisementCampaignData_0();
     }
     NAME: string | null = null;
     DESCRIPTION: string | null = null;

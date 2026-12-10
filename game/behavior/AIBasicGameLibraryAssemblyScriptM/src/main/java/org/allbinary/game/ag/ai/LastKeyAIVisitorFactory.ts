@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.LastKeyAIVisitorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LastKeyAIVisitorFactory.jclinitDone) return;
+        LastKeyAIVisitorFactory.jclinitDone = true;
+        LastKeyAIVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LastKeyAIVisitor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LastKeyAIVisitor | null {
-        if (!LastKeyAIVisitorFactory.js_instance) {
-            LastKeyAIVisitorFactory.js_instance = true;
-            LastKeyAIVisitorFactory.jv_instance = new LastKeyAIVisitor().jinit_LastKeyAIVisitor_0();
-        }
+        LastKeyAIVisitorFactory.jclinit();
         return LastKeyAIVisitorFactory.jv_instance;
     }
     static set instance(value: LastKeyAIVisitor | null) {
-        LastKeyAIVisitorFactory.js_instance = true;
+        LastKeyAIVisitorFactory.jclinit();
         LastKeyAIVisitorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LastKeyAIVisitorFactory.jv_instance = new LastKeyAIVisitor().jinit_LastKeyAIVisitor_0();
     }
 
     jinit_LastKeyAIVisitorFactory_0(): LastKeyAIVisitorFactory {

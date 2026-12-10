@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.animation.NullRotationAnimationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRotationAnimationFactory.jclinitDone) return;
+        NullRotationAnimationFactory.jclinitDone = true;
+        NullRotationAnimationFactory.jclinit_NULL_ROTATION_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ROTATION_ANIMATION_FACTORY: NullRotationAnimationFactory | null = null;
-    @lazy static js_NULL_ROTATION_ANIMATION_FACTORY: bool = false;
     static get NULL_ROTATION_ANIMATION_FACTORY(): NullRotationAnimationFactory | null {
-        if (!NullRotationAnimationFactory.js_NULL_ROTATION_ANIMATION_FACTORY) {
-            NullRotationAnimationFactory.js_NULL_ROTATION_ANIMATION_FACTORY = true;
-            NullRotationAnimationFactory.jv_NULL_ROTATION_ANIMATION_FACTORY = new NullRotationAnimationFactory().jinit_NullRotationAnimationFactory_0();
-        }
+        NullRotationAnimationFactory.jclinit();
         return NullRotationAnimationFactory.jv_NULL_ROTATION_ANIMATION_FACTORY;
     }
     static set NULL_ROTATION_ANIMATION_FACTORY(value: NullRotationAnimationFactory | null) {
-        NullRotationAnimationFactory.js_NULL_ROTATION_ANIMATION_FACTORY = true;
+        NullRotationAnimationFactory.jclinit();
         NullRotationAnimationFactory.jv_NULL_ROTATION_ANIMATION_FACTORY = value;
+    }
+    static jclinit_NULL_ROTATION_ANIMATION_FACTORY(): void {
+        NullRotationAnimationFactory.jv_NULL_ROTATION_ANIMATION_FACTORY = new NullRotationAnimationFactory().jinit_NullRotationAnimationFactory_0();
     }
     NULL_ROTATION_ANIMATION_ARRAY: StaticArray<RotationAnimation | null> | null = null;
     NULL_ANIMATION: Animation | null = null;

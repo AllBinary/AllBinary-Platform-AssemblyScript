@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.PropertyInitUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PropertyInitUtil.jclinitDone) return;
+        PropertyInitUtil.jclinitDone = true;
+        PropertyInitUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PropertyInitUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PropertyInitUtil | null {
-        if (!PropertyInitUtil.js_instance) {
-            PropertyInitUtil.js_instance = true;
-            PropertyInitUtil.jv_instance = new PropertyInitUtil().jinit_PropertyInitUtil_0();
-        }
+        PropertyInitUtil.jclinit();
         return PropertyInitUtil.jv_instance;
     }
     static set instance(value: PropertyInitUtil | null) {
-        PropertyInitUtil.js_instance = true;
+        PropertyInitUtil.jclinit();
         PropertyInitUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PropertyInitUtil.jv_instance = new PropertyInitUtil().jinit_PropertyInitUtil_0();
     }
 
     jinit_PropertyInitUtil_0(): PropertyInitUtil {

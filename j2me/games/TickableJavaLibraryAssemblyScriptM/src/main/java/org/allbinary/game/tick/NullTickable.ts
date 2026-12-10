@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.tick.NullTickable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullTickable.jclinitDone) return;
+        NullTickable.jclinitDone = true;
+        NullTickable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NullTickable | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NullTickable | null {
-        if (!NullTickable.js_SINGLETON) {
-            NullTickable.js_SINGLETON = true;
-            NullTickable.jv_SINGLETON = new NullTickable().jinit_NullTickable_0();
-        }
+        NullTickable.jclinit();
         return NullTickable.jv_SINGLETON;
     }
     static set SINGLETON(value: NullTickable | null) {
-        NullTickable.js_SINGLETON = true;
+        NullTickable.jclinit();
         NullTickable.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NullTickable.jv_SINGLETON = new NullTickable().jinit_NullTickable_0();
     }
     NAME: string | null = null;
 

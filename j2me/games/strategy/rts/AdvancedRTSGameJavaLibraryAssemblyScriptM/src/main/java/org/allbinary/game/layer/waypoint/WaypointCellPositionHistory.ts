@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.WaypointCellPositionHistory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WaypointCellPositionHistory.jclinitDone) return;
+        WaypointCellPositionHistory.jclinitDone = true;
+        WaypointCellPositionHistory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: WaypointCellPositionHistory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): WaypointCellPositionHistory | null {
-        if (!WaypointCellPositionHistory.js_SINGLETON) {
-            WaypointCellPositionHistory.js_SINGLETON = true;
-            WaypointCellPositionHistory.jv_SINGLETON = new WaypointCellPositionHistory().jinit_WaypointCellPositionHistory_0();
-        }
+        WaypointCellPositionHistory.jclinit();
         return WaypointCellPositionHistory.jv_SINGLETON;
     }
     static set SINGLETON(value: WaypointCellPositionHistory | null) {
-        WaypointCellPositionHistory.js_SINGLETON = true;
+        WaypointCellPositionHistory.jclinit();
         WaypointCellPositionHistory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        WaypointCellPositionHistory.jv_SINGLETON = new WaypointCellPositionHistory().jinit_WaypointCellPositionHistory_0();
     }
     positionList: BasicArrayList | null = null;
     layerList: BasicArrayList | null = null;

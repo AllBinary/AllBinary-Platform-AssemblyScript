@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.damage.DamageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DamageUtil.jclinitDone) return;
+        DamageUtil.jclinitDone = true;
+        DamageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DamageUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DamageUtil | null {
-        if (!DamageUtil.js_instance) {
-            DamageUtil.js_instance = true;
-            DamageUtil.jv_instance = new DamageUtil().jinit_DamageUtil_0();
-        }
+        DamageUtil.jclinit();
         return DamageUtil.jv_instance;
     }
     static set instance(value: DamageUtil | null) {
-        DamageUtil.js_instance = true;
+        DamageUtil.jclinit();
         DamageUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DamageUtil.jv_instance = new DamageUtil().jinit_DamageUtil_0();
     }
     logUtil: LogUtil | null = null;
     COLLIDE: string | null = null;

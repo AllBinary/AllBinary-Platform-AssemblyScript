@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLVUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLVUtil.jclinitDone) return;
+        OpenGLVUtil.jclinitDone = true;
+        OpenGLVUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLVUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLVUtil | null {
-        if (!OpenGLVUtil.js_instance) {
-            OpenGLVUtil.js_instance = true;
-            OpenGLVUtil.jv_instance = new OpenGLVUtil().jinit_OpenGLVUtil_0();
-        }
+        OpenGLVUtil.jclinit();
         return OpenGLVUtil.jv_instance;
     }
     static set instance(value: OpenGLVUtil | null) {
-        OpenGLVUtil.js_instance = true;
+        OpenGLVUtil.jclinit();
         OpenGLVUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLVUtil.jv_instance = new OpenGLVUtil().jinit_OpenGLVUtil_0();
     }
 
     jinit_OpenGLVUtil_0(): OpenGLVUtil {

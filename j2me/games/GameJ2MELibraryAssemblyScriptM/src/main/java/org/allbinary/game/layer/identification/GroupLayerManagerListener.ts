@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.identification.GroupLayerManagerListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GroupLayerManagerListener.jclinitDone) return;
+        GroupLayerManagerListener.jclinitDone = true;
+        GroupLayerManagerListener.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: GroupLayerManagerListener | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): GroupLayerManagerListener | null {
-        if (!GroupLayerManagerListener.js_SINGLETON) {
-            GroupLayerManagerListener.js_SINGLETON = true;
-            GroupLayerManagerListener.jv_SINGLETON = new GroupLayerManagerListener().jinit_GroupLayerManagerListener_0();
-        }
+        GroupLayerManagerListener.jclinit();
         return GroupLayerManagerListener.jv_SINGLETON;
     }
     static set SINGLETON(value: GroupLayerManagerListener | null) {
-        GroupLayerManagerListener.js_SINGLETON = true;
+        GroupLayerManagerListener.jclinit();
         GroupLayerManagerListener.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        GroupLayerManagerListener.jv_SINGLETON = new GroupLayerManagerListener().jinit_GroupLayerManagerListener_0();
     }
     logUtil: LogUtil | null = null;
     list: BasicArrayList | null = null;

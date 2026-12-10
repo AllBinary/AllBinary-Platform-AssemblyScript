@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.http.request.AbeHttpRequestInfoData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbeHttpRequestInfoData.jclinitDone) return;
+        AbeHttpRequestInfoData.jclinitDone = true;
+        AbeHttpRequestInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbeHttpRequestInfoData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbeHttpRequestInfoData | null {
-        if (!AbeHttpRequestInfoData.js_instance) {
-            AbeHttpRequestInfoData.js_instance = true;
-            AbeHttpRequestInfoData.jv_instance = new AbeHttpRequestInfoData().jinit_AbeHttpRequestInfoData_0();
-        }
+        AbeHttpRequestInfoData.jclinit();
         return AbeHttpRequestInfoData.jv_instance;
     }
     static set instance(value: AbeHttpRequestInfoData | null) {
-        AbeHttpRequestInfoData.js_instance = true;
+        AbeHttpRequestInfoData.jclinit();
         AbeHttpRequestInfoData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbeHttpRequestInfoData.jv_instance = new AbeHttpRequestInfoData().jinit_AbeHttpRequestInfoData_0();
     }
     HTTP_USER_AGENT: string | null = null;
     REMOTE_ADDRESS: string | null = null;

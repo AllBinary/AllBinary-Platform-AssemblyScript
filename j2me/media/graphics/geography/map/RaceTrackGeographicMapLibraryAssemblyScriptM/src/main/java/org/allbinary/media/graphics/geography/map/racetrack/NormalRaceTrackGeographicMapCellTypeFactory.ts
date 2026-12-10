@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.NormalRaceTrackGeographicMapCellTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NormalRaceTrackGeographicMapCellTypeFactory.jclinitDone) return;
+        NormalRaceTrackGeographicMapCellTypeFactory.jclinitDone = true;
+        NormalRaceTrackGeographicMapCellTypeFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: NormalRaceTrackGeographicMapCellTypeFactory | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): NormalRaceTrackGeographicMapCellTypeFactory | null {
-        if (!NormalRaceTrackGeographicMapCellTypeFactory.js_instanceC) {
-            NormalRaceTrackGeographicMapCellTypeFactory.js_instanceC = true;
-            NormalRaceTrackGeographicMapCellTypeFactory.jv_instanceC = new NormalRaceTrackGeographicMapCellTypeFactory().jinit_NormalRaceTrackGeographicMapCellTypeFactory_0();
-        }
+        NormalRaceTrackGeographicMapCellTypeFactory.jclinit();
         return NormalRaceTrackGeographicMapCellTypeFactory.jv_instanceC;
     }
     static set instanceC(value: NormalRaceTrackGeographicMapCellTypeFactory | null) {
-        NormalRaceTrackGeographicMapCellTypeFactory.js_instanceC = true;
+        NormalRaceTrackGeographicMapCellTypeFactory.jclinit();
         NormalRaceTrackGeographicMapCellTypeFactory.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        NormalRaceTrackGeographicMapCellTypeFactory.jv_instanceC = new NormalRaceTrackGeographicMapCellTypeFactory().jinit_NormalRaceTrackGeographicMapCellTypeFactory_0();
     }
     
 

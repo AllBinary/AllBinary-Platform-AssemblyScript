@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CountedPickedUpLayerInterfaceFactory.jclinitDone) return;
+        CountedPickedUpLayerInterfaceFactory.jclinitDone = true;
+        CountedPickedUpLayerInterfaceFactory.jclinit_NULL_COUNTED_PICKUP_LAYER_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COUNTED_PICKUP_LAYER_FACTORY: CountedPickedUpLayerInterfaceFactory | null = null;
-    @lazy static js_NULL_COUNTED_PICKUP_LAYER_FACTORY: bool = false;
     static get NULL_COUNTED_PICKUP_LAYER_FACTORY(): CountedPickedUpLayerInterfaceFactory | null {
-        if (!CountedPickedUpLayerInterfaceFactory.js_NULL_COUNTED_PICKUP_LAYER_FACTORY) {
-            CountedPickedUpLayerInterfaceFactory.js_NULL_COUNTED_PICKUP_LAYER_FACTORY = true;
-            CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY = new CountedPickedUpLayerInterfaceFactory().jinit_CountedPickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance()!.NONE, IconLayer.NULL_ICON_LAYER, NullAnimationFactory.getFactoryInstance()!.getInstance1(0));
-        }
+        CountedPickedUpLayerInterfaceFactory.jclinit();
         return CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY;
     }
     static set NULL_COUNTED_PICKUP_LAYER_FACTORY(value: CountedPickedUpLayerInterfaceFactory | null) {
-        CountedPickedUpLayerInterfaceFactory.js_NULL_COUNTED_PICKUP_LAYER_FACTORY = true;
+        CountedPickedUpLayerInterfaceFactory.jclinit();
         CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY = value;
+    }
+    static jclinit_NULL_COUNTED_PICKUP_LAYER_FACTORY(): void {
+        CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY = new CountedPickedUpLayerInterfaceFactory().jinit_CountedPickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance()!.NONE, IconLayer.NULL_ICON_LAYER, NullAnimationFactory.getFactoryInstance()!.getInstance1(0));
     }
     id: i32 = 0;
 

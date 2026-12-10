@@ -23,31 +23,38 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InGameFeatureChoiceGroups.jclinitDone) return;
+        InGameFeatureChoiceGroups.jclinitDone = true;
+        InGameFeatureChoiceGroups.jclinit_gameFeatureChoiceGroupsExclusive(); if (JThrowable.pending !== null) return;
+        InGameFeatureChoiceGroups.jclinit_gameFeatureChoiceGroupsMultiple(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_gameFeatureChoiceGroupsExclusive: InGameFeatureChoiceGroups | null = null;
-    @lazy static js_gameFeatureChoiceGroupsExclusive: bool = false;
     static get gameFeatureChoiceGroupsExclusive(): InGameFeatureChoiceGroups | null {
-        if (!InGameFeatureChoiceGroups.js_gameFeatureChoiceGroupsExclusive) {
-            InGameFeatureChoiceGroups.js_gameFeatureChoiceGroupsExclusive = true;
-            InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsExclusive = new InGameFeatureChoiceGroups().jinit_InGameFeatureChoiceGroups_0();
-        }
+        InGameFeatureChoiceGroups.jclinit();
         return InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsExclusive;
     }
     static set gameFeatureChoiceGroupsExclusive(value: InGameFeatureChoiceGroups | null) {
-        InGameFeatureChoiceGroups.js_gameFeatureChoiceGroupsExclusive = true;
+        InGameFeatureChoiceGroups.jclinit();
         InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsExclusive = value;
     }
+    static jclinit_gameFeatureChoiceGroupsExclusive(): void {
+        InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsExclusive = new InGameFeatureChoiceGroups().jinit_InGameFeatureChoiceGroups_0();
+    }
     @lazy static jv_gameFeatureChoiceGroupsMultiple: InGameFeatureChoiceGroups | null = null;
-    @lazy static js_gameFeatureChoiceGroupsMultiple: bool = false;
     static get gameFeatureChoiceGroupsMultiple(): InGameFeatureChoiceGroups | null {
-        if (!InGameFeatureChoiceGroups.js_gameFeatureChoiceGroupsMultiple) {
-            InGameFeatureChoiceGroups.js_gameFeatureChoiceGroupsMultiple = true;
-            InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsMultiple = new InGameFeatureChoiceGroups().jinit_InGameFeatureChoiceGroups_0();
-        }
+        InGameFeatureChoiceGroups.jclinit();
         return InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsMultiple;
     }
     static set gameFeatureChoiceGroupsMultiple(value: InGameFeatureChoiceGroups | null) {
-        InGameFeatureChoiceGroups.js_gameFeatureChoiceGroupsMultiple = true;
+        InGameFeatureChoiceGroups.jclinit();
         InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsMultiple = value;
+    }
+    static jclinit_gameFeatureChoiceGroupsMultiple(): void {
+        InGameFeatureChoiceGroups.jv_gameFeatureChoiceGroupsMultiple = new InGameFeatureChoiceGroups().jinit_InGameFeatureChoiceGroups_0();
     }
     hashtable: ABHashtable | null = null;
 

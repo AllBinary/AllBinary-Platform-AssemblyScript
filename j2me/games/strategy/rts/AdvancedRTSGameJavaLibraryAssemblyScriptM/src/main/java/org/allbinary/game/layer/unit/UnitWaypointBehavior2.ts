@@ -49,18 +49,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.UnitWaypointBehavior2";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitWaypointBehavior2.jclinitDone) return;
+        UnitWaypointBehavior2.jclinitDone = true;
+        UnitWaypointBehavior2.jclinit_runningWaypointPathList(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_runningWaypointPathList: BasicArrayList | null = null;
-    @lazy static js_runningWaypointPathList: bool = false;
     static get runningWaypointPathList(): BasicArrayList | null {
-        if (!UnitWaypointBehavior2.js_runningWaypointPathList) {
-            UnitWaypointBehavior2.js_runningWaypointPathList = true;
-            UnitWaypointBehavior2.jv_runningWaypointPathList = new BasicArrayListD().jinit_BasicArrayListD_0();
-        }
+        UnitWaypointBehavior2.jclinit();
         return UnitWaypointBehavior2.jv_runningWaypointPathList;
     }
     static set runningWaypointPathList(value: BasicArrayList | null) {
-        UnitWaypointBehavior2.js_runningWaypointPathList = true;
+        UnitWaypointBehavior2.jclinit();
         UnitWaypointBehavior2.jv_runningWaypointPathList = value;
+    }
+    static jclinit_runningWaypointPathList(): void {
+        UnitWaypointBehavior2.jv_runningWaypointPathList = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     @lazy static readonly TARGET_DISTANCE: string | null = "Target Distance";
     @lazy static readonly TARGET_LAYER: string | null = "Target Layer";

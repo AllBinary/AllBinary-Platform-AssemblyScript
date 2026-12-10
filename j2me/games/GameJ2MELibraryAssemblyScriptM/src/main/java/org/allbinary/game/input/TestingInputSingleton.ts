@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.TestingInputSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TestingInputSingleton.jclinitDone) return;
+        TestingInputSingleton.jclinitDone = true;
+        TestingInputSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TestingInputSingleton | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TestingInputSingleton | null {
-        if (!TestingInputSingleton.js_instance) {
-            TestingInputSingleton.js_instance = true;
-            TestingInputSingleton.jv_instance = new TestingInputSingleton().jinit_TestingInputSingleton_0();
-        }
+        TestingInputSingleton.jclinit();
         return TestingInputSingleton.jv_instance;
     }
     static set instance(value: TestingInputSingleton | null) {
-        TestingInputSingleton.js_instance = true;
+        TestingInputSingleton.jclinit();
         TestingInputSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TestingInputSingleton.jv_instance = new TestingInputSingleton().jinit_TestingInputSingleton_0();
     }
     inputProcessorArray: StaticArray<GameInputProcessor | null> | null = null;
     testInputPaintable: PaintableInterface | null = null;
@@ -73,42 +80,12 @@
     initInputProcessorsForTestInput(aTestInputInterface: TestInputInterface | null): void {
         let testInputInterface: TestInputInterface | null = aTestInputInterface;
         this.testInputPaintable = testInputInterface;
-        this.inputProcessorArray![Canvas.UP] = changetype<GameInputProcessor | null>(0) /* Java anonymous class: not converted
-            
-
-            processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-                testInputInterface!.up();
-            } */; if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.DOWN] = changetype<GameInputProcessor | null>(0) /* Java anonymous class: not converted
-            
-
-            processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-                testInputInterface!.down();
-            } */; if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.LEFT] = changetype<GameInputProcessor | null>(0) /* Java anonymous class: not converted
-            
-
-            processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-                testInputInterface!.left();
-            } */; if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.RIGHT] = changetype<GameInputProcessor | null>(0) /* Java anonymous class: not converted
-            
-
-            processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-                testInputInterface!.right();
-            } */; if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.KEY_NUM7] = changetype<GameInputProcessor | null>(0) /* Java anonymous class: not converted
-            
-
-            processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-                testInputInterface!.strafeLeft();
-            } */; if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.KEY_NUM9] = changetype<GameInputProcessor | null>(0) /* Java anonymous class: not converted
-            
-
-            processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-                testInputInterface!.strafeRight();
-            } */; if (JThrowable.pending !== null) return;
+        this.inputProcessorArray![Canvas.UP] = new TestingInputSingleton_Anon_initInputProcessorsForTestInput_1().jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1_1(testInputInterface); if (JThrowable.pending !== null) return;
+        this.inputProcessorArray![Canvas.DOWN] = new TestingInputSingleton_Anon_initInputProcessorsForTestInput_2().jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2_1(testInputInterface); if (JThrowable.pending !== null) return;
+        this.inputProcessorArray![Canvas.LEFT] = new TestingInputSingleton_Anon_initInputProcessorsForTestInput_3().jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3_1(testInputInterface); if (JThrowable.pending !== null) return;
+        this.inputProcessorArray![Canvas.RIGHT] = new TestingInputSingleton_Anon_initInputProcessorsForTestInput_4().jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4_1(testInputInterface); if (JThrowable.pending !== null) return;
+        this.inputProcessorArray![Canvas.KEY_NUM7] = new TestingInputSingleton_Anon_initInputProcessorsForTestInput_5().jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5_1(testInputInterface); if (JThrowable.pending !== null) return;
+        this.inputProcessorArray![Canvas.KEY_NUM9] = new TestingInputSingleton_Anon_initInputProcessorsForTestInput_6().jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6_1(testInputInterface); if (JThrowable.pending !== null) return;
         GameInputProcessorUtil.init(this.inputProcessorArray); if (JThrowable.pending !== null) return;
     }
     
@@ -139,5 +116,155 @@
     implmentsGameInputInterface(): bool {
         return true;
     }
+}
+
+@global export class TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 extends GameInputProcessor {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_1";
+    }
+    testInputInterface: TestInputInterface | null = null;
+
+    jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1(): void {
+        
+    }
+        
+
+        jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1_1(testInputInterface: TestInputInterface | null): TestingInputSingleton_Anon_initInputProcessorsForTestInput_1 {
+            super.jinit_GameInputProcessor_0();
+            this.jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_1();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+            this.testInputInterface!.up(); if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 extends GameInputProcessor {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_2";
+    }
+    testInputInterface: TestInputInterface | null = null;
+
+    jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2(): void {
+        
+    }
+        
+
+        jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2_1(testInputInterface: TestInputInterface | null): TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 {
+            super.jinit_GameInputProcessor_0();
+            this.jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_2();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+            this.testInputInterface!.down(); if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 extends GameInputProcessor {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_3";
+    }
+    testInputInterface: TestInputInterface | null = null;
+
+    jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3(): void {
+        
+    }
+        
+
+        jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3_1(testInputInterface: TestInputInterface | null): TestingInputSingleton_Anon_initInputProcessorsForTestInput_3 {
+            super.jinit_GameInputProcessor_0();
+            this.jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_3();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+            this.testInputInterface!.left(); if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 extends GameInputProcessor {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_4";
+    }
+    testInputInterface: TestInputInterface | null = null;
+
+    jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4(): void {
+        
+    }
+        
+
+        jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4_1(testInputInterface: TestInputInterface | null): TestingInputSingleton_Anon_initInputProcessorsForTestInput_4 {
+            super.jinit_GameInputProcessor_0();
+            this.jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_4();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+            this.testInputInterface!.right(); if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 extends GameInputProcessor {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_5";
+    }
+    testInputInterface: TestInputInterface | null = null;
+
+    jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5(): void {
+        
+    }
+        
+
+        jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5_1(testInputInterface: TestInputInterface | null): TestingInputSingleton_Anon_initInputProcessorsForTestInput_5 {
+            super.jinit_GameInputProcessor_0();
+            this.jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_5();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+            this.testInputInterface!.strafeLeft(); if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 extends GameInputProcessor {
+
+    jclassName(): string {
+        return "org.allbinary.game.input.TestingInputSingleton_Anon_initInputProcessorsForTestInput_6";
+    }
+    testInputInterface: TestInputInterface | null = null;
+
+    jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6(): void {
+        
+    }
+        
+
+        jinit_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6_1(testInputInterface: TestInputInterface | null): TestingInputSingleton_Anon_initInputProcessorsForTestInput_6 {
+            super.jinit_GameInputProcessor_0();
+            this.jfields_TestingInputSingleton_Anon_initInputProcessorsForTestInput_6();
+            this.testInputInterface = testInputInterface;
+            return this;
+        }
+        
+
+        processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+            this.testInputInterface!.strafeRight(); if (JThrowable.pending !== null) return;
+        }
 }
 

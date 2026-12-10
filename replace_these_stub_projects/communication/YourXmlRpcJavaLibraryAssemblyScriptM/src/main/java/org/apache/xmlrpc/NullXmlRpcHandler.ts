@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.apache.xmlrpc.NullXmlRpcHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullXmlRpcHandler.jclinitDone) return;
+        NullXmlRpcHandler.jclinitDone = true;
+        NullXmlRpcHandler.jclinit_NULL_XML_RPC_HANDLER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_XML_RPC_HANDLER: NullXmlRpcHandler | null = null;
-    @lazy static js_NULL_XML_RPC_HANDLER: bool = false;
     static get NULL_XML_RPC_HANDLER(): NullXmlRpcHandler | null {
-        if (!NullXmlRpcHandler.js_NULL_XML_RPC_HANDLER) {
-            NullXmlRpcHandler.js_NULL_XML_RPC_HANDLER = true;
-            NullXmlRpcHandler.jv_NULL_XML_RPC_HANDLER = new NullXmlRpcHandler().jinit_NullXmlRpcHandler_0();
-        }
+        NullXmlRpcHandler.jclinit();
         return NullXmlRpcHandler.jv_NULL_XML_RPC_HANDLER;
     }
     static set NULL_XML_RPC_HANDLER(value: NullXmlRpcHandler | null) {
-        NullXmlRpcHandler.js_NULL_XML_RPC_HANDLER = true;
+        NullXmlRpcHandler.jclinit();
         NullXmlRpcHandler.jv_NULL_XML_RPC_HANDLER = value;
+    }
+    static jclinit_NULL_XML_RPC_HANDLER(): void {
+        NullXmlRpcHandler.jv_NULL_XML_RPC_HANDLER = new NullXmlRpcHandler().jinit_NullXmlRpcHandler_0();
     }
 
     jinit_NullXmlRpcHandler_0(): NullXmlRpcHandler {

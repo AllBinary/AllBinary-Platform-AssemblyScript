@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.ABKeyEventWrapper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ABKeyEventWrapper.jclinitDone) return;
+        ABKeyEventWrapper.jclinitDone = true;
+        ABKeyEventWrapper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ABKeyEventWrapper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ABKeyEventWrapper | null {
-        if (!ABKeyEventWrapper.js_instance) {
-            ABKeyEventWrapper.js_instance = true;
-            ABKeyEventWrapper.jv_instance = new ABKeyEventWrapper().jinit_ABKeyEventWrapper_0();
-        }
+        ABKeyEventWrapper.jclinit();
         return ABKeyEventWrapper.jv_instance;
     }
     static set instance(value: ABKeyEventWrapper | null) {
-        ABKeyEventWrapper.js_instance = true;
+        ABKeyEventWrapper.jclinit();
         ABKeyEventWrapper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ABKeyEventWrapper.jv_instance = new ABKeyEventWrapper().jinit_ABKeyEventWrapper_0();
     }
     VK_ENTER: i32 = 0;
     VK_BACK_SPACE: i32 = 0;

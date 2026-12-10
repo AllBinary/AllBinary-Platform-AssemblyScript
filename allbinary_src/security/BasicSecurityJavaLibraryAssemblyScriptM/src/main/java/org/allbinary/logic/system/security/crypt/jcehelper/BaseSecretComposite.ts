@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BaseSecretComposite.jclinitDone) return;
+        BaseSecretComposite.jclinitDone = true;
+        BaseSecretComposite.jclinit_NULL_SECRET_COMPOSITE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_SECRET_COMPOSITE: BaseSecretComposite | null = null;
-    @lazy static js_NULL_SECRET_COMPOSITE: bool = false;
     static get NULL_SECRET_COMPOSITE(): BaseSecretComposite | null {
-        if (!BaseSecretComposite.js_NULL_SECRET_COMPOSITE) {
-            BaseSecretComposite.js_NULL_SECRET_COMPOSITE = true;
-            BaseSecretComposite.jv_NULL_SECRET_COMPOSITE = new BaseSecretComposite().jinit_BaseSecretComposite_0();
-        }
+        BaseSecretComposite.jclinit();
         return BaseSecretComposite.jv_NULL_SECRET_COMPOSITE;
     }
     static set NULL_SECRET_COMPOSITE(value: BaseSecretComposite | null) {
-        BaseSecretComposite.js_NULL_SECRET_COMPOSITE = true;
+        BaseSecretComposite.jclinit();
         BaseSecretComposite.jv_NULL_SECRET_COMPOSITE = value;
+    }
+    static jclinit_NULL_SECRET_COMPOSITE(): void {
+        BaseSecretComposite.jv_NULL_SECRET_COMPOSITE = new BaseSecretComposite().jinit_BaseSecretComposite_0();
     }
 
     jinit_BaseSecretComposite_0(): BaseSecretComposite {

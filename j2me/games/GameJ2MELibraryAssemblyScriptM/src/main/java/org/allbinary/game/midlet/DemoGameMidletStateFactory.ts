@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.midlet.DemoGameMidletStateFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DemoGameMidletStateFactory.jclinitDone) return;
+        DemoGameMidletStateFactory.jclinitDone = true;
+        DemoGameMidletStateFactory.jclinit_STATE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_STATE: DemoGameMidletStateFactory | null = null;
-    @lazy static js_STATE: bool = false;
     static get STATE(): DemoGameMidletStateFactory | null {
-        if (!DemoGameMidletStateFactory.js_STATE) {
-            DemoGameMidletStateFactory.js_STATE = true;
-            DemoGameMidletStateFactory.jv_STATE = new DemoGameMidletStateFactory().jinit_DemoGameMidletStateFactory_0();
-        }
+        DemoGameMidletStateFactory.jclinit();
         return DemoGameMidletStateFactory.jv_STATE;
     }
     static set STATE(value: DemoGameMidletStateFactory | null) {
-        DemoGameMidletStateFactory.js_STATE = true;
+        DemoGameMidletStateFactory.jclinit();
         DemoGameMidletStateFactory.jv_STATE = value;
+    }
+    static jclinit_STATE(): void {
+        DemoGameMidletStateFactory.jv_STATE = new DemoGameMidletStateFactory().jinit_DemoGameMidletStateFactory_0();
     }
     NONE: DemoGameMidletState | null = null;
     START_DEMO: DemoGameMidletState | null = null;

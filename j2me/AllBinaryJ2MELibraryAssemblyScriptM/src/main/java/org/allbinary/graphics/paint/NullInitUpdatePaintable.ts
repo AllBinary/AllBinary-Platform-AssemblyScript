@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.paint.NullInitUpdatePaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullInitUpdatePaintable.jclinitDone) return;
+        NullInitUpdatePaintable.jclinitDone = true;
+        NullInitUpdatePaintable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NullInitUpdatePaintable | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NullInitUpdatePaintable | null {
-        if (!NullInitUpdatePaintable.js_SINGLETON) {
-            NullInitUpdatePaintable.js_SINGLETON = true;
-            NullInitUpdatePaintable.jv_SINGLETON = new NullInitUpdatePaintable().jinit_NullInitUpdatePaintable_0();
-        }
+        NullInitUpdatePaintable.jclinit();
         return NullInitUpdatePaintable.jv_SINGLETON;
     }
     static set SINGLETON(value: NullInitUpdatePaintable | null) {
-        NullInitUpdatePaintable.js_SINGLETON = true;
+        NullInitUpdatePaintable.jclinit();
         NullInitUpdatePaintable.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NullInitUpdatePaintable.jv_SINGLETON = new NullInitUpdatePaintable().jinit_NullInitUpdatePaintable_0();
     }
     
 

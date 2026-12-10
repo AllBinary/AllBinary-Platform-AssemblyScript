@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.paint.ColorFillPaintableFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ColorFillPaintableFactory.jclinitDone) return;
+        ColorFillPaintableFactory.jclinitDone = true;
+        ColorFillPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ColorFillPaintableFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ColorFillPaintableFactory | null {
-        if (!ColorFillPaintableFactory.js_instance) {
-            ColorFillPaintableFactory.js_instance = true;
-            ColorFillPaintableFactory.jv_instance = new ColorFillPaintableFactory().jinit_ColorFillPaintableFactory_0();
-        }
+        ColorFillPaintableFactory.jclinit();
         return ColorFillPaintableFactory.jv_instance;
     }
     static set instance(value: ColorFillPaintableFactory | null) {
-        ColorFillPaintableFactory.js_instance = true;
+        ColorFillPaintableFactory.jclinit();
         ColorFillPaintableFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ColorFillPaintableFactory.jv_instance = new ColorFillPaintableFactory().jinit_ColorFillPaintableFactory_0();
     }
 
     jinit_ColorFillPaintableFactory_0(): ColorFillPaintableFactory {

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.user.commerce.inventory.item.BasicItemData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicItemData.jclinitDone) return;
+        BasicItemData.jclinitDone = true;
+        BasicItemData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicItemData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicItemData | null {
-        if (!BasicItemData.js_instance) {
-            BasicItemData.js_instance = true;
-            BasicItemData.jv_instance = new BasicItemData().jinit_BasicItemData_0();
-        }
+        BasicItemData.jclinit();
         return BasicItemData.jv_instance;
     }
     static set instance(value: BasicItemData | null) {
-        BasicItemData.js_instance = true;
+        BasicItemData.jclinit();
         BasicItemData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicItemData.jv_instance = new BasicItemData().jinit_BasicItemData_0();
     }
     ITEM: string | null = null;
     TOTAL: string | null = null;

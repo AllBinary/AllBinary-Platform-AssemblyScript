@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.os.solaris.SolarisOperatingSystemFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SolarisOperatingSystemFactory.jclinitDone) return;
+        SolarisOperatingSystemFactory.jclinitDone = true;
+        SolarisOperatingSystemFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SolarisOperatingSystemFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SolarisOperatingSystemFactory | null {
-        if (!SolarisOperatingSystemFactory.js_instance) {
-            SolarisOperatingSystemFactory.js_instance = true;
-            SolarisOperatingSystemFactory.jv_instance = new SolarisOperatingSystemFactory().jinit_SolarisOperatingSystemFactory_0();
-        }
+        SolarisOperatingSystemFactory.jclinit();
         return SolarisOperatingSystemFactory.jv_instance;
     }
     static set instance(value: SolarisOperatingSystemFactory | null) {
-        SolarisOperatingSystemFactory.js_instance = true;
+        SolarisOperatingSystemFactory.jclinit();
         SolarisOperatingSystemFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SolarisOperatingSystemFactory.jv_instance = new SolarisOperatingSystemFactory().jinit_SolarisOperatingSystemFactory_0();
     }
     logUtil: LogUtil | null = null;
 

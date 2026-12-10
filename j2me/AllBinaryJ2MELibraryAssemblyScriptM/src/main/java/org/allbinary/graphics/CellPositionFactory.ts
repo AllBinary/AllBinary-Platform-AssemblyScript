@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.CellPositionFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CellPositionFactory.jclinitDone) return;
+        CellPositionFactory.jclinitDone = true;
+        CellPositionFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: CellPositionFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): CellPositionFactory | null {
-        if (!CellPositionFactory.js_SINGLETON) {
-            CellPositionFactory.js_SINGLETON = true;
-            CellPositionFactory.jv_SINGLETON = new CellPositionFactory().jinit_CellPositionFactory_0();
-        }
+        CellPositionFactory.jclinit();
         return CellPositionFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: CellPositionFactory | null) {
-        CellPositionFactory.js_SINGLETON = true;
+        CellPositionFactory.jclinit();
         CellPositionFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        CellPositionFactory.jv_SINGLETON = new CellPositionFactory().jinit_CellPositionFactory_0();
     }
     logUtil: LogUtil | null = null;
     NONE: CellPosition | null = null;

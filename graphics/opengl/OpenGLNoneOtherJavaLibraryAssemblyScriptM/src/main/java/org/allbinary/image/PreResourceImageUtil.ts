@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.image.PreResourceImageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PreResourceImageUtil.jclinitDone) return;
+        PreResourceImageUtil.jclinitDone = true;
+        PreResourceImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PreResourceImageUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PreResourceImageUtil | null {
-        if (!PreResourceImageUtil.js_instance) {
-            PreResourceImageUtil.js_instance = true;
-            PreResourceImageUtil.jv_instance = new PreResourceImageUtil().jinit_PreResourceImageUtil_0();
-        }
+        PreResourceImageUtil.jclinit();
         return PreResourceImageUtil.jv_instance;
     }
     static set instance(value: PreResourceImageUtil | null) {
-        PreResourceImageUtil.js_instance = true;
+        PreResourceImageUtil.jclinit();
         PreResourceImageUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PreResourceImageUtil.jv_instance = new PreResourceImageUtil().jinit_PreResourceImageUtil_0();
     }
 
     jinit_PreResourceImageUtil_0(): PreResourceImageUtil {

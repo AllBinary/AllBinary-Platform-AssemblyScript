@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.persistance.NullRecordFilter";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRecordFilter.jclinitDone) return;
+        NullRecordFilter.jclinitDone = true;
+        NullRecordFilter.jclinit_NULL_RECORD_FILTER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_RECORD_FILTER: NullRecordFilter | null = null;
-    @lazy static js_NULL_RECORD_FILTER: bool = false;
     static get NULL_RECORD_FILTER(): NullRecordFilter | null {
-        if (!NullRecordFilter.js_NULL_RECORD_FILTER) {
-            NullRecordFilter.js_NULL_RECORD_FILTER = true;
-            NullRecordFilter.jv_NULL_RECORD_FILTER = new NullRecordFilter().jinit_NullRecordFilter_0();
-        }
+        NullRecordFilter.jclinit();
         return NullRecordFilter.jv_NULL_RECORD_FILTER;
     }
     static set NULL_RECORD_FILTER(value: NullRecordFilter | null) {
-        NullRecordFilter.js_NULL_RECORD_FILTER = true;
+        NullRecordFilter.jclinit();
         NullRecordFilter.jv_NULL_RECORD_FILTER = value;
+    }
+    static jclinit_NULL_RECORD_FILTER(): void {
+        NullRecordFilter.jv_NULL_RECORD_FILTER = new NullRecordFilter().jinit_NullRecordFilter_0();
     }
 
     jinit_NullRecordFilter_0(): NullRecordFilter {

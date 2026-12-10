@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.resource.FeatureResourceInitializationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FeatureResourceInitializationUtil.jclinitDone) return;
+        FeatureResourceInitializationUtil.jclinitDone = true;
+        FeatureResourceInitializationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FeatureResourceInitializationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FeatureResourceInitializationUtil | null {
-        if (!FeatureResourceInitializationUtil.js_instance) {
-            FeatureResourceInitializationUtil.js_instance = true;
-            FeatureResourceInitializationUtil.jv_instance = new FeatureResourceInitializationUtil().jinit_FeatureResourceInitializationUtil_0();
-        }
+        FeatureResourceInitializationUtil.jclinit();
         return FeatureResourceInitializationUtil.jv_instance;
     }
     static set instance(value: FeatureResourceInitializationUtil | null) {
-        FeatureResourceInitializationUtil.js_instance = true;
+        FeatureResourceInitializationUtil.jclinit();
         FeatureResourceInitializationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FeatureResourceInitializationUtil.jv_instance = new FeatureResourceInitializationUtil().jinit_FeatureResourceInitializationUtil_0();
     }
     logUtil: LogUtil | null = null;
 

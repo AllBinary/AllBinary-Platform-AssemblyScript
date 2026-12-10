@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.animation.PolygonRasterizer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PolygonRasterizer.jclinitDone) return;
+        PolygonRasterizer.jclinitDone = true;
+        PolygonRasterizer.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PolygonRasterizer | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PolygonRasterizer | null {
-        if (!PolygonRasterizer.js_instance) {
-            PolygonRasterizer.js_instance = true;
-            PolygonRasterizer.jv_instance = new PolygonRasterizer().jinit_PolygonRasterizer_0();
-        }
+        PolygonRasterizer.jclinit();
         return PolygonRasterizer.jv_instance;
     }
     static set instance(value: PolygonRasterizer | null) {
-        PolygonRasterizer.js_instance = true;
+        PolygonRasterizer.jclinit();
         PolygonRasterizer.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PolygonRasterizer.jv_instance = new PolygonRasterizer().jinit_PolygonRasterizer_0();
     }
 
     jinit_PolygonRasterizer_0(): PolygonRasterizer {

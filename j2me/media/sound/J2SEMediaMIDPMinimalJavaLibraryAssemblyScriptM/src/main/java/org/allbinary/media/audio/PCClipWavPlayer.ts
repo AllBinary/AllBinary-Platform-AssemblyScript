@@ -71,17 +71,7 @@
     
 
     close(): void {
-        MusicThreadPool.getInstance()!.runTask(changetype<ARunnable | null>(0) /* Java anonymous class: not converted
-            
-
-            run(): void {
-                do {
-                    this.close2();
-                } while (false); if (JThrowable.pending != null) {
-                    let e: JException | null = changetype<JException | null>(JThrowable.take());
-                    PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
-                } if (JThrowable.pending !== null) return;
-            } */); if (JThrowable.pending !== null) return;
+        MusicThreadPool.getInstance()!.runTask(new PCClipWavPlayer_Anon_close_1().jinit_PCClipWavPlayer_Anon_close_1_1(this)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -98,17 +88,7 @@
     
 
     start(): void {
-        MusicThreadPool.getInstance()!.runTask(changetype<ARunnable | null>(0) /* Java anonymous class: not converted
-            
-
-            run(): void {
-                do {
-                    this.start2();
-                } while (false); if (JThrowable.pending != null) {
-                    let e: JException | null = changetype<JException | null>(JThrowable.take());
-                    PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
-                } if (JThrowable.pending !== null) return;
-            } */); if (JThrowable.pending !== null) return;
+        MusicThreadPool.getInstance()!.runTask(new PCClipWavPlayer_Anon_start_1().jinit_PCClipWavPlayer_Anon_start_1_1(this)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -129,17 +109,7 @@
     
 
     stop(): void {
-        MusicThreadPool.getInstance()!.runTask(changetype<ARunnable | null>(0) /* Java anonymous class: not converted
-            
-
-            run(): void {
-                do {
-                    this.stop2();
-                } while (false); if (JThrowable.pending != null) {
-                    let e: JException | null = changetype<JException | null>(JThrowable.take());
-                    PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e);
-                } if (JThrowable.pending !== null) return;
-            } */); if (JThrowable.pending !== null) return;
+        MusicThreadPool.getInstance()!.runTask(new PCClipWavPlayer_Anon_stop_1().jinit_PCClipWavPlayer_Anon_stop_1_1(this)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -193,5 +163,95 @@
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
+}
+
+@global export class PCClipWavPlayer_Anon_close_1 extends ARunnable {
+
+    jclassName(): string {
+        return "org.allbinary.media.audio.PCClipWavPlayer_Anon_close_1";
+    }
+    jouter: PCClipWavPlayer | null = null;
+
+    jfields_PCClipWavPlayer_Anon_close_1(): void {
+        
+    }
+        
+
+        jinit_PCClipWavPlayer_Anon_close_1_1(jouter: PCClipWavPlayer | null): PCClipWavPlayer_Anon_close_1 {
+            super.jinit_ARunnable_0();
+            this.jfields_PCClipWavPlayer_Anon_close_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        run(): void {
+            do {
+                this.jouter!.close2(); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null) {
+                let e: JException | null = changetype<JException | null>(JThrowable.take());
+                PreLogUtil.putOE(this.jouter!.commonStrings!.EXCEPTION, this, this.jouter!.commonStrings!.PROCESS, e); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class PCClipWavPlayer_Anon_start_1 extends ARunnable {
+
+    jclassName(): string {
+        return "org.allbinary.media.audio.PCClipWavPlayer_Anon_start_1";
+    }
+    jouter: PCClipWavPlayer | null = null;
+
+    jfields_PCClipWavPlayer_Anon_start_1(): void {
+        
+    }
+        
+
+        jinit_PCClipWavPlayer_Anon_start_1_1(jouter: PCClipWavPlayer | null): PCClipWavPlayer_Anon_start_1 {
+            super.jinit_ARunnable_0();
+            this.jfields_PCClipWavPlayer_Anon_start_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        run(): void {
+            do {
+                this.jouter!.start2(); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null) {
+                let e: JException | null = changetype<JException | null>(JThrowable.take());
+                PreLogUtil.putOE(this.jouter!.commonStrings!.EXCEPTION, this, this.jouter!.commonStrings!.PROCESS, e); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class PCClipWavPlayer_Anon_stop_1 extends ARunnable {
+
+    jclassName(): string {
+        return "org.allbinary.media.audio.PCClipWavPlayer_Anon_stop_1";
+    }
+    jouter: PCClipWavPlayer | null = null;
+
+    jfields_PCClipWavPlayer_Anon_stop_1(): void {
+        
+    }
+        
+
+        jinit_PCClipWavPlayer_Anon_stop_1_1(jouter: PCClipWavPlayer | null): PCClipWavPlayer_Anon_stop_1 {
+            super.jinit_ARunnable_0();
+            this.jfields_PCClipWavPlayer_Anon_stop_1();
+            this.jouter = jouter;
+            return this;
+        }
+        
+
+        run(): void {
+            do {
+                this.jouter!.stop2(); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null) {
+                let e: JException | null = changetype<JException | null>(JThrowable.take());
+                PreLogUtil.putOE(this.jouter!.commonStrings!.EXCEPTION, this, this.jouter!.commonStrings!.PROCESS, e); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        }
 }
 

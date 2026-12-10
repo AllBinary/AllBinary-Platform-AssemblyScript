@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.os.SystemProperties";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SystemProperties.jclinitDone) return;
+        SystemProperties.jclinitDone = true;
+        SystemProperties.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SystemProperties | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SystemProperties | null {
-        if (!SystemProperties.js_instance) {
-            SystemProperties.js_instance = true;
-            SystemProperties.jv_instance = new SystemProperties().jinit_SystemProperties_0();
-        }
+        SystemProperties.jclinit();
         return SystemProperties.jv_instance;
     }
     static set instance(value: SystemProperties | null) {
-        SystemProperties.js_instance = true;
+        SystemProperties.jclinit();
         SystemProperties.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SystemProperties.jv_instance = new SystemProperties().jinit_SystemProperties_0();
     }
     OS_NAME: string | null = null;
     OS_ARCH: string | null = null;

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.NullReader";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullReader.jclinitDone) return;
+        NullReader.jclinitDone = true;
+        NullReader.jclinit_NULL_READER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_READER: NullReader | null = null;
-    @lazy static js_NULL_READER: bool = false;
     static get NULL_READER(): NullReader | null {
-        if (!NullReader.js_NULL_READER) {
-            NullReader.js_NULL_READER = true;
-            NullReader.jv_NULL_READER = new NullReader().jinit_NullReader_0();
-        }
+        NullReader.jclinit();
         return NullReader.jv_NULL_READER;
     }
     static set NULL_READER(value: NullReader | null) {
-        NullReader.js_NULL_READER = true;
+        NullReader.jclinit();
         NullReader.jv_NULL_READER = value;
+    }
+    static jclinit_NULL_READER(): void {
+        NullReader.jv_NULL_READER = new NullReader().jinit_NullReader_0();
     }
 
     jinit_NullReader_0(): NullReader {

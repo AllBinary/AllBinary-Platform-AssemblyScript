@@ -25,20 +25,39 @@
     jclassName(): string {
         return "org.allbinary.layer.LayerManagerLogging";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerManagerLogging.jclinitDone) return;
+        LayerManagerLogging.jclinitDone = true;
+        LayerManagerLogging.jclinit_instance(); if (JThrowable.pending !== null) return;
+        LayerManagerLogging.jclinit_removeFailed(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerManagerLogging | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerManagerLogging | null {
-        if (!LayerManagerLogging.js_instance) {
-            LayerManagerLogging.js_instance = true;
-            LayerManagerLogging.jv_instance = new LayerManagerLogging().jinit_LayerManagerLogging_0();
-        }
+        LayerManagerLogging.jclinit();
         return LayerManagerLogging.jv_instance;
     }
     static set instance(value: LayerManagerLogging | null) {
-        LayerManagerLogging.js_instance = true;
+        LayerManagerLogging.jclinit();
         LayerManagerLogging.jv_instance = value;
     }
-    @lazy static removeFailed: bool = false;
+    static jclinit_instance(): void {
+        LayerManagerLogging.jv_instance = new LayerManagerLogging().jinit_LayerManagerLogging_0();
+    }
+    @lazy static jv_removeFailed: bool = false;
+    static get removeFailed(): bool {
+        LayerManagerLogging.jclinit();
+        return LayerManagerLogging.jv_removeFailed;
+    }
+    static set removeFailed(value: bool) {
+        LayerManagerLogging.jclinit();
+        LayerManagerLogging.jv_removeFailed = value;
+    }
+    static jclinit_removeFailed(): void {
+        LayerManagerLogging.jv_removeFailed = false;
+    }
     logUtil: LogUtil | null = null;
     stringBuilder: StringMaker | null = null;
     APPEND: string | null = null;

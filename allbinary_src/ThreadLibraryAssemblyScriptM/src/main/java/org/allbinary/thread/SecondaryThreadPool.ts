@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.thread.SecondaryThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SecondaryThreadPool.jclinitDone) return;
+        SecondaryThreadPool.jclinitDone = true;
+        SecondaryThreadPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadPool | null {
-        if (!SecondaryThreadPool.js_instance) {
-            SecondaryThreadPool.js_instance = true;
-            SecondaryThreadPool.jv_instance = new SecondaryThreadPool().jinit_SecondaryThreadPool_3("Secondary", 1, ThreadPool.NORMAL_PRIORITY);
-        }
+        SecondaryThreadPool.jclinit();
         return SecondaryThreadPool.jv_instance;
     }
     static set instance(value: ThreadPool | null) {
-        SecondaryThreadPool.js_instance = true;
+        SecondaryThreadPool.jclinit();
         SecondaryThreadPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SecondaryThreadPool.jv_instance = new SecondaryThreadPool().jinit_SecondaryThreadPool_3("Secondary", 1, ThreadPool.NORMAL_PRIORITY);
     }
     
 

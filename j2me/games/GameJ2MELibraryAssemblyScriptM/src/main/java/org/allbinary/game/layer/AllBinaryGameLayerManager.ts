@@ -31,31 +31,38 @@
     jclassName(): string {
         return "org.allbinary.game.layer.AllBinaryGameLayerManager";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryGameLayerManager.jclinitDone) return;
+        AllBinaryGameLayerManager.jclinitDone = true;
+        AllBinaryGameLayerManager.jclinit_NULL_ALLBINARY_LAYER_MANAGER(); if (JThrowable.pending !== null) return;
+        AllBinaryGameLayerManager.jclinit_ID(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ALLBINARY_LAYER_MANAGER: Object | null = null;
-    @lazy static js_NULL_ALLBINARY_LAYER_MANAGER: bool = false;
     static get NULL_ALLBINARY_LAYER_MANAGER(): Object | null {
-        if (!AllBinaryGameLayerManager.js_NULL_ALLBINARY_LAYER_MANAGER) {
-            AllBinaryGameLayerManager.js_NULL_ALLBINARY_LAYER_MANAGER = true;
-            AllBinaryGameLayerManager.jv_NULL_ALLBINARY_LAYER_MANAGER = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        AllBinaryGameLayerManager.jclinit();
         return AllBinaryGameLayerManager.jv_NULL_ALLBINARY_LAYER_MANAGER;
     }
     static set NULL_ALLBINARY_LAYER_MANAGER(value: Object | null) {
-        AllBinaryGameLayerManager.js_NULL_ALLBINARY_LAYER_MANAGER = true;
+        AllBinaryGameLayerManager.jclinit();
         AllBinaryGameLayerManager.jv_NULL_ALLBINARY_LAYER_MANAGER = value;
     }
+    static jclinit_NULL_ALLBINARY_LAYER_MANAGER(): void {
+        AllBinaryGameLayerManager.jv_NULL_ALLBINARY_LAYER_MANAGER = NullUtil.getInstance()!.NULL_OBJECT;
+    }
     @lazy static jv_ID: JInteger | null = null;
-    @lazy static js_ID: bool = false;
     static get ID(): JInteger | null {
-        if (!AllBinaryGameLayerManager.js_ID) {
-            AllBinaryGameLayerManager.js_ID = true;
-            AllBinaryGameLayerManager.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(22);
-        }
+        AllBinaryGameLayerManager.jclinit();
         return AllBinaryGameLayerManager.jv_ID;
     }
     static set ID(value: JInteger | null) {
-        AllBinaryGameLayerManager.js_ID = true;
+        AllBinaryGameLayerManager.jclinit();
         AllBinaryGameLayerManager.jv_ID = value;
+    }
+    static jclinit_ID(): void {
+        AllBinaryGameLayerManager.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(22);
     }
     backgroundBasicColor: BasicColor | null = null;
     foregroundBasicColor: BasicColor | null = null;

@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.directory.Directory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Directory.jclinitDone) return;
+        Directory.jclinitDone = true;
+        Directory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Directory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Directory | null {
-        if (!Directory.js_instance) {
-            Directory.js_instance = true;
-            Directory.jv_instance = new Directory().jinit_Directory_0();
-        }
+        Directory.jclinit();
         return Directory.jv_instance;
     }
     static set instance(value: Directory | null) {
-        Directory.js_instance = true;
+        Directory.jclinit();
         Directory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        Directory.jv_instance = new Directory().jinit_Directory_0();
     }
     
 

@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.AbFile";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbFile.jclinitDone) return;
+        AbFile.jclinitDone = true;
+        AbFile.jclinit_NULL_FILE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_FILE: AbFile | null = null;
-    @lazy static js_NULL_FILE: bool = false;
     static get NULL_FILE(): AbFile | null {
-        if (!AbFile.js_NULL_FILE) {
-            AbFile.js_NULL_FILE = true;
-            AbFile.jv_NULL_FILE = AbFile.createAbFileFromRawPath(StringUtil.getInstance()!.EMPTY_STRING);
-        }
+        AbFile.jclinit();
         return AbFile.jv_NULL_FILE;
     }
     static set NULL_FILE(value: AbFile | null) {
-        AbFile.js_NULL_FILE = true;
+        AbFile.jclinit();
         AbFile.jv_NULL_FILE = value;
+    }
+    static jclinit_NULL_FILE(): void {
+        AbFile.jv_NULL_FILE = AbFile.createAbFileFromRawPath(StringUtil.getInstance()!.EMPTY_STRING);
     }
     file: JFile | null = null;
 

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.BuildingSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BuildingSound.jclinitDone) return;
+        BuildingSound.jclinitDone = true;
+        BuildingSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!BuildingSound.js_soundInterface) {
-            BuildingSound.js_soundInterface = true;
-            BuildingSound.jv_soundInterface = new BuildingSound().jinit_BuildingSound_0();
-        }
+        BuildingSound.jclinit();
         return BuildingSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        BuildingSound.js_soundInterface = true;
+        BuildingSound.jclinit();
         BuildingSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        BuildingSound.jv_soundInterface = new BuildingSound().jinit_BuildingSound_0();
     }
     
 

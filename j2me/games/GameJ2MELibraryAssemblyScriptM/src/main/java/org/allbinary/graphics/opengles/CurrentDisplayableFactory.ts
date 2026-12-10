@@ -43,18 +43,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.CurrentDisplayableFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CurrentDisplayableFactory.jclinitDone) return;
+        CurrentDisplayableFactory.jclinitDone = true;
+        CurrentDisplayableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CurrentDisplayableFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CurrentDisplayableFactory | null {
-        if (!CurrentDisplayableFactory.js_instance) {
-            CurrentDisplayableFactory.js_instance = true;
-            CurrentDisplayableFactory.jv_instance = new CurrentDisplayableFactory().jinit_CurrentDisplayableFactory_0();
-        }
+        CurrentDisplayableFactory.jclinit();
         return CurrentDisplayableFactory.jv_instance;
     }
     static set instance(value: CurrentDisplayableFactory | null) {
-        CurrentDisplayableFactory.js_instance = true;
+        CurrentDisplayableFactory.jclinit();
         CurrentDisplayableFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CurrentDisplayableFactory.jv_instance = new CurrentDisplayableFactory().jinit_CurrentDisplayableFactory_0();
     }
     commonStrings: CommonStrings | null = null;
     canvasStrings: CanvasStrings | null = null;

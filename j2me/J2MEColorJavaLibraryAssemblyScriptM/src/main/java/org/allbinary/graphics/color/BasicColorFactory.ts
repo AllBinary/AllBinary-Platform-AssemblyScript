@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.color.BasicColorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicColorFactory.jclinitDone) return;
+        BasicColorFactory.jclinitDone = true;
+        BasicColorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicColorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicColorFactory | null {
-        if (!BasicColorFactory.js_instance) {
-            BasicColorFactory.js_instance = true;
-            BasicColorFactory.jv_instance = new BasicColorFactory().jinit_BasicColorFactory_0();
-        }
+        BasicColorFactory.jclinit();
         return BasicColorFactory.jv_instance;
     }
     static set instance(value: BasicColorFactory | null) {
-        BasicColorFactory.js_instance = true;
+        BasicColorFactory.jclinit();
         BasicColorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicColorFactory.jv_instance = new BasicColorFactory().jinit_BasicColorFactory_0();
     }
     NULL_COLOR: BasicColor | null = null;
     TAN: BasicColor | null = null;

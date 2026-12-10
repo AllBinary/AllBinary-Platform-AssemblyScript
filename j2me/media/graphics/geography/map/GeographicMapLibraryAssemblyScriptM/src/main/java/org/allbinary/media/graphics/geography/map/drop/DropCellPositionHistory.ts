@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DropCellPositionHistory.jclinitDone) return;
+        DropCellPositionHistory.jclinitDone = true;
+        DropCellPositionHistory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: DropCellPositionHistory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): DropCellPositionHistory | null {
-        if (!DropCellPositionHistory.js_SINGLETON) {
-            DropCellPositionHistory.js_SINGLETON = true;
-            DropCellPositionHistory.jv_SINGLETON = new DropCellPositionHistory().jinit_DropCellPositionHistory_0();
-        }
+        DropCellPositionHistory.jclinit();
         return DropCellPositionHistory.jv_SINGLETON;
     }
     static set SINGLETON(value: DropCellPositionHistory | null) {
-        DropCellPositionHistory.js_SINGLETON = true;
+        DropCellPositionHistory.jclinit();
         DropCellPositionHistory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        DropCellPositionHistory.jv_SINGLETON = new DropCellPositionHistory().jinit_DropCellPositionHistory_0();
     }
     cellPositionFactory: CellPositionFactory | null = null;
     positionList: BasicArrayList | null = null;

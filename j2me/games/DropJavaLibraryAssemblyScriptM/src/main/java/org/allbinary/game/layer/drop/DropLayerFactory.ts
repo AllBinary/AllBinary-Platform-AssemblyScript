@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.drop.DropLayerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DropLayerFactory.jclinitDone) return;
+        DropLayerFactory.jclinitDone = true;
+        DropLayerFactory.jclinit_DROP_LAYER_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_DROP_LAYER_FACTORY: DropLayerFactory | null = null;
-    @lazy static js_DROP_LAYER_FACTORY: bool = false;
     static get DROP_LAYER_FACTORY(): DropLayerFactory | null {
-        if (!DropLayerFactory.js_DROP_LAYER_FACTORY) {
-            DropLayerFactory.js_DROP_LAYER_FACTORY = true;
-            DropLayerFactory.jv_DROP_LAYER_FACTORY = new DropLayerFactory().jinit_DropLayerFactory_0();
-        }
+        DropLayerFactory.jclinit();
         return DropLayerFactory.jv_DROP_LAYER_FACTORY;
     }
     static set DROP_LAYER_FACTORY(value: DropLayerFactory | null) {
-        DropLayerFactory.js_DROP_LAYER_FACTORY = true;
+        DropLayerFactory.jclinit();
         DropLayerFactory.jv_DROP_LAYER_FACTORY = value;
+    }
+    static jclinit_DROP_LAYER_FACTORY(): void {
+        DropLayerFactory.jv_DROP_LAYER_FACTORY = new DropLayerFactory().jinit_DropLayerFactory_0();
     }
     list: BasicArrayList | null = null;
     basicArrayListUtil: BasicArrayListUtil | null = null;

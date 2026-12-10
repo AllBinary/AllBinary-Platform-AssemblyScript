@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.animation.VectorMirrorGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VectorMirrorGenerator.jclinitDone) return;
+        VectorMirrorGenerator.jclinitDone = true;
+        VectorMirrorGenerator.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: VectorMirrorGenerator | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): VectorMirrorGenerator | null {
-        if (!VectorMirrorGenerator.js_instance) {
-            VectorMirrorGenerator.js_instance = true;
-            VectorMirrorGenerator.jv_instance = new VectorMirrorGenerator().jinit_VectorMirrorGenerator_0();
-        }
+        VectorMirrorGenerator.jclinit();
         return VectorMirrorGenerator.jv_instance;
     }
     static set instance(value: VectorMirrorGenerator | null) {
-        VectorMirrorGenerator.js_instance = true;
+        VectorMirrorGenerator.jclinit();
         VectorMirrorGenerator.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        VectorMirrorGenerator.jv_instance = new VectorMirrorGenerator().jinit_VectorMirrorGenerator_0();
     }
     logUtil: LogUtil | null = null;
     vectorAnimationUtil: VectorAnimationUtil | null = null;

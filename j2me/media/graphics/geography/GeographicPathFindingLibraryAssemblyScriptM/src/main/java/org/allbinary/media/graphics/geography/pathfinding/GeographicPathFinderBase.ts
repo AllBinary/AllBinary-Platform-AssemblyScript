@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicPathFinderBase.jclinitDone) return;
+        GeographicPathFinderBase.jclinitDone = true;
+        GeographicPathFinderBase.jclinit_NULL_GEOGRAPHIC_PATH_FINDER_BASE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GEOGRAPHIC_PATH_FINDER_BASE: GeographicPathFinderBase | null = null;
-    @lazy static js_NULL_GEOGRAPHIC_PATH_FINDER_BASE: bool = false;
     static get NULL_GEOGRAPHIC_PATH_FINDER_BASE(): GeographicPathFinderBase | null {
-        if (!GeographicPathFinderBase.js_NULL_GEOGRAPHIC_PATH_FINDER_BASE) {
-            GeographicPathFinderBase.js_NULL_GEOGRAPHIC_PATH_FINDER_BASE = true;
-            GeographicPathFinderBase.jv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = new GeographicPathFinderBase().jinit_GeographicPathFinderBase_0();
-        }
+        GeographicPathFinderBase.jclinit();
         return GeographicPathFinderBase.jv_NULL_GEOGRAPHIC_PATH_FINDER_BASE;
     }
     static set NULL_GEOGRAPHIC_PATH_FINDER_BASE(value: GeographicPathFinderBase | null) {
-        GeographicPathFinderBase.js_NULL_GEOGRAPHIC_PATH_FINDER_BASE = true;
+        GeographicPathFinderBase.jclinit();
         GeographicPathFinderBase.jv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = value;
+    }
+    static jclinit_NULL_GEOGRAPHIC_PATH_FINDER_BASE(): void {
+        GeographicPathFinderBase.jv_NULL_GEOGRAPHIC_PATH_FINDER_BASE = new GeographicPathFinderBase().jinit_GeographicPathFinderBase_0();
     }
     commonStrings: CommonStrings | null = null;
 

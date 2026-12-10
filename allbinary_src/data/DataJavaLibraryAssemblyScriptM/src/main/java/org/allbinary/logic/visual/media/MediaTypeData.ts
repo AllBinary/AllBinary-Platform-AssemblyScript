@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.media.MediaTypeData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MediaTypeData.jclinitDone) return;
+        MediaTypeData.jclinitDone = true;
+        MediaTypeData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MediaTypeData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MediaTypeData | null {
-        if (!MediaTypeData.js_instance) {
-            MediaTypeData.js_instance = true;
-            MediaTypeData.jv_instance = new MediaTypeData().jinit_MediaTypeData_0();
-        }
+        MediaTypeData.jclinit();
         return MediaTypeData.jv_instance;
     }
     static set instance(value: MediaTypeData | null) {
-        MediaTypeData.js_instance = true;
+        MediaTypeData.jclinit();
         MediaTypeData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MediaTypeData.jv_instance = new MediaTypeData().jinit_MediaTypeData_0();
     }
     RESIZABLE_MEDIA: string | null = null;
     NOT_RESIZABLE_MEDIA: string | null = null;

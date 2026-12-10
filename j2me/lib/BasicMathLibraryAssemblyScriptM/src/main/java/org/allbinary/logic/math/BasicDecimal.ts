@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.BasicDecimal";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicDecimal.jclinitDone) return;
+        BasicDecimal.jclinitDone = true;
+        BasicDecimal.jclinit_ZERO_BIGDECIMAL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_ZERO_BIGDECIMAL: BasicDecimal | null = null;
-    @lazy static js_ZERO_BIGDECIMAL: bool = false;
     static get ZERO_BIGDECIMAL(): BasicDecimal | null {
-        if (!BasicDecimal.js_ZERO_BIGDECIMAL) {
-            BasicDecimal.js_ZERO_BIGDECIMAL = true;
-            BasicDecimal.jv_ZERO_BIGDECIMAL = new BasicDecimal().jinit_BasicDecimal_1(0);
-        }
+        BasicDecimal.jclinit();
         return BasicDecimal.jv_ZERO_BIGDECIMAL;
     }
     static set ZERO_BIGDECIMAL(value: BasicDecimal | null) {
-        BasicDecimal.js_ZERO_BIGDECIMAL = true;
+        BasicDecimal.jclinit();
         BasicDecimal.jv_ZERO_BIGDECIMAL = value;
+    }
+    static jclinit_ZERO_BIGDECIMAL(): void {
+        BasicDecimal.jv_ZERO_BIGDECIMAL = new BasicDecimal().jinit_BasicDecimal_1(0);
     }
     units: i64 = 0;
     scaled: i32 = 0;

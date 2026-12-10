@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.LayerCaptionResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerCaptionResources.jclinitDone) return;
+        LayerCaptionResources.jclinitDone = true;
+        LayerCaptionResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerCaptionResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerCaptionResources | null {
-        if (!LayerCaptionResources.js_instance) {
-            LayerCaptionResources.js_instance = true;
-            LayerCaptionResources.jv_instance = new LayerCaptionResources().jinit_LayerCaptionResources_0();
-        }
+        LayerCaptionResources.jclinit();
         return LayerCaptionResources.jv_instance;
     }
     static set instance(value: LayerCaptionResources | null) {
-        LayerCaptionResources.js_instance = true;
+        LayerCaptionResources.jclinit();
         LayerCaptionResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerCaptionResources.jv_instance = new LayerCaptionResources().jinit_LayerCaptionResources_0();
     }
     RESOURCE: string | null = null;
 

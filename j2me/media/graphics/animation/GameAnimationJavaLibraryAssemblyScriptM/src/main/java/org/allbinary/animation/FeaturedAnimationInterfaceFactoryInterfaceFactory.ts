@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinitDone) return;
+        FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinitDone = true;
+        FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_INSTANCE: FeaturedAnimationInterfaceFactoryInterfaceFactory | null = null;
-    @lazy static js_INSTANCE: bool = false;
     static get INSTANCE(): FeaturedAnimationInterfaceFactoryInterfaceFactory | null {
-        if (!FeaturedAnimationInterfaceFactoryInterfaceFactory.js_INSTANCE) {
-            FeaturedAnimationInterfaceFactoryInterfaceFactory.js_INSTANCE = true;
-            FeaturedAnimationInterfaceFactoryInterfaceFactory.jv_INSTANCE = new FeaturedAnimationInterfaceFactoryInterfaceFactory().jinit_FeaturedAnimationInterfaceFactoryInterfaceFactory_0();
-        }
+        FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinit();
         return FeaturedAnimationInterfaceFactoryInterfaceFactory.jv_INSTANCE;
     }
     static set INSTANCE(value: FeaturedAnimationInterfaceFactoryInterfaceFactory | null) {
-        FeaturedAnimationInterfaceFactoryInterfaceFactory.js_INSTANCE = true;
+        FeaturedAnimationInterfaceFactoryInterfaceFactory.jclinit();
         FeaturedAnimationInterfaceFactoryInterfaceFactory.jv_INSTANCE = value;
+    }
+    static jclinit_INSTANCE(): void {
+        FeaturedAnimationInterfaceFactoryInterfaceFactory.jv_INSTANCE = new FeaturedAnimationInterfaceFactoryInterfaceFactory().jinit_FeaturedAnimationInterfaceFactoryInterfaceFactory_0();
     }
     
 

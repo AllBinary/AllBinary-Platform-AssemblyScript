@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.audio.AudioContentTypeDataFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AudioContentTypeDataFactory.jclinitDone) return;
+        AudioContentTypeDataFactory.jclinitDone = true;
+        AudioContentTypeDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AudioContentTypeDataFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AudioContentTypeDataFactory | null {
-        if (!AudioContentTypeDataFactory.js_instance) {
-            AudioContentTypeDataFactory.js_instance = true;
-            AudioContentTypeDataFactory.jv_instance = new AudioContentTypeDataFactory().jinit_AudioContentTypeDataFactory_0();
-        }
+        AudioContentTypeDataFactory.jclinit();
         return AudioContentTypeDataFactory.jv_instance;
     }
     static set instance(value: AudioContentTypeDataFactory | null) {
-        AudioContentTypeDataFactory.js_instance = true;
+        AudioContentTypeDataFactory.jclinit();
         AudioContentTypeDataFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AudioContentTypeDataFactory.jv_instance = new AudioContentTypeDataFactory().jinit_AudioContentTypeDataFactory_0();
     }
     MIME_AUDIO_TONE: AudioContentTypeData | null = null;
     MIME_AUDIO_AMR: AudioContentTypeData | null = null;

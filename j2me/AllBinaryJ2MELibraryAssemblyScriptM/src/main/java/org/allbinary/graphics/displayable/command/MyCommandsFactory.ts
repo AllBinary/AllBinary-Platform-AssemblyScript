@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.command.MyCommandsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MyCommandsFactory.jclinitDone) return;
+        MyCommandsFactory.jclinitDone = true;
+        MyCommandsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MyCommandsFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MyCommandsFactory | null {
-        if (!MyCommandsFactory.js_instance) {
-            MyCommandsFactory.js_instance = true;
-            MyCommandsFactory.jv_instance = new MyCommandsFactory().jinit_MyCommandsFactory_0();
-        }
+        MyCommandsFactory.jclinit();
         return MyCommandsFactory.jv_instance;
     }
     static set instance(value: MyCommandsFactory | null) {
-        MyCommandsFactory.js_instance = true;
+        MyCommandsFactory.jclinit();
         MyCommandsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MyCommandsFactory.jv_instance = new MyCommandsFactory().jinit_MyCommandsFactory_0();
     }
     NO_COMMAND: Command | null = null;
     GAUGE_CHANGE: Command | null = null;

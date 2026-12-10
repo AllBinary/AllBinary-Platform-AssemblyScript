@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.RaceTrackRoadsGeographicMapCellHistoryFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RaceTrackRoadsGeographicMapCellHistoryFactory.jclinitDone) return;
+        RaceTrackRoadsGeographicMapCellHistoryFactory.jclinitDone = true;
+        RaceTrackRoadsGeographicMapCellHistoryFactory.jclinit_geographicMapCellHistory(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_geographicMapCellHistory: GeographicMapCellHistory | null = null;
-    @lazy static js_geographicMapCellHistory: bool = false;
     static get geographicMapCellHistory(): GeographicMapCellHistory | null {
-        if (!RaceTrackRoadsGeographicMapCellHistoryFactory.js_geographicMapCellHistory) {
-            RaceTrackRoadsGeographicMapCellHistoryFactory.js_geographicMapCellHistory = true;
-            RaceTrackRoadsGeographicMapCellHistoryFactory.jv_geographicMapCellHistory = new GeographicMapCellHistory().jinit_GeographicMapCellHistory_0();
-        }
+        RaceTrackRoadsGeographicMapCellHistoryFactory.jclinit();
         return RaceTrackRoadsGeographicMapCellHistoryFactory.jv_geographicMapCellHistory;
     }
     static set geographicMapCellHistory(value: GeographicMapCellHistory | null) {
-        RaceTrackRoadsGeographicMapCellHistoryFactory.js_geographicMapCellHistory = true;
+        RaceTrackRoadsGeographicMapCellHistoryFactory.jclinit();
         RaceTrackRoadsGeographicMapCellHistoryFactory.jv_geographicMapCellHistory = value;
+    }
+    static jclinit_geographicMapCellHistory(): void {
+        RaceTrackRoadsGeographicMapCellHistoryFactory.jv_geographicMapCellHistory = new GeographicMapCellHistory().jinit_GeographicMapCellHistory_0();
     }
     
 

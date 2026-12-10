@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.PostGameCommandFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PostGameCommandFactory.jclinitDone) return;
+        PostGameCommandFactory.jclinitDone = true;
+        PostGameCommandFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PostGameCommandFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PostGameCommandFactory | null {
-        if (!PostGameCommandFactory.js_instance) {
-            PostGameCommandFactory.js_instance = true;
-            PostGameCommandFactory.jv_instance = new PostGameCommandFactory().jinit_PostGameCommandFactory_0();
-        }
+        PostGameCommandFactory.jclinit();
         return PostGameCommandFactory.jv_instance;
     }
     static set instance(value: PostGameCommandFactory | null) {
-        PostGameCommandFactory.js_instance = true;
+        PostGameCommandFactory.jclinit();
         PostGameCommandFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PostGameCommandFactory.jv_instance = new PostGameCommandFactory().jinit_PostGameCommandFactory_0();
     }
 
     jinit_PostGameCommandFactory_0(): PostGameCommandFactory {

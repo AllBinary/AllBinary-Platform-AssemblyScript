@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.media.MediaData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MediaData.jclinitDone) return;
+        MediaData.jclinitDone = true;
+        MediaData.jclinit_hashMap(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_hashMap: JHashMap | null = null;
-    @lazy static js_hashMap: bool = false;
     static get hashMap(): JHashMap | null {
-        if (!MediaData.js_hashMap) {
-            MediaData.js_hashMap = true;
-            MediaData.jv_hashMap = StdUtil.getInstance()!.createHashMap();
-        }
+        MediaData.jclinit();
         return MediaData.jv_hashMap;
     }
     static set hashMap(value: JHashMap | null) {
-        MediaData.js_hashMap = true;
+        MediaData.jclinit();
         MediaData.jv_hashMap = value;
+    }
+    static jclinit_hashMap(): void {
+        MediaData.jv_hashMap = StdUtil.getInstance()!.createHashMap();
     }
     name: string | null = null;
     type: string | null = null;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HtmlMetaAttributeDataFactory.jclinitDone) return;
+        HtmlMetaAttributeDataFactory.jclinitDone = true;
+        HtmlMetaAttributeDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HtmlMetaAttributeDataFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HtmlMetaAttributeDataFactory | null {
-        if (!HtmlMetaAttributeDataFactory.js_instance) {
-            HtmlMetaAttributeDataFactory.js_instance = true;
-            HtmlMetaAttributeDataFactory.jv_instance = new HtmlMetaAttributeDataFactory().jinit_HtmlMetaAttributeDataFactory_0();
-        }
+        HtmlMetaAttributeDataFactory.jclinit();
         return HtmlMetaAttributeDataFactory.jv_instance;
     }
     static set instance(value: HtmlMetaAttributeDataFactory | null) {
-        HtmlMetaAttributeDataFactory.js_instance = true;
+        HtmlMetaAttributeDataFactory.jclinit();
         HtmlMetaAttributeDataFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HtmlMetaAttributeDataFactory.jv_instance = new HtmlMetaAttributeDataFactory().jinit_HtmlMetaAttributeDataFactory_0();
     }
     NAME: HtmlMetaAttributeData | null = null;
     HTTP_EQUIV: HtmlMetaAttributeData | null = null;

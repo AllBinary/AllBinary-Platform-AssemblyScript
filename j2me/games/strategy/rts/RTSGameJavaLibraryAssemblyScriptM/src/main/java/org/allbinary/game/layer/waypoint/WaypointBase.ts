@@ -33,18 +33,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.WaypointBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WaypointBase.jclinitDone) return;
+        WaypointBase.jclinitDone = true;
+        WaypointBase.jclinit_NULL_WAYPOINT_BASE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_WAYPOINT_BASE: WaypointBase | null = null;
-    @lazy static js_NULL_WAYPOINT_BASE: bool = false;
     static get NULL_WAYPOINT_BASE(): WaypointBase | null {
-        if (!WaypointBase.js_NULL_WAYPOINT_BASE) {
-            WaypointBase.js_NULL_WAYPOINT_BASE = true;
-            WaypointBase.jv_NULL_WAYPOINT_BASE = new WaypointBase().jinit_WaypointBase_1(NoSound.getInstance());
-        }
+        WaypointBase.jclinit();
         return WaypointBase.jv_NULL_WAYPOINT_BASE;
     }
     static set NULL_WAYPOINT_BASE(value: WaypointBase | null) {
-        WaypointBase.js_NULL_WAYPOINT_BASE = true;
+        WaypointBase.jclinit();
         WaypointBase.jv_NULL_WAYPOINT_BASE = value;
+    }
+    static jclinit_NULL_WAYPOINT_BASE(): void {
+        WaypointBase.jv_NULL_WAYPOINT_BASE = new WaypointBase().jinit_WaypointBase_1(NoSound.getInstance());
     }
     connectedWaypointList: BasicArrayList | null = null;
     sound: Sound | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.PrimitiveLongSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PrimitiveLongSingleton.jclinitDone) return;
+        PrimitiveLongSingleton.jclinitDone = true;
+        PrimitiveLongSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PrimitiveLongSingleton | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PrimitiveLongSingleton | null {
-        if (!PrimitiveLongSingleton.js_instance) {
-            PrimitiveLongSingleton.js_instance = true;
-            PrimitiveLongSingleton.jv_instance = new PrimitiveLongSingleton().jinit_PrimitiveLongSingleton_0();
-        }
+        PrimitiveLongSingleton.jclinit();
         return PrimitiveLongSingleton.jv_instance;
     }
     static set instance(value: PrimitiveLongSingleton | null) {
-        PrimitiveLongSingleton.js_instance = true;
+        PrimitiveLongSingleton.jclinit();
         PrimitiveLongSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PrimitiveLongSingleton.jv_instance = new PrimitiveLongSingleton().jinit_PrimitiveLongSingleton_0();
     }
     UNK: StaticArray<u16> | null = null;
     NUMBER_ARRAY: StaticArray<i8> | null = null;

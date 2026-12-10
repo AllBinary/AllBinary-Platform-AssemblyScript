@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropLayerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RaceTrackAdjacentDropLayerFactory.jclinitDone) return;
+        RaceTrackAdjacentDropLayerFactory.jclinitDone = true;
+        RaceTrackAdjacentDropLayerFactory.jclinit_DROP_LAYER_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_DROP_LAYER_FACTORY: RaceTrackAdjacentDropLayerFactory | null = null;
-    @lazy static js_DROP_LAYER_FACTORY: bool = false;
     static get DROP_LAYER_FACTORY(): RaceTrackAdjacentDropLayerFactory | null {
-        if (!RaceTrackAdjacentDropLayerFactory.js_DROP_LAYER_FACTORY) {
-            RaceTrackAdjacentDropLayerFactory.js_DROP_LAYER_FACTORY = true;
-            RaceTrackAdjacentDropLayerFactory.jv_DROP_LAYER_FACTORY = new RaceTrackAdjacentDropLayerFactory().jinit_RaceTrackAdjacentDropLayerFactory_0();
-        }
+        RaceTrackAdjacentDropLayerFactory.jclinit();
         return RaceTrackAdjacentDropLayerFactory.jv_DROP_LAYER_FACTORY;
     }
     static set DROP_LAYER_FACTORY(value: RaceTrackAdjacentDropLayerFactory | null) {
-        RaceTrackAdjacentDropLayerFactory.js_DROP_LAYER_FACTORY = true;
+        RaceTrackAdjacentDropLayerFactory.jclinit();
         RaceTrackAdjacentDropLayerFactory.jv_DROP_LAYER_FACTORY = value;
+    }
+    static jclinit_DROP_LAYER_FACTORY(): void {
+        RaceTrackAdjacentDropLayerFactory.jv_DROP_LAYER_FACTORY = new RaceTrackAdjacentDropLayerFactory().jinit_RaceTrackAdjacentDropLayerFactory_0();
     }
     list: BasicArrayList | null = null;
     basicArrayListUtil: BasicArrayListUtil | null = null;

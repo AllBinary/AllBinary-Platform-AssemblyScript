@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.tracking.GenericTrackingLayerCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GenericTrackingLayerCircularStaticPool.jclinitDone) return;
+        GenericTrackingLayerCircularStaticPool.jclinitDone = true;
+        GenericTrackingLayerCircularStaticPool.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: GenericTrackingLayerCircularStaticPool | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): GenericTrackingLayerCircularStaticPool | null {
-        if (!GenericTrackingLayerCircularStaticPool.js_SINGLETON) {
-            GenericTrackingLayerCircularStaticPool.js_SINGLETON = true;
-            GenericTrackingLayerCircularStaticPool.jv_SINGLETON = new GenericTrackingLayerCircularStaticPool().jinit_GenericTrackingLayerCircularStaticPool_0();
-        }
+        GenericTrackingLayerCircularStaticPool.jclinit();
         return GenericTrackingLayerCircularStaticPool.jv_SINGLETON;
     }
     static set SINGLETON(value: GenericTrackingLayerCircularStaticPool | null) {
-        GenericTrackingLayerCircularStaticPool.js_SINGLETON = true;
+        GenericTrackingLayerCircularStaticPool.jclinit();
         GenericTrackingLayerCircularStaticPool.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        GenericTrackingLayerCircularStaticPool.jv_SINGLETON = new GenericTrackingLayerCircularStaticPool().jinit_GenericTrackingLayerCircularStaticPool_0();
     }
     
 

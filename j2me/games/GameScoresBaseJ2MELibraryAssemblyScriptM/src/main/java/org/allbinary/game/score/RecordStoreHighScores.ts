@@ -45,18 +45,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.RecordStoreHighScores";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RecordStoreHighScores.jclinitDone) return;
+        RecordStoreHighScores.jclinitDone = true;
+        RecordStoreHighScores.jclinit_hashTable(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_hashTable: ABHashtable | null = null;
-    @lazy static js_hashTable: bool = false;
     static get hashTable(): ABHashtable | null {
-        if (!RecordStoreHighScores.js_hashTable) {
-            RecordStoreHighScores.js_hashTable = true;
-            RecordStoreHighScores.jv_hashTable = StdUtil.getInstance()!.createHashtable();
-        }
+        RecordStoreHighScores.jclinit();
         return RecordStoreHighScores.jv_hashTable;
     }
     static set hashTable(value: ABHashtable | null) {
-        RecordStoreHighScores.js_hashTable = true;
+        RecordStoreHighScores.jclinit();
         RecordStoreHighScores.jv_hashTable = value;
+    }
+    static jclinit_hashTable(): void {
+        RecordStoreHighScores.jv_hashTable = StdUtil.getInstance()!.createHashtable();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -93,7 +100,7 @@
     
 
     static getInstance6(abeClientInformation: AbeClientInformationInterface | null, gameInfo: GameInfo | null, highScoreName: string | null, heading: string | null, columnTwoHeading: string | null, recordComparatorInterface: RecordComparator | null): HighScores | null {
-        let highScoresCanBeNull: Object | null = RecordStoreHighScores.hashTable!.get(changetype<Object | null>(highScoreName)); if (JThrowable.pending !== null) return null;
+        let highScoresCanBeNull: Object | null = changetype<Object | null>(RecordStoreHighScores.hashTable!.get(changetype<Object | null>(highScoreName))); if (JThrowable.pending !== null) return null;
         if (highScoresCanBeNull == null) {
             let highScores: HighScores | null = new RecordStoreHighScores().jinit_RecordStoreHighScores_6(abeClientInformation, gameInfo, highScoreName, heading, columnTwoHeading, recordComparatorInterface); if (JThrowable.pending !== null) return null;
             RecordStoreHighScores.hashTable!.put(highScores!.getName(), highScores); if (JThrowable.pending !== null) return null;

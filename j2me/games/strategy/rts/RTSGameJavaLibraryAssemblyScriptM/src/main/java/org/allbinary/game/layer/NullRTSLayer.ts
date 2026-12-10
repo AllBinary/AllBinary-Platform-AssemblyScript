@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.NullRTSLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRTSLayer.jclinitDone) return;
+        NullRTSLayer.jclinitDone = true;
+        NullRTSLayer.jclinit_NULL_RTS_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_RTS_LAYER: NullRTSLayer | null = null;
-    @lazy static js_NULL_RTS_LAYER: bool = false;
     static get NULL_RTS_LAYER(): NullRTSLayer | null {
-        if (!NullRTSLayer.js_NULL_RTS_LAYER) {
-            NullRTSLayer.js_NULL_RTS_LAYER = true;
-            NullRTSLayer.jv_NULL_RTS_LAYER = new NullRTSLayer().jinit_NullRTSLayer_0();
-        }
+        NullRTSLayer.jclinit();
         return NullRTSLayer.jv_NULL_RTS_LAYER;
     }
     static set NULL_RTS_LAYER(value: NullRTSLayer | null) {
-        NullRTSLayer.js_NULL_RTS_LAYER = true;
+        NullRTSLayer.jclinit();
         NullRTSLayer.jv_NULL_RTS_LAYER = value;
+    }
+    static jclinit_NULL_RTS_LAYER(): void {
+        NullRTSLayer.jv_NULL_RTS_LAYER = new NullRTSLayer().jinit_NullRTSLayer_0();
     }
 
     jinit_NullRTSLayer_0(): NullRTSLayer {

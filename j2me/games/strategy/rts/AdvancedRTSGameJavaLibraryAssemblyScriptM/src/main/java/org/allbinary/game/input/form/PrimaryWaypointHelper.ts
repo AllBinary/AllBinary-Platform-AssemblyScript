@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.form.PrimaryWaypointHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PrimaryWaypointHelper.jclinitDone) return;
+        PrimaryWaypointHelper.jclinitDone = true;
+        PrimaryWaypointHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PrimaryWaypointHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PrimaryWaypointHelper | null {
-        if (!PrimaryWaypointHelper.js_instance) {
-            PrimaryWaypointHelper.js_instance = true;
-            PrimaryWaypointHelper.jv_instance = new PrimaryWaypointHelper().jinit_PrimaryWaypointHelper_0();
-        }
+        PrimaryWaypointHelper.jclinit();
         return PrimaryWaypointHelper.jv_instance;
     }
     static set instance(value: PrimaryWaypointHelper | null) {
-        PrimaryWaypointHelper.js_instance = true;
+        PrimaryWaypointHelper.jclinit();
         PrimaryWaypointHelper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PrimaryWaypointHelper.jv_instance = new PrimaryWaypointHelper().jinit_PrimaryWaypointHelper_0();
     }
     waypointLayer: PathFindingLayerInterface | null = null;
 

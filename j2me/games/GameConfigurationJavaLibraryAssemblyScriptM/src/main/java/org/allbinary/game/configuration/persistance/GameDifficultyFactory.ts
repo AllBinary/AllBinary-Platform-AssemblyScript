@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.persistance.GameDifficultyFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameDifficultyFactory.jclinitDone) return;
+        GameDifficultyFactory.jclinitDone = true;
+        GameDifficultyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameDifficultyFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameDifficultyFactory | null {
-        if (!GameDifficultyFactory.js_instance) {
-            GameDifficultyFactory.js_instance = true;
-            GameDifficultyFactory.jv_instance = new GameDifficultyFactory().jinit_GameDifficultyFactory_0();
-        }
+        GameDifficultyFactory.jclinit();
         return GameDifficultyFactory.jv_instance;
     }
     static set instance(value: GameDifficultyFactory | null) {
-        GameDifficultyFactory.js_instance = true;
+        GameDifficultyFactory.jclinit();
         GameDifficultyFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameDifficultyFactory.jv_instance = new GameDifficultyFactory().jinit_GameDifficultyFactory_0();
     }
     level: i32 = 0;
 

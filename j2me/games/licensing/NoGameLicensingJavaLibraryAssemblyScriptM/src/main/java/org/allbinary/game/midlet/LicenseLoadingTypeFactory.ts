@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.midlet.LicenseLoadingTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseLoadingTypeFactory.jclinitDone) return;
+        LicenseLoadingTypeFactory.jclinitDone = true;
+        LicenseLoadingTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LicenseLoadingTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LicenseLoadingTypeFactory | null {
-        if (!LicenseLoadingTypeFactory.js_instance) {
-            LicenseLoadingTypeFactory.js_instance = true;
-            LicenseLoadingTypeFactory.jv_instance = new LicenseLoadingTypeFactory().jinit_LicenseLoadingTypeFactory_0();
-        }
+        LicenseLoadingTypeFactory.jclinit();
         return LicenseLoadingTypeFactory.jv_instance;
     }
     static set instance(value: LicenseLoadingTypeFactory | null) {
-        LicenseLoadingTypeFactory.js_instance = true;
+        LicenseLoadingTypeFactory.jclinit();
         LicenseLoadingTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseLoadingTypeFactory.jv_instance = new LicenseLoadingTypeFactory().jinit_LicenseLoadingTypeFactory_0();
     }
     INITIAL_LOADING: LicenseLoadingType | null = null;
     GAME_START: LicenseLoadingType | null = null;

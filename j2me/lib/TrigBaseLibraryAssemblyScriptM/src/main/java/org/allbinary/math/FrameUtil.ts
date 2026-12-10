@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.math.FrameUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FrameUtil.jclinitDone) return;
+        FrameUtil.jclinitDone = true;
+        FrameUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FrameUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FrameUtil | null {
-        if (!FrameUtil.js_instance) {
-            FrameUtil.js_instance = true;
-            FrameUtil.jv_instance = new FrameUtil().jinit_FrameUtil_0();
-        }
+        FrameUtil.jclinit();
         return FrameUtil.jv_instance;
     }
     static set instance(value: FrameUtil | null) {
-        FrameUtil.js_instance = true;
+        FrameUtil.jclinit();
         FrameUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FrameUtil.jv_instance = new FrameUtil().jinit_FrameUtil_0();
     }
     
 

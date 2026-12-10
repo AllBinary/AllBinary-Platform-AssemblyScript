@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLImageCacheFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLImageCacheFactory.jclinitDone) return;
+        OpenGLImageCacheFactory.jclinitDone = true;
+        OpenGLImageCacheFactory.jclinit_IMAGE_CACHE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_IMAGE_CACHE: ImageCache | null = null;
-    @lazy static js_IMAGE_CACHE: bool = false;
     static get IMAGE_CACHE(): ImageCache | null {
-        if (!OpenGLImageCacheFactory.js_IMAGE_CACHE) {
-            OpenGLImageCacheFactory.js_IMAGE_CACHE = true;
-            OpenGLImageCacheFactory.jv_IMAGE_CACHE = new OpenGLImageCache().jinit_OpenGLImageCache_0();
-        }
+        OpenGLImageCacheFactory.jclinit();
         return OpenGLImageCacheFactory.jv_IMAGE_CACHE;
     }
     static set IMAGE_CACHE(value: ImageCache | null) {
-        OpenGLImageCacheFactory.js_IMAGE_CACHE = true;
+        OpenGLImageCacheFactory.jclinit();
         OpenGLImageCacheFactory.jv_IMAGE_CACHE = value;
+    }
+    static jclinit_IMAGE_CACHE(): void {
+        OpenGLImageCacheFactory.jv_IMAGE_CACHE = new OpenGLImageCache().jinit_OpenGLImageCache_0();
     }
 
     jinit_OpenGLImageCacheFactory_0(): OpenGLImageCacheFactory {

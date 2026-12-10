@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.geological.resources.GeologicalGameResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeologicalGameResources.jclinitDone) return;
+        GeologicalGameResources.jclinitDone = true;
+        GeologicalGameResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GeologicalGameResources.js_instance) {
-            GeologicalGameResources.js_instance = true;
-            GeologicalGameResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GeologicalGameResources.jclinit();
         return GeologicalGameResources.jv_instance;
     }
     static set instance(value: Object | null) {
-        GeologicalGameResources.js_instance = true;
+        GeologicalGameResources.jclinit();
         GeologicalGameResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GeologicalGameResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

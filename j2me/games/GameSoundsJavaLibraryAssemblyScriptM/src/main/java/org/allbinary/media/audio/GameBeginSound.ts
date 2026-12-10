@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.GameBeginSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameBeginSound.jclinitDone) return;
+        GameBeginSound.jclinitDone = true;
+        GameBeginSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!GameBeginSound.js_soundInterface) {
-            GameBeginSound.js_soundInterface = true;
-            GameBeginSound.jv_soundInterface = new GameBeginSound().jinit_GameBeginSound_0();
-        }
+        GameBeginSound.jclinit();
         return GameBeginSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        GameBeginSound.js_soundInterface = true;
+        GameBeginSound.jclinit();
         GameBeginSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        GameBeginSound.jv_soundInterface = new GameBeginSound().jinit_GameBeginSound_0();
     }
     
 

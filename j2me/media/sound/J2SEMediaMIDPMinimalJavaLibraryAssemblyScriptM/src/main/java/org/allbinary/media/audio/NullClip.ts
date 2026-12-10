@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.NullClip";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullClip.jclinitDone) return;
+        NullClip.jclinitDone = true;
+        NullClip.jclinit_NULL_CONTROL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CONTROL: NullJ2SEControl | null = null;
-    @lazy static js_NULL_CONTROL: bool = false;
     static get NULL_CONTROL(): NullJ2SEControl | null {
-        if (!NullClip.js_NULL_CONTROL) {
-            NullClip.js_NULL_CONTROL = true;
-            NullClip.jv_NULL_CONTROL = new NullJ2SEControl().jinit_NullJ2SEControl_1(BooleanControl.Type!.MUTE);
-        }
+        NullClip.jclinit();
         return NullClip.jv_NULL_CONTROL;
     }
     static set NULL_CONTROL(value: NullJ2SEControl | null) {
-        NullClip.js_NULL_CONTROL = true;
+        NullClip.jclinit();
         NullClip.jv_NULL_CONTROL = value;
+    }
+    static jclinit_NULL_CONTROL(): void {
+        NullClip.jv_NULL_CONTROL = new NullJ2SEControl().jinit_NullJ2SEControl_1(BooleanControl.Type!.MUTE);
     }
 
     jinit_NullClip_0(): NullClip {

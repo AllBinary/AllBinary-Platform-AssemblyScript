@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.gd.resource.GDLazyResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GDLazyResources.jclinitDone) return;
+        GDLazyResources.jclinitDone = true;
+        GDLazyResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GDLazyResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GDLazyResources | null {
-        if (!GDLazyResources.js_instance) {
-            GDLazyResources.js_instance = true;
-            GDLazyResources.jv_instance = new GDLazyResources().jinit_GDLazyResources_0();
-        }
+        GDLazyResources.jclinit();
         return GDLazyResources.jv_instance;
     }
     static set instance(value: GDLazyResources | null) {
-        GDLazyResources.js_instance = true;
+        GDLazyResources.jclinit();
         GDLazyResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GDLazyResources.jv_instance = new GDLazyResources().jinit_GDLazyResources_0();
     }
     imageResourceWidthArray: StaticArray<i32> | null = null;
     imageResourceHeightArray: StaticArray<i32> | null = null;

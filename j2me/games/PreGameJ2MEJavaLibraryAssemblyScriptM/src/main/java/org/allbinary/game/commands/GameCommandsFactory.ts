@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.commands.GameCommandsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameCommandsFactory.jclinitDone) return;
+        GameCommandsFactory.jclinitDone = true;
+        GameCommandsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GameCommandsFactory.js_instance) {
-            GameCommandsFactory.js_instance = true;
-            GameCommandsFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GameCommandsFactory.jclinit();
         return GameCommandsFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        GameCommandsFactory.js_instance = true;
+        GameCommandsFactory.jclinit();
         GameCommandsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameCommandsFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     TOGGLE_FULLSCREEN: Command | null = null;
     TOGGLE_KEYBOARD: Command | null = null;

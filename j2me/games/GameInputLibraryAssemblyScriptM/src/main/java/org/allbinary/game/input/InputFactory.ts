@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.InputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InputFactory.jclinitDone) return;
+        InputFactory.jclinitDone = true;
+        InputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!InputFactory.js_instance) {
-            InputFactory.js_instance = true;
-            InputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        InputFactory.jclinit();
         return InputFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        InputFactory.js_instance = true;
+        InputFactory.jclinit();
         InputFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

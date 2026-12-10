@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.DisplayPointScalar";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DisplayPointScalar.jclinitDone) return;
+        DisplayPointScalar.jclinitDone = true;
+        DisplayPointScalar.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DisplayPointScalar | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DisplayPointScalar | null {
-        if (!DisplayPointScalar.js_instance) {
-            DisplayPointScalar.js_instance = true;
-            DisplayPointScalar.jv_instance = new DisplayPointScalar().jinit_DisplayPointScalar_0();
-        }
+        DisplayPointScalar.jclinit();
         return DisplayPointScalar.jv_instance;
     }
     static set instance(value: DisplayPointScalar | null) {
-        DisplayPointScalar.js_instance = true;
+        DisplayPointScalar.jclinit();
         DisplayPointScalar.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DisplayPointScalar.jv_instance = new DisplayPointScalar().jinit_DisplayPointScalar_0();
     }
     
 

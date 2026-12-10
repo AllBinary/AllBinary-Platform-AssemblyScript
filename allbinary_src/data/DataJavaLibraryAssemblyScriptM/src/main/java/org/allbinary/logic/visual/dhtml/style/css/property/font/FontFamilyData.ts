@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.style.css.property.font.FontFamilyData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FontFamilyData.jclinitDone) return;
+        FontFamilyData.jclinitDone = true;
+        FontFamilyData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FontFamilyData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FontFamilyData | null {
-        if (!FontFamilyData.js_instance) {
-            FontFamilyData.js_instance = true;
-            FontFamilyData.jv_instance = new FontFamilyData().jinit_FontFamilyData_0();
-        }
+        FontFamilyData.jclinit();
         return FontFamilyData.jv_instance;
     }
     static set instance(value: FontFamilyData | null) {
-        FontFamilyData.js_instance = true;
+        FontFamilyData.jclinit();
         FontFamilyData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FontFamilyData.jv_instance = new FontFamilyData().jinit_FontFamilyData_0();
     }
     NAME: string | null = null;
     VALUE: string | null = null;

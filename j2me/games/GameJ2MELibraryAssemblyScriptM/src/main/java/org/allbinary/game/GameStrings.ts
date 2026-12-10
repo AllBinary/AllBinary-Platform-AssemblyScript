@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.GameStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameStrings.jclinitDone) return;
+        GameStrings.jclinitDone = true;
+        GameStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameStrings | null {
-        if (!GameStrings.js_instance) {
-            GameStrings.js_instance = true;
-            GameStrings.jv_instance = new GameStrings().jinit_GameStrings_0();
-        }
+        GameStrings.jclinit();
         return GameStrings.jv_instance;
     }
     static set instance(value: GameStrings | null) {
-        GameStrings.js_instance = true;
+        GameStrings.jclinit();
         GameStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameStrings.jv_instance = new GameStrings().jinit_GameStrings_0();
     }
     PROCESS_TICK: string | null = null;
     ON_GAME_INITIALIZED: string | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.SelectAdvancedRTSLayerVisitorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SelectAdvancedRTSLayerVisitorFactory.jclinitDone) return;
+        SelectAdvancedRTSLayerVisitorFactory.jclinitDone = true;
+        SelectAdvancedRTSLayerVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SelectAdvancedRTSLayerVisitorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SelectAdvancedRTSLayerVisitorFactory | null {
-        if (!SelectAdvancedRTSLayerVisitorFactory.js_instance) {
-            SelectAdvancedRTSLayerVisitorFactory.js_instance = true;
-            SelectAdvancedRTSLayerVisitorFactory.jv_instance = new SelectAdvancedRTSLayerVisitorFactory().jinit_SelectAdvancedRTSLayerVisitorFactory_0();
-        }
+        SelectAdvancedRTSLayerVisitorFactory.jclinit();
         return SelectAdvancedRTSLayerVisitorFactory.jv_instance;
     }
     static set instance(value: SelectAdvancedRTSLayerVisitorFactory | null) {
-        SelectAdvancedRTSLayerVisitorFactory.js_instance = true;
+        SelectAdvancedRTSLayerVisitorFactory.jclinit();
         SelectAdvancedRTSLayerVisitorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SelectAdvancedRTSLayerVisitorFactory.jv_instance = new SelectAdvancedRTSLayerVisitorFactory().jinit_SelectAdvancedRTSLayerVisitorFactory_0();
     }
     
 

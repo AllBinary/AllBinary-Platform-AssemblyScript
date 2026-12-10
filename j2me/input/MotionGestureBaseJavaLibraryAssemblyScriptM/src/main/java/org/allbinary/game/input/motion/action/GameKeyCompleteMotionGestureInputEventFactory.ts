@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameKeyCompleteMotionGestureInputEventFactory.jclinitDone) return;
+        GameKeyCompleteMotionGestureInputEventFactory.jclinitDone = true;
+        GameKeyCompleteMotionGestureInputEventFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: GameKeyCompleteMotionGestureInputEventFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): GameKeyCompleteMotionGestureInputEventFactory | null {
-        if (!GameKeyCompleteMotionGestureInputEventFactory.js_SINGLETON) {
-            GameKeyCompleteMotionGestureInputEventFactory.js_SINGLETON = true;
-            GameKeyCompleteMotionGestureInputEventFactory.jv_SINGLETON = new GameKeyCompleteMotionGestureInputEventFactory().jinit_GameKeyCompleteMotionGestureInputEventFactory_0();
-        }
+        GameKeyCompleteMotionGestureInputEventFactory.jclinit();
         return GameKeyCompleteMotionGestureInputEventFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: GameKeyCompleteMotionGestureInputEventFactory | null) {
-        GameKeyCompleteMotionGestureInputEventFactory.js_SINGLETON = true;
+        GameKeyCompleteMotionGestureInputEventFactory.jclinit();
         GameKeyCompleteMotionGestureInputEventFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        GameKeyCompleteMotionGestureInputEventFactory.jv_SINGLETON = new GameKeyCompleteMotionGestureInputEventFactory().jinit_GameKeyCompleteMotionGestureInputEventFactory_0();
     }
     logUtil: LogUtil | null = null;
     eventList: BasicArrayList | null = null;

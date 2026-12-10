@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.GameKeyEvent";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameKeyEvent.jclinitDone) return;
+        GameKeyEvent.jclinitDone = true;
+        GameKeyEvent.jclinit_NONE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NONE: GameKeyEvent | null = null;
-    @lazy static js_NONE: bool = false;
     static get NONE(): GameKeyEvent | null {
-        if (!GameKeyEvent.js_NONE) {
-            GameKeyEvent.js_NONE = true;
-            GameKeyEvent.jv_NONE = new GameKeyEvent().jinit_GameKeyEvent_6(NullUtil.getInstance()!.NULL_OBJECT, -1, -1, -1, -1, false);
-        }
+        GameKeyEvent.jclinit();
         return GameKeyEvent.jv_NONE;
     }
     static set NONE(value: GameKeyEvent | null) {
-        GameKeyEvent.js_NONE = true;
+        GameKeyEvent.jclinit();
         GameKeyEvent.jv_NONE = value;
+    }
+    static jclinit_NONE(): void {
+        GameKeyEvent.jv_NONE = new GameKeyEvent().jinit_GameKeyEvent_6(NullUtil.getInstance()!.NULL_OBJECT, -1, -1, -1, -1, false);
     }
     sourceId: i32 = 0;
     repeated: bool = false;

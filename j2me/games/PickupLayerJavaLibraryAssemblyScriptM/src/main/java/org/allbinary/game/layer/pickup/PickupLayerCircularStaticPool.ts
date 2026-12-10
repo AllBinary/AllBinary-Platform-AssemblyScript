@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PickupLayerCircularStaticPool.jclinitDone) return;
+        PickupLayerCircularStaticPool.jclinitDone = true;
+        PickupLayerCircularStaticPool.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: PickupLayerCircularStaticPool | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): PickupLayerCircularStaticPool | null {
-        if (!PickupLayerCircularStaticPool.js_SINGLETON) {
-            PickupLayerCircularStaticPool.js_SINGLETON = true;
-            PickupLayerCircularStaticPool.jv_SINGLETON = new PickupLayerCircularStaticPool().jinit_PickupLayerCircularStaticPool_0();
-        }
+        PickupLayerCircularStaticPool.jclinit();
         return PickupLayerCircularStaticPool.jv_SINGLETON;
     }
     static set SINGLETON(value: PickupLayerCircularStaticPool | null) {
-        PickupLayerCircularStaticPool.js_SINGLETON = true;
+        PickupLayerCircularStaticPool.jclinit();
         PickupLayerCircularStaticPool.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        PickupLayerCircularStaticPool.jv_SINGLETON = new PickupLayerCircularStaticPool().jinit_PickupLayerCircularStaticPool_0();
     }
     
 

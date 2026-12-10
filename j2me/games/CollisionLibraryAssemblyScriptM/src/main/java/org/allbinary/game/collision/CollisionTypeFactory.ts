@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.collision.CollisionTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CollisionTypeFactory.jclinitDone) return;
+        CollisionTypeFactory.jclinitDone = true;
+        CollisionTypeFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: CollisionTypeFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): CollisionTypeFactory | null {
-        if (!CollisionTypeFactory.js_SINGLETON) {
-            CollisionTypeFactory.js_SINGLETON = true;
-            CollisionTypeFactory.jv_SINGLETON = new CollisionTypeFactory().jinit_CollisionTypeFactory_0();
-        }
+        CollisionTypeFactory.jclinit();
         return CollisionTypeFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: CollisionTypeFactory | null) {
-        CollisionTypeFactory.js_SINGLETON = true;
+        CollisionTypeFactory.jclinit();
         CollisionTypeFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        CollisionTypeFactory.jv_SINGLETON = new CollisionTypeFactory().jinit_CollisionTypeFactory_0();
     }
     NONE: CollisionType | null = null;
     DAMAGE: CollisionType | null = null;

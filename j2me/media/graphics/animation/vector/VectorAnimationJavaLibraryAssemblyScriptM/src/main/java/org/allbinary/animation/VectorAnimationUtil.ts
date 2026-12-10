@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.animation.VectorAnimationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VectorAnimationUtil.jclinitDone) return;
+        VectorAnimationUtil.jclinitDone = true;
+        VectorAnimationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: VectorAnimationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): VectorAnimationUtil | null {
-        if (!VectorAnimationUtil.js_instance) {
-            VectorAnimationUtil.js_instance = true;
-            VectorAnimationUtil.jv_instance = new VectorAnimationUtil().jinit_VectorAnimationUtil_0();
-        }
+        VectorAnimationUtil.jclinit();
         return VectorAnimationUtil.jv_instance;
     }
     static set instance(value: VectorAnimationUtil | null) {
-        VectorAnimationUtil.js_instance = true;
+        VectorAnimationUtil.jclinit();
         VectorAnimationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        VectorAnimationUtil.jv_instance = new VectorAnimationUtil().jinit_VectorAnimationUtil_0();
     }
     
 

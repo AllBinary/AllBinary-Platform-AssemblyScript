@@ -29,44 +29,51 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.InGameOptionsForm";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InGameOptionsForm.jclinitDone) return;
+        InGameOptionsForm.jclinitDone = true;
+        InGameOptionsForm.jclinit_DISPLAY(); if (JThrowable.pending !== null) return;
+        InGameOptionsForm.jclinit_SAVE(); if (JThrowable.pending !== null) return;
+        InGameOptionsForm.jclinit_DEFAULT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_DISPLAY: Command | null = null;
-    @lazy static js_DISPLAY: bool = false;
     static get DISPLAY(): Command | null {
-        if (!InGameOptionsForm.js_DISPLAY) {
-            InGameOptionsForm.js_DISPLAY = true;
-            InGameOptionsForm.jv_DISPLAY = new Command().jinit_Command_4("Options In Game", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-        }
+        InGameOptionsForm.jclinit();
         return InGameOptionsForm.jv_DISPLAY;
     }
     static set DISPLAY(value: Command | null) {
-        InGameOptionsForm.js_DISPLAY = true;
+        InGameOptionsForm.jclinit();
         InGameOptionsForm.jv_DISPLAY = value;
     }
+    static jclinit_DISPLAY(): void {
+        InGameOptionsForm.jv_DISPLAY = new Command().jinit_Command_4("Options In Game", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
+    }
     @lazy static jv_SAVE: Command | null = null;
-    @lazy static js_SAVE: bool = false;
     static get SAVE(): Command | null {
-        if (!InGameOptionsForm.js_SAVE) {
-            InGameOptionsForm.js_SAVE = true;
-            InGameOptionsForm.jv_SAVE = new Command().jinit_Command_4("Save", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-        }
+        InGameOptionsForm.jclinit();
         return InGameOptionsForm.jv_SAVE;
     }
     static set SAVE(value: Command | null) {
-        InGameOptionsForm.js_SAVE = true;
+        InGameOptionsForm.jclinit();
         InGameOptionsForm.jv_SAVE = value;
     }
+    static jclinit_SAVE(): void {
+        InGameOptionsForm.jv_SAVE = new Command().jinit_Command_4("Save", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
+    }
     @lazy static jv_DEFAULT: Command | null = null;
-    @lazy static js_DEFAULT: bool = false;
     static get DEFAULT(): Command | null {
-        if (!InGameOptionsForm.js_DEFAULT) {
-            InGameOptionsForm.js_DEFAULT = true;
-            InGameOptionsForm.jv_DEFAULT = new Command().jinit_Command_4("Default", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-        }
+        InGameOptionsForm.jclinit();
         return InGameOptionsForm.jv_DEFAULT;
     }
     static set DEFAULT(value: Command | null) {
-        InGameOptionsForm.js_DEFAULT = true;
+        InGameOptionsForm.jclinit();
         InGameOptionsForm.jv_DEFAULT = value;
+    }
+    static jclinit_DEFAULT(): void {
+        InGameOptionsForm.jv_DEFAULT = new Command().jinit_Command_4("Default", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
     }
     
 

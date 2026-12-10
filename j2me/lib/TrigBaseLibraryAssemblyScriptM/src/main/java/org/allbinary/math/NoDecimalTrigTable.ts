@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.math.NoDecimalTrigTable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoDecimalTrigTable.jclinitDone) return;
+        NoDecimalTrigTable.jclinitDone = true;
+        NoDecimalTrigTable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoDecimalTrigTable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoDecimalTrigTable | null {
-        if (!NoDecimalTrigTable.js_instance) {
-            NoDecimalTrigTable.js_instance = true;
-            NoDecimalTrigTable.jv_instance = new NoDecimalTrigTable().jinit_NoDecimalTrigTable_0();
-        }
+        NoDecimalTrigTable.jclinit();
         return NoDecimalTrigTable.jv_instance;
     }
     static set instance(value: NoDecimalTrigTable | null) {
-        NoDecimalTrigTable.js_instance = true;
+        NoDecimalTrigTable.jclinit();
         NoDecimalTrigTable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoDecimalTrigTable.jv_instance = new NoDecimalTrigTable().jinit_NoDecimalTrigTable_0();
     }
     mathUtil: MathUtil | null = null;
     noDecimalSin: StaticArray<i64> | null = null;

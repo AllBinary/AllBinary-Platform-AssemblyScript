@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.path.PathUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathUtil.jclinitDone) return;
+        PathUtil.jclinitDone = true;
+        PathUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PathUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PathUtil | null {
-        if (!PathUtil.js_instance) {
-            PathUtil.js_instance = true;
-            PathUtil.jv_instance = new PathUtil().jinit_PathUtil_0();
-        }
+        PathUtil.jclinit();
         return PathUtil.jv_instance;
     }
     static set instance(value: PathUtil | null) {
-        PathUtil.js_instance = true;
+        PathUtil.jclinit();
         PathUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PathUtil.jv_instance = new PathUtil().jinit_PathUtil_0();
     }
     abPathData: AbPathData | null = null;
     filePathData: FilePathData | null = null;

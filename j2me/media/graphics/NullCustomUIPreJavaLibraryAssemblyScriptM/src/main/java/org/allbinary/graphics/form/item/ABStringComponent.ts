@@ -8,18 +8,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.item.ABStringComponent";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ABStringComponent.jclinitDone) return;
+        ABStringComponent.jclinitDone = true;
+        ABStringComponent.jclinit_NULL_STRING_COMPONENT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_STRING_COMPONENT: ABStringComponent | null = null;
-    @lazy static js_NULL_STRING_COMPONENT: bool = false;
     static get NULL_STRING_COMPONENT(): ABStringComponent | null {
-        if (!ABStringComponent.js_NULL_STRING_COMPONENT) {
-            ABStringComponent.js_NULL_STRING_COMPONENT = true;
-            ABStringComponent.jv_NULL_STRING_COMPONENT = new ABStringComponent().jinit_ABStringComponent_2(BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE);
-        }
+        ABStringComponent.jclinit();
         return ABStringComponent.jv_NULL_STRING_COMPONENT;
     }
     static set NULL_STRING_COMPONENT(value: ABStringComponent | null) {
-        ABStringComponent.js_NULL_STRING_COMPONENT = true;
+        ABStringComponent.jclinit();
         ABStringComponent.jv_NULL_STRING_COMPONENT = value;
+    }
+    static jclinit_NULL_STRING_COMPONENT(): void {
+        ABStringComponent.jv_NULL_STRING_COMPONENT = new ABStringComponent().jinit_ABStringComponent_2(BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE);
     }
     
 

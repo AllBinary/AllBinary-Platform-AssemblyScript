@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.image.PaintableToImageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PaintableToImageUtil.jclinitDone) return;
+        PaintableToImageUtil.jclinitDone = true;
+        PaintableToImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PaintableToImageUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PaintableToImageUtil | null {
-        if (!PaintableToImageUtil.js_instance) {
-            PaintableToImageUtil.js_instance = true;
-            PaintableToImageUtil.jv_instance = new PaintableToImageUtil().jinit_PaintableToImageUtil_0();
-        }
+        PaintableToImageUtil.jclinit();
         return PaintableToImageUtil.jv_instance;
     }
     static set instance(value: PaintableToImageUtil | null) {
-        PaintableToImageUtil.js_instance = true;
+        PaintableToImageUtil.jclinit();
         PaintableToImageUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PaintableToImageUtil.jv_instance = new PaintableToImageUtil().jinit_PaintableToImageUtil_0();
     }
 
     jinit_PaintableToImageUtil_0(): PaintableToImageUtil {

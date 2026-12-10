@@ -40,18 +40,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLConfiguration";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLConfiguration.jclinitDone) return;
+        OpenGLConfiguration.jclinitDone = true;
+        OpenGLConfiguration.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!OpenGLConfiguration.js_instance) {
-            OpenGLConfiguration.js_instance = true;
-            OpenGLConfiguration.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        OpenGLConfiguration.jclinit();
         return OpenGLConfiguration.jv_instance;
     }
     static set instance(value: Object | null) {
-        OpenGLConfiguration.js_instance = true;
+        OpenGLConfiguration.jclinit();
         OpenGLConfiguration.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLConfiguration.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     FILE: string | null = null;

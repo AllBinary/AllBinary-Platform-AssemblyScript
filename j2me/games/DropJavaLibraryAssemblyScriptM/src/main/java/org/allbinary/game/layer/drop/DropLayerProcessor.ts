@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.drop.DropLayerProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DropLayerProcessor.jclinitDone) return;
+        DropLayerProcessor.jclinitDone = true;
+        DropLayerProcessor.jclinit_LAYER_PROCESSOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_LAYER_PROCESSOR: BasicLayerProcessor | null = null;
-    @lazy static js_LAYER_PROCESSOR: bool = false;
     static get LAYER_PROCESSOR(): BasicLayerProcessor | null {
-        if (!DropLayerProcessor.js_LAYER_PROCESSOR) {
-            DropLayerProcessor.js_LAYER_PROCESSOR = true;
-            DropLayerProcessor.jv_LAYER_PROCESSOR = new DropLayerProcessor().jinit_DropLayerProcessor_0();
-        }
+        DropLayerProcessor.jclinit();
         return DropLayerProcessor.jv_LAYER_PROCESSOR;
     }
     static set LAYER_PROCESSOR(value: BasicLayerProcessor | null) {
-        DropLayerProcessor.js_LAYER_PROCESSOR = true;
+        DropLayerProcessor.jclinit();
         DropLayerProcessor.jv_LAYER_PROCESSOR = value;
+    }
+    static jclinit_LAYER_PROCESSOR(): void {
+        DropLayerProcessor.jv_LAYER_PROCESSOR = new DropLayerProcessor().jinit_DropLayerProcessor_0();
     }
     
 

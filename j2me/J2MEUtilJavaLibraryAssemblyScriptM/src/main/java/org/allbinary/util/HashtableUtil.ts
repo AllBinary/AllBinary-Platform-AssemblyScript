@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.util.HashtableUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HashtableUtil.jclinitDone) return;
+        HashtableUtil.jclinitDone = true;
+        HashtableUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HashtableUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HashtableUtil | null {
-        if (!HashtableUtil.js_instance) {
-            HashtableUtil.js_instance = true;
-            HashtableUtil.jv_instance = new HashtableUtil().jinit_HashtableUtil_0();
-        }
+        HashtableUtil.jclinit();
         return HashtableUtil.jv_instance;
     }
     static set instance(value: HashtableUtil | null) {
-        HashtableUtil.js_instance = true;
+        HashtableUtil.jclinit();
         HashtableUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HashtableUtil.jv_instance = new HashtableUtil().jinit_HashtableUtil_0();
     }
     enumerationUtil: EnumerationUtil | null = null;
 

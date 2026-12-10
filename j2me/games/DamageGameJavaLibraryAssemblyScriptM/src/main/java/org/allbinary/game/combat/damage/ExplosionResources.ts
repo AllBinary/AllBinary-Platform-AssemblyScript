@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.damage.ExplosionResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ExplosionResources.jclinitDone) return;
+        ExplosionResources.jclinitDone = true;
+        ExplosionResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ExplosionResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ExplosionResources | null {
-        if (!ExplosionResources.js_instance) {
-            ExplosionResources.js_instance = true;
-            ExplosionResources.jv_instance = new ExplosionResources().jinit_ExplosionResources_0();
-        }
+        ExplosionResources.jclinit();
         return ExplosionResources.jv_instance;
     }
     static set instance(value: ExplosionResources | null) {
-        ExplosionResources.js_instance = true;
+        ExplosionResources.jclinit();
         ExplosionResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ExplosionResources.jv_instance = new ExplosionResources().jinit_ExplosionResources_0();
     }
     EXPLOSION_90_RESOURCE: string | null = null;
     EXPLOSION_60_RESOURCE: string | null = null;

@@ -24,44 +24,51 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.GameConfigurationTextInput";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameConfigurationTextInput.jclinitDone) return;
+        GameConfigurationTextInput.jclinitDone = true;
+        GameConfigurationTextInput.jclinit_hashtable(); if (JThrowable.pending !== null) return;
+        GameConfigurationTextInput.jclinit_SIMULATOR_IP(); if (JThrowable.pending !== null) return;
+        GameConfigurationTextInput.jclinit_SIMULATOR_PORT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_hashtable: ABHashtable | null = null;
-    @lazy static js_hashtable: bool = false;
     static get hashtable(): ABHashtable | null {
-        if (!GameConfigurationTextInput.js_hashtable) {
-            GameConfigurationTextInput.js_hashtable = true;
-            GameConfigurationTextInput.jv_hashtable = StdUtil.getInstance()!.createHashtable();
-        }
+        GameConfigurationTextInput.jclinit();
         return GameConfigurationTextInput.jv_hashtable;
     }
     static set hashtable(value: ABHashtable | null) {
-        GameConfigurationTextInput.js_hashtable = true;
+        GameConfigurationTextInput.jclinit();
         GameConfigurationTextInput.jv_hashtable = value;
     }
+    static jclinit_hashtable(): void {
+        GameConfigurationTextInput.jv_hashtable = StdUtil.getInstance()!.createHashtable();
+    }
     @lazy static jv_SIMULATOR_IP: GameConfigurationTextInput | null = null;
-    @lazy static js_SIMULATOR_IP: bool = false;
     static get SIMULATOR_IP(): GameConfigurationTextInput | null {
-        if (!GameConfigurationTextInput.js_SIMULATOR_IP) {
-            GameConfigurationTextInput.js_SIMULATOR_IP = true;
-            GameConfigurationTextInput.jv_SIMULATOR_IP = new GameConfigurationTextInput().jinit_GameConfigurationTextInput_2("IP: ", "192.168.1.3");
-        }
+        GameConfigurationTextInput.jclinit();
         return GameConfigurationTextInput.jv_SIMULATOR_IP;
     }
     static set SIMULATOR_IP(value: GameConfigurationTextInput | null) {
-        GameConfigurationTextInput.js_SIMULATOR_IP = true;
+        GameConfigurationTextInput.jclinit();
         GameConfigurationTextInput.jv_SIMULATOR_IP = value;
     }
+    static jclinit_SIMULATOR_IP(): void {
+        GameConfigurationTextInput.jv_SIMULATOR_IP = new GameConfigurationTextInput().jinit_GameConfigurationTextInput_2("IP: ", "192.168.1.3");
+    }
     @lazy static jv_SIMULATOR_PORT: GameConfigurationTextInput | null = null;
-    @lazy static js_SIMULATOR_PORT: bool = false;
     static get SIMULATOR_PORT(): GameConfigurationTextInput | null {
-        if (!GameConfigurationTextInput.js_SIMULATOR_PORT) {
-            GameConfigurationTextInput.js_SIMULATOR_PORT = true;
-            GameConfigurationTextInput.jv_SIMULATOR_PORT = new GameConfigurationTextInput().jinit_GameConfigurationTextInput_2("Port: ", "8010");
-        }
+        GameConfigurationTextInput.jclinit();
         return GameConfigurationTextInput.jv_SIMULATOR_PORT;
     }
     static set SIMULATOR_PORT(value: GameConfigurationTextInput | null) {
-        GameConfigurationTextInput.js_SIMULATOR_PORT = true;
+        GameConfigurationTextInput.jclinit();
         GameConfigurationTextInput.jv_SIMULATOR_PORT = value;
+    }
+    static jclinit_SIMULATOR_PORT(): void {
+        GameConfigurationTextInput.jv_SIMULATOR_PORT = new GameConfigurationTextInput().jinit_GameConfigurationTextInput_2("Port: ", "8010");
     }
     label: string | null = null;
     text: string | null = null;

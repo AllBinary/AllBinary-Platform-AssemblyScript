@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.AbeNoLicense";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbeNoLicense.jclinitDone) return;
+        AbeNoLicense.jclinitDone = true;
+        AbeNoLicense.jclinit_abeNoLicense(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_abeNoLicense: AbeNoLicense | null = null;
-    @lazy static js_abeNoLicense: bool = false;
     static get abeNoLicense(): AbeNoLicense | null {
-        if (!AbeNoLicense.js_abeNoLicense) {
-            AbeNoLicense.js_abeNoLicense = true;
-            AbeNoLicense.jv_abeNoLicense = new AbeNoLicense().jinit_AbeNoLicense_0();
-        }
+        AbeNoLicense.jclinit();
         return AbeNoLicense.jv_abeNoLicense;
     }
     static set abeNoLicense(value: AbeNoLicense | null) {
-        AbeNoLicense.js_abeNoLicense = true;
+        AbeNoLicense.jclinit();
         AbeNoLicense.jv_abeNoLicense = value;
+    }
+    static jclinit_abeNoLicense(): void {
+        AbeNoLicense.jv_abeNoLicense = new AbeNoLicense().jinit_AbeNoLicense_0();
     }
     serverVector: BasicArrayList | null = null;
 

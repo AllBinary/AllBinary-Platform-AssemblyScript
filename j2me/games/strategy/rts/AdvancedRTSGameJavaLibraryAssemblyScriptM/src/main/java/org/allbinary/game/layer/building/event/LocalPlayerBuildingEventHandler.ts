@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LocalPlayerBuildingEventHandler.jclinitDone) return;
+        LocalPlayerBuildingEventHandler.jclinitDone = true;
+        LocalPlayerBuildingEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_eventHandler: LocalPlayerBuildingEventHandler | null = null;
-    @lazy static js_eventHandler: bool = false;
     static get eventHandler(): LocalPlayerBuildingEventHandler | null {
-        if (!LocalPlayerBuildingEventHandler.js_eventHandler) {
-            LocalPlayerBuildingEventHandler.js_eventHandler = true;
-            LocalPlayerBuildingEventHandler.jv_eventHandler = new LocalPlayerBuildingEventHandler().jinit_LocalPlayerBuildingEventHandler_0();
-        }
+        LocalPlayerBuildingEventHandler.jclinit();
         return LocalPlayerBuildingEventHandler.jv_eventHandler;
     }
     static set eventHandler(value: LocalPlayerBuildingEventHandler | null) {
-        LocalPlayerBuildingEventHandler.js_eventHandler = true;
+        LocalPlayerBuildingEventHandler.jclinit();
         LocalPlayerBuildingEventHandler.jv_eventHandler = value;
+    }
+    static jclinit_eventHandler(): void {
+        LocalPlayerBuildingEventHandler.jv_eventHandler = new LocalPlayerBuildingEventHandler().jinit_LocalPlayerBuildingEventHandler_0();
     }
     
 

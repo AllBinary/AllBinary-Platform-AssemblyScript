@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.AdvancedRTSLayerUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AdvancedRTSLayerUtil.jclinitDone) return;
+        AdvancedRTSLayerUtil.jclinitDone = true;
+        AdvancedRTSLayerUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AdvancedRTSLayerUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AdvancedRTSLayerUtil | null {
-        if (!AdvancedRTSLayerUtil.js_instance) {
-            AdvancedRTSLayerUtil.js_instance = true;
-            AdvancedRTSLayerUtil.jv_instance = new AdvancedRTSLayerUtil().jinit_AdvancedRTSLayerUtil_0();
-        }
+        AdvancedRTSLayerUtil.jclinit();
         return AdvancedRTSLayerUtil.jv_instance;
     }
     static set instance(value: AdvancedRTSLayerUtil | null) {
-        AdvancedRTSLayerUtil.js_instance = true;
+        AdvancedRTSLayerUtil.jclinit();
         AdvancedRTSLayerUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AdvancedRTSLayerUtil.jv_instance = new AdvancedRTSLayerUtil().jinit_AdvancedRTSLayerUtil_0();
     }
 
     jinit_AdvancedRTSLayerUtil_0(): AdvancedRTSLayerUtil {

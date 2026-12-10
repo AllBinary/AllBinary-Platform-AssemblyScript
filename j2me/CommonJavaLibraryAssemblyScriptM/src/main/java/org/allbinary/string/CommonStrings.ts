@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.string.CommonStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommonStrings.jclinitDone) return;
+        CommonStrings.jclinitDone = true;
+        CommonStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommonStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommonStrings | null {
-        if (!CommonStrings.js_instance) {
-            CommonStrings.js_instance = true;
-            CommonStrings.jv_instance = new CommonStrings().jinit_CommonStrings_0();
-        }
+        CommonStrings.jclinit();
         return CommonStrings.jv_instance;
     }
     static set instance(value: CommonStrings | null) {
-        CommonStrings.js_instance = true;
+        CommonStrings.jclinit();
         CommonStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommonStrings.jv_instance = new CommonStrings().jinit_CommonStrings_0();
     }
     EMPTY: string | null = null;
     CREATE_IMAGE: string | null = null;

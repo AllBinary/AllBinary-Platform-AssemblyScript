@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.animation.transition.shake.NoShakeAnimationListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoShakeAnimationListener.jclinitDone) return;
+        NoShakeAnimationListener.jclinitDone = true;
+        NoShakeAnimationListener.jclinit_NO_SHAKE_ANIMATION_LISTENER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_SHAKE_ANIMATION_LISTENER: ShakeAnimationListener | null = null;
-    @lazy static js_NO_SHAKE_ANIMATION_LISTENER: bool = false;
     static get NO_SHAKE_ANIMATION_LISTENER(): ShakeAnimationListener | null {
-        if (!NoShakeAnimationListener.js_NO_SHAKE_ANIMATION_LISTENER) {
-            NoShakeAnimationListener.js_NO_SHAKE_ANIMATION_LISTENER = true;
-            NoShakeAnimationListener.jv_NO_SHAKE_ANIMATION_LISTENER = new NoShakeAnimationListener().jinit_NoShakeAnimationListener_0();
-        }
+        NoShakeAnimationListener.jclinit();
         return NoShakeAnimationListener.jv_NO_SHAKE_ANIMATION_LISTENER;
     }
     static set NO_SHAKE_ANIMATION_LISTENER(value: ShakeAnimationListener | null) {
-        NoShakeAnimationListener.js_NO_SHAKE_ANIMATION_LISTENER = true;
+        NoShakeAnimationListener.jclinit();
         NoShakeAnimationListener.jv_NO_SHAKE_ANIMATION_LISTENER = value;
+    }
+    static jclinit_NO_SHAKE_ANIMATION_LISTENER(): void {
+        NoShakeAnimationListener.jv_NO_SHAKE_ANIMATION_LISTENER = new NoShakeAnimationListener().jinit_NoShakeAnimationListener_0();
     }
 
     jinit_NoShakeAnimationListener_0(): NoShakeAnimationListener {

@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.device.OpenGLESNullGraphicsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLESNullGraphicsFactory.jclinitDone) return;
+        OpenGLESNullGraphicsFactory.jclinitDone = true;
+        OpenGLESNullGraphicsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLESGraphics | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLESGraphics | null {
-        if (!OpenGLESNullGraphicsFactory.js_instance) {
-            OpenGLESNullGraphicsFactory.js_instance = true;
-            OpenGLESNullGraphicsFactory.jv_instance = new OpenGLESGraphics().jinit_OpenGLESGraphics_0();
-        }
+        OpenGLESNullGraphicsFactory.jclinit();
         return OpenGLESNullGraphicsFactory.jv_instance;
     }
     static set instance(value: OpenGLESGraphics | null) {
-        OpenGLESNullGraphicsFactory.js_instance = true;
+        OpenGLESNullGraphicsFactory.jclinit();
         OpenGLESNullGraphicsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLESNullGraphicsFactory.jv_instance = new OpenGLESGraphics().jinit_OpenGLESGraphics_0();
     }
 
     jinit_OpenGLESNullGraphicsFactory_0(): OpenGLESNullGraphicsFactory {

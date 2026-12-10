@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.SensorActionFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SensorActionFactory.jclinitDone) return;
+        SensorActionFactory.jclinitDone = true;
+        SensorActionFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SensorActionFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SensorActionFactory | null {
-        if (!SensorActionFactory.js_instance) {
-            SensorActionFactory.js_instance = true;
-            SensorActionFactory.jv_instance = new SensorActionFactory().jinit_SensorActionFactory_0();
-        }
+        SensorActionFactory.jclinit();
         return SensorActionFactory.jv_instance;
     }
     static set instance(value: SensorActionFactory | null) {
-        SensorActionFactory.js_instance = true;
+        SensorActionFactory.jclinit();
         SensorActionFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SensorActionFactory.jv_instance = new SensorActionFactory().jinit_SensorActionFactory_0();
     }
     ATTACK: SensorAction | null = null;
     EVADE: SensorAction | null = null;

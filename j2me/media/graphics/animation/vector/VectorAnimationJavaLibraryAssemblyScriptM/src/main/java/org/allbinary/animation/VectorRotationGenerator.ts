@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.animation.VectorRotationGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VectorRotationGenerator.jclinitDone) return;
+        VectorRotationGenerator.jclinitDone = true;
+        VectorRotationGenerator.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: VectorRotationGenerator | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): VectorRotationGenerator | null {
-        if (!VectorRotationGenerator.js_instance) {
-            VectorRotationGenerator.js_instance = true;
-            VectorRotationGenerator.jv_instance = new VectorRotationGenerator().jinit_VectorRotationGenerator_0();
-        }
+        VectorRotationGenerator.jclinit();
         return VectorRotationGenerator.jv_instance;
     }
     static set instance(value: VectorRotationGenerator | null) {
-        VectorRotationGenerator.js_instance = true;
+        VectorRotationGenerator.jclinit();
         VectorRotationGenerator.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        VectorRotationGenerator.jv_instance = new VectorRotationGenerator().jinit_VectorRotationGenerator_0();
     }
     logUtil: LogUtil | null = null;
     vectorAnimationUtil: VectorAnimationUtil | null = null;

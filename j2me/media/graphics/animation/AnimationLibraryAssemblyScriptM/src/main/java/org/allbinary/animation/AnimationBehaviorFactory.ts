@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.animation.AnimationBehaviorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnimationBehaviorFactory.jclinitDone) return;
+        AnimationBehaviorFactory.jclinitDone = true;
+        AnimationBehaviorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnimationBehaviorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnimationBehaviorFactory | null {
-        if (!AnimationBehaviorFactory.js_instance) {
-            AnimationBehaviorFactory.js_instance = true;
-            AnimationBehaviorFactory.jv_instance = new AnimationBehaviorFactory().jinit_AnimationBehaviorFactory_0();
-        }
+        AnimationBehaviorFactory.jclinit();
         return AnimationBehaviorFactory.jv_instance;
     }
     static set instance(value: AnimationBehaviorFactory | null) {
-        AnimationBehaviorFactory.js_instance = true;
+        AnimationBehaviorFactory.jclinit();
         AnimationBehaviorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnimationBehaviorFactory.jv_instance = new AnimationBehaviorFactory().jinit_AnimationBehaviorFactory_0();
     }
 
     jinit_AnimationBehaviorFactory_0(): AnimationBehaviorFactory {

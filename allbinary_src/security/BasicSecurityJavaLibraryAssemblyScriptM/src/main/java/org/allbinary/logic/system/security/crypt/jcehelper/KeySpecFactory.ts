@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (KeySpecFactory.jclinitDone) return;
+        KeySpecFactory.jclinitDone = true;
+        KeySpecFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: KeySpecFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): KeySpecFactory | null {
-        if (!KeySpecFactory.js_instance) {
-            KeySpecFactory.js_instance = true;
-            KeySpecFactory.jv_instance = new KeySpecFactory().jinit_KeySpecFactory_0();
-        }
+        KeySpecFactory.jclinit();
         return KeySpecFactory.jv_instance;
     }
     static set instance(value: KeySpecFactory | null) {
-        KeySpecFactory.js_instance = true;
+        KeySpecFactory.jclinit();
         KeySpecFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        KeySpecFactory.jv_instance = new KeySpecFactory().jinit_KeySpecFactory_0();
     }
     DES: string | null = null;
     DESEDE: string | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.GameYouLoseSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameYouLoseSound.jclinitDone) return;
+        GameYouLoseSound.jclinitDone = true;
+        GameYouLoseSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!GameYouLoseSound.js_soundInterface) {
-            GameYouLoseSound.js_soundInterface = true;
-            GameYouLoseSound.jv_soundInterface = new GameYouLoseSound().jinit_GameYouLoseSound_0();
-        }
+        GameYouLoseSound.jclinit();
         return GameYouLoseSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        GameYouLoseSound.js_soundInterface = true;
+        GameYouLoseSound.jclinit();
         GameYouLoseSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        GameYouLoseSound.jv_soundInterface = new GameYouLoseSound().jinit_GameYouLoseSound_0();
     }
     
 

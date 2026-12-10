@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullGameCanvasRunnable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullGameCanvasRunnable.jclinitDone) return;
+        NullGameCanvasRunnable.jclinitDone = true;
+        NullGameCanvasRunnable.jclinit_NULL_GAME_CANVAS_RUNNABLE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GAME_CANVAS_RUNNABLE: NullGameCanvasRunnable | null = null;
-    @lazy static js_NULL_GAME_CANVAS_RUNNABLE: bool = false;
     static get NULL_GAME_CANVAS_RUNNABLE(): NullGameCanvasRunnable | null {
-        if (!NullGameCanvasRunnable.js_NULL_GAME_CANVAS_RUNNABLE) {
-            NullGameCanvasRunnable.js_NULL_GAME_CANVAS_RUNNABLE = true;
-            NullGameCanvasRunnable.jv_NULL_GAME_CANVAS_RUNNABLE = new NullGameCanvasRunnable().jinit_NullGameCanvasRunnable_0();
-        }
+        NullGameCanvasRunnable.jclinit();
         return NullGameCanvasRunnable.jv_NULL_GAME_CANVAS_RUNNABLE;
     }
     static set NULL_GAME_CANVAS_RUNNABLE(value: NullGameCanvasRunnable | null) {
-        NullGameCanvasRunnable.js_NULL_GAME_CANVAS_RUNNABLE = true;
+        NullGameCanvasRunnable.jclinit();
         NullGameCanvasRunnable.jv_NULL_GAME_CANVAS_RUNNABLE = value;
+    }
+    static jclinit_NULL_GAME_CANVAS_RUNNABLE(): void {
+        NullGameCanvasRunnable.jv_NULL_GAME_CANVAS_RUNNABLE = new NullGameCanvasRunnable().jinit_NullGameCanvasRunnable_0();
     }
     gameStateFactory: GameStateFactory | null = null;
 

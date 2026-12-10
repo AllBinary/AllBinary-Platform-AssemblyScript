@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.GameKeyEventFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameKeyEventFactory.jclinitDone) return;
+        GameKeyEventFactory.jclinitDone = true;
+        GameKeyEventFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GameKeyEventFactory.js_instance) {
-            GameKeyEventFactory.js_instance = true;
-            GameKeyEventFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GameKeyEventFactory.jclinit();
         return GameKeyEventFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        GameKeyEventFactory.js_instance = true;
+        GameKeyEventFactory.jclinit();
         GameKeyEventFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameKeyEventFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     TOUCH_BUTTON_SOURCE_ID: i32 = 0;

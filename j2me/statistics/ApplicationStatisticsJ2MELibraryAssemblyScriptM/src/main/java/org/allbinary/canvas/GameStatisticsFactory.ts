@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.canvas.GameStatisticsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameStatisticsFactory.jclinitDone) return;
+        GameStatisticsFactory.jclinitDone = true;
+        GameStatisticsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameStatisticsFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameStatisticsFactory | null {
-        if (!GameStatisticsFactory.js_instance) {
-            GameStatisticsFactory.js_instance = true;
-            GameStatisticsFactory.jv_instance = new GameStatisticsFactory().jinit_GameStatisticsFactory_0();
-        }
+        GameStatisticsFactory.jclinit();
         return GameStatisticsFactory.jv_instance;
     }
     static set instance(value: GameStatisticsFactory | null) {
-        GameStatisticsFactory.js_instance = true;
+        GameStatisticsFactory.jclinit();
         GameStatisticsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameStatisticsFactory.jv_instance = new GameStatisticsFactory().jinit_GameStatisticsFactory_0();
     }
     stringBuffer: StringMaker | null = null;
 

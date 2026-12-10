@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LockableFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LockableFeatureFactory.jclinitDone) return;
+        LockableFeatureFactory.jclinitDone = true;
+        LockableFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LockableFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LockableFeatureFactory | null {
-        if (!LockableFeatureFactory.js_instance) {
-            LockableFeatureFactory.js_instance = true;
-            LockableFeatureFactory.jv_instance = new LockableFeatureFactory().jinit_LockableFeatureFactory_0();
-        }
+        LockableFeatureFactory.jclinit();
         return LockableFeatureFactory.jv_instance;
     }
     static set instance(value: LockableFeatureFactory | null) {
-        LockableFeatureFactory.js_instance = true;
+        LockableFeatureFactory.jclinit();
         LockableFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LockableFeatureFactory.jv_instance = new LockableFeatureFactory().jinit_LockableFeatureFactory_0();
     }
     list: BasicArrayList | null = null;
 

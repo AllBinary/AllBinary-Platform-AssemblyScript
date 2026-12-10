@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.animation.ShapeTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ShapeTypeFactory.jclinitDone) return;
+        ShapeTypeFactory.jclinitDone = true;
+        ShapeTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ShapeTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ShapeTypeFactory | null {
-        if (!ShapeTypeFactory.js_instance) {
-            ShapeTypeFactory.js_instance = true;
-            ShapeTypeFactory.jv_instance = new ShapeTypeFactory().jinit_ShapeTypeFactory_0();
-        }
+        ShapeTypeFactory.jclinit();
         return ShapeTypeFactory.jv_instance;
     }
     static set instance(value: ShapeTypeFactory | null) {
-        ShapeTypeFactory.js_instance = true;
+        ShapeTypeFactory.jclinit();
         ShapeTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ShapeTypeFactory.jv_instance = new ShapeTypeFactory().jinit_ShapeTypeFactory_0();
     }
     KEY_LINE: string | null = null;
     KEY_CIRCLE: string | null = null;

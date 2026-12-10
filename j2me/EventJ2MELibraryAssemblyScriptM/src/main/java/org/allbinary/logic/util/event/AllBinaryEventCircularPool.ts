@@ -24,10 +24,10 @@
     }
     
 
-    jinit_AllBinaryEventCircularPool_1(max: i32): AllBinaryEventCircularPool {
+    jinit_AllBinaryEventCircularPool_1(max_: i32): AllBinaryEventCircularPool {
         super.jinit_BaseCircularPool_0();
-        this.OBJECT_ARRAY = new StaticArray<Object | null>(max);
-        this.circularIndexUtil = CircularIndexUtil.createInstance(max); if (JThrowable.pending !== null) return this;
+        this.OBJECT_ARRAY = new StaticArray<Object | null>(max_);
+        this.circularIndexUtil = CircularIndexUtil.createInstance(max_); if (JThrowable.pending !== null) return this;
         return this;
     }
     

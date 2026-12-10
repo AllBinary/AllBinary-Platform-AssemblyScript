@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.number.LongData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LongData.jclinitDone) return;
+        LongData.jclinitDone = true;
+        LongData.jclinit_MAX_LONG_LENGTH(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_MAX_LONG_LENGTH: i32 = 0;
-    @lazy static js_MAX_LONG_LENGTH: bool = false;
     static get MAX_LONG_LENGTH(): i32 {
-        if (!LongData.js_MAX_LONG_LENGTH) {
-            LongData.js_MAX_LONG_LENGTH = true;
-            LongData.jv_MAX_LONG_LENGTH = JString.length0(JObject.jtoString(new JLong().jinit_JLong_1(JLong.MAX_VALUE)));
-        }
+        LongData.jclinit();
         return LongData.jv_MAX_LONG_LENGTH;
     }
     static set MAX_LONG_LENGTH(value: i32) {
-        LongData.js_MAX_LONG_LENGTH = true;
+        LongData.jclinit();
         LongData.jv_MAX_LONG_LENGTH = value;
+    }
+    static jclinit_MAX_LONG_LENGTH(): void {
+        LongData.jv_MAX_LONG_LENGTH = JString.length0(JObject.jtoString(new JLong().jinit_JLong_1(JLong.MAX_VALUE)));
     }
     
 

@@ -21,19 +21,26 @@
     jclassName(): string {
         return "org.allbinary.ai.ArtificialIntelligence";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ArtificialIntelligence.jclinitDone) return;
+        ArtificialIntelligence.jclinitDone = true;
+        ArtificialIntelligence.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     static readonly AI_ID: i32 = 2;
     @lazy static jv_instance: ArtificialIntelligence | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ArtificialIntelligence | null {
-        if (!ArtificialIntelligence.js_instance) {
-            ArtificialIntelligence.js_instance = true;
-            ArtificialIntelligence.jv_instance = new ArtificialIntelligence().jinit_ArtificialIntelligence_0();
-        }
+        ArtificialIntelligence.jclinit();
         return ArtificialIntelligence.jv_instance;
     }
     static set instance(value: ArtificialIntelligence | null) {
-        ArtificialIntelligence.js_instance = true;
+        ArtificialIntelligence.jclinit();
         ArtificialIntelligence.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ArtificialIntelligence.jv_instance = new ArtificialIntelligence().jinit_ArtificialIntelligence_0();
     }
     
 

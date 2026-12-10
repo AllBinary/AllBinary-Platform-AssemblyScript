@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.advertisement.AdvertisementData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AdvertisementData.jclinitDone) return;
+        AdvertisementData.jclinitDone = true;
+        AdvertisementData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AdvertisementData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AdvertisementData | null {
-        if (!AdvertisementData.js_instance) {
-            AdvertisementData.js_instance = true;
-            AdvertisementData.jv_instance = new AdvertisementData().jinit_AdvertisementData_0();
-        }
+        AdvertisementData.jclinit();
         return AdvertisementData.jv_instance;
     }
     static set instance(value: AdvertisementData | null) {
-        AdvertisementData.js_instance = true;
+        AdvertisementData.jclinit();
         AdvertisementData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AdvertisementData.jv_instance = new AdvertisementData().jinit_AdvertisementData_0();
     }
     NAME: string | null = null;
     DESCRIPTION: string | null = null;

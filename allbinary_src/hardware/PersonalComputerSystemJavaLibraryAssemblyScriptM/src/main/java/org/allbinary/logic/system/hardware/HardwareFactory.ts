@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.hardware.HardwareFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HardwareFactory.jclinitDone) return;
+        HardwareFactory.jclinitDone = true;
+        HardwareFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HardwareFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HardwareFactory | null {
-        if (!HardwareFactory.js_instance) {
-            HardwareFactory.js_instance = true;
-            HardwareFactory.jv_instance = new HardwareFactory().jinit_HardwareFactory_0();
-        }
+        HardwareFactory.jclinit();
         return HardwareFactory.jv_instance;
     }
     static set instance(value: HardwareFactory | null) {
-        HardwareFactory.js_instance = true;
+        HardwareFactory.jclinit();
         HardwareFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HardwareFactory.jv_instance = new HardwareFactory().jinit_HardwareFactory_0();
     }
     
 

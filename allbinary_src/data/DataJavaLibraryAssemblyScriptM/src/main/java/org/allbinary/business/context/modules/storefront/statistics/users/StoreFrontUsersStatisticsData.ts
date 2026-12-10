@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StoreFrontUsersStatisticsData.jclinitDone) return;
+        StoreFrontUsersStatisticsData.jclinitDone = true;
+        StoreFrontUsersStatisticsData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StoreFrontUsersStatisticsData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StoreFrontUsersStatisticsData | null {
-        if (!StoreFrontUsersStatisticsData.js_instance) {
-            StoreFrontUsersStatisticsData.js_instance = true;
-            StoreFrontUsersStatisticsData.jv_instance = new StoreFrontUsersStatisticsData().jinit_StoreFrontUsersStatisticsData_0();
-        }
+        StoreFrontUsersStatisticsData.jclinit();
         return StoreFrontUsersStatisticsData.jv_instance;
     }
     static set instance(value: StoreFrontUsersStatisticsData | null) {
-        StoreFrontUsersStatisticsData.js_instance = true;
+        StoreFrontUsersStatisticsData.jclinit();
         StoreFrontUsersStatisticsData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StoreFrontUsersStatisticsData.jv_instance = new StoreFrontUsersStatisticsData().jinit_StoreFrontUsersStatisticsData_0();
     }
     NAME: string | null = null;
     NUMBEROFUSERS: string | null = null;

@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.util.CircularIndexUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CircularIndexUtil.jclinitDone) return;
+        CircularIndexUtil.jclinitDone = true;
+        CircularIndexUtil.jclinit_NULL_CIRCULAR_INDEX_UTIL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CIRCULAR_INDEX_UTIL: CircularIndexUtil | null = null;
-    @lazy static js_NULL_CIRCULAR_INDEX_UTIL: bool = false;
     static get NULL_CIRCULAR_INDEX_UTIL(): CircularIndexUtil | null {
-        if (!CircularIndexUtil.js_NULL_CIRCULAR_INDEX_UTIL) {
-            CircularIndexUtil.js_NULL_CIRCULAR_INDEX_UTIL = true;
-            CircularIndexUtil.jv_NULL_CIRCULAR_INDEX_UTIL = new CircularIndexUtil().jinit_CircularIndexUtil_2(0, 0);
-        }
+        CircularIndexUtil.jclinit();
         return CircularIndexUtil.jv_NULL_CIRCULAR_INDEX_UTIL;
     }
     static set NULL_CIRCULAR_INDEX_UTIL(value: CircularIndexUtil | null) {
-        CircularIndexUtil.js_NULL_CIRCULAR_INDEX_UTIL = true;
+        CircularIndexUtil.jclinit();
         CircularIndexUtil.jv_NULL_CIRCULAR_INDEX_UTIL = value;
+    }
+    static jclinit_NULL_CIRCULAR_INDEX_UTIL(): void {
+        CircularIndexUtil.jv_NULL_CIRCULAR_INDEX_UTIL = new CircularIndexUtil().jinit_CircularIndexUtil_2(0, 0);
     }
     index: i32 = 0;
     lastIndex: i32 = 0;
@@ -92,13 +99,13 @@
     }
     
 
-    static createInstance(max: i32): CircularIndexUtil | null {
-        return new CircularIndexUtil().jinit_CircularIndexUtil_2(0, max);
+    static createInstance(max_: i32): CircularIndexUtil | null {
+        return new CircularIndexUtil().jinit_CircularIndexUtil_2(0, max_);
     }
     
 
-    static createInstanceAt(index: i32, max: i32): CircularIndexUtil | null {
-        return new CircularIndexUtil().jinit_CircularIndexUtil_2(index, max);
+    static createInstanceAt(index: i32, max_: i32): CircularIndexUtil | null {
+        return new CircularIndexUtil().jinit_CircularIndexUtil_2(index, max_);
     }
     
 

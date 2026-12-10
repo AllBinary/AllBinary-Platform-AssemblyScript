@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BodyData.jclinitDone) return;
+        BodyData.jclinitDone = true;
+        BodyData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BodyData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BodyData | null {
-        if (!BodyData.js_instance) {
-            BodyData.js_instance = true;
-            BodyData.jv_instance = new BodyData().jinit_BodyData_0();
-        }
+        BodyData.jclinit();
         return BodyData.jv_instance;
     }
     static set instance(value: BodyData | null) {
-        BodyData.js_instance = true;
+        BodyData.jclinit();
         BodyData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BodyData.jv_instance = new BodyData().jinit_BodyData_0();
     }
     NAME: string | null = null;
     VIEWNAMEKEY: string | null = null;

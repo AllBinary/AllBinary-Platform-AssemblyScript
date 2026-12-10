@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.GameConfigurationCentral";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameConfigurationCentral.jclinitDone) return;
+        GameConfigurationCentral.jclinitDone = true;
+        GameConfigurationCentral.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: Object | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): Object | null {
-        if (!GameConfigurationCentral.js_SINGLETON) {
-            GameConfigurationCentral.js_SINGLETON = true;
-            GameConfigurationCentral.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GameConfigurationCentral.jclinit();
         return GameConfigurationCentral.jv_SINGLETON;
     }
     static set SINGLETON(value: Object | null) {
-        GameConfigurationCentral.js_SINGLETON = true;
+        GameConfigurationCentral.jclinit();
         GameConfigurationCentral.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        GameConfigurationCentral.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     SCALE: GameConfiguration | null = null;

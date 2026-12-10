@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.event.GeographicMapCellPositionEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapCellPositionEventHandler.jclinitDone) return;
+        GeographicMapCellPositionEventHandler.jclinitDone = true;
+        GeographicMapCellPositionEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GeographicMapCellPositionEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GeographicMapCellPositionEventHandler | null {
-        if (!GeographicMapCellPositionEventHandler.js_instance) {
-            GeographicMapCellPositionEventHandler.js_instance = true;
-            GeographicMapCellPositionEventHandler.jv_instance = new GeographicMapCellPositionEventHandler().jinit_GeographicMapCellPositionEventHandler_0();
-        }
+        GeographicMapCellPositionEventHandler.jclinit();
         return GeographicMapCellPositionEventHandler.jv_instance;
     }
     static set instance(value: GeographicMapCellPositionEventHandler | null) {
-        GeographicMapCellPositionEventHandler.js_instance = true;
+        GeographicMapCellPositionEventHandler.jclinit();
         GeographicMapCellPositionEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GeographicMapCellPositionEventHandler.jv_instance = new GeographicMapCellPositionEventHandler().jinit_GeographicMapCellPositionEventHandler_0();
     }
     list: BasicArrayList | null = null;
 

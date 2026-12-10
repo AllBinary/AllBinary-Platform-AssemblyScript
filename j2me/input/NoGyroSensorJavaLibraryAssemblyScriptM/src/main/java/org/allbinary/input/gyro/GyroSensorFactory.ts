@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.gyro.GyroSensorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GyroSensorFactory.jclinitDone) return;
+        GyroSensorFactory.jclinitDone = true;
+        GyroSensorFactory.jclinit_allBinaryGyroSensor(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_allBinaryGyroSensor: AllBinaryOrientationSensor | null = null;
-    @lazy static js_allBinaryGyroSensor: bool = false;
     static get allBinaryGyroSensor(): AllBinaryOrientationSensor | null {
-        if (!GyroSensorFactory.js_allBinaryGyroSensor) {
-            GyroSensorFactory.js_allBinaryGyroSensor = true;
-            GyroSensorFactory.jv_allBinaryGyroSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR;
-        }
+        GyroSensorFactory.jclinit();
         return GyroSensorFactory.jv_allBinaryGyroSensor;
     }
     static set allBinaryGyroSensor(value: AllBinaryOrientationSensor | null) {
-        GyroSensorFactory.js_allBinaryGyroSensor = true;
+        GyroSensorFactory.jclinit();
         GyroSensorFactory.jv_allBinaryGyroSensor = value;
+    }
+    static jclinit_allBinaryGyroSensor(): void {
+        GyroSensorFactory.jv_allBinaryGyroSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR;
     }
 
     jinit_GyroSensorFactory_0(): GyroSensorFactory {

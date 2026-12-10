@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.resource.ResourceLoadingLevelFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ResourceLoadingLevelFactory.jclinitDone) return;
+        ResourceLoadingLevelFactory.jclinitDone = true;
+        ResourceLoadingLevelFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ResourceLoadingLevelFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ResourceLoadingLevelFactory | null {
-        if (!ResourceLoadingLevelFactory.js_instance) {
-            ResourceLoadingLevelFactory.js_instance = true;
-            ResourceLoadingLevelFactory.jv_instance = new ResourceLoadingLevelFactory().jinit_ResourceLoadingLevelFactory_0();
-        }
+        ResourceLoadingLevelFactory.jclinit();
         return ResourceLoadingLevelFactory.jv_instance;
     }
     static set instance(value: ResourceLoadingLevelFactory | null) {
-        ResourceLoadingLevelFactory.js_instance = true;
+        ResourceLoadingLevelFactory.jclinit();
         ResourceLoadingLevelFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ResourceLoadingLevelFactory.jv_instance = new ResourceLoadingLevelFactory().jinit_ResourceLoadingLevelFactory_0();
     }
     LOAD_EARLY: ResourceLoadingLevel | null = null;
     LOAD_TOUCH: ResourceLoadingLevel | null = null;

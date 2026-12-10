@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.IconLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (IconLayer.jclinitDone) return;
+        IconLayer.jclinitDone = true;
+        IconLayer.jclinit_NULL_ICON_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ICON_LAYER: IconLayer | null = null;
-    @lazy static js_NULL_ICON_LAYER: bool = false;
     static get NULL_ICON_LAYER(): IconLayer | null {
-        if (!IconLayer.js_NULL_ICON_LAYER) {
-            IconLayer.js_NULL_ICON_LAYER = true;
-            IconLayer.jv_NULL_ICON_LAYER = new IconLayer().jinit_IconLayer_3(NullAnimationFactory.getFactoryInstance()!.getInstance1(0), 0, 0);
-        }
+        IconLayer.jclinit();
         return IconLayer.jv_NULL_ICON_LAYER;
     }
     static set NULL_ICON_LAYER(value: IconLayer | null) {
-        IconLayer.js_NULL_ICON_LAYER = true;
+        IconLayer.jclinit();
         IconLayer.jv_NULL_ICON_LAYER = value;
+    }
+    static jclinit_NULL_ICON_LAYER(): void {
+        IconLayer.jv_NULL_ICON_LAYER = new IconLayer().jinit_IconLayer_3(NullAnimationFactory.getFactoryInstance()!.getInstance1(0), 0, 0);
     }
     animationInterface: Animation | null = null;
 

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogConfigTypeFactory.jclinitDone) return;
+        LogConfigTypeFactory.jclinitDone = true;
+        LogConfigTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LogConfigTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LogConfigTypeFactory | null {
-        if (!LogConfigTypeFactory.js_instance) {
-            LogConfigTypeFactory.js_instance = true;
-            LogConfigTypeFactory.jv_instance = new LogConfigTypeFactory().jinit_LogConfigTypeFactory_0();
-        }
+        LogConfigTypeFactory.jclinit();
         return LogConfigTypeFactory.jv_instance;
     }
     static set instance(value: LogConfigTypeFactory | null) {
-        LogConfigTypeFactory.js_instance = true;
+        LogConfigTypeFactory.jclinit();
         LogConfigTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LogConfigTypeFactory.jv_instance = new LogConfigTypeFactory().jinit_LogConfigTypeFactory_0();
     }
     NO_DESCRIPTION: string | null = null;
     AUTHENTICATION: LogConfigType | null = null;

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.GameLimitedCommandTextItemArrayFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameLimitedCommandTextItemArrayFactory.jclinitDone) return;
+        GameLimitedCommandTextItemArrayFactory.jclinitDone = true;
+        GameLimitedCommandTextItemArrayFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameLimitedCommandTextItemArrayFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameLimitedCommandTextItemArrayFactory | null {
-        if (!GameLimitedCommandTextItemArrayFactory.js_instance) {
-            GameLimitedCommandTextItemArrayFactory.js_instance = true;
-            GameLimitedCommandTextItemArrayFactory.jv_instance = new GameLimitedCommandTextItemArrayFactory().jinit_GameLimitedCommandTextItemArrayFactory_0();
-        }
+        GameLimitedCommandTextItemArrayFactory.jclinit();
         return GameLimitedCommandTextItemArrayFactory.jv_instance;
     }
     static set instance(value: GameLimitedCommandTextItemArrayFactory | null) {
-        GameLimitedCommandTextItemArrayFactory.js_instance = true;
+        GameLimitedCommandTextItemArrayFactory.jclinit();
         GameLimitedCommandTextItemArrayFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameLimitedCommandTextItemArrayFactory.jv_instance = new GameLimitedCommandTextItemArrayFactory().jinit_GameLimitedCommandTextItemArrayFactory_0();
     }
     commandTextItemArrayFactory: CommandTextItemArrayFactory | null = null;
 

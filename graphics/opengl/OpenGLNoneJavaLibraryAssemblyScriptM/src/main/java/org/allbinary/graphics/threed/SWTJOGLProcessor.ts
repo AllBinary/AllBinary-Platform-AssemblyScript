@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.threed.SWTJOGLProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SWTJOGLProcessor.jclinitDone) return;
+        SWTJOGLProcessor.jclinitDone = true;
+        SWTJOGLProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SWTJOGLProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SWTJOGLProcessor | null {
-        if (!SWTJOGLProcessor.js_instance) {
-            SWTJOGLProcessor.js_instance = true;
-            SWTJOGLProcessor.jv_instance = new SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
-        }
+        SWTJOGLProcessor.jclinit();
         return SWTJOGLProcessor.jv_instance;
     }
     static set instance(value: SWTJOGLProcessor | null) {
-        SWTJOGLProcessor.js_instance = true;
+        SWTJOGLProcessor.jclinit();
         SWTJOGLProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SWTJOGLProcessor.jv_instance = new SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
     }
 
     jinit_SWTJOGLProcessor_0(): SWTJOGLProcessor {

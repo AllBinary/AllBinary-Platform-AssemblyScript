@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.InputProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InputProcessorFactory.jclinitDone) return;
+        InputProcessorFactory.jclinitDone = true;
+        InputProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InputProcessorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InputProcessorFactory | null {
-        if (!InputProcessorFactory.js_instance) {
-            InputProcessorFactory.js_instance = true;
-            InputProcessorFactory.jv_instance = new InputProcessorFactory().jinit_InputProcessorFactory_0();
-        }
+        InputProcessorFactory.jclinit();
         return InputProcessorFactory.jv_instance;
     }
     static set instance(value: InputProcessorFactory | null) {
-        InputProcessorFactory.js_instance = true;
+        InputProcessorFactory.jclinit();
         InputProcessorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InputProcessorFactory.jv_instance = new InputProcessorFactory().jinit_InputProcessorFactory_0();
     }
     inputProcessor: InputProcessor | null = null;
 

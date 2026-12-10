@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.CancelTouchButtonInputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CancelTouchButtonInputFactory.jclinitDone) return;
+        CancelTouchButtonInputFactory.jclinitDone = true;
+        CancelTouchButtonInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!CancelTouchButtonInputFactory.js_instance) {
-            CancelTouchButtonInputFactory.js_instance = true;
-            CancelTouchButtonInputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        CancelTouchButtonInputFactory.jclinit();
         return CancelTouchButtonInputFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        CancelTouchButtonInputFactory.js_instance = true;
+        CancelTouchButtonInputFactory.jclinit();
         CancelTouchButtonInputFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CancelTouchButtonInputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     cancelInputArray: StaticArray<TouchButtonInput | null> | null = null;
 

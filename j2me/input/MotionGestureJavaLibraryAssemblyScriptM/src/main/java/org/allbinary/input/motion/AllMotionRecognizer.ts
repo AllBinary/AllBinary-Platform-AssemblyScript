@@ -25,19 +25,38 @@
     jclassName(): string {
         return "org.allbinary.input.motion.AllMotionRecognizer";
     }
-    @lazy static index: i32 = 0;
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllMotionRecognizer.jclinitDone) return;
+        AllMotionRecognizer.jclinitDone = true;
+        AllMotionRecognizer.jclinit_index(); if (JThrowable.pending !== null) return;
+        AllMotionRecognizer.jclinit_pointCircularPool(); if (JThrowable.pending !== null) return;
+    }
+    @lazy static jv_index: i32 = 0;
+    static get index(): i32 {
+        AllMotionRecognizer.jclinit();
+        return AllMotionRecognizer.jv_index;
+    }
+    static set index(value: i32) {
+        AllMotionRecognizer.jclinit();
+        AllMotionRecognizer.jv_index = value;
+    }
+    static jclinit_index(): void {
+        AllMotionRecognizer.jv_index = 0;
+    }
     @lazy static jv_pointCircularPool: GPointCircularPool | null = null;
-    @lazy static js_pointCircularPool: bool = false;
     static get pointCircularPool(): GPointCircularPool | null {
-        if (!AllMotionRecognizer.js_pointCircularPool) {
-            AllMotionRecognizer.js_pointCircularPool = true;
-            AllMotionRecognizer.jv_pointCircularPool = new GPointCircularPool().jinit_GPointCircularPool_1(40);
-        }
+        AllMotionRecognizer.jclinit();
         return AllMotionRecognizer.jv_pointCircularPool;
     }
     static set pointCircularPool(value: GPointCircularPool | null) {
-        AllMotionRecognizer.js_pointCircularPool = true;
+        AllMotionRecognizer.jclinit();
         AllMotionRecognizer.jv_pointCircularPool = value;
+    }
+    static jclinit_pointCircularPool(): void {
+        AllMotionRecognizer.jv_pointCircularPool = new GPointCircularPool().jinit_GPointCircularPool_1(40);
     }
     logUtil: LogUtil | null = null;
     motionGestureRecognizer: MotionGestureRecognizer | null = null;

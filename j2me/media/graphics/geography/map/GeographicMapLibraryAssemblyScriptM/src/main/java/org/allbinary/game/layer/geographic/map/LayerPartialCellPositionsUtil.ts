@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.geographic.map.LayerPartialCellPositionsUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerPartialCellPositionsUtil.jclinitDone) return;
+        LayerPartialCellPositionsUtil.jclinitDone = true;
+        LayerPartialCellPositionsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerPartialCellPositionsUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerPartialCellPositionsUtil | null {
-        if (!LayerPartialCellPositionsUtil.js_instance) {
-            LayerPartialCellPositionsUtil.js_instance = true;
-            LayerPartialCellPositionsUtil.jv_instance = new LayerPartialCellPositionsUtil().jinit_LayerPartialCellPositionsUtil_0();
-        }
+        LayerPartialCellPositionsUtil.jclinit();
         return LayerPartialCellPositionsUtil.jv_instance;
     }
     static set instance(value: LayerPartialCellPositionsUtil | null) {
-        LayerPartialCellPositionsUtil.js_instance = true;
+        LayerPartialCellPositionsUtil.jclinit();
         LayerPartialCellPositionsUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerPartialCellPositionsUtil.jv_instance = new LayerPartialCellPositionsUtil().jinit_LayerPartialCellPositionsUtil_0();
     }
 
     jinit_LayerPartialCellPositionsUtil_0(): LayerPartialCellPositionsUtil {

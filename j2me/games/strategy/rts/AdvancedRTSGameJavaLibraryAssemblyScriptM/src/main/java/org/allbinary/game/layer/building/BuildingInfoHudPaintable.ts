@@ -33,18 +33,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.building.BuildingInfoHudPaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BuildingInfoHudPaintable.jclinitDone) return;
+        BuildingInfoHudPaintable.jclinitDone = true;
+        BuildingInfoHudPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BuildingInfoHudPaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BuildingInfoHudPaintable | null {
-        if (!BuildingInfoHudPaintable.js_instance) {
-            BuildingInfoHudPaintable.js_instance = true;
-            BuildingInfoHudPaintable.jv_instance = new BuildingInfoHudPaintable().jinit_BuildingInfoHudPaintable_0();
-        }
+        BuildingInfoHudPaintable.jclinit();
         return BuildingInfoHudPaintable.jv_instance;
     }
     static set instance(value: BuildingInfoHudPaintable | null) {
-        BuildingInfoHudPaintable.js_instance = true;
+        BuildingInfoHudPaintable.jclinit();
         BuildingInfoHudPaintable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BuildingInfoHudPaintable.jv_instance = new BuildingInfoHudPaintable().jinit_BuildingInfoHudPaintable_0();
     }
     logUtil: LogUtil | null = null;
     HEALTH: string | null = null;

@@ -20,31 +20,38 @@
     jclassName(): string {
         return "javax.microedition.lcdui.NullImage";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullImage.jclinitDone) return;
+        NullImage.jclinitDone = true;
+        NullImage.jclinit_NULL_IMAGE_ARRAY(); if (JThrowable.pending !== null) return;
+        NullImage.jclinit_NULL_IMAGE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_IMAGE_ARRAY: StaticArray<Image | null> | null = null;
-    @lazy static js_NULL_IMAGE_ARRAY: bool = false;
     static get NULL_IMAGE_ARRAY(): StaticArray<Image | null> | null {
-        if (!NullImage.js_NULL_IMAGE_ARRAY) {
-            NullImage.js_NULL_IMAGE_ARRAY = true;
-            NullImage.jv_NULL_IMAGE_ARRAY = new StaticArray<Image | null>(0);
-        }
+        NullImage.jclinit();
         return NullImage.jv_NULL_IMAGE_ARRAY;
     }
     static set NULL_IMAGE_ARRAY(value: StaticArray<Image | null> | null) {
-        NullImage.js_NULL_IMAGE_ARRAY = true;
+        NullImage.jclinit();
         NullImage.jv_NULL_IMAGE_ARRAY = value;
     }
+    static jclinit_NULL_IMAGE_ARRAY(): void {
+        NullImage.jv_NULL_IMAGE_ARRAY = new StaticArray<Image | null>(0);
+    }
     @lazy static jv_NULL_IMAGE: Image | null = null;
-    @lazy static js_NULL_IMAGE: bool = false;
     static get NULL_IMAGE(): Image | null {
-        if (!NullImage.js_NULL_IMAGE) {
-            NullImage.js_NULL_IMAGE = true;
-            NullImage.jv_NULL_IMAGE = new Image().jinit_Image_0();
-        }
+        NullImage.jclinit();
         return NullImage.jv_NULL_IMAGE;
     }
     static set NULL_IMAGE(value: Image | null) {
-        NullImage.js_NULL_IMAGE = true;
+        NullImage.jclinit();
         NullImage.jv_NULL_IMAGE = value;
+    }
+    static jclinit_NULL_IMAGE(): void {
+        NullImage.jv_NULL_IMAGE = new Image().jinit_Image_0();
     }
 
     jinit_NullImage_0(): NullImage {

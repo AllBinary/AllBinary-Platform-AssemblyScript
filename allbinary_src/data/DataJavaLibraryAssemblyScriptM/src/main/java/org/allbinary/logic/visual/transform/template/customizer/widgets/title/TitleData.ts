@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TitleData.jclinitDone) return;
+        TitleData.jclinitDone = true;
+        TitleData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TitleData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TitleData | null {
-        if (!TitleData.js_instance) {
-            TitleData.js_instance = true;
-            TitleData.jv_instance = new TitleData().jinit_TitleData_0();
-        }
+        TitleData.jclinit();
         return TitleData.jv_instance;
     }
     static set instance(value: TitleData | null) {
-        TitleData.js_instance = true;
+        TitleData.jclinit();
         TitleData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TitleData.jv_instance = new TitleData().jinit_TitleData_0();
     }
     NAME: string | null = null;
     TEXT: string | null = null;

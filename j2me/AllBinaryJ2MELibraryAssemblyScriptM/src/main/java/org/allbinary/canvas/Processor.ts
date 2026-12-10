@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.canvas.Processor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Processor.jclinitDone) return;
+        Processor.jclinitDone = true;
+        Processor.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: Processor | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): Processor | null {
-        if (!Processor.js_SINGLETON) {
-            Processor.js_SINGLETON = true;
-            Processor.jv_SINGLETON = new Processor().jinit_Processor_0();
-        }
+        Processor.jclinit();
         return Processor.jv_SINGLETON;
     }
     static set SINGLETON(value: Processor | null) {
-        Processor.js_SINGLETON = true;
+        Processor.jclinit();
         Processor.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        Processor.jv_SINGLETON = new Processor().jinit_Processor_0();
     }
 
     jinit_Processor_0(): Processor {

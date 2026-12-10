@@ -11,18 +11,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullDisplayable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullDisplayable.jclinitDone) return;
+        NullDisplayable.jclinitDone = true;
+        NullDisplayable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NullDisplayable | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NullDisplayable | null {
-        if (!NullDisplayable.js_SINGLETON) {
-            NullDisplayable.js_SINGLETON = true;
-            NullDisplayable.jv_SINGLETON = new NullDisplayable().jinit_NullDisplayable_0();
-        }
+        NullDisplayable.jclinit();
         return NullDisplayable.jv_SINGLETON;
     }
     static set SINGLETON(value: NullDisplayable | null) {
-        NullDisplayable.js_SINGLETON = true;
+        NullDisplayable.jclinit();
         NullDisplayable.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NullDisplayable.jv_SINGLETON = new NullDisplayable().jinit_NullDisplayable_0();
     }
     baseGameStatistics: BaseGameStatistics | null = null;
 

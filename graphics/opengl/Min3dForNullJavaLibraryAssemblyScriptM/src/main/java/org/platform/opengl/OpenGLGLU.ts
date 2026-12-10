@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.platform.opengl.OpenGLGLU";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLGLU.jclinitDone) return;
+        OpenGLGLU.jclinitDone = true;
+        OpenGLGLU.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLGLU | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLGLU | null {
-        if (!OpenGLGLU.js_instance) {
-            OpenGLGLU.js_instance = true;
-            OpenGLGLU.jv_instance = new OpenGLGLU().jinit_OpenGLGLU_0();
-        }
+        OpenGLGLU.jclinit();
         return OpenGLGLU.jv_instance;
     }
     static set instance(value: OpenGLGLU | null) {
-        OpenGLGLU.js_instance = true;
+        OpenGLGLU.jclinit();
         OpenGLGLU.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLGLU.jv_instance = new OpenGLGLU().jinit_OpenGLGLU_0();
     }
 
     jinit_OpenGLGLU_0(): OpenGLGLU {

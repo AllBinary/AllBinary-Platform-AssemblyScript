@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.PlatformInputMappingFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlatformInputMappingFactory.jclinitDone) return;
+        PlatformInputMappingFactory.jclinitDone = true;
+        PlatformInputMappingFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PlatformInputMappingFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PlatformInputMappingFactory | null {
-        if (!PlatformInputMappingFactory.js_instance) {
-            PlatformInputMappingFactory.js_instance = true;
-            PlatformInputMappingFactory.jv_instance = new PlatformInputMappingFactory().jinit_PlatformInputMappingFactory_0();
-        }
+        PlatformInputMappingFactory.jclinit();
         return PlatformInputMappingFactory.jv_instance;
     }
     static set instance(value: PlatformInputMappingFactory | null) {
-        PlatformInputMappingFactory.js_instance = true;
+        PlatformInputMappingFactory.jclinit();
         PlatformInputMappingFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PlatformInputMappingFactory.jv_instance = new PlatformInputMappingFactory().jinit_PlatformInputMappingFactory_0();
     }
     logUtil: LogUtil | null = null;
     inputToGameKeyMapping: PersistentInputMapping | null = null;

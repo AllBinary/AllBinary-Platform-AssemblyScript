@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.state.GameStateFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameStateFactory.jclinitDone) return;
+        GameStateFactory.jclinitDone = true;
+        GameStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GameStateFactory.js_instance) {
-            GameStateFactory.js_instance = true;
-            GameStateFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GameStateFactory.jclinit();
         return GameStateFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        GameStateFactory.js_instance = true;
+        GameStateFactory.jclinit();
         GameStateFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameStateFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     index: i32 = 0;
     NO_GAME_STATE: GameState | null = null;

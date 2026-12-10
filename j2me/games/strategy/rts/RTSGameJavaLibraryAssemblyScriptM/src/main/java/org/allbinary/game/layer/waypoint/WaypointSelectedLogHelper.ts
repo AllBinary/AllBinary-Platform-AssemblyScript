@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.WaypointSelectedLogHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WaypointSelectedLogHelper.jclinitDone) return;
+        WaypointSelectedLogHelper.jclinitDone = true;
+        WaypointSelectedLogHelper.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: WaypointSelectedLogHelper | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): WaypointSelectedLogHelper | null {
-        if (!WaypointSelectedLogHelper.js_instanceC) {
-            WaypointSelectedLogHelper.js_instanceC = true;
-            WaypointSelectedLogHelper.jv_instanceC = new WaypointSelectedLogHelper().jinit_WaypointSelectedLogHelper_0();
-        }
+        WaypointSelectedLogHelper.jclinit();
         return WaypointSelectedLogHelper.jv_instanceC;
     }
     static set instanceC(value: WaypointSelectedLogHelper | null) {
-        WaypointSelectedLogHelper.js_instanceC = true;
+        WaypointSelectedLogHelper.jclinit();
         WaypointSelectedLogHelper.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        WaypointSelectedLogHelper.jv_instanceC = new WaypointSelectedLogHelper().jinit_WaypointSelectedLogHelper_0();
     }
     logUtil: LogUtil | null = null;
     commonSeps: CommonSeps | null = null;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thirdparty.store.ThirdPartyMessageFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThirdPartyMessageFactory.jclinitDone) return;
+        ThirdPartyMessageFactory.jclinitDone = true;
+        ThirdPartyMessageFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThirdPartyMessageFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThirdPartyMessageFactory | null {
-        if (!ThirdPartyMessageFactory.js_instance) {
-            ThirdPartyMessageFactory.js_instance = true;
-            ThirdPartyMessageFactory.jv_instance = new ThirdPartyMessageFactory().jinit_ThirdPartyMessageFactory_0();
-        }
+        ThirdPartyMessageFactory.jclinit();
         return ThirdPartyMessageFactory.jv_instance;
     }
     static set instance(value: ThirdPartyMessageFactory | null) {
-        ThirdPartyMessageFactory.js_instance = true;
+        ThirdPartyMessageFactory.jclinit();
         ThirdPartyMessageFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThirdPartyMessageFactory.jv_instance = new ThirdPartyMessageFactory().jinit_ThirdPartyMessageFactory_0();
     }
     AUTHORIZED: string | null = null;
     NOT_AUTHORIZED: string | null = null;

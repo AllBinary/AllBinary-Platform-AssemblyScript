@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.html.name.HtmlNameMathData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HtmlNameMathData.jclinitDone) return;
+        HtmlNameMathData.jclinitDone = true;
+        HtmlNameMathData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HtmlNameMathData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HtmlNameMathData | null {
-        if (!HtmlNameMathData.js_instance) {
-            HtmlNameMathData.js_instance = true;
-            HtmlNameMathData.jv_instance = new HtmlNameMathData().jinit_HtmlNameMathData_0();
-        }
+        HtmlNameMathData.jclinit();
         return HtmlNameMathData.jv_instance;
     }
     static set instance(value: HtmlNameMathData | null) {
-        HtmlNameMathData.js_instance = true;
+        HtmlNameMathData.jclinit();
         HtmlNameMathData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HtmlNameMathData.jv_instance = new HtmlNameMathData().jinit_HtmlNameMathData_0();
     }
     EQUALS: string | null = null;
     PLUS: string | null = null;

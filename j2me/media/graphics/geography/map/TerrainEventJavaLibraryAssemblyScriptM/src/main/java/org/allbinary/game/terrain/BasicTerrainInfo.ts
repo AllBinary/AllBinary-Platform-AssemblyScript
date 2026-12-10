@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.terrain.BasicTerrainInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicTerrainInfo.jclinitDone) return;
+        BasicTerrainInfo.jclinitDone = true;
+        BasicTerrainInfo.jclinit_NULL_BASIC_TERRAIN_INFO(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_BASIC_TERRAIN_INFO: BasicTerrainInfo | null = null;
-    @lazy static js_NULL_BASIC_TERRAIN_INFO: bool = false;
     static get NULL_BASIC_TERRAIN_INFO(): BasicTerrainInfo | null {
-        if (!BasicTerrainInfo.js_NULL_BASIC_TERRAIN_INFO) {
-            BasicTerrainInfo.js_NULL_BASIC_TERRAIN_INFO = true;
-            BasicTerrainInfo.jv_NULL_BASIC_TERRAIN_INFO = new BasicTerrainInfo().jinit_BasicTerrainInfo_1(AngleFactory.getInstance()!.NOT_ANGLE);
-        }
+        BasicTerrainInfo.jclinit();
         return BasicTerrainInfo.jv_NULL_BASIC_TERRAIN_INFO;
     }
     static set NULL_BASIC_TERRAIN_INFO(value: BasicTerrainInfo | null) {
-        BasicTerrainInfo.js_NULL_BASIC_TERRAIN_INFO = true;
+        BasicTerrainInfo.jclinit();
         BasicTerrainInfo.jv_NULL_BASIC_TERRAIN_INFO = value;
+    }
+    static jclinit_NULL_BASIC_TERRAIN_INFO(): void {
+        BasicTerrainInfo.jv_NULL_BASIC_TERRAIN_INFO = new BasicTerrainInfo().jinit_BasicTerrainInfo_1(AngleFactory.getInstance()!.NOT_ANGLE);
     }
     angle: Angle | null = null;
 

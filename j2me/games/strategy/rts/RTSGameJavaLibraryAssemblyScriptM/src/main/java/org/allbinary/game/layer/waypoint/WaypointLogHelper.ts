@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.WaypointLogHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WaypointLogHelper.jclinitDone) return;
+        WaypointLogHelper.jclinitDone = true;
+        WaypointLogHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WaypointLogHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WaypointLogHelper | null {
-        if (!WaypointLogHelper.js_instance) {
-            WaypointLogHelper.js_instance = true;
-            WaypointLogHelper.jv_instance = new WaypointLogHelper().jinit_WaypointLogHelper_0();
-        }
+        WaypointLogHelper.jclinit();
         return WaypointLogHelper.jv_instance;
     }
     static set instance(value: WaypointLogHelper | null) {
-        WaypointLogHelper.js_instance = true;
+        WaypointLogHelper.jclinit();
         WaypointLogHelper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WaypointLogHelper.jv_instance = new WaypointLogHelper().jinit_WaypointLogHelper_0();
     }
 
     jinit_WaypointLogHelper_0(): WaypointLogHelper {

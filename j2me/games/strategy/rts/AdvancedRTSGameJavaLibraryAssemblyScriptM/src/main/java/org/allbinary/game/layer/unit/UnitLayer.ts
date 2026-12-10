@@ -131,18 +131,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.UnitLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitLayer.jclinitDone) return;
+        UnitLayer.jclinitDone = true;
+        UnitLayer.jclinit_partialPositionList(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_partialPositionList: BasicArrayList | null = null;
-    @lazy static js_partialPositionList: bool = false;
     static get partialPositionList(): BasicArrayList | null {
-        if (!UnitLayer.js_partialPositionList) {
-            UnitLayer.js_partialPositionList = true;
-            UnitLayer.jv_partialPositionList = new BasicArrayListS().jinit_BasicArrayListS_1(4);
-        }
+        UnitLayer.jclinit();
         return UnitLayer.jv_partialPositionList;
     }
     static set partialPositionList(value: BasicArrayList | null) {
-        UnitLayer.js_partialPositionList = true;
+        UnitLayer.jclinit();
         UnitLayer.jv_partialPositionList = value;
+    }
+    static jclinit_partialPositionList(): void {
+        UnitLayer.jv_partialPositionList = new BasicArrayListS().jinit_BasicArrayListS_1(4);
     }
     static readonly SENSOR_RANGE_MULTIPLIER: i32 = 6;
     @lazy static readonly MOVE: string | null = "Moving";

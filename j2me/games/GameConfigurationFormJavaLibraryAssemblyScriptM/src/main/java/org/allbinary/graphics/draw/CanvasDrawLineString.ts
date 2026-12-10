@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.draw.CanvasDrawLineString";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CanvasDrawLineString.jclinitDone) return;
+        CanvasDrawLineString.jclinitDone = true;
+        CanvasDrawLineString.jclinit_NULL_CANVAS_DRAW_LINE_STRING(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CANVAS_DRAW_LINE_STRING: CanvasDrawLineString | null = null;
-    @lazy static js_NULL_CANVAS_DRAW_LINE_STRING: bool = false;
     static get NULL_CANVAS_DRAW_LINE_STRING(): CanvasDrawLineString | null {
-        if (!CanvasDrawLineString.js_NULL_CANVAS_DRAW_LINE_STRING) {
-            CanvasDrawLineString.js_NULL_CANVAS_DRAW_LINE_STRING = true;
-            CanvasDrawLineString.jv_NULL_CANVAS_DRAW_LINE_STRING = new CanvasDrawLineString().jinit_CanvasDrawLineString_2(0, 0);
-        }
+        CanvasDrawLineString.jclinit();
         return CanvasDrawLineString.jv_NULL_CANVAS_DRAW_LINE_STRING;
     }
     static set NULL_CANVAS_DRAW_LINE_STRING(value: CanvasDrawLineString | null) {
-        CanvasDrawLineString.js_NULL_CANVAS_DRAW_LINE_STRING = true;
+        CanvasDrawLineString.jclinit();
         CanvasDrawLineString.jv_NULL_CANVAS_DRAW_LINE_STRING = value;
+    }
+    static jclinit_NULL_CANVAS_DRAW_LINE_STRING(): void {
+        CanvasDrawLineString.jv_NULL_CANVAS_DRAW_LINE_STRING = new CanvasDrawLineString().jinit_CanvasDrawLineString_2(0, 0);
     }
     drawStringUtil: DrawStringUtil | null = null;
     myFontProcessor: MyFontProcessor | null = null;

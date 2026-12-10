@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.direction.DirectionFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DirectionFactory.jclinitDone) return;
+        DirectionFactory.jclinitDone = true;
+        DirectionFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DirectionFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DirectionFactory | null {
-        if (!DirectionFactory.js_instance) {
-            DirectionFactory.js_instance = true;
-            DirectionFactory.jv_instance = new DirectionFactory().jinit_DirectionFactory_0();
-        }
+        DirectionFactory.jclinit();
         return DirectionFactory.jv_instance;
     }
     static set instance(value: DirectionFactory | null) {
-        DirectionFactory.js_instance = true;
+        DirectionFactory.jclinit();
         DirectionFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DirectionFactory.jv_instance = new DirectionFactory().jinit_DirectionFactory_0();
     }
     NAME: string | null = null;
     LEFT: Direction | null = null;

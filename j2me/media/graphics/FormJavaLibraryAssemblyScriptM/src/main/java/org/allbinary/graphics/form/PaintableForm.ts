@@ -15,18 +15,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.PaintableForm";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PaintableForm.jclinitDone) return;
+        PaintableForm.jclinitDone = true;
+        PaintableForm.jclinit_NULL_PAINTABLE_FORM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PAINTABLE_FORM: Object | null = null;
-    @lazy static js_NULL_PAINTABLE_FORM: bool = false;
     static get NULL_PAINTABLE_FORM(): Object | null {
-        if (!PaintableForm.js_NULL_PAINTABLE_FORM) {
-            PaintableForm.js_NULL_PAINTABLE_FORM = true;
-            PaintableForm.jv_NULL_PAINTABLE_FORM = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        PaintableForm.jclinit();
         return PaintableForm.jv_NULL_PAINTABLE_FORM;
     }
     static set NULL_PAINTABLE_FORM(value: Object | null) {
-        PaintableForm.js_NULL_PAINTABLE_FORM = true;
+        PaintableForm.jclinit();
         PaintableForm.jv_NULL_PAINTABLE_FORM = value;
+    }
+    static jclinit_NULL_PAINTABLE_FORM(): void {
+        PaintableForm.jv_NULL_PAINTABLE_FORM = NullUtil.getInstance()!.NULL_OBJECT;
     }
     canvasStrings: CanvasStrings | null = null;
     rectangle: Rectangle | null = null;

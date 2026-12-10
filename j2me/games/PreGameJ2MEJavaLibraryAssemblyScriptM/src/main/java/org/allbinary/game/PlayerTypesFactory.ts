@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.PlayerTypesFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlayerTypesFactory.jclinitDone) return;
+        PlayerTypesFactory.jclinitDone = true;
+        PlayerTypesFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: PlayerTypesFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): PlayerTypesFactory | null {
-        if (!PlayerTypesFactory.js_SINGLETON) {
-            PlayerTypesFactory.js_SINGLETON = true;
-            PlayerTypesFactory.jv_SINGLETON = new PlayerTypesFactory().jinit_PlayerTypesFactory_0();
-        }
+        PlayerTypesFactory.jclinit();
         return PlayerTypesFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: PlayerTypesFactory | null) {
-        PlayerTypesFactory.js_SINGLETON = true;
+        PlayerTypesFactory.jclinit();
         PlayerTypesFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        PlayerTypesFactory.jv_SINGLETON = new PlayerTypesFactory().jinit_PlayerTypesFactory_0();
     }
     PLAYER_TYPE_ONE: PlayerType | null = null;
     PLAYER_TYPE_TWO: PlayerType | null = null;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.J2SEMath";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (J2SEMath.jclinitDone) return;
+        J2SEMath.jclinitDone = true;
+        J2SEMath.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: J2SEMath | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): J2SEMath | null {
-        if (!J2SEMath.js_instance) {
-            J2SEMath.js_instance = true;
-            J2SEMath.jv_instance = new J2SEMath().jinit_J2SEMath_0();
-        }
+        J2SEMath.jclinit();
         return J2SEMath.jv_instance;
     }
     static set instance(value: J2SEMath | null) {
-        J2SEMath.js_instance = true;
+        J2SEMath.jclinit();
         J2SEMath.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        J2SEMath.jv_instance = new J2SEMath().jinit_J2SEMath_0();
     }
 
     jinit_J2SEMath_0(): J2SEMath {

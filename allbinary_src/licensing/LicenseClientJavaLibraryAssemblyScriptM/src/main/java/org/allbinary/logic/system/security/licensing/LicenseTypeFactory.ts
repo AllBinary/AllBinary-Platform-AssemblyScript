@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LicenseTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseTypeFactory.jclinitDone) return;
+        LicenseTypeFactory.jclinitDone = true;
+        LicenseTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LicenseTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LicenseTypeFactory | null {
-        if (!LicenseTypeFactory.js_instance) {
-            LicenseTypeFactory.js_instance = true;
-            LicenseTypeFactory.jv_instance = new LicenseTypeFactory().jinit_LicenseTypeFactory_0();
-        }
+        LicenseTypeFactory.jclinit();
         return LicenseTypeFactory.jv_instance;
     }
     static set instance(value: LicenseTypeFactory | null) {
-        LicenseTypeFactory.js_instance = true;
+        LicenseTypeFactory.jclinit();
         LicenseTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseTypeFactory.jv_instance = new LicenseTypeFactory().jinit_LicenseTypeFactory_0();
     }
     UNKNOWN: LicenseType | null = null;
     DEMO: LicenseType | null = null;

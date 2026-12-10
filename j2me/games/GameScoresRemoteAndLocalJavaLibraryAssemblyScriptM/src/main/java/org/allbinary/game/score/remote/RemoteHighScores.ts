@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.remote.RemoteHighScores";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RemoteHighScores.jclinitDone) return;
+        RemoteHighScores.jclinitDone = true;
+        RemoteHighScores.jclinit_hashTable(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_hashTable: ABHashtable | null = null;
-    @lazy static js_hashTable: bool = false;
     static get hashTable(): ABHashtable | null {
-        if (!RemoteHighScores.js_hashTable) {
-            RemoteHighScores.js_hashTable = true;
-            RemoteHighScores.jv_hashTable = StdUtil.getInstance()!.createHashtable();
-        }
+        RemoteHighScores.jclinit();
         return RemoteHighScores.jv_hashTable;
     }
     static set hashTable(value: ABHashtable | null) {
-        RemoteHighScores.js_hashTable = true;
+        RemoteHighScores.jclinit();
         RemoteHighScores.jv_hashTable = value;
+    }
+    static jclinit_hashTable(): void {
+        RemoteHighScores.jv_hashTable = StdUtil.getInstance()!.createHashtable();
     }
     logUtil: LogUtil | null = null;
     enumerationUtil: EnumerationUtil | null = null;

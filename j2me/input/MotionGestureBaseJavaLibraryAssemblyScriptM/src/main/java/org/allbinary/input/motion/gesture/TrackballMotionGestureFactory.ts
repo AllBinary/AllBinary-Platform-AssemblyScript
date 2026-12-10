@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.gesture.TrackballMotionGestureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TrackballMotionGestureFactory.jclinitDone) return;
+        TrackballMotionGestureFactory.jclinitDone = true;
+        TrackballMotionGestureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!TrackballMotionGestureFactory.js_instance) {
-            TrackballMotionGestureFactory.js_instance = true;
-            TrackballMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        TrackballMotionGestureFactory.jclinit();
         return TrackballMotionGestureFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        TrackballMotionGestureFactory.js_instance = true;
+        TrackballMotionGestureFactory.jclinit();
         TrackballMotionGestureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TrackballMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     LEFT: MotionGestureInput | null = null;
     RIGHT: MotionGestureInput | null = null;

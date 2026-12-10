@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.J2MEKeyFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (J2MEKeyFactory.jclinitDone) return;
+        J2MEKeyFactory.jclinitDone = true;
+        J2MEKeyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: J2MEKeyFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): J2MEKeyFactory | null {
-        if (!J2MEKeyFactory.js_instance) {
-            J2MEKeyFactory.js_instance = true;
-            J2MEKeyFactory.jv_instance = new J2MEKeyFactory().jinit_J2MEKeyFactory_0();
-        }
+        J2MEKeyFactory.jclinit();
         return J2MEKeyFactory.jv_instance;
     }
     static set instance(value: J2MEKeyFactory | null) {
-        J2MEKeyFactory.js_instance = true;
+        J2MEKeyFactory.jclinit();
         J2MEKeyFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        J2MEKeyFactory.jv_instance = new J2MEKeyFactory().jinit_J2MEKeyFactory_0();
     }
     gameKeyFactory: GameKeyFactory | null = null;
 

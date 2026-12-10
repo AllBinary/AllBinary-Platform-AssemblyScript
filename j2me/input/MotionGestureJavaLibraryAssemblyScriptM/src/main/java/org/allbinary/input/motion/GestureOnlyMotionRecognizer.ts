@@ -23,19 +23,38 @@
     jclassName(): string {
         return "org.allbinary.input.motion.GestureOnlyMotionRecognizer";
     }
-    @lazy static index: i32 = 0;
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GestureOnlyMotionRecognizer.jclinitDone) return;
+        GestureOnlyMotionRecognizer.jclinitDone = true;
+        GestureOnlyMotionRecognizer.jclinit_index(); if (JThrowable.pending !== null) return;
+        GestureOnlyMotionRecognizer.jclinit_pointCircularPool(); if (JThrowable.pending !== null) return;
+    }
+    @lazy static jv_index: i32 = 0;
+    static get index(): i32 {
+        GestureOnlyMotionRecognizer.jclinit();
+        return GestureOnlyMotionRecognizer.jv_index;
+    }
+    static set index(value: i32) {
+        GestureOnlyMotionRecognizer.jclinit();
+        GestureOnlyMotionRecognizer.jv_index = value;
+    }
+    static jclinit_index(): void {
+        GestureOnlyMotionRecognizer.jv_index = 0;
+    }
     @lazy static jv_pointCircularPool: GPointCircularPool | null = null;
-    @lazy static js_pointCircularPool: bool = false;
     static get pointCircularPool(): GPointCircularPool | null {
-        if (!GestureOnlyMotionRecognizer.js_pointCircularPool) {
-            GestureOnlyMotionRecognizer.js_pointCircularPool = true;
-            GestureOnlyMotionRecognizer.jv_pointCircularPool = new GPointCircularPool().jinit_GPointCircularPool_1(40);
-        }
+        GestureOnlyMotionRecognizer.jclinit();
         return GestureOnlyMotionRecognizer.jv_pointCircularPool;
     }
     static set pointCircularPool(value: GPointCircularPool | null) {
-        GestureOnlyMotionRecognizer.js_pointCircularPool = true;
+        GestureOnlyMotionRecognizer.jclinit();
         GestureOnlyMotionRecognizer.jv_pointCircularPool = value;
+    }
+    static jclinit_pointCircularPool(): void {
+        GestureOnlyMotionRecognizer.jv_pointCircularPool = new GPointCircularPool().jinit_GPointCircularPool_1(40);
     }
     motionGestureRecognizer: MotionGestureRecognizer | null = null;
     id: i32 = 0;

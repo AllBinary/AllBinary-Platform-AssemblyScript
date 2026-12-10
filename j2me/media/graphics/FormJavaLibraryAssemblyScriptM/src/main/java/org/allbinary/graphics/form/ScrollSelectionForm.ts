@@ -35,31 +35,38 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.ScrollSelectionForm";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScrollSelectionForm.jclinitDone) return;
+        ScrollSelectionForm.jclinitDone = true;
+        ScrollSelectionForm.jclinit_NULL_SCROLL_SELECTION_FORM(); if (JThrowable.pending !== null) return;
+        ScrollSelectionForm.jclinit_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_SCROLL_SELECTION_FORM: Object | null = null;
-    @lazy static js_NULL_SCROLL_SELECTION_FORM: bool = false;
     static get NULL_SCROLL_SELECTION_FORM(): Object | null {
-        if (!ScrollSelectionForm.js_NULL_SCROLL_SELECTION_FORM) {
-            ScrollSelectionForm.js_NULL_SCROLL_SELECTION_FORM = true;
-            ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_FORM = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        ScrollSelectionForm.jclinit();
         return ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_FORM;
     }
     static set NULL_SCROLL_SELECTION_FORM(value: Object | null) {
-        ScrollSelectionForm.js_NULL_SCROLL_SELECTION_FORM = true;
+        ScrollSelectionForm.jclinit();
         ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_FORM = value;
     }
+    static jclinit_NULL_SCROLL_SELECTION_FORM(): void {
+        ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_FORM = NullUtil.getInstance()!.NULL_OBJECT;
+    }
     @lazy static jv_NULL_SCROLL_SELECTION_HORIZONTAL_FORM: Object | null = null;
-    @lazy static js_NULL_SCROLL_SELECTION_HORIZONTAL_FORM: bool = false;
     static get NULL_SCROLL_SELECTION_HORIZONTAL_FORM(): Object | null {
-        if (!ScrollSelectionForm.js_NULL_SCROLL_SELECTION_HORIZONTAL_FORM) {
-            ScrollSelectionForm.js_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = true;
-            ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        ScrollSelectionForm.jclinit();
         return ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_HORIZONTAL_FORM;
     }
     static set NULL_SCROLL_SELECTION_HORIZONTAL_FORM(value: Object | null) {
-        ScrollSelectionForm.js_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = true;
+        ScrollSelectionForm.jclinit();
         ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = value;
+    }
+    static jclinit_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(): void {
+        ScrollSelectionForm.jv_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil.getInstance()!.NULL_OBJECT;
     }
     @lazy static readonly INSIDE_FORM: string | null = " inside form";
     @lazy static readonly IS_IN_FORM: string | null = "isInForm";
@@ -293,11 +300,11 @@
         } else {
             { JThrowable.raise(new JException().jinit_JException_1(formTypeFactory!.UNK)); return 0; }
         } if (JThrowable.pending !== null) return 0;
-        let max: i32 = this.size() - 1; if (JThrowable.pending !== null) return 0;
+        let max_: i32 = this.size() - 1; if (JThrowable.pending !== null) return 0;
         if (index < 0) {
             this.setSelectedIndex(0); if (JThrowable.pending !== null) return 0;
-        } else if (index > max) {
-            this.setSelectedIndex(max); if (JThrowable.pending !== null) return 0;
+        } else if (index > max_) {
+            this.setSelectedIndex(max_); if (JThrowable.pending !== null) return 0;
         } else {
             this.setSelectedIndex(index); if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;

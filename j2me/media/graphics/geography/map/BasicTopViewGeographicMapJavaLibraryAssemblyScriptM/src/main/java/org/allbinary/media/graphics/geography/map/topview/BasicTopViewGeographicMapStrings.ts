@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicTopViewGeographicMapStrings.jclinitDone) return;
+        BasicTopViewGeographicMapStrings.jclinitDone = true;
+        BasicTopViewGeographicMapStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicTopViewGeographicMapStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicTopViewGeographicMapStrings | null {
-        if (!BasicTopViewGeographicMapStrings.js_instance) {
-            BasicTopViewGeographicMapStrings.js_instance = true;
-            BasicTopViewGeographicMapStrings.jv_instance = new BasicTopViewGeographicMapStrings().jinit_BasicTopViewGeographicMapStrings_0();
-        }
+        BasicTopViewGeographicMapStrings.jclinit();
         return BasicTopViewGeographicMapStrings.jv_instance;
     }
     static set instance(value: BasicTopViewGeographicMapStrings | null) {
-        BasicTopViewGeographicMapStrings.js_instance = true;
+        BasicTopViewGeographicMapStrings.jclinit();
         BasicTopViewGeographicMapStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicTopViewGeographicMapStrings.jv_instance = new BasicTopViewGeographicMapStrings().jinit_BasicTopViewGeographicMapStrings_0();
     }
     DEFAULT: string | null = null;
     OTHER: string | null = null;

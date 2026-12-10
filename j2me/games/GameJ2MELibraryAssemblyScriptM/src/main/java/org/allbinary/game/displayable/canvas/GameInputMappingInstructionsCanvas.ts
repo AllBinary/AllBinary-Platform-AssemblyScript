@@ -29,31 +29,38 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameInputMappingInstructionsCanvas.jclinitDone) return;
+        GameInputMappingInstructionsCanvas.jclinitDone = true;
+        GameInputMappingInstructionsCanvas.jclinit_DISPLAY(); if (JThrowable.pending !== null) return;
+        GameInputMappingInstructionsCanvas.jclinit_CLOSE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_DISPLAY: Command | null = null;
-    @lazy static js_DISPLAY: bool = false;
     static get DISPLAY(): Command | null {
-        if (!GameInputMappingInstructionsCanvas.js_DISPLAY) {
-            GameInputMappingInstructionsCanvas.js_DISPLAY = true;
-            GameInputMappingInstructionsCanvas.jv_DISPLAY = new Command().jinit_Command_4("Help", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-        }
+        GameInputMappingInstructionsCanvas.jclinit();
         return GameInputMappingInstructionsCanvas.jv_DISPLAY;
     }
     static set DISPLAY(value: Command | null) {
-        GameInputMappingInstructionsCanvas.js_DISPLAY = true;
+        GameInputMappingInstructionsCanvas.jclinit();
         GameInputMappingInstructionsCanvas.jv_DISPLAY = value;
     }
+    static jclinit_DISPLAY(): void {
+        GameInputMappingInstructionsCanvas.jv_DISPLAY = new Command().jinit_Command_4("Help", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
+    }
     @lazy static jv_CLOSE: Command | null = null;
-    @lazy static js_CLOSE: bool = false;
     static get CLOSE(): Command | null {
-        if (!GameInputMappingInstructionsCanvas.js_CLOSE) {
-            GameInputMappingInstructionsCanvas.js_CLOSE = true;
-            GameInputMappingInstructionsCanvas.jv_CLOSE = new Command().jinit_Command_4("Close", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-        }
+        GameInputMappingInstructionsCanvas.jclinit();
         return GameInputMappingInstructionsCanvas.jv_CLOSE;
     }
     static set CLOSE(value: Command | null) {
-        GameInputMappingInstructionsCanvas.js_CLOSE = true;
+        GameInputMappingInstructionsCanvas.jclinit();
         GameInputMappingInstructionsCanvas.jv_CLOSE = value;
+    }
+    static jclinit_CLOSE(): void {
+        GameInputMappingInstructionsCanvas.jv_CLOSE = new Command().jinit_Command_4("Close", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
     }
     @lazy static readonly NAME: string | null = "GameInputMappingInstructionsCanvas";
     drawStringUtil: DrawStringUtil | null = null;

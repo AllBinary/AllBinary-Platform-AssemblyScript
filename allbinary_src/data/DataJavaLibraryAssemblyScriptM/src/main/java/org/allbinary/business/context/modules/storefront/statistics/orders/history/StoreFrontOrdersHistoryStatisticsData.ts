@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StoreFrontOrdersHistoryStatisticsData.jclinitDone) return;
+        StoreFrontOrdersHistoryStatisticsData.jclinitDone = true;
+        StoreFrontOrdersHistoryStatisticsData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StoreFrontOrdersHistoryStatisticsData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StoreFrontOrdersHistoryStatisticsData | null {
-        if (!StoreFrontOrdersHistoryStatisticsData.js_instance) {
-            StoreFrontOrdersHistoryStatisticsData.js_instance = true;
-            StoreFrontOrdersHistoryStatisticsData.jv_instance = new StoreFrontOrdersHistoryStatisticsData().jinit_StoreFrontOrdersHistoryStatisticsData_0();
-        }
+        StoreFrontOrdersHistoryStatisticsData.jclinit();
         return StoreFrontOrdersHistoryStatisticsData.jv_instance;
     }
     static set instance(value: StoreFrontOrdersHistoryStatisticsData | null) {
-        StoreFrontOrdersHistoryStatisticsData.js_instance = true;
+        StoreFrontOrdersHistoryStatisticsData.jclinit();
         StoreFrontOrdersHistoryStatisticsData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StoreFrontOrdersHistoryStatisticsData.jv_instance = new StoreFrontOrdersHistoryStatisticsData().jinit_StoreFrontOrdersHistoryStatisticsData_0();
     }
     NAME: string | null = null;
     NUMBEROFORDERS: string | null = null;

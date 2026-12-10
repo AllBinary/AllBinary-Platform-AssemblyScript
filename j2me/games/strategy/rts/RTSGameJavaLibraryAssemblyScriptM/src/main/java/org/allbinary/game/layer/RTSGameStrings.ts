@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.RTSGameStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RTSGameStrings.jclinitDone) return;
+        RTSGameStrings.jclinitDone = true;
+        RTSGameStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RTSGameStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RTSGameStrings | null {
-        if (!RTSGameStrings.js_instance) {
-            RTSGameStrings.js_instance = true;
-            RTSGameStrings.jv_instance = new RTSGameStrings().jinit_RTSGameStrings_0();
-        }
+        RTSGameStrings.jclinit();
         return RTSGameStrings.jv_instance;
     }
     static set instance(value: RTSGameStrings | null) {
-        RTSGameStrings.js_instance = true;
+        RTSGameStrings.jclinit();
         RTSGameStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RTSGameStrings.jv_instance = new RTSGameStrings().jinit_RTSGameStrings_0();
     }
     DRAG_TO_SPOT: string | null = null;
     NOT_YOURS: string | null = null;

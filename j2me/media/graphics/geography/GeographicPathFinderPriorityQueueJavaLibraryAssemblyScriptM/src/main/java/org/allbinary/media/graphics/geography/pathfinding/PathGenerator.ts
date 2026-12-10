@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.PathGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathGenerator.jclinitDone) return;
+        PathGenerator.jclinitDone = true;
+        PathGenerator.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: PathGenerator | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): PathGenerator | null {
-        if (!PathGenerator.js_SINGLETON) {
-            PathGenerator.js_SINGLETON = true;
-            PathGenerator.jv_SINGLETON = new PathGenerator().jinit_PathGenerator_0();
-        }
+        PathGenerator.jclinit();
         return PathGenerator.jv_SINGLETON;
     }
     static set SINGLETON(value: PathGenerator | null) {
-        PathGenerator.js_SINGLETON = true;
+        PathGenerator.jclinit();
         PathGenerator.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        PathGenerator.jv_SINGLETON = new PathGenerator().jinit_PathGenerator_0();
     }
     
 

@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.emulator.device.TrueTypeFontUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TrueTypeFontUtil.jclinitDone) return;
+        TrueTypeFontUtil.jclinitDone = true;
+        TrueTypeFontUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TrueTypeFontUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TrueTypeFontUtil | null {
-        if (!TrueTypeFontUtil.js_instance) {
-            TrueTypeFontUtil.js_instance = true;
-            TrueTypeFontUtil.jv_instance = new TrueTypeFontUtil().jinit_TrueTypeFontUtil_0();
-        }
+        TrueTypeFontUtil.jclinit();
         return TrueTypeFontUtil.jv_instance;
     }
     static set instance(value: TrueTypeFontUtil | null) {
-        TrueTypeFontUtil.js_instance = true;
+        TrueTypeFontUtil.jclinit();
         TrueTypeFontUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TrueTypeFontUtil.jv_instance = new TrueTypeFontUtil().jinit_TrueTypeFontUtil_0();
     }
     fontImage: OpenGLESImage | null = null;
 

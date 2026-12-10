@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.SoundStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SoundStrings.jclinitDone) return;
+        SoundStrings.jclinitDone = true;
+        SoundStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SoundStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SoundStrings | null {
-        if (!SoundStrings.js_instance) {
-            SoundStrings.js_instance = true;
-            SoundStrings.jv_instance = new SoundStrings().jinit_SoundStrings_0();
-        }
+        SoundStrings.jclinit();
         return SoundStrings.jv_instance;
     }
     static set instance(value: SoundStrings | null) {
-        SoundStrings.js_instance = true;
+        SoundStrings.jclinit();
         SoundStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SoundStrings.jv_instance = new SoundStrings().jinit_SoundStrings_0();
     }
     STOP_ALL: string | null = null;
     CLOSE_ALL: string | null = null;

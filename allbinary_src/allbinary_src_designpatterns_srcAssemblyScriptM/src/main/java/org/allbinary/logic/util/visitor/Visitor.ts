@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.util.visitor.Visitor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Visitor.jclinitDone) return;
+        Visitor.jclinitDone = true;
+        Visitor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Visitor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Visitor | null {
-        if (!Visitor.js_instance) {
-            Visitor.js_instance = true;
-            Visitor.jv_instance = new Visitor().jinit_Visitor_0();
-        }
+        Visitor.jclinit();
         return Visitor.jv_instance;
     }
     static set instance(value: Visitor | null) {
-        Visitor.js_instance = true;
+        Visitor.jclinit();
         Visitor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        Visitor.jv_instance = new Visitor().jinit_Visitor_0();
     }
     nullUtil: NullUtil | null = null;
 

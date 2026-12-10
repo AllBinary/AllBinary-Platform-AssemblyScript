@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.theme.ThemesData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThemesData.jclinitDone) return;
+        ThemesData.jclinitDone = true;
+        ThemesData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThemesData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThemesData | null {
-        if (!ThemesData.js_instance) {
-            ThemesData.js_instance = true;
-            ThemesData.jv_instance = new ThemesData().jinit_ThemesData_0();
-        }
+        ThemesData.jclinit();
         return ThemesData.jv_instance;
     }
     static set instance(value: ThemesData | null) {
-        ThemesData.js_instance = true;
+        ThemesData.jclinit();
         ThemesData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThemesData.jv_instance = new ThemesData().jinit_ThemesData_0();
     }
     NAME: string | null = null;
 

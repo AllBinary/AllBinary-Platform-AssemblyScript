@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LockedUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LockedUtil.jclinitDone) return;
+        LockedUtil.jclinitDone = true;
+        LockedUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LockedUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LockedUtil | null {
-        if (!LockedUtil.js_instance) {
-            LockedUtil.js_instance = true;
-            LockedUtil.jv_instance = new LockedUtil().jinit_LockedUtil_0();
-        }
+        LockedUtil.jclinit();
         return LockedUtil.jv_instance;
     }
     static set instance(value: LockedUtil | null) {
-        LockedUtil.js_instance = true;
+        LockedUtil.jclinit();
         LockedUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LockedUtil.jv_instance = new LockedUtil().jinit_LockedUtil_0();
     }
 
     jinit_LockedUtil_0(): LockedUtil {

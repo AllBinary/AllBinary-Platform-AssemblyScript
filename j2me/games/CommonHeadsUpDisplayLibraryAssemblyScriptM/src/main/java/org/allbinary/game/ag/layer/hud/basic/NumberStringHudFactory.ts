@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NumberStringHudFactory.jclinitDone) return;
+        NumberStringHudFactory.jclinitDone = true;
+        NumberStringHudFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!NumberStringHudFactory.js_instance) {
-            NumberStringHudFactory.js_instance = true;
-            NumberStringHudFactory.jv_instance = NullUtil.getInstance();
-        }
+        NumberStringHudFactory.jclinit();
         return NumberStringHudFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        NumberStringHudFactory.js_instance = true;
+        NumberStringHudFactory.jclinit();
         NumberStringHudFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NumberStringHudFactory.jv_instance = NullUtil.getInstance();
     }
     NULL_NUMBER_STRING_HUD: NumberStringHud | null = null;
 

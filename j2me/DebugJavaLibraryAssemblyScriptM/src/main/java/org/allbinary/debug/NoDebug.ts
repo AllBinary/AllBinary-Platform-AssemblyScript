@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.debug.NoDebug";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoDebug.jclinitDone) return;
+        NoDebug.jclinitDone = true;
+        NoDebug.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: DebugInterface | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): DebugInterface | null {
-        if (!NoDebug.js_SINGLETON) {
-            NoDebug.js_SINGLETON = true;
-            NoDebug.jv_SINGLETON = new NoDebug().jinit_NoDebug_0();
-        }
+        NoDebug.jclinit();
         return NoDebug.jv_SINGLETON;
     }
     static set SINGLETON(value: DebugInterface | null) {
-        NoDebug.js_SINGLETON = true;
+        NoDebug.jclinit();
         NoDebug.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NoDebug.jv_SINGLETON = new NoDebug().jinit_NoDebug_0();
     }
 
     jinit_NoDebug_0(): NoDebug {

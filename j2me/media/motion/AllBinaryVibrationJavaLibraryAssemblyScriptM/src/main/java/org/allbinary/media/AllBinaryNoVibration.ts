@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.AllBinaryNoVibration";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryNoVibration.jclinitDone) return;
+        AllBinaryNoVibration.jclinitDone = true;
+        AllBinaryNoVibration.jclinit_NO_VIBRATION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_VIBRATION: AllBinaryVibrationME | null = null;
-    @lazy static js_NO_VIBRATION: bool = false;
     static get NO_VIBRATION(): AllBinaryVibrationME | null {
-        if (!AllBinaryNoVibration.js_NO_VIBRATION) {
-            AllBinaryNoVibration.js_NO_VIBRATION = true;
-            AllBinaryNoVibration.jv_NO_VIBRATION = new AllBinaryNoVibration().jinit_AllBinaryNoVibration_0();
-        }
+        AllBinaryNoVibration.jclinit();
         return AllBinaryNoVibration.jv_NO_VIBRATION;
     }
     static set NO_VIBRATION(value: AllBinaryVibrationME | null) {
-        AllBinaryNoVibration.js_NO_VIBRATION = true;
+        AllBinaryNoVibration.jclinit();
         AllBinaryNoVibration.jv_NO_VIBRATION = value;
+    }
+    static jclinit_NO_VIBRATION(): void {
+        AllBinaryNoVibration.jv_NO_VIBRATION = new AllBinaryNoVibration().jinit_AllBinaryNoVibration_0();
     }
 
     jinit_AllBinaryNoVibration_0(): AllBinaryNoVibration {

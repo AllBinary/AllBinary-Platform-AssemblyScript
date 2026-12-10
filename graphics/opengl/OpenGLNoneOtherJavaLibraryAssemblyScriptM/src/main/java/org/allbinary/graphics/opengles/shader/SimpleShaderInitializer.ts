@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.SimpleShaderInitializer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SimpleShaderInitializer.jclinitDone) return;
+        SimpleShaderInitializer.jclinitDone = true;
+        SimpleShaderInitializer.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: SimpleShaderInitializer | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): SimpleShaderInitializer | null {
-        if (!SimpleShaderInitializer.js_instanceC) {
-            SimpleShaderInitializer.js_instanceC = true;
-            SimpleShaderInitializer.jv_instanceC = new SimpleShaderInitializer().jinit_SimpleShaderInitializer_0();
-        }
+        SimpleShaderInitializer.jclinit();
         return SimpleShaderInitializer.jv_instanceC;
     }
     static set instanceC(value: SimpleShaderInitializer | null) {
-        SimpleShaderInitializer.js_instanceC = true;
+        SimpleShaderInitializer.jclinit();
         SimpleShaderInitializer.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        SimpleShaderInitializer.jv_instanceC = new SimpleShaderInitializer().jinit_SimpleShaderInitializer_0();
     }
 
     jinit_SimpleShaderInitializer_0(): SimpleShaderInitializer {

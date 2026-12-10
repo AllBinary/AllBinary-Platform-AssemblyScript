@@ -25,20 +25,39 @@
     jclassName(): string {
         return "org.allbinary.game.combat.weapon.WeaponProperties";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WeaponProperties.jclinitDone) return;
+        WeaponProperties.jclinitDone = true;
+        WeaponProperties.jclinit_NULL_WEAPON_PROPERTIES(); if (JThrowable.pending !== null) return;
+        WeaponProperties.jclinit_messageSent(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_WEAPON_PROPERTIES: WeaponProperties | null = null;
-    @lazy static js_NULL_WEAPON_PROPERTIES: bool = false;
     static get NULL_WEAPON_PROPERTIES(): WeaponProperties | null {
-        if (!WeaponProperties.js_NULL_WEAPON_PROPERTIES) {
-            WeaponProperties.js_NULL_WEAPON_PROPERTIES = true;
-            WeaponProperties.jv_NULL_WEAPON_PROPERTIES = new WeaponProperties().jinit_WeaponProperties_5((<i64>0), (<i64>0), (<i64>0), 0, (<i16>(0)));
-        }
+        WeaponProperties.jclinit();
         return WeaponProperties.jv_NULL_WEAPON_PROPERTIES;
     }
     static set NULL_WEAPON_PROPERTIES(value: WeaponProperties | null) {
-        WeaponProperties.js_NULL_WEAPON_PROPERTIES = true;
+        WeaponProperties.jclinit();
         WeaponProperties.jv_NULL_WEAPON_PROPERTIES = value;
     }
-    @lazy static messageSent: bool = false;
+    static jclinit_NULL_WEAPON_PROPERTIES(): void {
+        WeaponProperties.jv_NULL_WEAPON_PROPERTIES = new WeaponProperties().jinit_WeaponProperties_5((<i64>0), (<i64>0), (<i64>0), 0, (<i16>(0)));
+    }
+    @lazy static jv_messageSent: bool = false;
+    static get messageSent(): bool {
+        WeaponProperties.jclinit();
+        return WeaponProperties.jv_messageSent;
+    }
+    static set messageSent(value: bool) {
+        WeaponProperties.jclinit();
+        WeaponProperties.jv_messageSent = value;
+    }
+    static jclinit_messageSent(): void {
+        WeaponProperties.jv_messageSent = false;
+    }
     @lazy static readonly DAMAGE: string | null = "Damage: ";
     @lazy static readonly RANGE: string | null = "Range: ";
     @lazy static readonly RELOAD: string | null = "Reload: ";

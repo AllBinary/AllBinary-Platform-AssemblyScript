@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.UpgradableRTSLayerHudPaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UpgradableRTSLayerHudPaintable.jclinitDone) return;
+        UpgradableRTSLayerHudPaintable.jclinitDone = true;
+        UpgradableRTSLayerHudPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: UpgradableRTSLayerHudPaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): UpgradableRTSLayerHudPaintable | null {
-        if (!UpgradableRTSLayerHudPaintable.js_instance) {
-            UpgradableRTSLayerHudPaintable.js_instance = true;
-            UpgradableRTSLayerHudPaintable.jv_instance = new UpgradableRTSLayerHudPaintable().jinit_UpgradableRTSLayerHudPaintable_0();
-        }
+        UpgradableRTSLayerHudPaintable.jclinit();
         return UpgradableRTSLayerHudPaintable.jv_instance;
     }
     static set instance(value: UpgradableRTSLayerHudPaintable | null) {
-        UpgradableRTSLayerHudPaintable.js_instance = true;
+        UpgradableRTSLayerHudPaintable.jclinit();
         UpgradableRTSLayerHudPaintable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        UpgradableRTSLayerHudPaintable.jv_instance = new UpgradableRTSLayerHudPaintable().jinit_UpgradableRTSLayerHudPaintable_0();
     }
     PERCENT: string | null = null;
     rtsLayer: CollidableDestroyableDamageableLayer | null = null;

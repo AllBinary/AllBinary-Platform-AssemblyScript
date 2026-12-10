@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.ScaleProperties";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScaleProperties.jclinitDone) return;
+        ScaleProperties.jclinitDone = true;
+        ScaleProperties.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScaleProperties | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScaleProperties | null {
-        if (!ScaleProperties.js_instance) {
-            ScaleProperties.js_instance = true;
-            ScaleProperties.jv_instance = new ScaleProperties().jinit_ScaleProperties_0();
-        }
+        ScaleProperties.jclinit();
         return ScaleProperties.jv_instance;
     }
     static set instance(value: ScaleProperties | null) {
-        ScaleProperties.js_instance = true;
+        ScaleProperties.jclinit();
         ScaleProperties.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScaleProperties.jv_instance = new ScaleProperties().jinit_ScaleProperties_0();
     }
     scaleX: f32 = 0.0;
     scaleY: f32 = 0.0;

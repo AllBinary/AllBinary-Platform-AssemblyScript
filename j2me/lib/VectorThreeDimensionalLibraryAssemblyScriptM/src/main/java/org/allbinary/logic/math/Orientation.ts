@@ -21,31 +21,38 @@
     jclassName(): string {
         return "org.allbinary.logic.math.Orientation";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Orientation.jclinitDone) return;
+        Orientation.jclinitDone = true;
+        Orientation.jclinit_NONE(); if (JThrowable.pending !== null) return;
+        Orientation.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NONE: Orientation | null = null;
-    @lazy static js_NONE: bool = false;
     static get NONE(): Orientation | null {
-        if (!Orientation.js_NONE) {
-            Orientation.js_NONE = true;
-            Orientation.jv_NONE = new Orientation().jinit_Orientation_3(0, 0, 0);
-        }
+        Orientation.jclinit();
         return Orientation.jv_NONE;
     }
     static set NONE(value: Orientation | null) {
-        Orientation.js_NONE = true;
+        Orientation.jclinit();
         Orientation.jv_NONE = value;
     }
+    static jclinit_NONE(): void {
+        Orientation.jv_NONE = new Orientation().jinit_Orientation_3(0, 0, 0);
+    }
     @lazy static jv_SINGLETON: Orientation | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): Orientation | null {
-        if (!Orientation.js_SINGLETON) {
-            Orientation.js_SINGLETON = true;
-            Orientation.jv_SINGLETON = new Orientation().jinit_Orientation_3(0, 0, 0);
-        }
+        Orientation.jclinit();
         return Orientation.jv_SINGLETON;
     }
     static set SINGLETON(value: Orientation | null) {
-        Orientation.js_SINGLETON = true;
+        Orientation.jclinit();
         Orientation.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        Orientation.jv_SINGLETON = new Orientation().jinit_Orientation_3(0, 0, 0);
     }
     yaw: BasicDecimal | null = null;
     pitch: BasicDecimal | null = null;

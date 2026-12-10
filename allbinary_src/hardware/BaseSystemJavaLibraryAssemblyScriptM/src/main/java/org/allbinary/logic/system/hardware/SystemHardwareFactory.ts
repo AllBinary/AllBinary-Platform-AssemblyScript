@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.hardware.SystemHardwareFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SystemHardwareFactory.jclinitDone) return;
+        SystemHardwareFactory.jclinitDone = true;
+        SystemHardwareFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SystemHardwareFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SystemHardwareFactory | null {
-        if (!SystemHardwareFactory.js_instance) {
-            SystemHardwareFactory.js_instance = true;
-            SystemHardwareFactory.jv_instance = new SystemHardwareFactory().jinit_SystemHardwareFactory_0();
-        }
+        SystemHardwareFactory.jclinit();
         return SystemHardwareFactory.jv_instance;
     }
     static set instance(value: SystemHardwareFactory | null) {
-        SystemHardwareFactory.js_instance = true;
+        SystemHardwareFactory.jclinit();
         SystemHardwareFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SystemHardwareFactory.jv_instance = new SystemHardwareFactory().jinit_SystemHardwareFactory_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

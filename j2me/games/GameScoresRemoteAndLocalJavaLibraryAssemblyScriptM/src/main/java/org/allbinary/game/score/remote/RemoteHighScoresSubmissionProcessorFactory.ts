@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.remote.RemoteHighScoresSubmissionProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RemoteHighScoresSubmissionProcessorFactory.jclinitDone) return;
+        RemoteHighScoresSubmissionProcessorFactory.jclinitDone = true;
+        RemoteHighScoresSubmissionProcessorFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RemoteHighScoresSubmissionProcessorInterface | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RemoteHighScoresSubmissionProcessorInterface | null {
-        if (!RemoteHighScoresSubmissionProcessorFactory.js_SINGLETON) {
-            RemoteHighScoresSubmissionProcessorFactory.js_SINGLETON = true;
-            RemoteHighScoresSubmissionProcessorFactory.jv_SINGLETON = new RemoteHighScoresSubmissionProcessor().jinit_RemoteHighScoresSubmissionProcessor_0();
-        }
+        RemoteHighScoresSubmissionProcessorFactory.jclinit();
         return RemoteHighScoresSubmissionProcessorFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: RemoteHighScoresSubmissionProcessorInterface | null) {
-        RemoteHighScoresSubmissionProcessorFactory.js_SINGLETON = true;
+        RemoteHighScoresSubmissionProcessorFactory.jclinit();
         RemoteHighScoresSubmissionProcessorFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RemoteHighScoresSubmissionProcessorFactory.jv_SINGLETON = new RemoteHighScoresSubmissionProcessor().jinit_RemoteHighScoresSubmissionProcessor_0();
     }
 
     jinit_RemoteHighScoresSubmissionProcessorFactory_0(): RemoteHighScoresSubmissionProcessorFactory {

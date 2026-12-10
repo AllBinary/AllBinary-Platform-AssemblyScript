@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.hardware.NoHardware";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoHardware.jclinitDone) return;
+        NoHardware.jclinitDone = true;
+        NoHardware.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HardwareInterface | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HardwareInterface | null {
-        if (!NoHardware.js_instance) {
-            NoHardware.js_instance = true;
-            NoHardware.jv_instance = new NoHardware().jinit_NoHardware_0();
-        }
+        NoHardware.jclinit();
         return NoHardware.jv_instance;
     }
     static set instance(value: HardwareInterface | null) {
-        NoHardware.js_instance = true;
+        NoHardware.jclinit();
         NoHardware.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoHardware.jv_instance = new NoHardware().jinit_NoHardware_0();
     }
 
     jinit_NoHardware_0(): NoHardware {

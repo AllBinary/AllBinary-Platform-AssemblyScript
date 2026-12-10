@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.health.NullHealthListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullHealthListener.jclinitDone) return;
+        NullHealthListener.jclinitDone = true;
+        NullHealthListener.jclinit_NULL_HEALTH_LISTENER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_HEALTH_LISTENER: NullHealthListener | null = null;
-    @lazy static js_NULL_HEALTH_LISTENER: bool = false;
     static get NULL_HEALTH_LISTENER(): NullHealthListener | null {
-        if (!NullHealthListener.js_NULL_HEALTH_LISTENER) {
-            NullHealthListener.js_NULL_HEALTH_LISTENER = true;
-            NullHealthListener.jv_NULL_HEALTH_LISTENER = new NullHealthListener().jinit_NullHealthListener_0();
-        }
+        NullHealthListener.jclinit();
         return NullHealthListener.jv_NULL_HEALTH_LISTENER;
     }
     static set NULL_HEALTH_LISTENER(value: NullHealthListener | null) {
-        NullHealthListener.js_NULL_HEALTH_LISTENER = true;
+        NullHealthListener.jclinit();
         NullHealthListener.jv_NULL_HEALTH_LISTENER = value;
+    }
+    static jclinit_NULL_HEALTH_LISTENER(): void {
+        NullHealthListener.jv_NULL_HEALTH_LISTENER = new NullHealthListener().jinit_NullHealthListener_0();
     }
 
     jinit_NullHealthListener_0(): NullHealthListener {

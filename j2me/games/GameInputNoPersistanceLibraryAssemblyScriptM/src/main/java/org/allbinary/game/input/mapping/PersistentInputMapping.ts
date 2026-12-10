@@ -37,18 +37,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.mapping.PersistentInputMapping";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PersistentInputMapping.jclinitDone) return;
+        PersistentInputMapping.jclinitDone = true;
+        PersistentInputMapping.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!PersistentInputMapping.js_instance) {
-            PersistentInputMapping.js_instance = true;
-            PersistentInputMapping.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        PersistentInputMapping.jclinit();
         return PersistentInputMapping.jv_instance;
     }
     static set instance(value: Object | null) {
-        PersistentInputMapping.js_instance = true;
+        PersistentInputMapping.jclinit();
         PersistentInputMapping.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PersistentInputMapping.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

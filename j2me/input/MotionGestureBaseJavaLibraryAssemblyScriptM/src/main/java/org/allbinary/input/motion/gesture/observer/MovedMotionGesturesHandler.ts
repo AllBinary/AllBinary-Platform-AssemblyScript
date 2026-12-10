@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.gesture.observer.MovedMotionGesturesHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MovedMotionGesturesHandler.jclinitDone) return;
+        MovedMotionGesturesHandler.jclinitDone = true;
+        MovedMotionGesturesHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: MovedMotionGesturesHandler | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): MovedMotionGesturesHandler | null {
-        if (!MovedMotionGesturesHandler.js_SINGLETON) {
-            MovedMotionGesturesHandler.js_SINGLETON = true;
-            MovedMotionGesturesHandler.jv_SINGLETON = new MovedMotionGesturesHandler().jinit_MovedMotionGesturesHandler_0();
-        }
+        MovedMotionGesturesHandler.jclinit();
         return MovedMotionGesturesHandler.jv_SINGLETON;
     }
     static set SINGLETON(value: MovedMotionGesturesHandler | null) {
-        MovedMotionGesturesHandler.js_SINGLETON = true;
+        MovedMotionGesturesHandler.jclinit();
         MovedMotionGesturesHandler.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        MovedMotionGesturesHandler.jv_SINGLETON = new MovedMotionGesturesHandler().jinit_MovedMotionGesturesHandler_0();
     }
     
 

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathFindingInfo.jclinitDone) return;
+        PathFindingInfo.jclinitDone = true;
+        PathFindingInfo.jclinit_NULL_PATH_FINDING_INFO(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PATH_FINDING_INFO: PathFindingInfo | null = null;
-    @lazy static js_NULL_PATH_FINDING_INFO: bool = false;
     static get NULL_PATH_FINDING_INFO(): PathFindingInfo | null {
-        if (!PathFindingInfo.js_NULL_PATH_FINDING_INFO) {
-            PathFindingInfo.js_NULL_PATH_FINDING_INFO = true;
-            PathFindingInfo.jv_NULL_PATH_FINDING_INFO = new PathFindingInfo().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance()!.getImmutableInstance(), BasicArrayListUtil.getInstance()!.getImmutableInstance());
-        }
+        PathFindingInfo.jclinit();
         return PathFindingInfo.jv_NULL_PATH_FINDING_INFO;
     }
     static set NULL_PATH_FINDING_INFO(value: PathFindingInfo | null) {
-        PathFindingInfo.js_NULL_PATH_FINDING_INFO = true;
+        PathFindingInfo.jclinit();
         PathFindingInfo.jv_NULL_PATH_FINDING_INFO = value;
+    }
+    static jclinit_NULL_PATH_FINDING_INFO(): void {
+        PathFindingInfo.jv_NULL_PATH_FINDING_INFO = new PathFindingInfo().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance()!.getImmutableInstance(), BasicArrayListUtil.getInstance()!.getImmutableInstance());
     }
     pathFinder: GeographicPathFinderBase | null = null;
     startPathFindingNodeList: BasicArrayList | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.InGameMenuBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InGameMenuBehavior.jclinitDone) return;
+        InGameMenuBehavior.jclinitDone = true;
+        InGameMenuBehavior.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: InGameMenuBehavior | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): InGameMenuBehavior | null {
-        if (!InGameMenuBehavior.js_instanceC) {
-            InGameMenuBehavior.js_instanceC = true;
-            InGameMenuBehavior.jv_instanceC = new InGameMenuBehavior().jinit_InGameMenuBehavior_0();
-        }
+        InGameMenuBehavior.jclinit();
         return InGameMenuBehavior.jv_instanceC;
     }
     static set instanceC(value: InGameMenuBehavior | null) {
-        InGameMenuBehavior.js_instanceC = true;
+        InGameMenuBehavior.jclinit();
         InGameMenuBehavior.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        InGameMenuBehavior.jv_instanceC = new InGameMenuBehavior().jinit_InGameMenuBehavior_0();
     }
 
     jinit_InGameMenuBehavior_0(): InGameMenuBehavior {

@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLUtil.jclinitDone) return;
+        OpenGLUtil.jclinitDone = true;
+        OpenGLUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLUtil | null {
-        if (!OpenGLUtil.js_instance) {
-            OpenGLUtil.js_instance = true;
-            OpenGLUtil.jv_instance = new OpenGLUtil().jinit_OpenGLUtil_0();
-        }
+        OpenGLUtil.jclinit();
         return OpenGLUtil.jv_instance;
     }
     static set instance(value: OpenGLUtil | null) {
-        OpenGLUtil.js_instance = true;
+        OpenGLUtil.jclinit();
         OpenGLUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLUtil.jv_instance = new OpenGLUtil().jinit_OpenGLUtil_0();
     }
 
     jinit_OpenGLUtil_0(): OpenGLUtil {

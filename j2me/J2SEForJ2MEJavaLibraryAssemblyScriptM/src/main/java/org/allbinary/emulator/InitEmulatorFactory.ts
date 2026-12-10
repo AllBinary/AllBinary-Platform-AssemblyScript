@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.emulator.InitEmulatorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InitEmulatorFactory.jclinitDone) return;
+        InitEmulatorFactory.jclinitDone = true;
+        InitEmulatorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InitEmulatorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InitEmulatorFactory | null {
-        if (!InitEmulatorFactory.js_instance) {
-            InitEmulatorFactory.js_instance = true;
-            InitEmulatorFactory.jv_instance = new InitEmulatorFactory().jinit_InitEmulatorFactory_0();
-        }
+        InitEmulatorFactory.jclinit();
         return InitEmulatorFactory.jv_instance;
     }
     static set instance(value: InitEmulatorFactory | null) {
-        InitEmulatorFactory.js_instance = true;
+        InitEmulatorFactory.jclinit();
         InitEmulatorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InitEmulatorFactory.jv_instance = new InitEmulatorFactory().jinit_InitEmulatorFactory_0();
     }
     initEmulator: bool = false;
 

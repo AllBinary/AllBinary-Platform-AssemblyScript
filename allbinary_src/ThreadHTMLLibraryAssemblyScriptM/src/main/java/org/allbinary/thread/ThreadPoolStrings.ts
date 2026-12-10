@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thread.ThreadPoolStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreadPoolStrings.jclinitDone) return;
+        ThreadPoolStrings.jclinitDone = true;
+        ThreadPoolStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadPoolStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadPoolStrings | null {
-        if (!ThreadPoolStrings.js_instance) {
-            ThreadPoolStrings.js_instance = true;
-            ThreadPoolStrings.jv_instance = new ThreadPoolStrings().jinit_ThreadPoolStrings_0();
-        }
+        ThreadPoolStrings.jclinit();
         return ThreadPoolStrings.jv_instance;
     }
     static set instance(value: ThreadPoolStrings | null) {
-        ThreadPoolStrings.js_instance = true;
+        ThreadPoolStrings.jclinit();
         ThreadPoolStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThreadPoolStrings.jv_instance = new ThreadPoolStrings().jinit_ThreadPoolStrings_0();
     }
     ADD_TASK: string | null = null;
     START_TASK: string | null = null;

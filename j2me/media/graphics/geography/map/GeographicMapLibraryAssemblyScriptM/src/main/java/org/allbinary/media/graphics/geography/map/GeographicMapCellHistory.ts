@@ -37,18 +37,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.GeographicMapCellHistory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapCellHistory.jclinitDone) return;
+        GeographicMapCellHistory.jclinitDone = true;
+        GeographicMapCellHistory.jclinit_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY: StaticArray<GeographicMapCellHistory | null> | null = null;
-    @lazy static js_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY: bool = false;
     static get NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(): StaticArray<GeographicMapCellHistory | null> | null {
-        if (!GeographicMapCellHistory.js_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY) {
-            GeographicMapCellHistory.js_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = true;
-            GeographicMapCellHistory.jv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = new StaticArray<GeographicMapCellHistory | null>(0);
-        }
+        GeographicMapCellHistory.jclinit();
         return GeographicMapCellHistory.jv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
     }
     static set NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(value: StaticArray<GeographicMapCellHistory | null> | null) {
-        GeographicMapCellHistory.js_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = true;
+        GeographicMapCellHistory.jclinit();
         GeographicMapCellHistory.jv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = value;
+    }
+    static jclinit_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(): void {
+        GeographicMapCellHistory.jv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = new StaticArray<GeographicMapCellHistory | null>(0);
     }
     logUtil: LogUtil | null = null;
     booleanFactory: BooleanFactory | null = null;

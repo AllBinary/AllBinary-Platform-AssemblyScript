@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CountedPickedUpLayerInterfaceFactoryPool.jclinitDone) return;
+        CountedPickedUpLayerInterfaceFactoryPool.jclinitDone = true;
+        CountedPickedUpLayerInterfaceFactoryPool.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: CountedPickedUpLayerInterfaceFactoryPool | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): CountedPickedUpLayerInterfaceFactoryPool | null {
-        if (!CountedPickedUpLayerInterfaceFactoryPool.js_SINGLETON) {
-            CountedPickedUpLayerInterfaceFactoryPool.js_SINGLETON = true;
-            CountedPickedUpLayerInterfaceFactoryPool.jv_SINGLETON = new CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0();
-        }
+        CountedPickedUpLayerInterfaceFactoryPool.jclinit();
         return CountedPickedUpLayerInterfaceFactoryPool.jv_SINGLETON;
     }
     static set SINGLETON(value: CountedPickedUpLayerInterfaceFactoryPool | null) {
-        CountedPickedUpLayerInterfaceFactoryPool.js_SINGLETON = true;
+        CountedPickedUpLayerInterfaceFactoryPool.jclinit();
         CountedPickedUpLayerInterfaceFactoryPool.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        CountedPickedUpLayerInterfaceFactoryPool.jv_SINGLETON = new CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0();
     }
     list: BasicArrayList | null = null;
 

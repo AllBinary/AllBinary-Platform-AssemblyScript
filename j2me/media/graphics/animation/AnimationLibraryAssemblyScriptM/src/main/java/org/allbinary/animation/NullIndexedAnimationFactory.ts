@@ -21,31 +21,38 @@
     jclassName(): string {
         return "org.allbinary.animation.NullIndexedAnimationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullIndexedAnimationFactory.jclinitDone) return;
+        NullIndexedAnimationFactory.jclinitDone = true;
+        NullIndexedAnimationFactory.jclinit_NULL_INDEXED_ANIMATION_ARRAY(); if (JThrowable.pending !== null) return;
+        NullIndexedAnimationFactory.jclinit_NULL_INDEXED_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_INDEXED_ANIMATION_ARRAY: StaticArray<IndexedAnimation | null> | null = null;
-    @lazy static js_NULL_INDEXED_ANIMATION_ARRAY: bool = false;
     static get NULL_INDEXED_ANIMATION_ARRAY(): StaticArray<IndexedAnimation | null> | null {
-        if (!NullIndexedAnimationFactory.js_NULL_INDEXED_ANIMATION_ARRAY) {
-            NullIndexedAnimationFactory.js_NULL_INDEXED_ANIMATION_ARRAY = true;
-            NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_ARRAY = new StaticArray<IndexedAnimation | null>(0);
-        }
+        NullIndexedAnimationFactory.jclinit();
         return NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_ARRAY;
     }
     static set NULL_INDEXED_ANIMATION_ARRAY(value: StaticArray<IndexedAnimation | null> | null) {
-        NullIndexedAnimationFactory.js_NULL_INDEXED_ANIMATION_ARRAY = true;
+        NullIndexedAnimationFactory.jclinit();
         NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_ARRAY = value;
     }
+    static jclinit_NULL_INDEXED_ANIMATION_ARRAY(): void {
+        NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_ARRAY = new StaticArray<IndexedAnimation | null>(0);
+    }
     @lazy static jv_NULL_INDEXED_ANIMATION_FACTORY: NullIndexedAnimationFactory | null = null;
-    @lazy static js_NULL_INDEXED_ANIMATION_FACTORY: bool = false;
     static get NULL_INDEXED_ANIMATION_FACTORY(): NullIndexedAnimationFactory | null {
-        if (!NullIndexedAnimationFactory.js_NULL_INDEXED_ANIMATION_FACTORY) {
-            NullIndexedAnimationFactory.js_NULL_INDEXED_ANIMATION_FACTORY = true;
-            NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_FACTORY = new NullIndexedAnimationFactory().jinit_NullIndexedAnimationFactory_0();
-        }
+        NullIndexedAnimationFactory.jclinit();
         return NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_FACTORY;
     }
     static set NULL_INDEXED_ANIMATION_FACTORY(value: NullIndexedAnimationFactory | null) {
-        NullIndexedAnimationFactory.js_NULL_INDEXED_ANIMATION_FACTORY = true;
+        NullIndexedAnimationFactory.jclinit();
         NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_FACTORY = value;
+    }
+    static jclinit_NULL_INDEXED_ANIMATION_FACTORY(): void {
+        NullIndexedAnimationFactory.jv_NULL_INDEXED_ANIMATION_FACTORY = new NullIndexedAnimationFactory().jinit_NullIndexedAnimationFactory_0();
     }
     NULL_ANIMATION: Animation | null = null;
 

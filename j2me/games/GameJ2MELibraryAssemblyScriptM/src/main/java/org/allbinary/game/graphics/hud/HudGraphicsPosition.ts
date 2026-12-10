@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.graphics.hud.HudGraphicsPosition";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HudGraphicsPosition.jclinitDone) return;
+        HudGraphicsPosition.jclinitDone = true;
+        HudGraphicsPosition.jclinit_NULL_HUD_GRAPHICS_POSITION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_HUD_GRAPHICS_POSITION: HudGraphicsPosition | null = null;
-    @lazy static js_NULL_HUD_GRAPHICS_POSITION: bool = false;
     static get NULL_HUD_GRAPHICS_POSITION(): HudGraphicsPosition | null {
-        if (!HudGraphicsPosition.js_NULL_HUD_GRAPHICS_POSITION) {
-            HudGraphicsPosition.js_NULL_HUD_GRAPHICS_POSITION = true;
-            HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION = new HudGraphicsPosition().jinit_HudGraphicsPosition_2(PointFactory.getInstance()!.ZERO_ZERO, 9);
-        }
+        HudGraphicsPosition.jclinit();
         return HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION;
     }
     static set NULL_HUD_GRAPHICS_POSITION(value: HudGraphicsPosition | null) {
-        HudGraphicsPosition.js_NULL_HUD_GRAPHICS_POSITION = true;
+        HudGraphicsPosition.jclinit();
         HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION = value;
+    }
+    static jclinit_NULL_HUD_GRAPHICS_POSITION(): void {
+        HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION = new HudGraphicsPosition().jinit_HudGraphicsPosition_2(PointFactory.getInstance()!.ZERO_ZERO, 9);
     }
     anchor: i32 = 0;
     point: GPoint | null = null;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.ItemColorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ItemColorFactory.jclinitDone) return;
+        ItemColorFactory.jclinitDone = true;
+        ItemColorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ItemColorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ItemColorFactory | null {
-        if (!ItemColorFactory.js_instance) {
-            ItemColorFactory.js_instance = true;
-            ItemColorFactory.jv_instance = new ItemColorFactory().jinit_ItemColorFactory_0();
-        }
+        ItemColorFactory.jclinit();
         return ItemColorFactory.jv_instance;
     }
     static set instance(value: ItemColorFactory | null) {
-        ItemColorFactory.js_instance = true;
+        ItemColorFactory.jclinit();
         ItemColorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ItemColorFactory.jv_instance = new ItemColorFactory().jinit_ItemColorFactory_0();
     }
     INVERT_PAINT: i32 = 0;
     PAINT: i32 = 0;

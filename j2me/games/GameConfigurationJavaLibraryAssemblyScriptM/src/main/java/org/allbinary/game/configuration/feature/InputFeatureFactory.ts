@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.InputFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InputFeatureFactory.jclinitDone) return;
+        InputFeatureFactory.jclinitDone = true;
+        InputFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InputFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InputFeatureFactory | null {
-        if (!InputFeatureFactory.js_instance) {
-            InputFeatureFactory.js_instance = true;
-            InputFeatureFactory.jv_instance = new InputFeatureFactory().jinit_InputFeatureFactory_0();
-        }
+        InputFeatureFactory.jclinit();
         return InputFeatureFactory.jv_instance;
     }
     static set instance(value: InputFeatureFactory | null) {
-        InputFeatureFactory.js_instance = true;
+        InputFeatureFactory.jclinit();
         InputFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InputFeatureFactory.jv_instance = new InputFeatureFactory().jinit_InputFeatureFactory_0();
     }
     REMOVE_DUPLICATE_KEY_PRESSES: InputFeature | null = null;
     INPUT_MAPPING: InputFeature | null = null;

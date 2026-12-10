@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.time.GameTickTimeDelayHelperFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameTickTimeDelayHelperFactory.jclinitDone) return;
+        GameTickTimeDelayHelperFactory.jclinitDone = true;
+        GameTickTimeDelayHelperFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameTickTimeDelayHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameTickTimeDelayHelper | null {
-        if (!GameTickTimeDelayHelperFactory.js_instance) {
-            GameTickTimeDelayHelperFactory.js_instance = true;
-            GameTickTimeDelayHelperFactory.jv_instance = new GameTickTimeDelayHelper().jinit_GameTickTimeDelayHelper_1(-1);
-        }
+        GameTickTimeDelayHelperFactory.jclinit();
         return GameTickTimeDelayHelperFactory.jv_instance;
     }
     static set instance(value: GameTickTimeDelayHelper | null) {
-        GameTickTimeDelayHelperFactory.js_instance = true;
+        GameTickTimeDelayHelperFactory.jclinit();
         GameTickTimeDelayHelperFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameTickTimeDelayHelperFactory.jv_instance = new GameTickTimeDelayHelper().jinit_GameTickTimeDelayHelper_1(-1);
     }
     
 

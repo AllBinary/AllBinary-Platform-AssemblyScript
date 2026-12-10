@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.identification.GroupCommonFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GroupCommonFactory.jclinitDone) return;
+        GroupCommonFactory.jclinitDone = true;
+        GroupCommonFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GroupCommonFactory.js_instance) {
-            GroupCommonFactory.js_instance = true;
-            GroupCommonFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GroupCommonFactory.jclinit();
         return GroupCommonFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        GroupCommonFactory.js_instance = true;
+        GroupCommonFactory.jclinit();
         GroupCommonFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GroupCommonFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     ID: JInteger | null = null;
     GROUP_NAME_LABEL: string | null = null;

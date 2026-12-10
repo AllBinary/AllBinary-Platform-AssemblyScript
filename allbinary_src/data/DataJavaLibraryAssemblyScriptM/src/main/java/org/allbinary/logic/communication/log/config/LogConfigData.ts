@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.config.LogConfigData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogConfigData.jclinitDone) return;
+        LogConfigData.jclinitDone = true;
+        LogConfigData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LogConfigData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LogConfigData | null {
-        if (!LogConfigData.js_instance) {
-            LogConfigData.js_instance = true;
-            LogConfigData.jv_instance = new LogConfigData().jinit_LogConfigData_0();
-        }
+        LogConfigData.jclinit();
         return LogConfigData.jv_instance;
     }
     static set instance(value: LogConfigData | null) {
-        LogConfigData.js_instance = true;
+        LogConfigData.jclinit();
         LogConfigData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LogConfigData.jv_instance = new LogConfigData().jinit_LogConfigData_0();
     }
     NAME: string | null = null;
     DESCRIPTION: string | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.hud.LapInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LapInfo.jclinitDone) return;
+        LapInfo.jclinitDone = true;
+        LapInfo.jclinit_NULL_LAP_INFO(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_LAP_INFO: LapInfo | null = null;
-    @lazy static js_NULL_LAP_INFO: bool = false;
     static get NULL_LAP_INFO(): LapInfo | null {
-        if (!LapInfo.js_NULL_LAP_INFO) {
-            LapInfo.js_NULL_LAP_INFO = true;
-            LapInfo.jv_NULL_LAP_INFO = new LapInfo().jinit_LapInfo_1(-1);
-        }
+        LapInfo.jclinit();
         return LapInfo.jv_NULL_LAP_INFO;
     }
     static set NULL_LAP_INFO(value: LapInfo | null) {
-        LapInfo.js_NULL_LAP_INFO = true;
+        LapInfo.jclinit();
         LapInfo.jv_NULL_LAP_INFO = value;
+    }
+    static jclinit_NULL_LAP_INFO(): void {
+        LapInfo.jv_NULL_LAP_INFO = new LapInfo().jinit_LapInfo_1(-1);
     }
     numberOfLaps: i32 = 0;
     totalLaps: i32 = 0;

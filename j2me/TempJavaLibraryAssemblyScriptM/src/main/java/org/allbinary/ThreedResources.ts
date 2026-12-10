@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.ThreedResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreedResources.jclinitDone) return;
+        ThreedResources.jclinitDone = true;
+        ThreedResources.jclinit_threedResources(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_threedResources: ThreedResources | null = null;
-    @lazy static js_threedResources: bool = false;
     static get threedResources(): ThreedResources | null {
-        if (!ThreedResources.js_threedResources) {
-            ThreedResources.js_threedResources = true;
-            ThreedResources.jv_threedResources = new ThreedResources().jinit_ThreedResources_0();
-        }
+        ThreedResources.jclinit();
         return ThreedResources.jv_threedResources;
     }
     static set threedResources(value: ThreedResources | null) {
-        ThreedResources.js_threedResources = true;
+        ThreedResources.jclinit();
         ThreedResources.jv_threedResources = value;
+    }
+    static jclinit_threedResources(): void {
+        ThreedResources.jv_threedResources = new ThreedResources().jinit_ThreedResources_0();
     }
 
     jinit_ThreedResources_0(): ThreedResources {

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.state.RaceGameStateFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RaceGameStateFactory.jclinitDone) return;
+        RaceGameStateFactory.jclinitDone = true;
+        RaceGameStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!RaceGameStateFactory.js_instance) {
-            RaceGameStateFactory.js_instance = true;
-            RaceGameStateFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        RaceGameStateFactory.jclinit();
         return RaceGameStateFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        RaceGameStateFactory.js_instance = true;
+        RaceGameStateFactory.jclinit();
         RaceGameStateFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RaceGameStateFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     START_GAME_STATE: GameState | null = null;
     YELLOW_LIGHT_GAME_STATE: GameState | null = null;

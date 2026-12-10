@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.forward.ForwardData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ForwardData.jclinitDone) return;
+        ForwardData.jclinitDone = true;
+        ForwardData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ForwardData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ForwardData | null {
-        if (!ForwardData.js_instance) {
-            ForwardData.js_instance = true;
-            ForwardData.jv_instance = new ForwardData().jinit_ForwardData_0();
-        }
+        ForwardData.jclinit();
         return ForwardData.jv_instance;
     }
     static set instance(value: ForwardData | null) {
-        ForwardData.js_instance = true;
+        ForwardData.jclinit();
         ForwardData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ForwardData.jv_instance = new ForwardData().jinit_ForwardData_0();
     }
     PAGE: string | null = null;
     NAME: string | null = null;

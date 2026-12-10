@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.NullPathFindingLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullPathFindingLayer.jclinitDone) return;
+        NullPathFindingLayer.jclinitDone = true;
+        NullPathFindingLayer.jclinit_NULL_PATH_FINDING_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PATH_FINDING_LAYER: NullPathFindingLayer | null = null;
-    @lazy static js_NULL_PATH_FINDING_LAYER: bool = false;
     static get NULL_PATH_FINDING_LAYER(): NullPathFindingLayer | null {
-        if (!NullPathFindingLayer.js_NULL_PATH_FINDING_LAYER) {
-            NullPathFindingLayer.js_NULL_PATH_FINDING_LAYER = true;
-            NullPathFindingLayer.jv_NULL_PATH_FINDING_LAYER = new NullPathFindingLayer().jinit_NullPathFindingLayer_0();
-        }
+        NullPathFindingLayer.jclinit();
         return NullPathFindingLayer.jv_NULL_PATH_FINDING_LAYER;
     }
     static set NULL_PATH_FINDING_LAYER(value: NullPathFindingLayer | null) {
-        NullPathFindingLayer.js_NULL_PATH_FINDING_LAYER = true;
+        NullPathFindingLayer.jclinit();
         NullPathFindingLayer.jv_NULL_PATH_FINDING_LAYER = value;
+    }
+    static jclinit_NULL_PATH_FINDING_LAYER(): void {
+        NullPathFindingLayer.jv_NULL_PATH_FINDING_LAYER = new NullPathFindingLayer().jinit_NullPathFindingLayer_0();
     }
 
     jinit_NullPathFindingLayer_0(): NullPathFindingLayer {

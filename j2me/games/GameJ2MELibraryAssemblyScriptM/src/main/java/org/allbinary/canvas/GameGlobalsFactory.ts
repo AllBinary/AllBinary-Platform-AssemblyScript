@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.canvas.GameGlobalsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameGlobalsFactory.jclinitDone) return;
+        GameGlobalsFactory.jclinitDone = true;
+        GameGlobalsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameGlobalsFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameGlobalsFactory | null {
-        if (!GameGlobalsFactory.js_instance) {
-            GameGlobalsFactory.js_instance = true;
-            GameGlobalsFactory.jv_instance = new GameGlobalsFactory().jinit_GameGlobalsFactory_0();
-        }
+        GameGlobalsFactory.jclinit();
         return GameGlobalsFactory.jv_instance;
     }
     static set instance(value: GameGlobalsFactory | null) {
-        GameGlobalsFactory.js_instance = true;
+        GameGlobalsFactory.jclinit();
         GameGlobalsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameGlobalsFactory.jv_instance = new GameGlobalsFactory().jinit_GameGlobalsFactory_0();
     }
     newCanvas: bool = false;
     newDisplaybleTime: i64 = 0;

@@ -81,13 +81,7 @@
     this.background = true;
     this.paintable = this.GAUGE_PAINTABLE;
     this.inProgress = false;
-    this.IN_GAME_PROCESSOR = changetype<Processor | null>(0) /* Java anonymous class: not converted
-        this.pathFindingThreadPool = PathFindingThreadPool.getInstance();
-        
-
-        process(): void {
-            this.pathFindingThreadPool!.runAPriorityTask();
-        } */;
+    this.IN_GAME_PROCESSOR = new ProgressCanvas_Anon_IN_GAME_PROCESSOR_1().jinit_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1_0();
     this.inGameProcessor = Processor.getInstance();
     this.progressEndListener = ProgressEndListener.instance;
     this.backgroundLabel = "Background AI Game Loading...";
@@ -265,5 +259,30 @@
     isBackground(): bool {
         return this.background;
     }
+}
+
+@global export class ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 extends Processor {
+
+    jclassName(): string {
+        return "org.allbinary.graphics.canvas.transition.progress.ProgressCanvas_Anon_IN_GAME_PROCESSOR_1";
+    }
+    pathFindingThreadPool: ThreadPool | null = null;
+
+    jfields_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1(): void {
+        
+    }
+        
+
+        jinit_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1_0(): ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 {
+            super.jinit_Processor_0();
+            this.jfields_ProgressCanvas_Anon_IN_GAME_PROCESSOR_1();
+            this.pathFindingThreadPool = PathFindingThreadPool.getInstance(); if (JThrowable.pending !== null) return this;
+            return this;
+        }
+        
+
+        process(): void {
+            this.pathFindingThreadPool!.runAPriorityTask(); if (JThrowable.pending !== null) return;
+        }
 }
 

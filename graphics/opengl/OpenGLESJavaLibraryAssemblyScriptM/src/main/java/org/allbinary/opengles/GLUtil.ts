@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.opengles.GLUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GLUtil.jclinitDone) return;
+        GLUtil.jclinitDone = true;
+        GLUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GLUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GLUtil | null {
-        if (!GLUtil.js_instance) {
-            GLUtil.js_instance = true;
-            GLUtil.jv_instance = new GLUtil().jinit_GLUtil_0();
-        }
+        GLUtil.jclinit();
         return GLUtil.jv_instance;
     }
     static set instance(value: GLUtil | null) {
-        GLUtil.js_instance = true;
+        GLUtil.jclinit();
         GLUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GLUtil.jv_instance = new GLUtil().jinit_GLUtil_0();
     }
     BYTES_PER_FLOAT: i32 = 0;
     NULL_FLOAT_BUFFER: JFloatBuffer | null = null;

@@ -32,18 +32,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.GameFeatureItemStateListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameFeatureItemStateListener.jclinitDone) return;
+        GameFeatureItemStateListener.jclinitDone = true;
+        GameFeatureItemStateListener.jclinit_toggleList(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_toggleList: BasicArrayList | null = null;
-    @lazy static js_toggleList: bool = false;
     static get toggleList(): BasicArrayList | null {
-        if (!GameFeatureItemStateListener.js_toggleList) {
-            GameFeatureItemStateListener.js_toggleList = true;
-            GameFeatureItemStateListener.jv_toggleList = new BasicArrayListD().jinit_BasicArrayListD_0();
-        }
+        GameFeatureItemStateListener.jclinit();
         return GameFeatureItemStateListener.jv_toggleList;
     }
     static set toggleList(value: BasicArrayList | null) {
-        GameFeatureItemStateListener.js_toggleList = true;
+        GameFeatureItemStateListener.jclinit();
         GameFeatureItemStateListener.jv_toggleList = value;
+    }
+    static jclinit_toggleList(): void {
+        GameFeatureItemStateListener.jv_toggleList = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     logUtil: LogUtil | null = null;
     gameOptionsForm: GameOptionsForm | null = null;

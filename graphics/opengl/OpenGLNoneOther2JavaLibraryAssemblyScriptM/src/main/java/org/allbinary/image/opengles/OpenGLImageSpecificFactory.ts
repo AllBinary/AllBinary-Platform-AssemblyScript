@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLImageSpecificFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLImageSpecificFactory.jclinitDone) return;
+        OpenGLImageSpecificFactory.jclinitDone = true;
+        OpenGLImageSpecificFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLImageSpecificFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLImageSpecificFactory | null {
-        if (!OpenGLImageSpecificFactory.js_instance) {
-            OpenGLImageSpecificFactory.js_instance = true;
-            OpenGLImageSpecificFactory.jv_instance = new OpenGLImageSpecificFactory().jinit_OpenGLImageSpecificFactory_0();
-        }
+        OpenGLImageSpecificFactory.jclinit();
         return OpenGLImageSpecificFactory.jv_instance;
     }
     static set instance(value: OpenGLImageSpecificFactory | null) {
-        OpenGLImageSpecificFactory.js_instance = true;
+        OpenGLImageSpecificFactory.jclinit();
         OpenGLImageSpecificFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLImageSpecificFactory.jv_instance = new OpenGLImageSpecificFactory().jinit_OpenGLImageSpecificFactory_0();
     }
     updating: bool = false;
 

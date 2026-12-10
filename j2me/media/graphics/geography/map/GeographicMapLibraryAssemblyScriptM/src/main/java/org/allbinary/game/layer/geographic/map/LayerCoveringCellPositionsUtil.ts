@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerCoveringCellPositionsUtil.jclinitDone) return;
+        LayerCoveringCellPositionsUtil.jclinitDone = true;
+        LayerCoveringCellPositionsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerCoveringCellPositionsUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerCoveringCellPositionsUtil | null {
-        if (!LayerCoveringCellPositionsUtil.js_instance) {
-            LayerCoveringCellPositionsUtil.js_instance = true;
-            LayerCoveringCellPositionsUtil.jv_instance = new LayerCoveringCellPositionsUtil().jinit_LayerCoveringCellPositionsUtil_0();
-        }
+        LayerCoveringCellPositionsUtil.jclinit();
         return LayerCoveringCellPositionsUtil.jv_instance;
     }
     static set instance(value: LayerCoveringCellPositionsUtil | null) {
-        LayerCoveringCellPositionsUtil.js_instance = true;
+        LayerCoveringCellPositionsUtil.jclinit();
         LayerCoveringCellPositionsUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerCoveringCellPositionsUtil.jv_instance = new LayerCoveringCellPositionsUtil().jinit_LayerCoveringCellPositionsUtil_0();
     }
     cellPositionsUtil: CellPositionsUtil | null = null;
 

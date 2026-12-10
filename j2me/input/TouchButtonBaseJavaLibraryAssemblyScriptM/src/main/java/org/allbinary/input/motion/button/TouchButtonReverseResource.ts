@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.TouchButtonReverseResource";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchButtonReverseResource.jclinitDone) return;
+        TouchButtonReverseResource.jclinitDone = true;
+        TouchButtonReverseResource.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TouchButtonResource | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TouchButtonResource | null {
-        if (!TouchButtonReverseResource.js_instance) {
-            TouchButtonReverseResource.js_instance = true;
-            TouchButtonReverseResource.jv_instance = new TouchButtonReverseResource().jinit_TouchButtonReverseResource_0();
-        }
+        TouchButtonReverseResource.jclinit();
         return TouchButtonReverseResource.jv_instance;
     }
     static set instance(value: TouchButtonResource | null) {
-        TouchButtonReverseResource.js_instance = true;
+        TouchButtonReverseResource.jclinit();
         TouchButtonReverseResource.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchButtonReverseResource.jv_instance = new TouchButtonReverseResource().jinit_TouchButtonReverseResource_0();
     }
     
 

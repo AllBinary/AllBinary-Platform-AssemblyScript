@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.math.RectangleCollisionUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RectangleCollisionUtil.jclinitDone) return;
+        RectangleCollisionUtil.jclinitDone = true;
+        RectangleCollisionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RectangleCollisionUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RectangleCollisionUtil | null {
-        if (!RectangleCollisionUtil.js_instance) {
-            RectangleCollisionUtil.js_instance = true;
-            RectangleCollisionUtil.jv_instance = new RectangleCollisionUtil().jinit_RectangleCollisionUtil_0();
-        }
+        RectangleCollisionUtil.jclinit();
         return RectangleCollisionUtil.jv_instance;
     }
     static set instance(value: RectangleCollisionUtil | null) {
-        RectangleCollisionUtil.js_instance = true;
+        RectangleCollisionUtil.jclinit();
         RectangleCollisionUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RectangleCollisionUtil.jv_instance = new RectangleCollisionUtil().jinit_RectangleCollisionUtil_0();
     }
     
 

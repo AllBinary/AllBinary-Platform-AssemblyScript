@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SimpleGeographicMapCellPositionFactory.jclinitDone) return;
+        SimpleGeographicMapCellPositionFactory.jclinitDone = true;
+        SimpleGeographicMapCellPositionFactory.jclinit_NULL_GEOGRAPHIC_MAP_CELL_POSITION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GEOGRAPHIC_MAP_CELL_POSITION: GeographicMapCellPosition | null = null;
-    @lazy static js_NULL_GEOGRAPHIC_MAP_CELL_POSITION: bool = false;
     static get NULL_GEOGRAPHIC_MAP_CELL_POSITION(): GeographicMapCellPosition | null {
-        if (!SimpleGeographicMapCellPositionFactory.js_NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            SimpleGeographicMapCellPositionFactory.js_NULL_GEOGRAPHIC_MAP_CELL_POSITION = true;
-            SimpleGeographicMapCellPositionFactory.jv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = new GeographicMapCellPosition().jinit_GeographicMapCellPosition_6(-1, -1, -1, -1, -1, -1);
-        }
+        SimpleGeographicMapCellPositionFactory.jclinit();
         return SimpleGeographicMapCellPositionFactory.jv_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
     static set NULL_GEOGRAPHIC_MAP_CELL_POSITION(value: GeographicMapCellPosition | null) {
-        SimpleGeographicMapCellPositionFactory.js_NULL_GEOGRAPHIC_MAP_CELL_POSITION = true;
+        SimpleGeographicMapCellPositionFactory.jclinit();
         SimpleGeographicMapCellPositionFactory.jv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = value;
+    }
+    static jclinit_NULL_GEOGRAPHIC_MAP_CELL_POSITION(): void {
+        SimpleGeographicMapCellPositionFactory.jv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = new GeographicMapCellPosition().jinit_GeographicMapCellPosition_6(-1, -1, -1, -1, -1, -1);
     }
 
     jinit_SimpleGeographicMapCellPositionFactory_0(): SimpleGeographicMapCellPositionFactory {

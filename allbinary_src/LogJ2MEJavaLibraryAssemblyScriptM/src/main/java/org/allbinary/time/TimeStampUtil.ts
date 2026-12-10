@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.time.TimeStampUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TimeStampUtil.jclinitDone) return;
+        TimeStampUtil.jclinitDone = true;
+        TimeStampUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TimeStampUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TimeStampUtil | null {
-        if (!TimeStampUtil.js_instance) {
-            TimeStampUtil.js_instance = true;
-            TimeStampUtil.jv_instance = new TimeStampUtil().jinit_TimeStampUtil_0();
-        }
+        TimeStampUtil.jclinit();
         return TimeStampUtil.jv_instance;
     }
     static set instance(value: TimeStampUtil | null) {
-        TimeStampUtil.js_instance = true;
+        TimeStampUtil.jclinit();
         TimeStampUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TimeStampUtil.jv_instance = new TimeStampUtil().jinit_TimeStampUtil_0();
     }
     
 

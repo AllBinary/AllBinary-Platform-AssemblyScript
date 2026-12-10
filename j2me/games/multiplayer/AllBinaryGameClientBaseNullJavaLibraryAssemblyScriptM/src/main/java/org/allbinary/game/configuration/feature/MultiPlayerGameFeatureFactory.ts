@@ -8,18 +8,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MultiPlayerGameFeatureFactory.jclinitDone) return;
+        MultiPlayerGameFeatureFactory.jclinitDone = true;
+        MultiPlayerGameFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MultiPlayerGameFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MultiPlayerGameFeatureFactory | null {
-        if (!MultiPlayerGameFeatureFactory.js_instance) {
-            MultiPlayerGameFeatureFactory.js_instance = true;
-            MultiPlayerGameFeatureFactory.jv_instance = new MultiPlayerGameFeatureFactory().jinit_MultiPlayerGameFeatureFactory_0();
-        }
+        MultiPlayerGameFeatureFactory.jclinit();
         return MultiPlayerGameFeatureFactory.jv_instance;
     }
     static set instance(value: MultiPlayerGameFeatureFactory | null) {
-        MultiPlayerGameFeatureFactory.js_instance = true;
+        MultiPlayerGameFeatureFactory.jclinit();
         MultiPlayerGameFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MultiPlayerGameFeatureFactory.jv_instance = new MultiPlayerGameFeatureFactory().jinit_MultiPlayerGameFeatureFactory_0();
     }
     
 

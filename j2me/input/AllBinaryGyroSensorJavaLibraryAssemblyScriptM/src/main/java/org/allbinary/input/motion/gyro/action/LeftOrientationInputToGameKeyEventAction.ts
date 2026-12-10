@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.gyro.action.LeftOrientationInputToGameKeyEventAction";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LeftOrientationInputToGameKeyEventAction.jclinitDone) return;
+        LeftOrientationInputToGameKeyEventAction.jclinitDone = true;
+        LeftOrientationInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!LeftOrientationInputToGameKeyEventAction.js_instance) {
-            LeftOrientationInputToGameKeyEventAction.js_instance = true;
-            LeftOrientationInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        LeftOrientationInputToGameKeyEventAction.jclinit();
         return LeftOrientationInputToGameKeyEventAction.jv_instance;
     }
     static set instance(value: Object | null) {
-        LeftOrientationInputToGameKeyEventAction.js_instance = true;
+        LeftOrientationInputToGameKeyEventAction.jclinit();
         LeftOrientationInputToGameKeyEventAction.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LeftOrientationInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

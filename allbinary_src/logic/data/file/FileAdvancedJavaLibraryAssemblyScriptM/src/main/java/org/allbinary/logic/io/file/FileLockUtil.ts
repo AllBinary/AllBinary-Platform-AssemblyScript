@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileLockUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileLockUtil.jclinitDone) return;
+        FileLockUtil.jclinitDone = true;
+        FileLockUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileLockUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileLockUtil | null {
-        if (!FileLockUtil.js_instance) {
-            FileLockUtil.js_instance = true;
-            FileLockUtil.jv_instance = new FileLockUtil().jinit_FileLockUtil_0();
-        }
+        FileLockUtil.jclinit();
         return FileLockUtil.jv_instance;
     }
     static set instance(value: FileLockUtil | null) {
-        FileLockUtil.js_instance = true;
+        FileLockUtil.jclinit();
         FileLockUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileLockUtil.jv_instance = new FileLockUtil().jinit_FileLockUtil_0();
     }
     logUtil: LogUtil | null = null;
 

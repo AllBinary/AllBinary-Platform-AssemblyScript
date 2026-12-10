@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LockedFeatureNotificationUtil.jclinitDone) return;
+        LockedFeatureNotificationUtil.jclinitDone = true;
+        LockedFeatureNotificationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LockedFeatureNotificationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LockedFeatureNotificationUtil | null {
-        if (!LockedFeatureNotificationUtil.js_instance) {
-            LockedFeatureNotificationUtil.js_instance = true;
-            LockedFeatureNotificationUtil.jv_instance = new LockedFeatureNotificationUtil().jinit_LockedFeatureNotificationUtil_0();
-        }
+        LockedFeatureNotificationUtil.jclinit();
         return LockedFeatureNotificationUtil.jv_instance;
     }
     static set instance(value: LockedFeatureNotificationUtil | null) {
-        LockedFeatureNotificationUtil.js_instance = true;
+        LockedFeatureNotificationUtil.jclinit();
         LockedFeatureNotificationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LockedFeatureNotificationUtil.jv_instance = new LockedFeatureNotificationUtil().jinit_LockedFeatureNotificationUtil_0();
     }
     gameNotificationEvent: GameNotificationEvent | null = null;
 

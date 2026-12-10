@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.init.LicenseInitInfoUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseInitInfoUtil.jclinitDone) return;
+        LicenseInitInfoUtil.jclinitDone = true;
+        LicenseInitInfoUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LicenseInitInfoUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LicenseInitInfoUtil | null {
-        if (!LicenseInitInfoUtil.js_instance) {
-            LicenseInitInfoUtil.js_instance = true;
-            LicenseInitInfoUtil.jv_instance = new LicenseInitInfoUtil().jinit_LicenseInitInfoUtil_0();
-        }
+        LicenseInitInfoUtil.jclinit();
         return LicenseInitInfoUtil.jv_instance;
     }
     static set instance(value: LicenseInitInfoUtil | null) {
-        LicenseInitInfoUtil.js_instance = true;
+        LicenseInitInfoUtil.jclinit();
         LicenseInitInfoUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseInitInfoUtil.jv_instance = new LicenseInitInfoUtil().jinit_LicenseInitInfoUtil_0();
     }
     INITFILENAME: string | null = null;
     ABOUT: string | null = null;

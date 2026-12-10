@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.form.NullRTSFormInputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRTSFormInputFactory.jclinitDone) return;
+        NullRTSFormInputFactory.jclinitDone = true;
+        NullRTSFormInputFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RTSFormInput | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RTSFormInput | null {
-        if (!NullRTSFormInputFactory.js_SINGLETON) {
-            NullRTSFormInputFactory.js_SINGLETON = true;
-            NullRTSFormInputFactory.jv_SINGLETON = new RTSFormInput().jinit_RTSFormInput_1(BasicGroupFactory.getInstance()!.NONE_ARRAY);
-        }
+        NullRTSFormInputFactory.jclinit();
         return NullRTSFormInputFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: RTSFormInput | null) {
-        NullRTSFormInputFactory.js_SINGLETON = true;
+        NullRTSFormInputFactory.jclinit();
         NullRTSFormInputFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NullRTSFormInputFactory.jv_SINGLETON = new RTSFormInput().jinit_RTSFormInput_1(BasicGroupFactory.getInstance()!.NONE_ARRAY);
     }
 
     jinit_NullRTSFormInputFactory_0(): NullRTSFormInputFactory {

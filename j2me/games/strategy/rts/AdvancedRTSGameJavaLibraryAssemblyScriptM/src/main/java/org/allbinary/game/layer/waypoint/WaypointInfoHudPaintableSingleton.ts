@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.WaypointInfoHudPaintableSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WaypointInfoHudPaintableSingleton.jclinitDone) return;
+        WaypointInfoHudPaintableSingleton.jclinitDone = true;
+        WaypointInfoHudPaintableSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WaypointInfoHudPaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WaypointInfoHudPaintable | null {
-        if (!WaypointInfoHudPaintableSingleton.js_instance) {
-            WaypointInfoHudPaintableSingleton.js_instance = true;
-            WaypointInfoHudPaintableSingleton.jv_instance = new WaypointInfoHudPaintable().jinit_WaypointInfoHudPaintable_0();
-        }
+        WaypointInfoHudPaintableSingleton.jclinit();
         return WaypointInfoHudPaintableSingleton.jv_instance;
     }
     static set instance(value: WaypointInfoHudPaintable | null) {
-        WaypointInfoHudPaintableSingleton.js_instance = true;
+        WaypointInfoHudPaintableSingleton.jclinit();
         WaypointInfoHudPaintableSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WaypointInfoHudPaintableSingleton.jv_instance = new WaypointInfoHudPaintable().jinit_WaypointInfoHudPaintable_0();
     }
 
     jinit_WaypointInfoHudPaintableSingleton_0(): WaypointInfoHudPaintableSingleton {

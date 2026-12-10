@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.ShaderUpdater";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ShaderUpdater.jclinitDone) return;
+        ShaderUpdater.jclinitDone = true;
+        ShaderUpdater.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ShaderUpdater | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ShaderUpdater | null {
-        if (!ShaderUpdater.js_instance) {
-            ShaderUpdater.js_instance = true;
-            ShaderUpdater.jv_instance = new ShaderUpdater().jinit_ShaderUpdater_0();
-        }
+        ShaderUpdater.jclinit();
         return ShaderUpdater.jv_instance;
     }
     static set instance(value: ShaderUpdater | null) {
-        ShaderUpdater.js_instance = true;
+        ShaderUpdater.jclinit();
         ShaderUpdater.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ShaderUpdater.jv_instance = new ShaderUpdater().jinit_ShaderUpdater_0();
     }
     commonStrings: CommonStrings | null = null;
     rendererStrings: RendererStrings | null = null;

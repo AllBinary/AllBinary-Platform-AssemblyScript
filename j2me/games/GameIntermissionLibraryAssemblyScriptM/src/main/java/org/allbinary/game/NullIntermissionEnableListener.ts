@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.NullIntermissionEnableListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullIntermissionEnableListener.jclinitDone) return;
+        NullIntermissionEnableListener.jclinitDone = true;
+        NullIntermissionEnableListener.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: IntermissionEnableListenerInterface | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): IntermissionEnableListenerInterface | null {
-        if (!NullIntermissionEnableListener.js_SINGLETON) {
-            NullIntermissionEnableListener.js_SINGLETON = true;
-            NullIntermissionEnableListener.jv_SINGLETON = new NullIntermissionEnableListener().jinit_NullIntermissionEnableListener_0();
-        }
+        NullIntermissionEnableListener.jclinit();
         return NullIntermissionEnableListener.jv_SINGLETON;
     }
     static set SINGLETON(value: IntermissionEnableListenerInterface | null) {
-        NullIntermissionEnableListener.js_SINGLETON = true;
+        NullIntermissionEnableListener.jclinit();
         NullIntermissionEnableListener.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NullIntermissionEnableListener.jv_SINGLETON = new NullIntermissionEnableListener().jinit_NullIntermissionEnableListener_0();
     }
     
 

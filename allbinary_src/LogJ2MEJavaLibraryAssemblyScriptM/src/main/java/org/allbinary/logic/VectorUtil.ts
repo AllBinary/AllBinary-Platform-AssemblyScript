@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.VectorUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VectorUtil.jclinitDone) return;
+        VectorUtil.jclinitDone = true;
+        VectorUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: VectorUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): VectorUtil | null {
-        if (!VectorUtil.js_instance) {
-            VectorUtil.js_instance = true;
-            VectorUtil.jv_instance = new VectorUtil().jinit_VectorUtil_0();
-        }
+        VectorUtil.jclinit();
         return VectorUtil.jv_instance;
     }
     static set instance(value: VectorUtil | null) {
-        VectorUtil.js_instance = true;
+        VectorUtil.jclinit();
         VectorUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        VectorUtil.jv_instance = new VectorUtil().jinit_VectorUtil_0();
     }
 
     jinit_VectorUtil_0(): VectorUtil {

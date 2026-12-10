@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullWaitGameRunnable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullWaitGameRunnable.jclinitDone) return;
+        NullWaitGameRunnable.jclinitDone = true;
+        NullWaitGameRunnable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameRunnable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameRunnable | null {
-        if (!NullWaitGameRunnable.js_instance) {
-            NullWaitGameRunnable.js_instance = true;
-            NullWaitGameRunnable.jv_instance = new NullWaitGameRunnable().jinit_NullWaitGameRunnable_0();
-        }
+        NullWaitGameRunnable.jclinit();
         return NullWaitGameRunnable.jv_instance;
     }
     static set instance(value: GameRunnable | null) {
-        NullWaitGameRunnable.js_instance = true;
+        NullWaitGameRunnable.jclinit();
         NullWaitGameRunnable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullWaitGameRunnable.jv_instance = new NullWaitGameRunnable().jinit_NullWaitGameRunnable_0();
     }
 
     jinit_NullWaitGameRunnable_0(): NullWaitGameRunnable {

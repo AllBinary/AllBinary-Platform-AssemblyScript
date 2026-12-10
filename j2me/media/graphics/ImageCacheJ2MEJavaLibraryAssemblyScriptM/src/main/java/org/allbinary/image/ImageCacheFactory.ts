@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.image.ImageCacheFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageCacheFactory.jclinitDone) return;
+        ImageCacheFactory.jclinitDone = true;
+        ImageCacheFactory.jclinit_IMAGE_CACHE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_IMAGE_CACHE: ImageCache | null = null;
-    @lazy static js_IMAGE_CACHE: bool = false;
     static get IMAGE_CACHE(): ImageCache | null {
-        if (!ImageCacheFactory.js_IMAGE_CACHE) {
-            ImageCacheFactory.js_IMAGE_CACHE = true;
-            ImageCacheFactory.jv_IMAGE_CACHE = new ImageCache().jinit_ImageCache_0();
-        }
+        ImageCacheFactory.jclinit();
         return ImageCacheFactory.jv_IMAGE_CACHE;
     }
     static set IMAGE_CACHE(value: ImageCache | null) {
-        ImageCacheFactory.js_IMAGE_CACHE = true;
+        ImageCacheFactory.jclinit();
         ImageCacheFactory.jv_IMAGE_CACHE = value;
+    }
+    static jclinit_IMAGE_CACHE(): void {
+        ImageCacheFactory.jv_IMAGE_CACHE = new ImageCache().jinit_ImageCache_0();
     }
 
     jinit_ImageCacheFactory_0(): ImageCacheFactory {

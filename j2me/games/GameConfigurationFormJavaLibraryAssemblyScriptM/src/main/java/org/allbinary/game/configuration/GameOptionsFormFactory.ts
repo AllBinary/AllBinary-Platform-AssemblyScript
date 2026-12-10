@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.GameOptionsFormFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameOptionsFormFactory.jclinitDone) return;
+        GameOptionsFormFactory.jclinitDone = true;
+        GameOptionsFormFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameOptionsFormFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameOptionsFormFactory | null {
-        if (!GameOptionsFormFactory.js_instance) {
-            GameOptionsFormFactory.js_instance = true;
-            GameOptionsFormFactory.jv_instance = new GameOptionsFormFactory().jinit_GameOptionsFormFactory_0();
-        }
+        GameOptionsFormFactory.jclinit();
         return GameOptionsFormFactory.jv_instance;
     }
     static set instance(value: GameOptionsFormFactory | null) {
-        GameOptionsFormFactory.js_instance = true;
+        GameOptionsFormFactory.jclinit();
         GameOptionsFormFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameOptionsFormFactory.jv_instance = new GameOptionsFormFactory().jinit_GameOptionsFormFactory_0();
     }
     logUtil: LogUtil | null = null;
 

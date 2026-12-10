@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.business.advertisement.BottomLimiter";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BottomLimiter.jclinitDone) return;
+        BottomLimiter.jclinitDone = true;
+        BottomLimiter.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BottomLimiter | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BottomLimiter | null {
-        if (!BottomLimiter.js_instance) {
-            BottomLimiter.js_instance = true;
-            BottomLimiter.jv_instance = new BottomLimiter().jinit_BottomLimiter_0();
-        }
+        BottomLimiter.jclinit();
         return BottomLimiter.jv_instance;
     }
     static set instance(value: BottomLimiter | null) {
-        BottomLimiter.js_instance = true;
+        BottomLimiter.jclinit();
         BottomLimiter.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BottomLimiter.jv_instance = new BottomLimiter().jinit_BottomLimiter_0();
     }
     bottom: i32 = 0;
     deltaY: i32 = 0;

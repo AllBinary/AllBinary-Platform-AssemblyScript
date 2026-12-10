@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.draw.DrawVerticalStringUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DrawVerticalStringUtil.jclinitDone) return;
+        DrawVerticalStringUtil.jclinitDone = true;
+        DrawVerticalStringUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DrawVerticalStringUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DrawVerticalStringUtil | null {
-        if (!DrawVerticalStringUtil.js_instance) {
-            DrawVerticalStringUtil.js_instance = true;
-            DrawVerticalStringUtil.jv_instance = new DrawVerticalStringUtil().jinit_DrawVerticalStringUtil_0();
-        }
+        DrawVerticalStringUtil.jclinit();
         return DrawVerticalStringUtil.jv_instance;
     }
     static set instance(value: DrawVerticalStringUtil | null) {
-        DrawVerticalStringUtil.js_instance = true;
+        DrawVerticalStringUtil.jclinit();
         DrawVerticalStringUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DrawVerticalStringUtil.jv_instance = new DrawVerticalStringUtil().jinit_DrawVerticalStringUtil_0();
     }
     EMPTY_STRING: string | null = null;
     anchor: i32 = 0;

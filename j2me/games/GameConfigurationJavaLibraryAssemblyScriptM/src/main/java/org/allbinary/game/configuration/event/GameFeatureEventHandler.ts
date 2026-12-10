@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.event.GameFeatureEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameFeatureEventHandler.jclinitDone) return;
+        GameFeatureEventHandler.jclinitDone = true;
+        GameFeatureEventHandler.jclinit_gameKeyEventHandler(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_gameKeyEventHandler: GameFeatureEventHandler | null = null;
-    @lazy static js_gameKeyEventHandler: bool = false;
     static get gameKeyEventHandler(): GameFeatureEventHandler | null {
-        if (!GameFeatureEventHandler.js_gameKeyEventHandler) {
-            GameFeatureEventHandler.js_gameKeyEventHandler = true;
-            GameFeatureEventHandler.jv_gameKeyEventHandler = new GameFeatureEventHandler().jinit_GameFeatureEventHandler_0();
-        }
+        GameFeatureEventHandler.jclinit();
         return GameFeatureEventHandler.jv_gameKeyEventHandler;
     }
     static set gameKeyEventHandler(value: GameFeatureEventHandler | null) {
-        GameFeatureEventHandler.js_gameKeyEventHandler = true;
+        GameFeatureEventHandler.jclinit();
         GameFeatureEventHandler.jv_gameKeyEventHandler = value;
+    }
+    static jclinit_gameKeyEventHandler(): void {
+        GameFeatureEventHandler.jv_gameKeyEventHandler = new GameFeatureEventHandler().jinit_GameFeatureEventHandler_0();
     }
     
 

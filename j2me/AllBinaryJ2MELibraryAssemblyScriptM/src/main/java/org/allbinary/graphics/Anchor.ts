@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.Anchor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Anchor.jclinitDone) return;
+        Anchor.jclinitDone = true;
+        Anchor.jclinit_TOP_LEFT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_TOP_LEFT: i32 = 0;
-    @lazy static js_TOP_LEFT: bool = false;
     static get TOP_LEFT(): i32 {
-        if (!Anchor.js_TOP_LEFT) {
-            Anchor.js_TOP_LEFT = true;
-            Anchor.jv_TOP_LEFT = Graphics.TOP & Graphics.LEFT;
-        }
+        Anchor.jclinit();
         return Anchor.jv_TOP_LEFT;
     }
     static set TOP_LEFT(value: i32) {
-        Anchor.js_TOP_LEFT = true;
+        Anchor.jclinit();
         Anchor.jv_TOP_LEFT = value;
+    }
+    static jclinit_TOP_LEFT(): void {
+        Anchor.jv_TOP_LEFT = Graphics.TOP & Graphics.LEFT;
     }
 
     jinit_Anchor_0(): Anchor {

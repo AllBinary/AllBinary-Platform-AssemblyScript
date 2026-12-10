@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinitDone) return;
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinitDone = true;
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: ArtificialIntelligenceInterfaceFactoryInterfaceFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): ArtificialIntelligenceInterfaceFactoryInterfaceFactory | null {
-        if (!ArtificialIntelligenceInterfaceFactoryInterfaceFactory.js_SINGLETON) {
-            ArtificialIntelligenceInterfaceFactoryInterfaceFactory.js_SINGLETON = true;
-            ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jv_SINGLETON = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory().jinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory_0();
-        }
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinit();
         return ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: ArtificialIntelligenceInterfaceFactoryInterfaceFactory | null) {
-        ArtificialIntelligenceInterfaceFactoryInterfaceFactory.js_SINGLETON = true;
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclinit();
         ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jv_SINGLETON = new ArtificialIntelligenceInterfaceFactoryInterfaceFactory().jinit_ArtificialIntelligenceInterfaceFactoryInterfaceFactory_0();
     }
     list: BasicArrayList | null = null;
 

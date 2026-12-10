@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.tracking.TrackingEventCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TrackingEventCircularStaticPool.jclinitDone) return;
+        TrackingEventCircularStaticPool.jclinitDone = true;
+        TrackingEventCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TrackingEventCircularStaticPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TrackingEventCircularStaticPool | null {
-        if (!TrackingEventCircularStaticPool.js_instance) {
-            TrackingEventCircularStaticPool.js_instance = true;
-            TrackingEventCircularStaticPool.jv_instance = new TrackingEventCircularStaticPool().jinit_TrackingEventCircularStaticPool_0();
-        }
+        TrackingEventCircularStaticPool.jclinit();
         return TrackingEventCircularStaticPool.jv_instance;
     }
     static set instance(value: TrackingEventCircularStaticPool | null) {
-        TrackingEventCircularStaticPool.js_instance = true;
+        TrackingEventCircularStaticPool.jclinit();
         TrackingEventCircularStaticPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TrackingEventCircularStaticPool.jv_instance = new TrackingEventCircularStaticPool().jinit_TrackingEventCircularStaticPool_0();
     }
     EVENT_POOL: AllBinaryEventCircularPool | null = null;
 

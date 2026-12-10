@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.bool.BooleanFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BooleanFactory.jclinitDone) return;
+        BooleanFactory.jclinitDone = true;
+        BooleanFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BooleanFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BooleanFactory | null {
-        if (!BooleanFactory.js_instance) {
-            BooleanFactory.js_instance = true;
-            BooleanFactory.jv_instance = new BooleanFactory().jinit_BooleanFactory_0();
-        }
+        BooleanFactory.jclinit();
         return BooleanFactory.jv_instance;
     }
     static set instance(value: BooleanFactory | null) {
-        BooleanFactory.js_instance = true;
+        BooleanFactory.jclinit();
         BooleanFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BooleanFactory.jv_instance = new BooleanFactory().jinit_BooleanFactory_0();
     }
     TRUE: JBoolean | null = null;
     FALSE: JBoolean | null = null;

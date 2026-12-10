@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.business.init.WeblisketFinder";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WeblisketFinder.jclinitDone) return;
+        WeblisketFinder.jclinitDone = true;
+        WeblisketFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WeblisketFinder | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WeblisketFinder | null {
-        if (!WeblisketFinder.js_instance) {
-            WeblisketFinder.js_instance = true;
-            WeblisketFinder.jv_instance = new WeblisketFinder().jinit_WeblisketFinder_0();
-        }
+        WeblisketFinder.jclinit();
         return WeblisketFinder.jv_instance;
     }
     static set instance(value: WeblisketFinder | null) {
-        WeblisketFinder.js_instance = true;
+        WeblisketFinder.jclinit();
         WeblisketFinder.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WeblisketFinder.jv_instance = new WeblisketFinder().jinit_WeblisketFinder_0();
     }
     @lazy static readonly KEY: string | null = "installerdata.dat";
     logUtil: LogUtil | null = null;

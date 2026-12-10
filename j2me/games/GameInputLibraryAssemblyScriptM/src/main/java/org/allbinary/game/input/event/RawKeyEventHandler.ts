@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.RawKeyEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RawKeyEventHandler.jclinitDone) return;
+        RawKeyEventHandler.jclinitDone = true;
+        RawKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RawKeyEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RawKeyEventHandler | null {
-        if (!RawKeyEventHandler.js_instance) {
-            RawKeyEventHandler.js_instance = true;
-            RawKeyEventHandler.jv_instance = new RawKeyEventHandler().jinit_RawKeyEventHandler_0();
-        }
+        RawKeyEventHandler.jclinit();
         return RawKeyEventHandler.jv_instance;
     }
     static set instance(value: RawKeyEventHandler | null) {
-        RawKeyEventHandler.js_instance = true;
+        RawKeyEventHandler.jclinit();
         RawKeyEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RawKeyEventHandler.jv_instance = new RawKeyEventHandler().jinit_RawKeyEventHandler_0();
     }
     @lazy static readonly TOTAL_LISTENERS: string | null = "Total Listeners: ";
     @lazy static readonly LISTENER_LABEL: string | null = " Listener: ";

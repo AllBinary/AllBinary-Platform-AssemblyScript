@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.PickedUpLayerTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PickedUpLayerTypeFactory.jclinitDone) return;
+        PickedUpLayerTypeFactory.jclinitDone = true;
+        PickedUpLayerTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PickedUpLayerTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PickedUpLayerTypeFactory | null {
-        if (!PickedUpLayerTypeFactory.js_instance) {
-            PickedUpLayerTypeFactory.js_instance = true;
-            PickedUpLayerTypeFactory.jv_instance = new PickedUpLayerTypeFactory().jinit_PickedUpLayerTypeFactory_0();
-        }
+        PickedUpLayerTypeFactory.jclinit();
         return PickedUpLayerTypeFactory.jv_instance;
     }
     static set instance(value: PickedUpLayerTypeFactory | null) {
-        PickedUpLayerTypeFactory.js_instance = true;
+        PickedUpLayerTypeFactory.jclinit();
         PickedUpLayerTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PickedUpLayerTypeFactory.jv_instance = new PickedUpLayerTypeFactory().jinit_PickedUpLayerTypeFactory_0();
     }
     NONE: PickedUpLayerType | null = null;
     BEAM: PickedUpLayerType | null = null;

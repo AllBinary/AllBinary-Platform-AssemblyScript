@@ -12,18 +12,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLLogUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLLogUtil.jclinitDone) return;
+        OpenGLLogUtil.jclinitDone = true;
+        OpenGLLogUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLLogUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLLogUtil | null {
-        if (!OpenGLLogUtil.js_instance) {
-            OpenGLLogUtil.js_instance = true;
-            OpenGLLogUtil.jv_instance = new OpenGLLogUtil().jinit_OpenGLLogUtil_0();
-        }
+        OpenGLLogUtil.jclinit();
         return OpenGLLogUtil.jv_instance;
     }
     static set instance(value: OpenGLLogUtil | null) {
-        OpenGLLogUtil.js_instance = true;
+        OpenGLLogUtil.jclinit();
         OpenGLLogUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLLogUtil.jv_instance = new OpenGLLogUtil().jinit_OpenGLLogUtil_0();
     }
     MAX_TEXTURE: string | null = null;
     LOG_ERROR: string | null = null;

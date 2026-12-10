@@ -9,18 +9,25 @@
     jclassName(): string {
         return "org.platform.opengl.OpenGLTextureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLTextureFactory.jclinitDone) return;
+        OpenGLTextureFactory.jclinitDone = true;
+        OpenGLTextureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLTextureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLTextureFactory | null {
-        if (!OpenGLTextureFactory.js_instance) {
-            OpenGLTextureFactory.js_instance = true;
-            OpenGLTextureFactory.jv_instance = new OpenGLTextureFactory().jinit_OpenGLTextureFactory_0();
-        }
+        OpenGLTextureFactory.jclinit();
         return OpenGLTextureFactory.jv_instance;
     }
     static set instance(value: OpenGLTextureFactory | null) {
-        OpenGLTextureFactory.js_instance = true;
+        OpenGLTextureFactory.jclinit();
         OpenGLTextureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLTextureFactory.jv_instance = new OpenGLTextureFactory().jinit_OpenGLTextureFactory_0();
     }
     gluUtils: OpenGLGLUUtils | null = null;
 

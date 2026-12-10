@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.animation.image.ImageArrayRotationAnimationPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageArrayRotationAnimationPool.jclinitDone) return;
+        ImageArrayRotationAnimationPool.jclinitDone = true;
+        ImageArrayRotationAnimationPool.jclinit_IMAGE_ROTATION_ANIMATION_POOL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_IMAGE_ROTATION_ANIMATION_POOL: PoolInterface | null = null;
-    @lazy static js_IMAGE_ROTATION_ANIMATION_POOL: bool = false;
     static get IMAGE_ROTATION_ANIMATION_POOL(): PoolInterface | null {
-        if (!ImageArrayRotationAnimationPool.js_IMAGE_ROTATION_ANIMATION_POOL) {
-            ImageArrayRotationAnimationPool.js_IMAGE_ROTATION_ANIMATION_POOL = true;
-            ImageArrayRotationAnimationPool.jv_IMAGE_ROTATION_ANIMATION_POOL = new ImageArrayRotationAnimationPool().jinit_ImageArrayRotationAnimationPool_1(new ImageArrayRotationAnimationCacheableInterfaceFactory().jinit_ImageArrayRotationAnimationCacheableInterfaceFactory_0());
-        }
+        ImageArrayRotationAnimationPool.jclinit();
         return ImageArrayRotationAnimationPool.jv_IMAGE_ROTATION_ANIMATION_POOL;
     }
     static set IMAGE_ROTATION_ANIMATION_POOL(value: PoolInterface | null) {
-        ImageArrayRotationAnimationPool.js_IMAGE_ROTATION_ANIMATION_POOL = true;
+        ImageArrayRotationAnimationPool.jclinit();
         ImageArrayRotationAnimationPool.jv_IMAGE_ROTATION_ANIMATION_POOL = value;
+    }
+    static jclinit_IMAGE_ROTATION_ANIMATION_POOL(): void {
+        ImageArrayRotationAnimationPool.jv_IMAGE_ROTATION_ANIMATION_POOL = new ImageArrayRotationAnimationPool().jinit_ImageArrayRotationAnimationPool_1(new ImageArrayRotationAnimationCacheableInterfaceFactory().jinit_ImageArrayRotationAnimationCacheableInterfaceFactory_0());
     }
     
 

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.business.user.role.AdminRoleFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AdminRoleFactory.jclinitDone) return;
+        AdminRoleFactory.jclinitDone = true;
+        AdminRoleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AdminRoleFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AdminRoleFactory | null {
-        if (!AdminRoleFactory.js_instance) {
-            AdminRoleFactory.js_instance = true;
-            AdminRoleFactory.jv_instance = new AdminRoleFactory().jinit_AdminRoleFactory_0();
-        }
+        AdminRoleFactory.jclinit();
         return AdminRoleFactory.jv_instance;
     }
     static set instance(value: AdminRoleFactory | null) {
-        AdminRoleFactory.js_instance = true;
+        AdminRoleFactory.jclinit();
         AdminRoleFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AdminRoleFactory.jv_instance = new AdminRoleFactory().jinit_AdminRoleFactory_0();
     }
     adminRoles: BasicArrayList | null = null;
     storeAdminRoles: BasicArrayList | null = null;

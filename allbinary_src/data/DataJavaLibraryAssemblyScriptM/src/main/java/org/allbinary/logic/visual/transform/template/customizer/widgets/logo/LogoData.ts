@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogoData.jclinitDone) return;
+        LogoData.jclinitDone = true;
+        LogoData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LogoData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LogoData | null {
-        if (!LogoData.js_instance) {
-            LogoData.js_instance = true;
-            LogoData.jv_instance = new LogoData().jinit_LogoData_0();
-        }
+        LogoData.jclinit();
         return LogoData.jv_instance;
     }
     static set instance(value: LogoData | null) {
-        LogoData.js_instance = true;
+        LogoData.jclinit();
         LogoData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LogoData.jv_instance = new LogoData().jinit_LogoData_0();
     }
     NAME: string | null = null;
     IMAGEPATH: string | null = null;

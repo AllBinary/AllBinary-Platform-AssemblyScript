@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DestroyEventCircularStaticPool.jclinitDone) return;
+        DestroyEventCircularStaticPool.jclinitDone = true;
+        DestroyEventCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DestroyEventCircularStaticPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DestroyEventCircularStaticPool | null {
-        if (!DestroyEventCircularStaticPool.js_instance) {
-            DestroyEventCircularStaticPool.js_instance = true;
-            DestroyEventCircularStaticPool.jv_instance = new DestroyEventCircularStaticPool().jinit_DestroyEventCircularStaticPool_0();
-        }
+        DestroyEventCircularStaticPool.jclinit();
         return DestroyEventCircularStaticPool.jv_instance;
     }
     static set instance(value: DestroyEventCircularStaticPool | null) {
-        DestroyEventCircularStaticPool.js_instance = true;
+        DestroyEventCircularStaticPool.jclinit();
         DestroyEventCircularStaticPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DestroyEventCircularStaticPool.jv_instance = new DestroyEventCircularStaticPool().jinit_DestroyEventCircularStaticPool_0();
     }
     EVENT_POOL: AllBinaryEventCircularPool | null = null;
 

@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.allbinary.logic.util.cache.CacheTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CacheTypeFactory.jclinitDone) return;
+        CacheTypeFactory.jclinitDone = true;
+        CacheTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CacheTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CacheTypeFactory | null {
-        if (!CacheTypeFactory.js_instance) {
-            CacheTypeFactory.js_instance = true;
-            CacheTypeFactory.jv_instance = new CacheTypeFactory().jinit_CacheTypeFactory_0();
-        }
+        CacheTypeFactory.jclinit();
         return CacheTypeFactory.jv_instance;
     }
     static set instance(value: CacheTypeFactory | null) {
-        CacheTypeFactory.js_instance = true;
+        CacheTypeFactory.jclinit();
         CacheTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CacheTypeFactory.jv_instance = new CacheTypeFactory().jinit_CacheTypeFactory_0();
     }
     NO_CACHE: CacheType | null = null;
     CACHE: CacheType | null = null;

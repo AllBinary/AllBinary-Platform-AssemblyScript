@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.persistance.PlatformRecordIdUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlatformRecordIdUtil.jclinitDone) return;
+        PlatformRecordIdUtil.jclinitDone = true;
+        PlatformRecordIdUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PlatformRecordIdUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PlatformRecordIdUtil | null {
-        if (!PlatformRecordIdUtil.js_instance) {
-            PlatformRecordIdUtil.js_instance = true;
-            PlatformRecordIdUtil.jv_instance = new PlatformRecordIdUtil().jinit_PlatformRecordIdUtil_0();
-        }
+        PlatformRecordIdUtil.jclinit();
         return PlatformRecordIdUtil.jv_instance;
     }
     static set instance(value: PlatformRecordIdUtil | null) {
-        PlatformRecordIdUtil.js_instance = true;
+        PlatformRecordIdUtil.jclinit();
         PlatformRecordIdUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PlatformRecordIdUtil.jv_instance = new PlatformRecordIdUtil().jinit_PlatformRecordIdUtil_0();
     }
     PLATFORM_SHORT_NAME: string | null = null;
 

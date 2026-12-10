@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.error.ErrorData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ErrorData.jclinitDone) return;
+        ErrorData.jclinitDone = true;
+        ErrorData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ErrorData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ErrorData | null {
-        if (!ErrorData.js_instance) {
-            ErrorData.js_instance = true;
-            ErrorData.jv_instance = new ErrorData().jinit_ErrorData_0();
-        }
+        ErrorData.jclinit();
         return ErrorData.jv_instance;
     }
     static set instance(value: ErrorData | null) {
-        ErrorData.js_instance = true;
+        ErrorData.jclinit();
         ErrorData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ErrorData.jv_instance = new ErrorData().jinit_ErrorData_0();
     }
     NAME: string | null = null;
     TEXT: string | null = null;

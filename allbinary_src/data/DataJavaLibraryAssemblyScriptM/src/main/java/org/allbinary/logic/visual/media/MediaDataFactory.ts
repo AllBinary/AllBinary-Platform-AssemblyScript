@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.media.MediaDataFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MediaDataFactory.jclinitDone) return;
+        MediaDataFactory.jclinitDone = true;
+        MediaDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MediaDataFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MediaDataFactory | null {
-        if (!MediaDataFactory.js_instance) {
-            MediaDataFactory.js_instance = true;
-            MediaDataFactory.jv_instance = new MediaDataFactory().jinit_MediaDataFactory_0();
-        }
+        MediaDataFactory.jclinit();
         return MediaDataFactory.jv_instance;
     }
     static set instance(value: MediaDataFactory | null) {
-        MediaDataFactory.js_instance = true;
+        MediaDataFactory.jclinit();
         MediaDataFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MediaDataFactory.jv_instance = new MediaDataFactory().jinit_MediaDataFactory_0();
     }
     AVI: MediaData | null = null;
     BMP: MediaData | null = null;

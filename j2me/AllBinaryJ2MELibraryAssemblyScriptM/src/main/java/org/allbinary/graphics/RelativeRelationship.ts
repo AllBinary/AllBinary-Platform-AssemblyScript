@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.RelativeRelationship";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RelativeRelationship.jclinitDone) return;
+        RelativeRelationship.jclinitDone = true;
+        RelativeRelationship.jclinit_NULL_RELATIVE_RELATIONSHIP(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_RELATIVE_RELATIONSHIP: RelativeRelationship | null = null;
-    @lazy static js_NULL_RELATIVE_RELATIONSHIP: bool = false;
     static get NULL_RELATIVE_RELATIONSHIP(): RelativeRelationship | null {
-        if (!RelativeRelationship.js_NULL_RELATIVE_RELATIONSHIP) {
-            RelativeRelationship.js_NULL_RELATIVE_RELATIONSHIP = true;
-            RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP = new RelativeRelationship().jinit_RelativeRelationship_2(PointFactory.getInstance()!.ZERO_ZERO, BasicArrayListUtil.getInstance()!.getImmutableInstance());
-        }
+        RelativeRelationship.jclinit();
         return RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP;
     }
     static set NULL_RELATIVE_RELATIONSHIP(value: RelativeRelationship | null) {
-        RelativeRelationship.js_NULL_RELATIVE_RELATIONSHIP = true;
+        RelativeRelationship.jclinit();
         RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP = value;
+    }
+    static jclinit_NULL_RELATIVE_RELATIONSHIP(): void {
+        RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP = new RelativeRelationship().jinit_RelativeRelationship_2(PointFactory.getInstance()!.ZERO_ZERO, BasicArrayListUtil.getInstance()!.getImmutableInstance());
     }
     typesAllowedList: BasicArrayList | null = null;
     x: i32 = 0;

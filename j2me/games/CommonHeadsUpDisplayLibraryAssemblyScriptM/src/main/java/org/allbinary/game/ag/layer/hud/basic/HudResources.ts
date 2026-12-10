@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.hud.basic.HudResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HudResources.jclinitDone) return;
+        HudResources.jclinitDone = true;
+        HudResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HudResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HudResources | null {
-        if (!HudResources.js_instance) {
-            HudResources.js_instance = true;
-            HudResources.jv_instance = new HudResources().jinit_HudResources_0();
-        }
+        HudResources.jclinit();
         return HudResources.jv_instance;
     }
     static set instance(value: HudResources | null) {
-        HudResources.js_instance = true;
+        HudResources.jclinit();
         HudResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HudResources.jv_instance = new HudResources().jinit_HudResources_0();
     }
     RESOURCE_LIFE: string | null = null;
     RESOURCE_HEALTH: string | null = null;

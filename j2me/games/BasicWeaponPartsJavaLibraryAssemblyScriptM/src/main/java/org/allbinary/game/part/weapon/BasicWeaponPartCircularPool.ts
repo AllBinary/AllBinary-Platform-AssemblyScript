@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.part.weapon.BasicWeaponPartCircularPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicWeaponPartCircularPool.jclinitDone) return;
+        BasicWeaponPartCircularPool.jclinitDone = true;
+        BasicWeaponPartCircularPool.jclinit_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL: BasicWeaponPartCircularPool | null = null;
-    @lazy static js_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL: bool = false;
     static get NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(): BasicWeaponPartCircularPool | null {
-        if (!BasicWeaponPartCircularPool.js_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL) {
-            BasicWeaponPartCircularPool.js_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = true;
-            BasicWeaponPartCircularPool.jv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = new BasicWeaponPartCircularPool().jinit_BasicWeaponPartCircularPool_0();
-        }
+        BasicWeaponPartCircularPool.jclinit();
         return BasicWeaponPartCircularPool.jv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL;
     }
     static set NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(value: BasicWeaponPartCircularPool | null) {
-        BasicWeaponPartCircularPool.js_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = true;
+        BasicWeaponPartCircularPool.jclinit();
         BasicWeaponPartCircularPool.jv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = value;
+    }
+    static jclinit_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(): void {
+        BasicWeaponPartCircularPool.jv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL = new BasicWeaponPartCircularPool().jinit_BasicWeaponPartCircularPool_0();
     }
     basicWeaponPart: BasicWeaponPart | null = null;
 

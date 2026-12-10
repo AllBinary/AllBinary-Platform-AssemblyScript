@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.RTSLayerSelectedLogHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RTSLayerSelectedLogHelper.jclinitDone) return;
+        RTSLayerSelectedLogHelper.jclinitDone = true;
+        RTSLayerSelectedLogHelper.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: RTSLayerSelectedLogHelper | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): RTSLayerSelectedLogHelper | null {
-        if (!RTSLayerSelectedLogHelper.js_instanceC) {
-            RTSLayerSelectedLogHelper.js_instanceC = true;
-            RTSLayerSelectedLogHelper.jv_instanceC = new RTSLayerSelectedLogHelper().jinit_RTSLayerSelectedLogHelper_0();
-        }
+        RTSLayerSelectedLogHelper.jclinit();
         return RTSLayerSelectedLogHelper.jv_instanceC;
     }
     static set instanceC(value: RTSLayerSelectedLogHelper | null) {
-        RTSLayerSelectedLogHelper.js_instanceC = true;
+        RTSLayerSelectedLogHelper.jclinit();
         RTSLayerSelectedLogHelper.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        RTSLayerSelectedLogHelper.jv_instanceC = new RTSLayerSelectedLogHelper().jinit_RTSLayerSelectedLogHelper_0();
     }
     logUtil: LogUtil | null = null;
     commonSeps: CommonSeps | null = null;

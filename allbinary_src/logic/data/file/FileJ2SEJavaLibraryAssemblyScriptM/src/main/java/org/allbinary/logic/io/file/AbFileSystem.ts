@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.AbFileSystem";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbFileSystem.jclinitDone) return;
+        AbFileSystem.jclinitDone = true;
+        AbFileSystem.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbFileSystem | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbFileSystem | null {
-        if (!AbFileSystem.js_instance) {
-            AbFileSystem.js_instance = true;
-            AbFileSystem.jv_instance = new AbFileSystem().jinit_AbFileSystem_0();
-        }
+        AbFileSystem.jclinit();
         return AbFileSystem.jv_instance;
     }
     static set instance(value: AbFileSystem | null) {
-        AbFileSystem.js_instance = true;
+        AbFileSystem.jclinit();
         AbFileSystem.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbFileSystem.jv_instance = new AbFileSystem().jinit_AbFileSystem_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

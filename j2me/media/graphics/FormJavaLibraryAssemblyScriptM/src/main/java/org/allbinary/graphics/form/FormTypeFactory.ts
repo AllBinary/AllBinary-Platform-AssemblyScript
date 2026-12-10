@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.FormTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FormTypeFactory.jclinitDone) return;
+        FormTypeFactory.jclinitDone = true;
+        FormTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FormTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FormTypeFactory | null {
-        if (!FormTypeFactory.js_instance) {
-            FormTypeFactory.js_instance = true;
-            FormTypeFactory.jv_instance = new FormTypeFactory().jinit_FormTypeFactory_0();
-        }
+        FormTypeFactory.jclinit();
         return FormTypeFactory.jv_instance;
     }
     static set instance(value: FormTypeFactory | null) {
-        FormTypeFactory.js_instance = true;
+        FormTypeFactory.jclinit();
         FormTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FormTypeFactory.jv_instance = new FormTypeFactory().jinit_FormTypeFactory_0();
     }
     UNK: string | null = null;
     NULL_FORM_TYPE: FormType | null = null;

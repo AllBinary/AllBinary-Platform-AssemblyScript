@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.PathCacheFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathCacheFactory.jclinitDone) return;
+        PathCacheFactory.jclinitDone = true;
+        PathCacheFactory.jclinit_pathFactory(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_pathFactory: PathCacheFactory | null = null;
-    @lazy static js_pathFactory: bool = false;
     static get pathFactory(): PathCacheFactory | null {
-        if (!PathCacheFactory.js_pathFactory) {
-            PathCacheFactory.js_pathFactory = true;
-            PathCacheFactory.jv_pathFactory = new PathCacheFactory().jinit_PathCacheFactory_0();
-        }
+        PathCacheFactory.jclinit();
         return PathCacheFactory.jv_pathFactory;
     }
     static set pathFactory(value: PathCacheFactory | null) {
-        PathCacheFactory.js_pathFactory = true;
+        PathCacheFactory.jclinit();
         PathCacheFactory.jv_pathFactory = value;
+    }
+    static jclinit_pathFactory(): void {
+        PathCacheFactory.jv_pathFactory = new PathCacheFactory().jinit_PathCacheFactory_0();
     }
     basicArrayListUtil: BasicArrayListUtil | null = null;
     hashtable: ABHashtable | null = null;

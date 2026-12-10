@@ -29,10 +29,10 @@
     }
     
 
-    jinit_PathFindingNodeCostInfoFactory_1(max: i32): PathFindingNodeCostInfoFactory {
+    jinit_PathFindingNodeCostInfoFactory_1(max_: i32): PathFindingNodeCostInfoFactory {
         super.jinit_PathFindingNodeCostInfoFactoryBase_0();
         this.jfields_PathFindingNodeCostInfoFactory();
-        this.pathFindingNodeCostInfoAdjacencyList = JArrays.new2<PathFindingNodeCostInfo | null>(max, max);
+        this.pathFindingNodeCostInfoAdjacencyList = JArrays.new2<PathFindingNodeCostInfo | null>(max_, max_);
         return this;
     }
     

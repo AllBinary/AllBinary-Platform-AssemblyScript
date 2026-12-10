@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.destroy.event.DestroyedEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DestroyedEventHandler.jclinitDone) return;
+        DestroyedEventHandler.jclinitDone = true;
+        DestroyedEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DestroyedEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DestroyedEventHandler | null {
-        if (!DestroyedEventHandler.js_instance) {
-            DestroyedEventHandler.js_instance = true;
-            DestroyedEventHandler.jv_instance = new DestroyedEventHandler().jinit_DestroyedEventHandler_0();
-        }
+        DestroyedEventHandler.jclinit();
         return DestroyedEventHandler.jv_instance;
     }
     static set instance(value: DestroyedEventHandler | null) {
-        DestroyedEventHandler.js_instance = true;
+        DestroyedEventHandler.jclinit();
         DestroyedEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DestroyedEventHandler.jv_instance = new DestroyedEventHandler().jinit_DestroyedEventHandler_0();
     }
     list: BasicArrayList | null = null;
 

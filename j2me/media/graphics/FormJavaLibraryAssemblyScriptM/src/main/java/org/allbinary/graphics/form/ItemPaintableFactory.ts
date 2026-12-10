@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.ItemPaintableFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ItemPaintableFactory.jclinitDone) return;
+        ItemPaintableFactory.jclinitDone = true;
+        ItemPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ItemPaintableFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ItemPaintableFactory | null {
-        if (!ItemPaintableFactory.js_instance) {
-            ItemPaintableFactory.js_instance = true;
-            ItemPaintableFactory.jv_instance = new ItemPaintableFactory().jinit_ItemPaintableFactory_0();
-        }
+        ItemPaintableFactory.jclinit();
         return ItemPaintableFactory.jv_instance;
     }
     static set instance(value: ItemPaintableFactory | null) {
-        ItemPaintableFactory.js_instance = true;
+        ItemPaintableFactory.jclinit();
         ItemPaintableFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ItemPaintableFactory.jv_instance = new ItemPaintableFactory().jinit_ItemPaintableFactory_0();
     }
 
     jinit_ItemPaintableFactory_0(): ItemPaintableFactory {

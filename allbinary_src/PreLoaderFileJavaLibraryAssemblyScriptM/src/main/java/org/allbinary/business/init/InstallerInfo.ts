@@ -34,60 +34,79 @@
     jclassName(): string {
         return "org.allbinary.business.init.InstallerInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InstallerInfo.jclinitDone) return;
+        InstallerInfo.jclinitDone = true;
+        InstallerInfo.jclinit_instance(); if (JThrowable.pending !== null) return;
+        InstallerInfo.jclinit_PACKAGE(); if (JThrowable.pending !== null) return;
+        InstallerInfo.jclinit_userName(); if (JThrowable.pending !== null) return;
+        InstallerInfo.jclinit_password(); if (JThrowable.pending !== null) return;
+        InstallerInfo.jclinit_hasRead(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InstallerInfo | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InstallerInfo | null {
-        if (!InstallerInfo.js_instance) {
-            InstallerInfo.js_instance = true;
-            InstallerInfo.jv_instance = new InstallerInfo().jinit_InstallerInfo_0();
-        }
+        InstallerInfo.jclinit();
         return InstallerInfo.jv_instance;
     }
     static set instance(value: InstallerInfo | null) {
-        InstallerInfo.js_instance = true;
+        InstallerInfo.jclinit();
         InstallerInfo.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InstallerInfo.jv_instance = new InstallerInfo().jinit_InstallerInfo_0();
     }
     @lazy static readonly INITFILENAME: string | null = "installerdata.dat";
     @lazy static jv_PACKAGE: string | null = null;
-    @lazy static js_PACKAGE: bool = false;
     static get PACKAGE(): string | null {
-        if (!InstallerInfo.js_PACKAGE) {
-            InstallerInfo.js_PACKAGE = true;
-            InstallerInfo.jv_PACKAGE = PATH_GLOBALS.getInstance()!.INIT_PATH;
-        }
+        InstallerInfo.jclinit();
         return InstallerInfo.jv_PACKAGE;
     }
     static set PACKAGE(value: string | null) {
-        InstallerInfo.js_PACKAGE = true;
+        InstallerInfo.jclinit();
         InstallerInfo.jv_PACKAGE = value;
     }
+    static jclinit_PACKAGE(): void {
+        InstallerInfo.jv_PACKAGE = PATH_GLOBALS.getInstance()!.INIT_PATH;
+    }
     @lazy static jv_userName: string | null = null;
-    @lazy static js_userName: bool = false;
     static get userName(): string | null {
-        if (!InstallerInfo.js_userName) {
-            InstallerInfo.js_userName = true;
-            InstallerInfo.jv_userName = StringUtil.getInstance()!.EMPTY_STRING;
-        }
+        InstallerInfo.jclinit();
         return InstallerInfo.jv_userName;
     }
     static set userName(value: string | null) {
-        InstallerInfo.js_userName = true;
+        InstallerInfo.jclinit();
         InstallerInfo.jv_userName = value;
     }
+    static jclinit_userName(): void {
+        InstallerInfo.jv_userName = StringUtil.getInstance()!.EMPTY_STRING;
+    }
     @lazy static jv_password: string | null = null;
-    @lazy static js_password: bool = false;
     static get password(): string | null {
-        if (!InstallerInfo.js_password) {
-            InstallerInfo.js_password = true;
-            InstallerInfo.jv_password = StringUtil.getInstance()!.EMPTY_STRING;
-        }
+        InstallerInfo.jclinit();
         return InstallerInfo.jv_password;
     }
     static set password(value: string | null) {
-        InstallerInfo.js_password = true;
+        InstallerInfo.jclinit();
         InstallerInfo.jv_password = value;
     }
-    @lazy static hasRead: bool = false;
+    static jclinit_password(): void {
+        InstallerInfo.jv_password = StringUtil.getInstance()!.EMPTY_STRING;
+    }
+    @lazy static jv_hasRead: bool = false;
+    static get hasRead(): bool {
+        InstallerInfo.jclinit();
+        return InstallerInfo.jv_hasRead;
+    }
+    static set hasRead(value: bool) {
+        InstallerInfo.jclinit();
+        InstallerInfo.jv_hasRead = value;
+    }
+    static jclinit_hasRead(): void {
+        InstallerInfo.jv_hasRead = false;
+    }
     logUtil: LogUtil | null = null;
 
     jfields_InstallerInfo(): void {

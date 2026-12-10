@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.NoSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoSound.jclinitDone) return;
+        NoSound.jclinitDone = true;
+        NoSound.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoSound | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoSound | null {
-        if (!NoSound.js_instance) {
-            NoSound.js_instance = true;
-            NoSound.jv_instance = new NoSound().jinit_NoSound_0();
-        }
+        NoSound.jclinit();
         return NoSound.jv_instance;
     }
     static set instance(value: NoSound | null) {
-        NoSound.js_instance = true;
+        NoSound.jclinit();
         NoSound.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoSound.jv_instance = new NoSound().jinit_NoSound_0();
     }
     
 

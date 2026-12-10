@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.WorkWaypoint";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WorkWaypoint.jclinitDone) return;
+        WorkWaypoint.jclinitDone = true;
+        WorkWaypoint.jclinit_ID(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_ID: JInteger | null = null;
-    @lazy static js_ID: bool = false;
     static get ID(): JInteger | null {
-        if (!WorkWaypoint.js_ID) {
-            WorkWaypoint.js_ID = true;
-            WorkWaypoint.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(25);
-        }
+        WorkWaypoint.jclinit();
         return WorkWaypoint.jv_ID;
     }
     static set ID(value: JInteger | null) {
-        WorkWaypoint.js_ID = true;
+        WorkWaypoint.jclinit();
         WorkWaypoint.jv_ID = value;
+    }
+    static jclinit_ID(): void {
+        WorkWaypoint.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(25);
     }
     
 

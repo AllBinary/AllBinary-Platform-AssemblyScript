@@ -20,19 +20,26 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.FinalPositionRaceTrackFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FinalPositionRaceTrackFactory.jclinitDone) return;
+        FinalPositionRaceTrackFactory.jclinitDone = true;
+        FinalPositionRaceTrackFactory.jclinit_index(); if (JThrowable.pending !== null) return;
+    }
     static readonly FIRST_POSITION: i32 = 1;
     @lazy static jv_index: i32 = 0;
-    @lazy static js_index: bool = false;
     static get index(): i32 {
-        if (!FinalPositionRaceTrackFactory.js_index) {
-            FinalPositionRaceTrackFactory.js_index = true;
-            FinalPositionRaceTrackFactory.jv_index = FinalPositionRaceTrackFactory.FIRST_POSITION;
-        }
+        FinalPositionRaceTrackFactory.jclinit();
         return FinalPositionRaceTrackFactory.jv_index;
     }
     static set index(value: i32) {
-        FinalPositionRaceTrackFactory.js_index = true;
+        FinalPositionRaceTrackFactory.jclinit();
         FinalPositionRaceTrackFactory.jv_index = value;
+    }
+    static jclinit_index(): void {
+        FinalPositionRaceTrackFactory.jv_index = FinalPositionRaceTrackFactory.FIRST_POSITION;
     }
     
 

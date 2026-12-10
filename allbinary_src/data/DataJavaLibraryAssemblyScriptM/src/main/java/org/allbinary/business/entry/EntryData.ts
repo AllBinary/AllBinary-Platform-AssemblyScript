@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.entry.EntryData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (EntryData.jclinitDone) return;
+        EntryData.jclinitDone = true;
+        EntryData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: EntryData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): EntryData | null {
-        if (!EntryData.js_instance) {
-            EntryData.js_instance = true;
-            EntryData.jv_instance = new EntryData().jinit_EntryData_0();
-        }
+        EntryData.jclinit();
         return EntryData.jv_instance;
     }
     static set instance(value: EntryData | null) {
-        EntryData.js_instance = true;
+        EntryData.jclinit();
         EntryData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        EntryData.jv_instance = new EntryData().jinit_EntryData_0();
     }
     ID: string | null = null;
     ENCRYPTION: string | null = null;

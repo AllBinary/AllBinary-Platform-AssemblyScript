@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.ag.weapon.media.audio.ExplosionBasicSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ExplosionBasicSound.jclinitDone) return;
+        ExplosionBasicSound.jclinitDone = true;
+        ExplosionBasicSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!ExplosionBasicSound.js_soundInterface) {
-            ExplosionBasicSound.js_soundInterface = true;
-            ExplosionBasicSound.jv_soundInterface = new ExplosionBasicSound().jinit_ExplosionBasicSound_0();
-        }
+        ExplosionBasicSound.jclinit();
         return ExplosionBasicSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        ExplosionBasicSound.js_soundInterface = true;
+        ExplosionBasicSound.jclinit();
         ExplosionBasicSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        ExplosionBasicSound.jv_soundInterface = new ExplosionBasicSound().jinit_ExplosionBasicSound_0();
     }
     
 

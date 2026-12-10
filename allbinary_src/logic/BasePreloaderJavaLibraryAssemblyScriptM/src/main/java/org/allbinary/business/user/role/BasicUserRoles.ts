@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.business.user.role.BasicUserRoles";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicUserRoles.jclinitDone) return;
+        BasicUserRoles.jclinitDone = true;
+        BasicUserRoles.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicUserRoles | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicUserRoles | null {
-        if (!BasicUserRoles.js_instance) {
-            BasicUserRoles.js_instance = true;
-            BasicUserRoles.jv_instance = new BasicUserRoles().jinit_BasicUserRoles_0();
-        }
+        BasicUserRoles.jclinit();
         return BasicUserRoles.jv_instance;
     }
     static set instance(value: BasicUserRoles | null) {
-        BasicUserRoles.js_instance = true;
+        BasicUserRoles.jclinit();
         BasicUserRoles.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicUserRoles.jv_instance = new BasicUserRoles().jinit_BasicUserRoles_0();
     }
     roleVector: BasicArrayList | null = null;
 

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.RTSLayer2LogHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RTSLayer2LogHelper.jclinitDone) return;
+        RTSLayer2LogHelper.jclinitDone = true;
+        RTSLayer2LogHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RTSLayer2LogHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RTSLayer2LogHelper | null {
-        if (!RTSLayer2LogHelper.js_instance) {
-            RTSLayer2LogHelper.js_instance = true;
-            RTSLayer2LogHelper.jv_instance = new RTSLayer2LogHelper().jinit_RTSLayer2LogHelper_0();
-        }
+        RTSLayer2LogHelper.jclinit();
         return RTSLayer2LogHelper.jv_instance;
     }
     static set instance(value: RTSLayer2LogHelper | null) {
-        RTSLayer2LogHelper.js_instance = true;
+        RTSLayer2LogHelper.jclinit();
         RTSLayer2LogHelper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RTSLayer2LogHelper.jv_instance = new RTSLayer2LogHelper().jinit_RTSLayer2LogHelper_0();
     }
 
     jinit_RTSLayer2LogHelper_0(): RTSLayer2LogHelper {

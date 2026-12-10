@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.math.PositionStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PositionStrings.jclinitDone) return;
+        PositionStrings.jclinitDone = true;
+        PositionStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PositionStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PositionStrings | null {
-        if (!PositionStrings.js_instance) {
-            PositionStrings.js_instance = true;
-            PositionStrings.jv_instance = new PositionStrings().jinit_PositionStrings_0();
-        }
+        PositionStrings.jclinit();
         return PositionStrings.jv_instance;
     }
     static set instance(value: PositionStrings | null) {
-        PositionStrings.js_instance = true;
+        PositionStrings.jclinit();
         PositionStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PositionStrings.jv_instance = new PositionStrings().jinit_PositionStrings_0();
     }
     X: string | null = null;
     Y: string | null = null;

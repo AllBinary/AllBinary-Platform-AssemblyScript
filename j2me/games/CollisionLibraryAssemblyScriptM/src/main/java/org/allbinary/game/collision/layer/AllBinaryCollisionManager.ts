@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.collision.layer.AllBinaryCollisionManager";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryCollisionManager.jclinitDone) return;
+        AllBinaryCollisionManager.jclinitDone = true;
+        AllBinaryCollisionManager.jclinit_allBinaryCollisionManager(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_allBinaryCollisionManager: AllBinaryCollisionManager | null = null;
-    @lazy static js_allBinaryCollisionManager: bool = false;
     static get allBinaryCollisionManager(): AllBinaryCollisionManager | null {
-        if (!AllBinaryCollisionManager.js_allBinaryCollisionManager) {
-            AllBinaryCollisionManager.js_allBinaryCollisionManager = true;
-            AllBinaryCollisionManager.jv_allBinaryCollisionManager = new AllBinaryCollisionManager().jinit_AllBinaryCollisionManager_0();
-        }
+        AllBinaryCollisionManager.jclinit();
         return AllBinaryCollisionManager.jv_allBinaryCollisionManager;
     }
     static set allBinaryCollisionManager(value: AllBinaryCollisionManager | null) {
-        AllBinaryCollisionManager.js_allBinaryCollisionManager = true;
+        AllBinaryCollisionManager.jclinit();
         AllBinaryCollisionManager.jv_allBinaryCollisionManager = value;
+    }
+    static jclinit_allBinaryCollisionManager(): void {
+        AllBinaryCollisionManager.jv_allBinaryCollisionManager = new AllBinaryCollisionManager().jinit_AllBinaryCollisionManager_0();
     }
     
 

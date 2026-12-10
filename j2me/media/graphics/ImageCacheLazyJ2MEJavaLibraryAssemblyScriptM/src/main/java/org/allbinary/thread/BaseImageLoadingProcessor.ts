@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thread.BaseImageLoadingProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BaseImageLoadingProcessor.jclinitDone) return;
+        BaseImageLoadingProcessor.jclinitDone = true;
+        BaseImageLoadingProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BaseImageLoadingProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BaseImageLoadingProcessor | null {
-        if (!BaseImageLoadingProcessor.js_instance) {
-            BaseImageLoadingProcessor.js_instance = true;
-            BaseImageLoadingProcessor.jv_instance = new BaseImageLoadingProcessor().jinit_BaseImageLoadingProcessor_0();
-        }
+        BaseImageLoadingProcessor.jclinit();
         return BaseImageLoadingProcessor.jv_instance;
     }
     static set instance(value: BaseImageLoadingProcessor | null) {
-        BaseImageLoadingProcessor.js_instance = true;
+        BaseImageLoadingProcessor.jclinit();
         BaseImageLoadingProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BaseImageLoadingProcessor.jv_instance = new BaseImageLoadingProcessor().jinit_BaseImageLoadingProcessor_0();
     }
 
     jinit_BaseImageLoadingProcessor_0(): BaseImageLoadingProcessor {

@@ -12,18 +12,25 @@
     jclassName(): string {
         return "org.allbinary.util.ArrayUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ArrayUtil.jclinitDone) return;
+        ArrayUtil.jclinitDone = true;
+        ArrayUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ArrayUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ArrayUtil | null {
-        if (!ArrayUtil.js_instance) {
-            ArrayUtil.js_instance = true;
-            ArrayUtil.jv_instance = new ArrayUtil().jinit_ArrayUtil_0();
-        }
+        ArrayUtil.jclinit();
         return ArrayUtil.jv_instance;
     }
     static set instance(value: ArrayUtil | null) {
-        ArrayUtil.js_instance = true;
+        ArrayUtil.jclinit();
         ArrayUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ArrayUtil.jv_instance = new ArrayUtil().jinit_ArrayUtil_0();
     }
     mathUtil: MathUtil | null = null;
 

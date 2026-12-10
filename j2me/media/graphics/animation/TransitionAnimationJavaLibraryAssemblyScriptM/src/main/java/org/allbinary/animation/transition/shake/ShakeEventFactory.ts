@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.animation.transition.shake.ShakeEventFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ShakeEventFactory.jclinitDone) return;
+        ShakeEventFactory.jclinitDone = true;
+        ShakeEventFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ShakeEventFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ShakeEventFactory | null {
-        if (!ShakeEventFactory.js_instance) {
-            ShakeEventFactory.js_instance = true;
-            ShakeEventFactory.jv_instance = new ShakeEventFactory().jinit_ShakeEventFactory_0();
-        }
+        ShakeEventFactory.jclinit();
         return ShakeEventFactory.jv_instance;
     }
     static set instance(value: ShakeEventFactory | null) {
-        ShakeEventFactory.js_instance = true;
+        ShakeEventFactory.jclinit();
         ShakeEventFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ShakeEventFactory.jv_instance = new ShakeEventFactory().jinit_ShakeEventFactory_0();
     }
     MICRO: ShakeEvent | null = null;
     SMALL: ShakeEvent | null = null;

@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackRandomDropCellPositionGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RaceTrackRandomDropCellPositionGenerator.jclinitDone) return;
+        RaceTrackRandomDropCellPositionGenerator.jclinitDone = true;
+        RaceTrackRandomDropCellPositionGenerator.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RaceTrackRandomDropCellPositionGenerator | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RaceTrackRandomDropCellPositionGenerator | null {
-        if (!RaceTrackRandomDropCellPositionGenerator.js_SINGLETON) {
-            RaceTrackRandomDropCellPositionGenerator.js_SINGLETON = true;
-            RaceTrackRandomDropCellPositionGenerator.jv_SINGLETON = new RaceTrackRandomDropCellPositionGenerator().jinit_RaceTrackRandomDropCellPositionGenerator_0();
-        }
+        RaceTrackRandomDropCellPositionGenerator.jclinit();
         return RaceTrackRandomDropCellPositionGenerator.jv_SINGLETON;
     }
     static set SINGLETON(value: RaceTrackRandomDropCellPositionGenerator | null) {
-        RaceTrackRandomDropCellPositionGenerator.js_SINGLETON = true;
+        RaceTrackRandomDropCellPositionGenerator.jclinit();
         RaceTrackRandomDropCellPositionGenerator.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RaceTrackRandomDropCellPositionGenerator.jv_SINGLETON = new RaceTrackRandomDropCellPositionGenerator().jinit_RaceTrackRandomDropCellPositionGenerator_0();
     }
     myRandomFactory: MyRandomFactory | null = null;
     cellsPerRowOrColumn: i32 = 0;

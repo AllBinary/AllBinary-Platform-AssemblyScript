@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameNotificationHud.jclinitDone) return;
+        GameNotificationHud.jclinitDone = true;
+        GameNotificationHud.jclinit_NULL_GAME_NOTIFICATION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GAME_NOTIFICATION: GameNotificationHud | null = null;
-    @lazy static js_NULL_GAME_NOTIFICATION: bool = false;
     static get NULL_GAME_NOTIFICATION(): GameNotificationHud | null {
-        if (!GameNotificationHud.js_NULL_GAME_NOTIFICATION) {
-            GameNotificationHud.js_NULL_GAME_NOTIFICATION = true;
-            GameNotificationHud.jv_NULL_GAME_NOTIFICATION = new GameNotificationHud().jinit_GameNotificationHud_4(BasicHudFactory.getInstance()!.TOPCENTER, BasicHudFactory.getInstance()!.HORIZONTAL, 0, BasicColorFactory.getInstance()!.RED);
-        }
+        GameNotificationHud.jclinit();
         return GameNotificationHud.jv_NULL_GAME_NOTIFICATION;
     }
     static set NULL_GAME_NOTIFICATION(value: GameNotificationHud | null) {
-        GameNotificationHud.js_NULL_GAME_NOTIFICATION = true;
+        GameNotificationHud.jclinit();
         GameNotificationHud.jv_NULL_GAME_NOTIFICATION = value;
+    }
+    static jclinit_NULL_GAME_NOTIFICATION(): void {
+        GameNotificationHud.jv_NULL_GAME_NOTIFICATION = new GameNotificationHud().jinit_GameNotificationHud_4(BasicHudFactory.getInstance()!.TOPCENTER, BasicHudFactory.getInstance()!.HORIZONTAL, 0, BasicColorFactory.getInstance()!.RED);
     }
     METHOD_NAME: string | null = null;
     lastGameNotificationEvent: GameNotificationEvent | null = null;

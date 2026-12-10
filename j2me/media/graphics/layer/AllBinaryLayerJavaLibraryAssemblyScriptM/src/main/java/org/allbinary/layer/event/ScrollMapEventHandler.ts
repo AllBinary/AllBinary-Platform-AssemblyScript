@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.layer.event.ScrollMapEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScrollMapEventHandler.jclinitDone) return;
+        ScrollMapEventHandler.jclinitDone = true;
+        ScrollMapEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: ScrollMapEventHandler | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): ScrollMapEventHandler | null {
-        if (!ScrollMapEventHandler.js_SINGLETON) {
-            ScrollMapEventHandler.js_SINGLETON = true;
-            ScrollMapEventHandler.jv_SINGLETON = new ScrollMapEventHandler().jinit_ScrollMapEventHandler_0();
-        }
+        ScrollMapEventHandler.jclinit();
         return ScrollMapEventHandler.jv_SINGLETON;
     }
     static set SINGLETON(value: ScrollMapEventHandler | null) {
-        ScrollMapEventHandler.js_SINGLETON = true;
+        ScrollMapEventHandler.jclinit();
         ScrollMapEventHandler.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        ScrollMapEventHandler.jv_SINGLETON = new ScrollMapEventHandler().jinit_ScrollMapEventHandler_0();
     }
     
 

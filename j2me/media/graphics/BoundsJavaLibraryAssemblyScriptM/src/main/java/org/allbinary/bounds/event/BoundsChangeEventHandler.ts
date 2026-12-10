@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.bounds.event.BoundsChangeEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BoundsChangeEventHandler.jclinitDone) return;
+        BoundsChangeEventHandler.jclinitDone = true;
+        BoundsChangeEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: BasicEventHandler | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): BasicEventHandler | null {
-        if (!BoundsChangeEventHandler.js_SINGLETON) {
-            BoundsChangeEventHandler.js_SINGLETON = true;
-            BoundsChangeEventHandler.jv_SINGLETON = new BoundsChangeEventHandler().jinit_BoundsChangeEventHandler_0();
-        }
+        BoundsChangeEventHandler.jclinit();
         return BoundsChangeEventHandler.jv_SINGLETON;
     }
     static set SINGLETON(value: BasicEventHandler | null) {
-        BoundsChangeEventHandler.js_SINGLETON = true;
+        BoundsChangeEventHandler.jclinit();
         BoundsChangeEventHandler.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        BoundsChangeEventHandler.jv_SINGLETON = new BoundsChangeEventHandler().jinit_BoundsChangeEventHandler_0();
     }
     
 

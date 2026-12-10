@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.LinePathRelativeAnimation";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LinePathRelativeAnimation.jclinitDone) return;
+        LinePathRelativeAnimation.jclinitDone = true;
+        LinePathRelativeAnimation.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: LinePathRelativeAnimation | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): LinePathRelativeAnimation | null {
-        if (!LinePathRelativeAnimation.js_instanceC) {
-            LinePathRelativeAnimation.js_instanceC = true;
-            LinePathRelativeAnimation.jv_instanceC = new LinePathRelativeAnimation().jinit_LinePathRelativeAnimation_0();
-        }
+        LinePathRelativeAnimation.jclinit();
         return LinePathRelativeAnimation.jv_instanceC;
     }
     static set instanceC(value: LinePathRelativeAnimation | null) {
-        LinePathRelativeAnimation.js_instanceC = true;
+        LinePathRelativeAnimation.jclinit();
         LinePathRelativeAnimation.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        LinePathRelativeAnimation.jv_instanceC = new LinePathRelativeAnimation().jinit_LinePathRelativeAnimation_0();
     }
 
     jinit_LinePathRelativeAnimation_0(): LinePathRelativeAnimation {

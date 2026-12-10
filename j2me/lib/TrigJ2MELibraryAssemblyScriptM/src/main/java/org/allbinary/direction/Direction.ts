@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.direction.Direction";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Direction.jclinitDone) return;
+        Direction.jclinitDone = true;
+        Direction.jclinit_directionArray(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_directionArray: StaticArray<Direction | null> | null = null;
-    @lazy static js_directionArray: bool = false;
     static get directionArray(): StaticArray<Direction | null> | null {
-        if (!Direction.js_directionArray) {
-            Direction.js_directionArray = true;
-            Direction.jv_directionArray = new StaticArray<Direction | null>(13);
-        }
+        Direction.jclinit();
         return Direction.jv_directionArray;
     }
     static set directionArray(value: StaticArray<Direction | null> | null) {
-        Direction.js_directionArray = true;
+        Direction.jclinit();
         Direction.jv_directionArray = value;
+    }
+    static jclinit_directionArray(): void {
+        Direction.jv_directionArray = new StaticArray<Direction | null>(13);
     }
     name: string | null = null;
     otherName: string | null = null;

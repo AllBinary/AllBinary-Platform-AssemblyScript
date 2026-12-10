@@ -38,10 +38,10 @@
     }
     
 
-    jinit_PlayerQueue_1(max: i32): PlayerQueue {
+    jinit_PlayerQueue_1(max_: i32): PlayerQueue {
         super.jinit_JObject_0();
         this.jfields_PlayerQueue();
-        this.max = max;
+        this.max = max_;
         return this;
     }
     

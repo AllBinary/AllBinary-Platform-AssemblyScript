@@ -10,18 +10,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.drop.PlacedLayerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlacedLayerFactory.jclinitDone) return;
+        PlacedLayerFactory.jclinitDone = true;
+        PlacedLayerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PlacedLayerFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PlacedLayerFactory | null {
-        if (!PlacedLayerFactory.js_instance) {
-            PlacedLayerFactory.js_instance = true;
-            PlacedLayerFactory.jv_instance = new PlacedLayerFactory().jinit_PlacedLayerFactory_0();
-        }
+        PlacedLayerFactory.jclinit();
         return PlacedLayerFactory.jv_instance;
     }
     static set instance(value: PlacedLayerFactory | null) {
-        PlacedLayerFactory.js_instance = true;
+        PlacedLayerFactory.jclinit();
         PlacedLayerFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PlacedLayerFactory.jv_instance = new PlacedLayerFactory().jinit_PlacedLayerFactory_0();
     }
     list: BasicArrayList | null = null;
     basicArrayListUtil: BasicArrayListUtil | null = null;

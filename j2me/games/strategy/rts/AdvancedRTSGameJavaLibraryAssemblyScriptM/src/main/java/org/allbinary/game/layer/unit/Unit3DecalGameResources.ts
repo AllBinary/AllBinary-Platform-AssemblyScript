@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.Unit3DecalGameResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Unit3DecalGameResources.jclinitDone) return;
+        Unit3DecalGameResources.jclinitDone = true;
+        Unit3DecalGameResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!Unit3DecalGameResources.js_instance) {
-            Unit3DecalGameResources.js_instance = true;
-            Unit3DecalGameResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        Unit3DecalGameResources.jclinit();
         return Unit3DecalGameResources.jv_instance;
     }
     static set instance(value: Object | null) {
-        Unit3DecalGameResources.js_instance = true;
+        Unit3DecalGameResources.jclinit();
         Unit3DecalGameResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        Unit3DecalGameResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

@@ -39,18 +39,25 @@
     jclassName(): string {
         return "org.allbinary.midlet.AllBinaryMidlet";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryMidlet.jclinitDone) return;
+        AllBinaryMidlet.jclinitDone = true;
+        AllBinaryMidlet.jclinit_NULL_ALLBINARY_MIDLET(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ALLBINARY_MIDLET: Object | null = null;
-    @lazy static js_NULL_ALLBINARY_MIDLET: bool = false;
     static get NULL_ALLBINARY_MIDLET(): Object | null {
-        if (!AllBinaryMidlet.js_NULL_ALLBINARY_MIDLET) {
-            AllBinaryMidlet.js_NULL_ALLBINARY_MIDLET = true;
-            AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        AllBinaryMidlet.jclinit();
         return AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET;
     }
     static set NULL_ALLBINARY_MIDLET(value: Object | null) {
-        AllBinaryMidlet.js_NULL_ALLBINARY_MIDLET = true;
+        AllBinaryMidlet.jclinit();
         AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET = value;
+    }
+    static jclinit_NULL_ALLBINARY_MIDLET(): void {
+        AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.path.AbPathData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbPathData.jclinitDone) return;
+        AbPathData.jclinitDone = true;
+        AbPathData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbPathData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbPathData | null {
-        if (!AbPathData.js_instance) {
-            AbPathData.js_instance = true;
-            AbPathData.jv_instance = new AbPathData().jinit_AbPathData_0();
-        }
+        AbPathData.jclinit();
         return AbPathData.jv_instance;
     }
     static set instance(value: AbPathData | null) {
-        AbPathData.js_instance = true;
+        AbPathData.jclinit();
         AbPathData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbPathData.jv_instance = new AbPathData().jinit_AbPathData_0();
     }
     EXTENSION_SEP: string | null = null;
     SEPARATORCHAR: u16 = 0;

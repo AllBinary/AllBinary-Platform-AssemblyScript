@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.remote.RemoteHighScoresProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RemoteHighScoresProcessorFactory.jclinitDone) return;
+        RemoteHighScoresProcessorFactory.jclinitDone = true;
+        RemoteHighScoresProcessorFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RemoteHighScoresProcessorInterface | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RemoteHighScoresProcessorInterface | null {
-        if (!RemoteHighScoresProcessorFactory.js_SINGLETON) {
-            RemoteHighScoresProcessorFactory.js_SINGLETON = true;
-            RemoteHighScoresProcessorFactory.jv_SINGLETON = new RemoteHighScoresProcessor().jinit_RemoteHighScoresProcessor_0();
-        }
+        RemoteHighScoresProcessorFactory.jclinit();
         return RemoteHighScoresProcessorFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: RemoteHighScoresProcessorInterface | null) {
-        RemoteHighScoresProcessorFactory.js_SINGLETON = true;
+        RemoteHighScoresProcessorFactory.jclinit();
         RemoteHighScoresProcessorFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RemoteHighScoresProcessorFactory.jv_SINGLETON = new RemoteHighScoresProcessor().jinit_RemoteHighScoresProcessor_0();
     }
 
     jinit_RemoteHighScoresProcessorFactory_0(): RemoteHighScoresProcessorFactory {

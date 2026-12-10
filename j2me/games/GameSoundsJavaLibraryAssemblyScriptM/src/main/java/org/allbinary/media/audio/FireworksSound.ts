@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.FireworksSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FireworksSound.jclinitDone) return;
+        FireworksSound.jclinitDone = true;
+        FireworksSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!FireworksSound.js_soundInterface) {
-            FireworksSound.js_soundInterface = true;
-            FireworksSound.jv_soundInterface = new FireworksSound().jinit_FireworksSound_0();
-        }
+        FireworksSound.jclinit();
         return FireworksSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        FireworksSound.js_soundInterface = true;
+        FireworksSound.jclinit();
         FireworksSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        FireworksSound.jv_soundInterface = new FireworksSound().jinit_FireworksSound_0();
     }
     
 

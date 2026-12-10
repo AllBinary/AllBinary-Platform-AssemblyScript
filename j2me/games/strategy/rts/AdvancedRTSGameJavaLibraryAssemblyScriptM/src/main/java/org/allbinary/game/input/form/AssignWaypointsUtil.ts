@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.form.AssignWaypointsUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AssignWaypointsUtil.jclinitDone) return;
+        AssignWaypointsUtil.jclinitDone = true;
+        AssignWaypointsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AssignWaypointsUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AssignWaypointsUtil | null {
-        if (!AssignWaypointsUtil.js_instance) {
-            AssignWaypointsUtil.js_instance = true;
-            AssignWaypointsUtil.jv_instance = new AssignWaypointsUtil().jinit_AssignWaypointsUtil_0();
-        }
+        AssignWaypointsUtil.jclinit();
         return AssignWaypointsUtil.jv_instance;
     }
     static set instance(value: AssignWaypointsUtil | null) {
-        AssignWaypointsUtil.js_instance = true;
+        AssignWaypointsUtil.jclinit();
         AssignWaypointsUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AssignWaypointsUtil.jv_instance = new AssignWaypointsUtil().jinit_AssignWaypointsUtil_0();
     }
     logUtil: LogUtil | null = null;
     WAYPOINT_EVENT: RTSLayerEvent | null = null;

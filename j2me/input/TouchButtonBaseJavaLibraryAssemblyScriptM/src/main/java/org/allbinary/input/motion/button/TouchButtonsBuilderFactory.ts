@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.TouchButtonsBuilderFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchButtonsBuilderFactory.jclinitDone) return;
+        TouchButtonsBuilderFactory.jclinitDone = true;
+        TouchButtonsBuilderFactory.jclinit_NO_TOUCH_BUTTON_BUILDER_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_TOUCH_BUTTON_BUILDER_FACTORY: TouchButtonsBuilderFactory | null = null;
-    @lazy static js_NO_TOUCH_BUTTON_BUILDER_FACTORY: bool = false;
     static get NO_TOUCH_BUTTON_BUILDER_FACTORY(): TouchButtonsBuilderFactory | null {
-        if (!TouchButtonsBuilderFactory.js_NO_TOUCH_BUTTON_BUILDER_FACTORY) {
-            TouchButtonsBuilderFactory.js_NO_TOUCH_BUTTON_BUILDER_FACTORY = true;
-            TouchButtonsBuilderFactory.jv_NO_TOUCH_BUTTON_BUILDER_FACTORY = new TouchButtonsBuilderFactory().jinit_TouchButtonsBuilderFactory_0();
-        }
+        TouchButtonsBuilderFactory.jclinit();
         return TouchButtonsBuilderFactory.jv_NO_TOUCH_BUTTON_BUILDER_FACTORY;
     }
     static set NO_TOUCH_BUTTON_BUILDER_FACTORY(value: TouchButtonsBuilderFactory | null) {
-        TouchButtonsBuilderFactory.js_NO_TOUCH_BUTTON_BUILDER_FACTORY = true;
+        TouchButtonsBuilderFactory.jclinit();
         TouchButtonsBuilderFactory.jv_NO_TOUCH_BUTTON_BUILDER_FACTORY = value;
+    }
+    static jclinit_NO_TOUCH_BUTTON_BUILDER_FACTORY(): void {
+        TouchButtonsBuilderFactory.jv_NO_TOUCH_BUTTON_BUILDER_FACTORY = new TouchButtonsBuilderFactory().jinit_TouchButtonsBuilderFactory_0();
     }
 
     jinit_TouchButtonsBuilderFactory_0(): TouchButtonsBuilderFactory {

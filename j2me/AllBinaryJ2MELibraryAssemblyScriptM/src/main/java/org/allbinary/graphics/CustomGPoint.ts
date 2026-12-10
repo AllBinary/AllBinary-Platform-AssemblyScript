@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.CustomGPoint";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CustomGPoint.jclinitDone) return;
+        CustomGPoint.jclinitDone = true;
+        CustomGPoint.jclinit_NULL_CUSTOM_POINT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CUSTOM_POINT: CustomGPoint | null = null;
-    @lazy static js_NULL_CUSTOM_POINT: bool = false;
     static get NULL_CUSTOM_POINT(): CustomGPoint | null {
-        if (!CustomGPoint.js_NULL_CUSTOM_POINT) {
-            CustomGPoint.js_NULL_CUSTOM_POINT = true;
-            CustomGPoint.jv_NULL_CUSTOM_POINT = new CustomGPoint().jinit_CustomGPoint_3(0, 0, 0);
-        }
+        CustomGPoint.jclinit();
         return CustomGPoint.jv_NULL_CUSTOM_POINT;
     }
     static set NULL_CUSTOM_POINT(value: CustomGPoint | null) {
-        CustomGPoint.js_NULL_CUSTOM_POINT = true;
+        CustomGPoint.jclinit();
         CustomGPoint.jv_NULL_CUSTOM_POINT = value;
+    }
+    static jclinit_NULL_CUSTOM_POINT(): void {
+        CustomGPoint.jv_NULL_CUSTOM_POINT = new CustomGPoint().jinit_CustomGPoint_3(0, 0, 0);
     }
     cx: i32 = 0;
     cy: i32 = 0;

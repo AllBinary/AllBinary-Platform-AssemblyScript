@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.platform.opengles.PlatformTextureBaseFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlatformTextureBaseFactory.jclinitDone) return;
+        PlatformTextureBaseFactory.jclinitDone = true;
+        PlatformTextureBaseFactory.jclinit_NULL_PLATFORM_TEXTURE_BASE_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PLATFORM_TEXTURE_BASE_FACTORY: PlatformTextureBaseFactory | null = null;
-    @lazy static js_NULL_PLATFORM_TEXTURE_BASE_FACTORY: bool = false;
     static get NULL_PLATFORM_TEXTURE_BASE_FACTORY(): PlatformTextureBaseFactory | null {
-        if (!PlatformTextureBaseFactory.js_NULL_PLATFORM_TEXTURE_BASE_FACTORY) {
-            PlatformTextureBaseFactory.js_NULL_PLATFORM_TEXTURE_BASE_FACTORY = true;
-            PlatformTextureBaseFactory.jv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = new PlatformTextureBaseFactory().jinit_PlatformTextureBaseFactory_0();
-        }
+        PlatformTextureBaseFactory.jclinit();
         return PlatformTextureBaseFactory.jv_NULL_PLATFORM_TEXTURE_BASE_FACTORY;
     }
     static set NULL_PLATFORM_TEXTURE_BASE_FACTORY(value: PlatformTextureBaseFactory | null) {
-        PlatformTextureBaseFactory.js_NULL_PLATFORM_TEXTURE_BASE_FACTORY = true;
+        PlatformTextureBaseFactory.jclinit();
         PlatformTextureBaseFactory.jv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = value;
+    }
+    static jclinit_NULL_PLATFORM_TEXTURE_BASE_FACTORY(): void {
+        PlatformTextureBaseFactory.jv_NULL_PLATFORM_TEXTURE_BASE_FACTORY = new PlatformTextureBaseFactory().jinit_PlatformTextureBaseFactory_0();
     }
     commonStrings: CommonStrings | null = null;
 

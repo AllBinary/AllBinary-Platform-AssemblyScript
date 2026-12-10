@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.BasicTouchInputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicTouchInputFactory.jclinitDone) return;
+        BasicTouchInputFactory.jclinitDone = true;
+        BasicTouchInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!BasicTouchInputFactory.js_instance) {
-            BasicTouchInputFactory.js_instance = true;
-            BasicTouchInputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        BasicTouchInputFactory.jclinit();
         return BasicTouchInputFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        BasicTouchInputFactory.js_instance = true;
+        BasicTouchInputFactory.jclinit();
         BasicTouchInputFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicTouchInputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     SPECIAL_BUTTON_SIX: TouchButtonInput | null = null;

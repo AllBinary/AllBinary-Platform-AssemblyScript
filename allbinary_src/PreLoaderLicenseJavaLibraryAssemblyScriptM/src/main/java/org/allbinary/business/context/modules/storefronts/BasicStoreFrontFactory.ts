@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.business.context.modules.storefronts.BasicStoreFrontFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicStoreFrontFactory.jclinitDone) return;
+        BasicStoreFrontFactory.jclinitDone = true;
+        BasicStoreFrontFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicStoreFrontFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicStoreFrontFactory | null {
-        if (!BasicStoreFrontFactory.js_instance) {
-            BasicStoreFrontFactory.js_instance = true;
-            BasicStoreFrontFactory.jv_instance = new BasicStoreFrontFactory().jinit_BasicStoreFrontFactory_0();
-        }
+        BasicStoreFrontFactory.jclinit();
         return BasicStoreFrontFactory.jv_instance;
     }
     static set instance(value: BasicStoreFrontFactory | null) {
-        BasicStoreFrontFactory.js_instance = true;
+        BasicStoreFrontFactory.jclinit();
         BasicStoreFrontFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicStoreFrontFactory.jv_instance = new BasicStoreFrontFactory().jinit_BasicStoreFrontFactory_0();
     }
     logUtil: LogUtil | null = null;
 

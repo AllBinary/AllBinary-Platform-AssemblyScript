@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.info.TransformInfoPropertiesFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TransformInfoPropertiesFactory.jclinitDone) return;
+        TransformInfoPropertiesFactory.jclinitDone = true;
+        TransformInfoPropertiesFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TransformInfoPropertiesFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TransformInfoPropertiesFactory | null {
-        if (!TransformInfoPropertiesFactory.js_instance) {
-            TransformInfoPropertiesFactory.js_instance = true;
-            TransformInfoPropertiesFactory.jv_instance = new TransformInfoPropertiesFactory().jinit_TransformInfoPropertiesFactory_0();
-        }
+        TransformInfoPropertiesFactory.jclinit();
         return TransformInfoPropertiesFactory.jv_instance;
     }
     static set instance(value: TransformInfoPropertiesFactory | null) {
-        TransformInfoPropertiesFactory.js_instance = true;
+        TransformInfoPropertiesFactory.jclinit();
         TransformInfoPropertiesFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TransformInfoPropertiesFactory.jv_instance = new TransformInfoPropertiesFactory().jinit_TransformInfoPropertiesFactory_0();
     }
     logUtil: LogUtil | null = null;
 

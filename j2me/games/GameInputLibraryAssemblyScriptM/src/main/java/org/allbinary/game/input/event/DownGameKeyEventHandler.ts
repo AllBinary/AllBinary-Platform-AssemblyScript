@@ -22,31 +22,38 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.DownGameKeyEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DownGameKeyEventHandler.jclinitDone) return;
+        DownGameKeyEventHandler.jclinitDone = true;
+        DownGameKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+        DownGameKeyEventHandler.jclinit_instanceArray(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DownGameKeyEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DownGameKeyEventHandler | null {
-        if (!DownGameKeyEventHandler.js_instance) {
-            DownGameKeyEventHandler.js_instance = true;
-            DownGameKeyEventHandler.jv_instance = new DownGameKeyEventHandler().jinit_DownGameKeyEventHandler_0();
-        }
+        DownGameKeyEventHandler.jclinit();
         return DownGameKeyEventHandler.jv_instance;
     }
     static set instance(value: DownGameKeyEventHandler | null) {
-        DownGameKeyEventHandler.js_instance = true;
+        DownGameKeyEventHandler.jclinit();
         DownGameKeyEventHandler.jv_instance = value;
     }
+    static jclinit_instance(): void {
+        DownGameKeyEventHandler.jv_instance = new DownGameKeyEventHandler().jinit_DownGameKeyEventHandler_0();
+    }
     @lazy static jv_instanceArray: StaticArray<DownGameKeyEventHandlerBase | null> | null = null;
-    @lazy static js_instanceArray: bool = false;
     static get instanceArray(): StaticArray<DownGameKeyEventHandlerBase | null> | null {
-        if (!DownGameKeyEventHandler.js_instanceArray) {
-            DownGameKeyEventHandler.js_instanceArray = true;
-            DownGameKeyEventHandler.jv_instanceArray = StaticArray.fromArray<DownGameKeyEventHandlerBase | null>([new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0()]);
-        }
+        DownGameKeyEventHandler.jclinit();
         return DownGameKeyEventHandler.jv_instanceArray;
     }
     static set instanceArray(value: StaticArray<DownGameKeyEventHandlerBase | null> | null) {
-        DownGameKeyEventHandler.js_instanceArray = true;
+        DownGameKeyEventHandler.jclinit();
         DownGameKeyEventHandler.jv_instanceArray = value;
+    }
+    static jclinit_instanceArray(): void {
+        DownGameKeyEventHandler.jv_instanceArray = StaticArray.fromArray<DownGameKeyEventHandlerBase | null>([new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0(), new DownGameKeyEventHandlerBase().jinit_DownGameKeyEventHandlerBase_0()]);
     }
     playerInputIdFactory: LocalPlayerInputIdFactory | null = null;
 

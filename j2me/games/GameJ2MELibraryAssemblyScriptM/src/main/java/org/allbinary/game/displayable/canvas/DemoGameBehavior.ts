@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.DemoGameBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DemoGameBehavior.jclinitDone) return;
+        DemoGameBehavior.jclinitDone = true;
+        DemoGameBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DemoGameBehavior | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DemoGameBehavior | null {
-        if (!DemoGameBehavior.js_instance) {
-            DemoGameBehavior.js_instance = true;
-            DemoGameBehavior.jv_instance = new DemoGameBehavior().jinit_DemoGameBehavior_0();
-        }
+        DemoGameBehavior.jclinit();
         return DemoGameBehavior.jv_instance;
     }
     static set instance(value: DemoGameBehavior | null) {
-        DemoGameBehavior.js_instance = true;
+        DemoGameBehavior.jclinit();
         DemoGameBehavior.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DemoGameBehavior.jv_instance = new DemoGameBehavior().jinit_DemoGameBehavior_0();
     }
     logUtil: LogUtil | null = null;
 

@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.input.gyro.OrientationMotionGestureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OrientationMotionGestureFactory.jclinitDone) return;
+        OrientationMotionGestureFactory.jclinitDone = true;
+        OrientationMotionGestureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!OrientationMotionGestureFactory.js_instance) {
-            OrientationMotionGestureFactory.js_instance = true;
-            OrientationMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        OrientationMotionGestureFactory.jclinit();
         return OrientationMotionGestureFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        OrientationMotionGestureFactory.js_instance = true;
+        OrientationMotionGestureFactory.jclinit();
         OrientationMotionGestureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OrientationMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     LEFT: MotionGestureInput | null = null;
     RIGHT: MotionGestureInput | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.LayerPlacementTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerPlacementTypeFactory.jclinitDone) return;
+        LayerPlacementTypeFactory.jclinitDone = true;
+        LayerPlacementTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerPlacementTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerPlacementTypeFactory | null {
-        if (!LayerPlacementTypeFactory.js_instance) {
-            LayerPlacementTypeFactory.js_instance = true;
-            LayerPlacementTypeFactory.jv_instance = new LayerPlacementTypeFactory().jinit_LayerPlacementTypeFactory_0();
-        }
+        LayerPlacementTypeFactory.jclinit();
         return LayerPlacementTypeFactory.jv_instance;
     }
     static set instance(value: LayerPlacementTypeFactory | null) {
-        LayerPlacementTypeFactory.js_instance = true;
+        LayerPlacementTypeFactory.jclinit();
         LayerPlacementTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerPlacementTypeFactory.jv_instance = new LayerPlacementTypeFactory().jinit_LayerPlacementTypeFactory_0();
     }
     MAP: LayerPlacementType | null = null;
     LEFT: LayerPlacementType | null = null;

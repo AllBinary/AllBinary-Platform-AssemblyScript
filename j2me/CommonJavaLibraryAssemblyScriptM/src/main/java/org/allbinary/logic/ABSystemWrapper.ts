@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.ABSystemWrapper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ABSystemWrapper.jclinitDone) return;
+        ABSystemWrapper.jclinitDone = true;
+        ABSystemWrapper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ABSystemWrapper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ABSystemWrapper | null {
-        if (!ABSystemWrapper.js_instance) {
-            ABSystemWrapper.js_instance = true;
-            ABSystemWrapper.jv_instance = new ABSystemWrapper().jinit_ABSystemWrapper_0();
-        }
+        ABSystemWrapper.jclinit();
         return ABSystemWrapper.jv_instance;
     }
     static set instance(value: ABSystemWrapper | null) {
-        ABSystemWrapper.js_instance = true;
+        ABSystemWrapper.jclinit();
         ABSystemWrapper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ABSystemWrapper.jv_instance = new ABSystemWrapper().jinit_ABSystemWrapper_0();
     }
 
     jinit_ABSystemWrapper_0(): ABSystemWrapper {

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.gd.resource.GDResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GDResources.jclinitDone) return;
+        GDResources.jclinitDone = true;
+        GDResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GDResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GDResources | null {
-        if (!GDResources.js_instance) {
-            GDResources.js_instance = true;
-            GDResources.jv_instance = new GDResources().jinit_GDResources_0();
-        }
+        GDResources.jclinit();
         return GDResources.jv_instance;
     }
     static set instance(value: GDResources | null) {
-        GDResources.js_instance = true;
+        GDResources.jclinit();
         GDResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GDResources.jv_instance = new GDResources().jinit_GDResources_0();
     }
     resourceStringArray: StaticArray<string | null> | null = null;
     currentLayoutRequiredTotal: i32 = 0;

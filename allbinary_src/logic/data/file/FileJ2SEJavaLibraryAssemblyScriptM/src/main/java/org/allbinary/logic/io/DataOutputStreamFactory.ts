@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.DataOutputStreamFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DataOutputStreamFactory.jclinitDone) return;
+        DataOutputStreamFactory.jclinitDone = true;
+        DataOutputStreamFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DataOutputStreamFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DataOutputStreamFactory | null {
-        if (!DataOutputStreamFactory.js_instance) {
-            DataOutputStreamFactory.js_instance = true;
-            DataOutputStreamFactory.jv_instance = new DataOutputStreamFactory().jinit_DataOutputStreamFactory_0();
-        }
+        DataOutputStreamFactory.jclinit();
         return DataOutputStreamFactory.jv_instance;
     }
     static set instance(value: DataOutputStreamFactory | null) {
-        DataOutputStreamFactory.js_instance = true;
+        DataOutputStreamFactory.jclinit();
         DataOutputStreamFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DataOutputStreamFactory.jv_instance = new DataOutputStreamFactory().jinit_DataOutputStreamFactory_0();
     }
 
     jinit_DataOutputStreamFactory_0(): DataOutputStreamFactory {

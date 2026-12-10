@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.PathData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathData.jclinitDone) return;
+        PathData.jclinitDone = true;
+        PathData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PathData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PathData | null {
-        if (!PathData.js_instance) {
-            PathData.js_instance = true;
-            PathData.jv_instance = new PathData().jinit_PathData_0();
-        }
+        PathData.jclinit();
         return PathData.jv_instance;
     }
     static set instance(value: PathData | null) {
-        PathData.js_instance = true;
+        PathData.jclinit();
         PathData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PathData.jv_instance = new PathData().jinit_PathData_0();
     }
     OFFSET: i32 = 0;
 

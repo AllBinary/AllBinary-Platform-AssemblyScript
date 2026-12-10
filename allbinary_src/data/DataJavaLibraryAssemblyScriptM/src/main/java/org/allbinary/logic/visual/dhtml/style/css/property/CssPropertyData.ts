@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CssPropertyData.jclinitDone) return;
+        CssPropertyData.jclinitDone = true;
+        CssPropertyData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CssPropertyData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CssPropertyData | null {
-        if (!CssPropertyData.js_instance) {
-            CssPropertyData.js_instance = true;
-            CssPropertyData.jv_instance = new CssPropertyData().jinit_CssPropertyData_0();
-        }
+        CssPropertyData.jclinit();
         return CssPropertyData.jv_instance;
     }
     static set instance(value: CssPropertyData | null) {
-        CssPropertyData.js_instance = true;
+        CssPropertyData.jclinit();
         CssPropertyData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CssPropertyData.jv_instance = new CssPropertyData().jinit_CssPropertyData_0();
     }
     NAME: string | null = null;
     VALUES: string | null = null;

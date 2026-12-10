@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.thread.ThreadUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreadUtil.jclinitDone) return;
+        ThreadUtil.jclinitDone = true;
+        ThreadUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadUtil | null {
-        if (!ThreadUtil.js_instance) {
-            ThreadUtil.js_instance = true;
-            ThreadUtil.jv_instance = new ThreadUtil().jinit_ThreadUtil_0();
-        }
+        ThreadUtil.jclinit();
         return ThreadUtil.jv_instance;
     }
     static set instance(value: ThreadUtil | null) {
-        ThreadUtil.js_instance = true;
+        ThreadUtil.jclinit();
         ThreadUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThreadUtil.jv_instance = new ThreadUtil().jinit_ThreadUtil_0();
     }
     logUtil: LogUtil | null = null;
     JOIN: string | null = null;

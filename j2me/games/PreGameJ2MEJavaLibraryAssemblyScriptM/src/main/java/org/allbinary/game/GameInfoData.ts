@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.GameInfoData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameInfoData.jclinitDone) return;
+        GameInfoData.jclinitDone = true;
+        GameInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameInfoData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameInfoData | null {
-        if (!GameInfoData.js_instance) {
-            GameInfoData.js_instance = true;
-            GameInfoData.jv_instance = new GameInfoData().jinit_GameInfoData_0();
-        }
+        GameInfoData.jclinit();
         return GameInfoData.jv_instance;
     }
     static set instance(value: GameInfoData | null) {
-        GameInfoData.js_instance = true;
+        GameInfoData.jclinit();
         GameInfoData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameInfoData.jv_instance = new GameInfoData().jinit_GameInfoData_0();
     }
     GAME_TYPE: string | null = null;
     GAME_MODE: string | null = null;

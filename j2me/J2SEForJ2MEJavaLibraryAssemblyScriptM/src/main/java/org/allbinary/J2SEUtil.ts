@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.J2SEUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (J2SEUtil.jclinitDone) return;
+        J2SEUtil.jclinitDone = true;
+        J2SEUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: J2SEUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): J2SEUtil | null {
-        if (!J2SEUtil.js_instance) {
-            J2SEUtil.js_instance = true;
-            J2SEUtil.jv_instance = new J2SEUtil().jinit_J2SEUtil_0();
-        }
+        J2SEUtil.jclinit();
         return J2SEUtil.jv_instance;
     }
     static set instance(value: J2SEUtil | null) {
-        J2SEUtil.js_instance = true;
+        J2SEUtil.jclinit();
         J2SEUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        J2SEUtil.jv_instance = new J2SEUtil().jinit_J2SEUtil_0();
     }
 
     jinit_J2SEUtil_0(): J2SEUtil {

@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.WebCommandProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WebCommandProcessor.jclinitDone) return;
+        WebCommandProcessor.jclinitDone = true;
+        WebCommandProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WebCommandProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WebCommandProcessor | null {
-        if (!WebCommandProcessor.js_instance) {
-            WebCommandProcessor.js_instance = true;
-            WebCommandProcessor.jv_instance = new WebCommandProcessor().jinit_WebCommandProcessor_0();
-        }
+        WebCommandProcessor.jclinit();
         return WebCommandProcessor.jv_instance;
     }
     static set instance(value: WebCommandProcessor | null) {
-        WebCommandProcessor.js_instance = true;
+        WebCommandProcessor.jclinit();
         WebCommandProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WebCommandProcessor.jv_instance = new WebCommandProcessor().jinit_WebCommandProcessor_0();
     }
     logUtil: LogUtil | null = null;
     aboutCommandProcessor: AboutCommandProcessor | null = null;

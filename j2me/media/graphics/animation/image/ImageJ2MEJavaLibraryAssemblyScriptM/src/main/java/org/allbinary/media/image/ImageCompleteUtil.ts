@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageCompleteUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageCompleteUtil.jclinitDone) return;
+        ImageCompleteUtil.jclinitDone = true;
+        ImageCompleteUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageCompleteUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageCompleteUtil | null {
-        if (!ImageCompleteUtil.js_instance) {
-            ImageCompleteUtil.js_instance = true;
-            ImageCompleteUtil.jv_instance = new ImageCompleteUtil().jinit_ImageCompleteUtil_0();
-        }
+        ImageCompleteUtil.jclinit();
         return ImageCompleteUtil.jv_instance;
     }
     static set instance(value: ImageCompleteUtil | null) {
-        ImageCompleteUtil.js_instance = true;
+        ImageCompleteUtil.jclinit();
         ImageCompleteUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageCompleteUtil.jv_instance = new ImageCompleteUtil().jinit_ImageCompleteUtil_0();
     }
 
     jinit_ImageCompleteUtil_0(): ImageCompleteUtil {

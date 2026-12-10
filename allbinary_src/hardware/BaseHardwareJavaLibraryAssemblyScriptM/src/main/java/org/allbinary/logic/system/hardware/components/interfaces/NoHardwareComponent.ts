@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoHardwareComponent.jclinitDone) return;
+        NoHardwareComponent.jclinitDone = true;
+        NoHardwareComponent.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoHardwareComponent | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoHardwareComponent | null {
-        if (!NoHardwareComponent.js_instance) {
-            NoHardwareComponent.js_instance = true;
-            NoHardwareComponent.jv_instance = new NoHardwareComponent().jinit_NoHardwareComponent_0();
-        }
+        NoHardwareComponent.jclinit();
         return NoHardwareComponent.jv_instance;
     }
     static set instance(value: NoHardwareComponent | null) {
-        NoHardwareComponent.js_instance = true;
+        NoHardwareComponent.jclinit();
         NoHardwareComponent.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoHardwareComponent.jv_instance = new NoHardwareComponent().jinit_NoHardwareComponent_0();
     }
 
     jinit_NoHardwareComponent_0(): NoHardwareComponent {

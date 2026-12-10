@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.persistance.GamePersistanceSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GamePersistanceSingleton.jclinitDone) return;
+        GamePersistanceSingleton.jclinitDone = true;
+        GamePersistanceSingleton.jclinit_GAME_PERSISTANCE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_GAME_PERSISTANCE: GamePersistanceSingleton | null = null;
-    @lazy static js_GAME_PERSISTANCE: bool = false;
     static get GAME_PERSISTANCE(): GamePersistanceSingleton | null {
-        if (!GamePersistanceSingleton.js_GAME_PERSISTANCE) {
-            GamePersistanceSingleton.js_GAME_PERSISTANCE = true;
-            GamePersistanceSingleton.jv_GAME_PERSISTANCE = new GamePersistanceSingleton().jinit_GamePersistanceSingleton_0();
-        }
+        GamePersistanceSingleton.jclinit();
         return GamePersistanceSingleton.jv_GAME_PERSISTANCE;
     }
     static set GAME_PERSISTANCE(value: GamePersistanceSingleton | null) {
-        GamePersistanceSingleton.js_GAME_PERSISTANCE = true;
+        GamePersistanceSingleton.jclinit();
         GamePersistanceSingleton.jv_GAME_PERSISTANCE = value;
+    }
+    static jclinit_GAME_PERSISTANCE(): void {
+        GamePersistanceSingleton.jv_GAME_PERSISTANCE = new GamePersistanceSingleton().jinit_GamePersistanceSingleton_0();
     }
     
 

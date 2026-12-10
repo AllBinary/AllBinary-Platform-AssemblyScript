@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.device.NullGL10";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullGL10.jclinitDone) return;
+        NullGL10.jclinitDone = true;
+        NullGL10.jclinit_NULL_GL10(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GL10: NullGL10 | null = null;
-    @lazy static js_NULL_GL10: bool = false;
     static get NULL_GL10(): NullGL10 | null {
-        if (!NullGL10.js_NULL_GL10) {
-            NullGL10.js_NULL_GL10 = true;
-            NullGL10.jv_NULL_GL10 = new NullGL10().jinit_NullGL10_0();
-        }
+        NullGL10.jclinit();
         return NullGL10.jv_NULL_GL10;
     }
     static set NULL_GL10(value: NullGL10 | null) {
-        NullGL10.js_NULL_GL10 = true;
+        NullGL10.jclinit();
         NullGL10.jv_NULL_GL10 = value;
+    }
+    static jclinit_NULL_GL10(): void {
+        NullGL10.jv_NULL_GL10 = new NullGL10().jinit_NullGL10_0();
     }
 
     jinit_NullGL10_0(): NullGL10 {

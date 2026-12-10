@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.renderer.RendererStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RendererStrings.jclinitDone) return;
+        RendererStrings.jclinitDone = true;
+        RendererStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RendererStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RendererStrings | null {
-        if (!RendererStrings.js_instance) {
-            RendererStrings.js_instance = true;
-            RendererStrings.jv_instance = new RendererStrings().jinit_RendererStrings_0();
-        }
+        RendererStrings.jclinit();
         return RendererStrings.jv_instance;
     }
     static set instance(value: RendererStrings | null) {
-        RendererStrings.js_instance = true;
+        RendererStrings.jclinit();
         RendererStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RendererStrings.jv_instance = new RendererStrings().jinit_RendererStrings_0();
     }
     ON_SURFACE_CREATED: string | null = null;
     ON_SURFACE_CHANGED: string | null = null;

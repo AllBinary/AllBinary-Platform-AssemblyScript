@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.FullScreenPaintableFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FullScreenPaintableFactory.jclinitDone) return;
+        FullScreenPaintableFactory.jclinitDone = true;
+        FullScreenPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FullScreenPaintableFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FullScreenPaintableFactory | null {
-        if (!FullScreenPaintableFactory.js_instance) {
-            FullScreenPaintableFactory.js_instance = true;
-            FullScreenPaintableFactory.jv_instance = new FullScreenPaintableFactory().jinit_FullScreenPaintableFactory_0();
-        }
+        FullScreenPaintableFactory.jclinit();
         return FullScreenPaintableFactory.jv_instance;
     }
     static set instance(value: FullScreenPaintableFactory | null) {
-        FullScreenPaintableFactory.js_instance = true;
+        FullScreenPaintableFactory.jclinit();
         FullScreenPaintableFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FullScreenPaintableFactory.jv_instance = new FullScreenPaintableFactory().jinit_FullScreenPaintableFactory_0();
     }
     paintable: Paintable | null = null;
 

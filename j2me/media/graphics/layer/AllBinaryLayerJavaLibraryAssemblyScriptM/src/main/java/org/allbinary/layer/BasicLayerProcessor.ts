@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.layer.BasicLayerProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicLayerProcessor.jclinitDone) return;
+        BasicLayerProcessor.jclinitDone = true;
+        BasicLayerProcessor.jclinit_NULL_LAYER_PROCESSOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_LAYER_PROCESSOR: BasicLayerProcessor | null = null;
-    @lazy static js_NULL_LAYER_PROCESSOR: bool = false;
     static get NULL_LAYER_PROCESSOR(): BasicLayerProcessor | null {
-        if (!BasicLayerProcessor.js_NULL_LAYER_PROCESSOR) {
-            BasicLayerProcessor.js_NULL_LAYER_PROCESSOR = true;
-            BasicLayerProcessor.jv_NULL_LAYER_PROCESSOR = new BasicLayerProcessor().jinit_BasicLayerProcessor_0();
-        }
+        BasicLayerProcessor.jclinit();
         return BasicLayerProcessor.jv_NULL_LAYER_PROCESSOR;
     }
     static set NULL_LAYER_PROCESSOR(value: BasicLayerProcessor | null) {
-        BasicLayerProcessor.js_NULL_LAYER_PROCESSOR = true;
+        BasicLayerProcessor.jclinit();
         BasicLayerProcessor.jv_NULL_LAYER_PROCESSOR = value;
+    }
+    static jclinit_NULL_LAYER_PROCESSOR(): void {
+        BasicLayerProcessor.jv_NULL_LAYER_PROCESSOR = new BasicLayerProcessor().jinit_BasicLayerProcessor_0();
     }
     logUtil: LogUtil | null = null;
     list: BasicArrayList | null = null;

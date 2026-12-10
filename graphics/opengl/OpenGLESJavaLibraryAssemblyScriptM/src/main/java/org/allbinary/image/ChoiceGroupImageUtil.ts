@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.image.ChoiceGroupImageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ChoiceGroupImageUtil.jclinitDone) return;
+        ChoiceGroupImageUtil.jclinitDone = true;
+        ChoiceGroupImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ChoiceGroupImageUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ChoiceGroupImageUtil | null {
-        if (!ChoiceGroupImageUtil.js_instance) {
-            ChoiceGroupImageUtil.js_instance = true;
-            ChoiceGroupImageUtil.jv_instance = new ChoiceGroupImageUtil().jinit_ChoiceGroupImageUtil_0();
-        }
+        ChoiceGroupImageUtil.jclinit();
         return ChoiceGroupImageUtil.jv_instance;
     }
     static set instance(value: ChoiceGroupImageUtil | null) {
-        ChoiceGroupImageUtil.js_instance = true;
+        ChoiceGroupImageUtil.jclinit();
         ChoiceGroupImageUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ChoiceGroupImageUtil.jv_instance = new ChoiceGroupImageUtil().jinit_ChoiceGroupImageUtil_0();
     }
 
     jinit_ChoiceGroupImageUtil_0(): ChoiceGroupImageUtil {

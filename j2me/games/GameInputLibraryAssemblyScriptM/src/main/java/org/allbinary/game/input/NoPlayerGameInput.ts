@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.NoPlayerGameInput";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoPlayerGameInput.jclinitDone) return;
+        NoPlayerGameInput.jclinitDone = true;
+        NoPlayerGameInput.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NoPlayerGameInput | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NoPlayerGameInput | null {
-        if (!NoPlayerGameInput.js_SINGLETON) {
-            NoPlayerGameInput.js_SINGLETON = true;
-            NoPlayerGameInput.jv_SINGLETON = new NoPlayerGameInput().jinit_NoPlayerGameInput_0();
-        }
+        NoPlayerGameInput.jclinit();
         return NoPlayerGameInput.jv_SINGLETON;
     }
     static set SINGLETON(value: NoPlayerGameInput | null) {
-        NoPlayerGameInput.js_SINGLETON = true;
+        NoPlayerGameInput.jclinit();
         NoPlayerGameInput.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NoPlayerGameInput.jv_SINGLETON = new NoPlayerGameInput().jinit_NoPlayerGameInput_0();
     }
     
 

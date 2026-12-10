@@ -33,18 +33,25 @@
     jclassName(): string {
         return "org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnimationFactorySpriteScaleUtil.jclinitDone) return;
+        AnimationFactorySpriteScaleUtil.jclinitDone = true;
+        AnimationFactorySpriteScaleUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnimationFactorySpriteScaleUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnimationFactorySpriteScaleUtil | null {
-        if (!AnimationFactorySpriteScaleUtil.js_instance) {
-            AnimationFactorySpriteScaleUtil.js_instance = true;
-            AnimationFactorySpriteScaleUtil.jv_instance = new AnimationFactorySpriteScaleUtil().jinit_AnimationFactorySpriteScaleUtil_0();
-        }
+        AnimationFactorySpriteScaleUtil.jclinit();
         return AnimationFactorySpriteScaleUtil.jv_instance;
     }
     static set instance(value: AnimationFactorySpriteScaleUtil | null) {
-        AnimationFactorySpriteScaleUtil.js_instance = true;
+        AnimationFactorySpriteScaleUtil.jclinit();
         AnimationFactorySpriteScaleUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnimationFactorySpriteScaleUtil.jv_instance = new AnimationFactorySpriteScaleUtil().jinit_AnimationFactorySpriteScaleUtil_0();
     }
     imageCache: ImageCache | null = null;
     imageScaleUtil: ImageScaleUtil | null = null;

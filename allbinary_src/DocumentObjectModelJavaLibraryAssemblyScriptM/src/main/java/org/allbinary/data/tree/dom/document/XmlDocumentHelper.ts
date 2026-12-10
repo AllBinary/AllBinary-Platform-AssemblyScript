@@ -36,18 +36,25 @@
     jclassName(): string {
         return "org.allbinary.data.tree.dom.document.XmlDocumentHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (XmlDocumentHelper.jclinitDone) return;
+        XmlDocumentHelper.jclinitDone = true;
+        XmlDocumentHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: XmlDocumentHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): XmlDocumentHelper | null {
-        if (!XmlDocumentHelper.js_instance) {
-            XmlDocumentHelper.js_instance = true;
-            XmlDocumentHelper.jv_instance = new XmlDocumentHelper().jinit_XmlDocumentHelper_0();
-        }
+        XmlDocumentHelper.jclinit();
         return XmlDocumentHelper.jv_instance;
     }
     static set instance(value: XmlDocumentHelper | null) {
-        XmlDocumentHelper.js_instance = true;
+        XmlDocumentHelper.jclinit();
         XmlDocumentHelper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        XmlDocumentHelper.jv_instance = new XmlDocumentHelper().jinit_XmlDocumentHelper_0();
     }
     logUtil: LogUtil | null = null;
     INDENT_NUMBER: string | null = null;

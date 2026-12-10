@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.RTSLayerHudPaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RTSLayerHudPaintable.jclinitDone) return;
+        RTSLayerHudPaintable.jclinitDone = true;
+        RTSLayerHudPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RTSLayerHudPaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RTSLayerHudPaintable | null {
-        if (!RTSLayerHudPaintable.js_instance) {
-            RTSLayerHudPaintable.js_instance = true;
-            RTSLayerHudPaintable.jv_instance = new RTSLayerHudPaintable().jinit_RTSLayerHudPaintable_0();
-        }
+        RTSLayerHudPaintable.jclinit();
         return RTSLayerHudPaintable.jv_instance;
     }
     static set instance(value: RTSLayerHudPaintable | null) {
-        RTSLayerHudPaintable.js_instance = true;
+        RTSLayerHudPaintable.jclinit();
         RTSLayerHudPaintable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RTSLayerHudPaintable.jv_instance = new RTSLayerHudPaintable().jinit_RTSLayerHudPaintable_0();
     }
     weaponProperties: StaticArray<string | null> | null = null;
     rtsLayer: CollidableDestroyableDamageableLayer | null = null;

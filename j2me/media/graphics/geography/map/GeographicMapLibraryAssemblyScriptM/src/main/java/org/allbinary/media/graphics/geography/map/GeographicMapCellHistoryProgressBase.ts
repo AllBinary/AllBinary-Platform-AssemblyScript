@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.GeographicMapCellHistoryProgressBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapCellHistoryProgressBase.jclinitDone) return;
+        GeographicMapCellHistoryProgressBase.jclinitDone = true;
+        GeographicMapCellHistoryProgressBase.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GeographicMapCellHistoryProgressBase | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GeographicMapCellHistoryProgressBase | null {
-        if (!GeographicMapCellHistoryProgressBase.js_instance) {
-            GeographicMapCellHistoryProgressBase.js_instance = true;
-            GeographicMapCellHistoryProgressBase.jv_instance = new GeographicMapCellHistoryProgressBase().jinit_GeographicMapCellHistoryProgressBase_0();
-        }
+        GeographicMapCellHistoryProgressBase.jclinit();
         return GeographicMapCellHistoryProgressBase.jv_instance;
     }
     static set instance(value: GeographicMapCellHistoryProgressBase | null) {
-        GeographicMapCellHistoryProgressBase.js_instance = true;
+        GeographicMapCellHistoryProgressBase.jclinit();
         GeographicMapCellHistoryProgressBase.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GeographicMapCellHistoryProgressBase.jv_instance = new GeographicMapCellHistoryProgressBase().jinit_GeographicMapCellHistoryProgressBase_0();
     }
     
 

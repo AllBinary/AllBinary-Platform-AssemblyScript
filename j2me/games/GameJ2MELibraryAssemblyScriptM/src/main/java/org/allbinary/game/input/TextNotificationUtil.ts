@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.TextNotificationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TextNotificationUtil.jclinitDone) return;
+        TextNotificationUtil.jclinitDone = true;
+        TextNotificationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TextNotificationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TextNotificationUtil | null {
-        if (!TextNotificationUtil.js_instance) {
-            TextNotificationUtil.js_instance = true;
-            TextNotificationUtil.jv_instance = new TextNotificationUtil().jinit_TextNotificationUtil_0();
-        }
+        TextNotificationUtil.jclinit();
         return TextNotificationUtil.jv_instance;
     }
     static set instance(value: TextNotificationUtil | null) {
-        TextNotificationUtil.js_instance = true;
+        TextNotificationUtil.jclinit();
         TextNotificationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TextNotificationUtil.jv_instance = new TextNotificationUtil().jinit_TextNotificationUtil_0();
     }
     TWO: JInteger | null = null;
     FALSE: JBoolean | null = null;

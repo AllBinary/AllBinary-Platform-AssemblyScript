@@ -34,18 +34,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.form.VisibleCellPositionsSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VisibleCellPositionsSingleton.jclinitDone) return;
+        VisibleCellPositionsSingleton.jclinitDone = true;
+        VisibleCellPositionsSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: VisibleCellPositionsSingleton | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): VisibleCellPositionsSingleton | null {
-        if (!VisibleCellPositionsSingleton.js_instance) {
-            VisibleCellPositionsSingleton.js_instance = true;
-            VisibleCellPositionsSingleton.jv_instance = new VisibleCellPositionsSingleton().jinit_VisibleCellPositionsSingleton_0();
-        }
+        VisibleCellPositionsSingleton.jclinit();
         return VisibleCellPositionsSingleton.jv_instance;
     }
     static set instance(value: VisibleCellPositionsSingleton | null) {
-        VisibleCellPositionsSingleton.js_instance = true;
+        VisibleCellPositionsSingleton.jclinit();
         VisibleCellPositionsSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        VisibleCellPositionsSingleton.jv_instance = new VisibleCellPositionsSingleton().jinit_VisibleCellPositionsSingleton_0();
     }
     stationaryVisibleCellPositions: StaticArray<StaticArray<i16> | null> | null = null;
     visibleCellPositions: StaticArray<StaticArray<i16> | null> | null = null;

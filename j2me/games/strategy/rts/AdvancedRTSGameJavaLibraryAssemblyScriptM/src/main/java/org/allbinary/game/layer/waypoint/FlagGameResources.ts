@@ -23,21 +23,28 @@
     jclassName(): string {
         return "org.allbinary.game.layer.waypoint.FlagGameResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FlagGameResources.jclinitDone) return;
+        FlagGameResources.jclinitDone = true;
+        FlagGameResources.jclinit_ICON_BUILD(); if (JThrowable.pending !== null) return;
+    }
     @lazy static readonly ICON: string | null = "_icon";
     @lazy static readonly BUILD: string | null = "_build";
     @lazy static readonly DESTROY: string | null = "_destroy";
     @lazy static jv_ICON_BUILD: string | null = null;
-    @lazy static js_ICON_BUILD: bool = false;
     static get ICON_BUILD(): string | null {
-        if (!FlagGameResources.js_ICON_BUILD) {
-            FlagGameResources.js_ICON_BUILD = true;
-            FlagGameResources.jv_ICON_BUILD = jstr("_icon") + jstr(FlagGameResources.BUILD);
-        }
+        FlagGameResources.jclinit();
         return FlagGameResources.jv_ICON_BUILD;
     }
     static set ICON_BUILD(value: string | null) {
-        FlagGameResources.js_ICON_BUILD = true;
+        FlagGameResources.jclinit();
         FlagGameResources.jv_ICON_BUILD = value;
+    }
+    static jclinit_ICON_BUILD(): void {
+        FlagGameResources.jv_ICON_BUILD = jstr("_icon") + jstr(FlagGameResources.BUILD);
     }
     NAME: string | null = null;
     RESOURCE_ICON_ANIMATION: string | null = null;

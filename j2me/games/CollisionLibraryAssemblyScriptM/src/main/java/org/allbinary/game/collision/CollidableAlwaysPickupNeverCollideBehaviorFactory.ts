@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitDone) return;
+        CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitDone = true;
+        CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: CollidableAlwaysPickupNeverCollideBehaviorFactory | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): CollidableAlwaysPickupNeverCollideBehaviorFactory | null {
-        if (!CollidableAlwaysPickupNeverCollideBehaviorFactory.js_instanceC) {
-            CollidableAlwaysPickupNeverCollideBehaviorFactory.js_instanceC = true;
-            CollidableAlwaysPickupNeverCollideBehaviorFactory.jv_instanceC = new CollidableAlwaysPickupNeverCollideBehaviorFactory().jinit_CollidableAlwaysPickupNeverCollideBehaviorFactory_0();
-        }
+        CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinit();
         return CollidableAlwaysPickupNeverCollideBehaviorFactory.jv_instanceC;
     }
     static set instanceC(value: CollidableAlwaysPickupNeverCollideBehaviorFactory | null) {
-        CollidableAlwaysPickupNeverCollideBehaviorFactory.js_instanceC = true;
+        CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinit();
         CollidableAlwaysPickupNeverCollideBehaviorFactory.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        CollidableAlwaysPickupNeverCollideBehaviorFactory.jv_instanceC = new CollidableAlwaysPickupNeverCollideBehaviorFactory().jinit_CollidableAlwaysPickupNeverCollideBehaviorFactory_0();
     }
     instance: CollidableAlwaysPickupNeverCollideBehavior | null = null;
 

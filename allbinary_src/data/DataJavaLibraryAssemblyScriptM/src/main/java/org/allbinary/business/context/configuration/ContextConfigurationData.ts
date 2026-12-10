@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.business.context.configuration.ContextConfigurationData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ContextConfigurationData.jclinitDone) return;
+        ContextConfigurationData.jclinitDone = true;
+        ContextConfigurationData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ContextConfigurationData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ContextConfigurationData | null {
-        if (!ContextConfigurationData.js_instance) {
-            ContextConfigurationData.js_instance = true;
-            ContextConfigurationData.jv_instance = new ContextConfigurationData().jinit_ContextConfigurationData_0();
-        }
+        ContextConfigurationData.jclinit();
         return ContextConfigurationData.jv_instance;
     }
     static set instance(value: ContextConfigurationData | null) {
-        ContextConfigurationData.js_instance = true;
+        ContextConfigurationData.jclinit();
         ContextConfigurationData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ContextConfigurationData.jv_instance = new ContextConfigurationData().jinit_ContextConfigurationData_0();
     }
     NAME: string | null = null;
     UNCRYPTED_EXTENSION: string | null = null;

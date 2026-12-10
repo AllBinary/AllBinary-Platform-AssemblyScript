@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.RTSLayer2SelectedLogHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RTSLayer2SelectedLogHelper.jclinitDone) return;
+        RTSLayer2SelectedLogHelper.jclinitDone = true;
+        RTSLayer2SelectedLogHelper.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: RTSLayer2SelectedLogHelper | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): RTSLayer2SelectedLogHelper | null {
-        if (!RTSLayer2SelectedLogHelper.js_instanceC) {
-            RTSLayer2SelectedLogHelper.js_instanceC = true;
-            RTSLayer2SelectedLogHelper.jv_instanceC = new RTSLayer2SelectedLogHelper().jinit_RTSLayer2SelectedLogHelper_0();
-        }
+        RTSLayer2SelectedLogHelper.jclinit();
         return RTSLayer2SelectedLogHelper.jv_instanceC;
     }
     static set instanceC(value: RTSLayer2SelectedLogHelper | null) {
-        RTSLayer2SelectedLogHelper.js_instanceC = true;
+        RTSLayer2SelectedLogHelper.jclinit();
         RTSLayer2SelectedLogHelper.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        RTSLayer2SelectedLogHelper.jv_instanceC = new RTSLayer2SelectedLogHelper().jinit_RTSLayer2SelectedLogHelper_0();
     }
     logUtil: LogUtil | null = null;
     TRACK_TO_FIRE_OR_MOVE: string | null = null;

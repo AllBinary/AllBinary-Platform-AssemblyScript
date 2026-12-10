@@ -9,18 +9,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathCacheFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicGeographicMapExtractedPathCacheFactory.jclinitDone) return;
+        BasicGeographicMapExtractedPathCacheFactory.jclinitDone = true;
+        BasicGeographicMapExtractedPathCacheFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicGeographicMapExtractedPathCacheFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicGeographicMapExtractedPathCacheFactory | null {
-        if (!BasicGeographicMapExtractedPathCacheFactory.js_instance) {
-            BasicGeographicMapExtractedPathCacheFactory.js_instance = true;
-            BasicGeographicMapExtractedPathCacheFactory.jv_instance = new BasicGeographicMapExtractedPathCacheFactory().jinit_BasicGeographicMapExtractedPathCacheFactory_0();
-        }
+        BasicGeographicMapExtractedPathCacheFactory.jclinit();
         return BasicGeographicMapExtractedPathCacheFactory.jv_instance;
     }
     static set instance(value: BasicGeographicMapExtractedPathCacheFactory | null) {
-        BasicGeographicMapExtractedPathCacheFactory.js_instance = true;
+        BasicGeographicMapExtractedPathCacheFactory.jclinit();
         BasicGeographicMapExtractedPathCacheFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicGeographicMapExtractedPathCacheFactory.jv_instance = new BasicGeographicMapExtractedPathCacheFactory().jinit_BasicGeographicMapExtractedPathCacheFactory_0();
     }
     maxConcurrentPaths: i32 = 0;
     maxPaths: i32 = 0;

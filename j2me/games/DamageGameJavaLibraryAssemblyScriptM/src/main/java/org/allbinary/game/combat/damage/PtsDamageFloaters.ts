@@ -32,18 +32,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.damage.PtsDamageFloaters";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PtsDamageFloaters.jclinitDone) return;
+        PtsDamageFloaters.jclinitDone = true;
+        PtsDamageFloaters.jclinit_basicColorArrayIndexer(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_basicColorArrayIndexer: BasicColorArrayIndexer | null = null;
-    @lazy static js_basicColorArrayIndexer: bool = false;
     static get basicColorArrayIndexer(): BasicColorArrayIndexer | null {
-        if (!PtsDamageFloaters.js_basicColorArrayIndexer) {
-            PtsDamageFloaters.js_basicColorArrayIndexer = true;
-            PtsDamageFloaters.jv_basicColorArrayIndexer = new BasicColorArrayIndexer().jinit_BasicColorArrayIndexer_1(StaticArray.fromArray<BasicColor | null>([BasicColorFactory.getInstance()!.WHITE, BasicColorFactory.getInstance()!.RED, BasicColorFactory.getInstance()!.YELLOW, BasicColorFactory.getInstance()!.BLUE]));
-        }
+        PtsDamageFloaters.jclinit();
         return PtsDamageFloaters.jv_basicColorArrayIndexer;
     }
     static set basicColorArrayIndexer(value: BasicColorArrayIndexer | null) {
-        PtsDamageFloaters.js_basicColorArrayIndexer = true;
+        PtsDamageFloaters.jclinit();
         PtsDamageFloaters.jv_basicColorArrayIndexer = value;
+    }
+    static jclinit_basicColorArrayIndexer(): void {
+        PtsDamageFloaters.jv_basicColorArrayIndexer = new BasicColorArrayIndexer().jinit_BasicColorArrayIndexer_1(StaticArray.fromArray<BasicColor | null>([BasicColorFactory.getInstance()!.WHITE, BasicColorFactory.getInstance()!.RED, BasicColorFactory.getInstance()!.YELLOW, BasicColorFactory.getInstance()!.BLUE]));
     }
     basicSetColorUtil: BasicColorSetUtil | null = null;
     layerInterface: AllBinaryLayer | null = null;

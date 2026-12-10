@@ -10,18 +10,25 @@
     jclassName(): string {
         return "org.platform.opengl.OpenGLGLUUtils";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLGLUUtils.jclinitDone) return;
+        OpenGLGLUUtils.jclinitDone = true;
+        OpenGLGLUUtils.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLGLUUtils | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLGLUUtils | null {
-        if (!OpenGLGLUUtils.js_instance) {
-            OpenGLGLUUtils.js_instance = true;
-            OpenGLGLUUtils.jv_instance = new OpenGLGLUUtils().jinit_OpenGLGLUUtils_0();
-        }
+        OpenGLGLUUtils.jclinit();
         return OpenGLGLUUtils.jv_instance;
     }
     static set instance(value: OpenGLGLUUtils | null) {
-        OpenGLGLUUtils.js_instance = true;
+        OpenGLGLUUtils.jclinit();
         OpenGLGLUUtils.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLGLUUtils.jv_instance = new OpenGLGLUUtils().jinit_OpenGLGLUUtils_0();
     }
 
     jinit_OpenGLGLUUtils_0(): OpenGLGLUUtils {

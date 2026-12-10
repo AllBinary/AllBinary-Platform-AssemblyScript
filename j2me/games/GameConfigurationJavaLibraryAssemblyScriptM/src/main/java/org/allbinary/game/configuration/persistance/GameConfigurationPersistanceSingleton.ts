@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.persistance.GameConfigurationPersistanceSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameConfigurationPersistanceSingleton.jclinitDone) return;
+        GameConfigurationPersistanceSingleton.jclinitDone = true;
+        GameConfigurationPersistanceSingleton.jclinit_GAME_PERSISTANCE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_GAME_PERSISTANCE: GameConfigurationPersistanceSingleton | null = null;
-    @lazy static js_GAME_PERSISTANCE: bool = false;
     static get GAME_PERSISTANCE(): GameConfigurationPersistanceSingleton | null {
-        if (!GameConfigurationPersistanceSingleton.js_GAME_PERSISTANCE) {
-            GameConfigurationPersistanceSingleton.js_GAME_PERSISTANCE = true;
-            GameConfigurationPersistanceSingleton.jv_GAME_PERSISTANCE = new GameConfigurationPersistanceSingleton().jinit_GameConfigurationPersistanceSingleton_0();
-        }
+        GameConfigurationPersistanceSingleton.jclinit();
         return GameConfigurationPersistanceSingleton.jv_GAME_PERSISTANCE;
     }
     static set GAME_PERSISTANCE(value: GameConfigurationPersistanceSingleton | null) {
-        GameConfigurationPersistanceSingleton.js_GAME_PERSISTANCE = true;
+        GameConfigurationPersistanceSingleton.jclinit();
         GameConfigurationPersistanceSingleton.jv_GAME_PERSISTANCE = value;
+    }
+    static jclinit_GAME_PERSISTANCE(): void {
+        GameConfigurationPersistanceSingleton.jv_GAME_PERSISTANCE = new GameConfigurationPersistanceSingleton().jinit_GameConfigurationPersistanceSingleton_0();
     }
     
 

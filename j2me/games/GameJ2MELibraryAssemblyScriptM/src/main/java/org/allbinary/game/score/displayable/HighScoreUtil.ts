@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.displayable.HighScoreUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HighScoreUtil.jclinitDone) return;
+        HighScoreUtil.jclinitDone = true;
+        HighScoreUtil.jclinit_SUBMIT_TEXTBOX_COMMAND(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SUBMIT_TEXTBOX_COMMAND: Command | null = null;
-    @lazy static js_SUBMIT_TEXTBOX_COMMAND: bool = false;
     static get SUBMIT_TEXTBOX_COMMAND(): Command | null {
-        if (!HighScoreUtil.js_SUBMIT_TEXTBOX_COMMAND) {
-            HighScoreUtil.js_SUBMIT_TEXTBOX_COMMAND = true;
-            HighScoreUtil.jv_SUBMIT_TEXTBOX_COMMAND = new Command().jinit_Command_4("Submit", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-        }
+        HighScoreUtil.jclinit();
         return HighScoreUtil.jv_SUBMIT_TEXTBOX_COMMAND;
     }
     static set SUBMIT_TEXTBOX_COMMAND(value: Command | null) {
-        HighScoreUtil.js_SUBMIT_TEXTBOX_COMMAND = true;
+        HighScoreUtil.jclinit();
         HighScoreUtil.jv_SUBMIT_TEXTBOX_COMMAND = value;
+    }
+    static jclinit_SUBMIT_TEXTBOX_COMMAND(): void {
+        HighScoreUtil.jv_SUBMIT_TEXTBOX_COMMAND = new Command().jinit_Command_4("Submit", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

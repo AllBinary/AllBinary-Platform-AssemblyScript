@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.byteutil.ByteUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ByteUtil.jclinitDone) return;
+        ByteUtil.jclinitDone = true;
+        ByteUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ByteUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ByteUtil | null {
-        if (!ByteUtil.js_instance) {
-            ByteUtil.js_instance = true;
-            ByteUtil.jv_instance = new ByteUtil().jinit_ByteUtil_0();
-        }
+        ByteUtil.jclinit();
         return ByteUtil.jv_instance;
     }
     static set instance(value: ByteUtil | null) {
-        ByteUtil.js_instance = true;
+        ByteUtil.jclinit();
         ByteUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ByteUtil.jv_instance = new ByteUtil().jinit_ByteUtil_0();
     }
     
 

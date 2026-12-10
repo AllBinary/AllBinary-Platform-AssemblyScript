@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.SmallLongFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SmallLongFactory.jclinitDone) return;
+        SmallLongFactory.jclinitDone = true;
+        SmallLongFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SmallLongFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SmallLongFactory | null {
-        if (!SmallLongFactory.js_instance) {
-            SmallLongFactory.js_instance = true;
-            SmallLongFactory.jv_instance = new SmallLongFactory().jinit_SmallLongFactory_0();
-        }
+        SmallLongFactory.jclinit();
         return SmallLongFactory.jv_instance;
     }
     static set instance(value: SmallLongFactory | null) {
-        SmallLongFactory.js_instance = true;
+        SmallLongFactory.jclinit();
         SmallLongFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SmallLongFactory.jv_instance = new SmallLongFactory().jinit_SmallLongFactory_0();
     }
     NEGATIVE_MAX: i32 = 0;
     POSITIVE_MAX: i32 = 0;

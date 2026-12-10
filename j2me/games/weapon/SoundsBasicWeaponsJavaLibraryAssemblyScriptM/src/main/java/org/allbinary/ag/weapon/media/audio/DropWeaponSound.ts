@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.ag.weapon.media.audio.DropWeaponSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DropWeaponSound.jclinitDone) return;
+        DropWeaponSound.jclinitDone = true;
+        DropWeaponSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!DropWeaponSound.js_soundInterface) {
-            DropWeaponSound.js_soundInterface = true;
-            DropWeaponSound.jv_soundInterface = new DropWeaponSound().jinit_DropWeaponSound_0();
-        }
+        DropWeaponSound.jclinit();
         return DropWeaponSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        DropWeaponSound.js_soundInterface = true;
+        DropWeaponSound.jclinit();
         DropWeaponSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        DropWeaponSound.jv_soundInterface = new DropWeaponSound().jinit_DropWeaponSound_0();
     }
     
 

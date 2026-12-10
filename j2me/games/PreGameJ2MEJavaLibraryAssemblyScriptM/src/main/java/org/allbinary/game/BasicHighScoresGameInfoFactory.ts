@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.BasicHighScoresGameInfoFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicHighScoresGameInfoFactory.jclinitDone) return;
+        BasicHighScoresGameInfoFactory.jclinitDone = true;
+        BasicHighScoresGameInfoFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: BasicHighScoresGameInfoFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): BasicHighScoresGameInfoFactory | null {
-        if (!BasicHighScoresGameInfoFactory.js_SINGLETON) {
-            BasicHighScoresGameInfoFactory.js_SINGLETON = true;
-            BasicHighScoresGameInfoFactory.jv_SINGLETON = new BasicHighScoresGameInfoFactory().jinit_BasicHighScoresGameInfoFactory_0();
-        }
+        BasicHighScoresGameInfoFactory.jclinit();
         return BasicHighScoresGameInfoFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: BasicHighScoresGameInfoFactory | null) {
-        BasicHighScoresGameInfoFactory.js_SINGLETON = true;
+        BasicHighScoresGameInfoFactory.jclinit();
         BasicHighScoresGameInfoFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        BasicHighScoresGameInfoFactory.jv_SINGLETON = new BasicHighScoresGameInfoFactory().jinit_BasicHighScoresGameInfoFactory_0();
     }
     MULTI_PLAYER_SERVER: GameInfo | null = null;
     SINGLE_PLAYER_SERVER: GameInfo | null = null;

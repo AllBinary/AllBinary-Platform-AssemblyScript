@@ -22,31 +22,38 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.UpKeyEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UpKeyEventHandler.jclinitDone) return;
+        UpKeyEventHandler.jclinitDone = true;
+        UpKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+        UpKeyEventHandler.jclinit_instanceArray(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: UpKeyEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): UpKeyEventHandler | null {
-        if (!UpKeyEventHandler.js_instance) {
-            UpKeyEventHandler.js_instance = true;
-            UpKeyEventHandler.jv_instance = new UpKeyEventHandler().jinit_UpKeyEventHandler_0();
-        }
+        UpKeyEventHandler.jclinit();
         return UpKeyEventHandler.jv_instance;
     }
     static set instance(value: UpKeyEventHandler | null) {
-        UpKeyEventHandler.js_instance = true;
+        UpKeyEventHandler.jclinit();
         UpKeyEventHandler.jv_instance = value;
     }
+    static jclinit_instance(): void {
+        UpKeyEventHandler.jv_instance = new UpKeyEventHandler().jinit_UpKeyEventHandler_0();
+    }
     @lazy static jv_instanceArray: StaticArray<UpKeyEventHandlerBase | null> | null = null;
-    @lazy static js_instanceArray: bool = false;
     static get instanceArray(): StaticArray<UpKeyEventHandlerBase | null> | null {
-        if (!UpKeyEventHandler.js_instanceArray) {
-            UpKeyEventHandler.js_instanceArray = true;
-            UpKeyEventHandler.jv_instanceArray = StaticArray.fromArray<UpKeyEventHandlerBase | null>([new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0()]);
-        }
+        UpKeyEventHandler.jclinit();
         return UpKeyEventHandler.jv_instanceArray;
     }
     static set instanceArray(value: StaticArray<UpKeyEventHandlerBase | null> | null) {
-        UpKeyEventHandler.js_instanceArray = true;
+        UpKeyEventHandler.jclinit();
         UpKeyEventHandler.jv_instanceArray = value;
+    }
+    static jclinit_instanceArray(): void {
+        UpKeyEventHandler.jv_instanceArray = StaticArray.fromArray<UpKeyEventHandlerBase | null>([new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0(), new UpKeyEventHandlerBase().jinit_UpKeyEventHandlerBase_0()]);
     }
     playerInputIdFactory: LocalPlayerInputIdFactory | null = null;
 

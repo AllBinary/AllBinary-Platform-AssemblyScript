@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.NoAllBinarySensor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoAllBinarySensor.jclinitDone) return;
+        NoAllBinarySensor.jclinitDone = true;
+        NoAllBinarySensor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoAllBinarySensor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoAllBinarySensor | null {
-        if (!NoAllBinarySensor.js_instance) {
-            NoAllBinarySensor.js_instance = true;
-            NoAllBinarySensor.jv_instance = new NoAllBinarySensor().jinit_NoAllBinarySensor_0();
-        }
+        NoAllBinarySensor.jclinit();
         return NoAllBinarySensor.jv_instance;
     }
     static set instance(value: NoAllBinarySensor | null) {
-        NoAllBinarySensor.js_instance = true;
+        NoAllBinarySensor.jclinit();
         NoAllBinarySensor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoAllBinarySensor.jv_instance = new NoAllBinarySensor().jinit_NoAllBinarySensor_0();
     }
     
 

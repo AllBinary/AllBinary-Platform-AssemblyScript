@@ -31,20 +31,39 @@
     jclassName(): string {
         return "org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathFindingInfoFactory.jclinitDone) return;
+        PathFindingInfoFactory.jclinitDone = true;
+        PathFindingInfoFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+        PathFindingInfoFactory.jclinit_MAX(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PathFindingInfoFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PathFindingInfoFactory | null {
-        if (!PathFindingInfoFactory.js_instance) {
-            PathFindingInfoFactory.js_instance = true;
-            PathFindingInfoFactory.jv_instance = new PathFindingInfoFactory().jinit_PathFindingInfoFactory_0();
-        }
+        PathFindingInfoFactory.jclinit();
         return PathFindingInfoFactory.jv_instance;
     }
     static set instance(value: PathFindingInfoFactory | null) {
-        PathFindingInfoFactory.js_instance = true;
+        PathFindingInfoFactory.jclinit();
         PathFindingInfoFactory.jv_instance = value;
     }
-    @lazy static MAX: i32 = 32768;
+    static jclinit_instance(): void {
+        PathFindingInfoFactory.jv_instance = new PathFindingInfoFactory().jinit_PathFindingInfoFactory_0();
+    }
+    @lazy static jv_MAX: i32 = 0;
+    static get MAX(): i32 {
+        PathFindingInfoFactory.jclinit();
+        return PathFindingInfoFactory.jv_MAX;
+    }
+    static set MAX(value: i32) {
+        PathFindingInfoFactory.jclinit();
+        PathFindingInfoFactory.jv_MAX = value;
+    }
+    static jclinit_MAX(): void {
+        PathFindingInfoFactory.jv_MAX = 32768;
+    }
     pathFindingInfo: PathFindingInfo | null = null;
     pathFinder: PathFinder | null = null;
 
@@ -59,8 +78,8 @@
     }
     
 
-    static initMax(max: i32): void {
-        PathFindingInfoFactory.MAX = max;
+    static initMax(max_: i32): void {
+        PathFindingInfoFactory.MAX = max_;
     }
     
 

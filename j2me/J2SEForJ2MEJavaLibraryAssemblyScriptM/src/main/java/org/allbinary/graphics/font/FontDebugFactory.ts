@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.font.FontDebugFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FontDebugFactory.jclinitDone) return;
+        FontDebugFactory.jclinitDone = true;
+        FontDebugFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FontDebugFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FontDebugFactory | null {
-        if (!FontDebugFactory.js_instance) {
-            FontDebugFactory.js_instance = true;
-            FontDebugFactory.jv_instance = new FontDebugFactory().jinit_FontDebugFactory_0();
-        }
+        FontDebugFactory.jclinit();
         return FontDebugFactory.jv_instance;
     }
     static set instance(value: FontDebugFactory | null) {
-        FontDebugFactory.js_instance = true;
+        FontDebugFactory.jclinit();
         FontDebugFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FontDebugFactory.jv_instance = new FontDebugFactory().jinit_FontDebugFactory_0();
     }
 
     jinit_FontDebugFactory_0(): FontDebugFactory {

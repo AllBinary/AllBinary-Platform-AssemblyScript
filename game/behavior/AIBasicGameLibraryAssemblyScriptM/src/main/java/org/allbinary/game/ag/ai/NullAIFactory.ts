@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.NullAIFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullAIFactory.jclinitDone) return;
+        NullAIFactory.jclinitDone = true;
+        NullAIFactory.jclinit_NULL_AI(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_AI: NullAI | null = null;
-    @lazy static js_NULL_AI: bool = false;
     static get NULL_AI(): NullAI | null {
-        if (!NullAIFactory.js_NULL_AI) {
-            NullAIFactory.js_NULL_AI = true;
-            NullAIFactory.jv_NULL_AI = new NullAI().jinit_NullAI_0();
-        }
+        NullAIFactory.jclinit();
         return NullAIFactory.jv_NULL_AI;
     }
     static set NULL_AI(value: NullAI | null) {
-        NullAIFactory.js_NULL_AI = true;
+        NullAIFactory.jclinit();
         NullAIFactory.jv_NULL_AI = value;
+    }
+    static jclinit_NULL_AI(): void {
+        NullAIFactory.jv_NULL_AI = new NullAI().jinit_NullAI_0();
     }
 
     jinit_NullAIFactory_0(): NullAIFactory {

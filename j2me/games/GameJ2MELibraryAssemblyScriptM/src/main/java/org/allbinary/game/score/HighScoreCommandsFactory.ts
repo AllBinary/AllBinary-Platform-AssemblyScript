@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.HighScoreCommandsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HighScoreCommandsFactory.jclinitDone) return;
+        HighScoreCommandsFactory.jclinitDone = true;
+        HighScoreCommandsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HighScoreCommandsFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HighScoreCommandsFactory | null {
-        if (!HighScoreCommandsFactory.js_instance) {
-            HighScoreCommandsFactory.js_instance = true;
-            HighScoreCommandsFactory.jv_instance = new HighScoreCommandsFactory().jinit_HighScoreCommandsFactory_0();
-        }
+        HighScoreCommandsFactory.jclinit();
         return HighScoreCommandsFactory.jv_instance;
     }
     static set instance(value: HighScoreCommandsFactory | null) {
-        HighScoreCommandsFactory.js_instance = true;
+        HighScoreCommandsFactory.jclinit();
         HighScoreCommandsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HighScoreCommandsFactory.jv_instance = new HighScoreCommandsFactory().jinit_HighScoreCommandsFactory_0();
     }
     
 

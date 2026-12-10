@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.weapon.WeaponLayerArrayLayerCircularStaticPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WeaponLayerArrayLayerCircularStaticPool.jclinitDone) return;
+        WeaponLayerArrayLayerCircularStaticPool.jclinitDone = true;
+        WeaponLayerArrayLayerCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WeaponLayerArrayLayerCircularStaticPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WeaponLayerArrayLayerCircularStaticPool | null {
-        if (!WeaponLayerArrayLayerCircularStaticPool.js_instance) {
-            WeaponLayerArrayLayerCircularStaticPool.js_instance = true;
-            WeaponLayerArrayLayerCircularStaticPool.jv_instance = new WeaponLayerArrayLayerCircularStaticPool().jinit_WeaponLayerArrayLayerCircularStaticPool_0();
-        }
+        WeaponLayerArrayLayerCircularStaticPool.jclinit();
         return WeaponLayerArrayLayerCircularStaticPool.jv_instance;
     }
     static set instance(value: WeaponLayerArrayLayerCircularStaticPool | null) {
-        WeaponLayerArrayLayerCircularStaticPool.js_instance = true;
+        WeaponLayerArrayLayerCircularStaticPool.jclinit();
         WeaponLayerArrayLayerCircularStaticPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WeaponLayerArrayLayerCircularStaticPool.jv_instance = new WeaponLayerArrayLayerCircularStaticPool().jinit_WeaponLayerArrayLayerCircularStaticPool_0();
     }
     MAX: i32 = 0;
     circularIndexUtil: CircularIndexUtil | null = null;

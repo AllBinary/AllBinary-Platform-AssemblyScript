@@ -43,18 +43,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.HighScoreNamePersistanceSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HighScoreNamePersistanceSingleton.jclinitDone) return;
+        HighScoreNamePersistanceSingleton.jclinitDone = true;
+        HighScoreNamePersistanceSingleton.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: HighScoreNamePersistanceSingleton | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): HighScoreNamePersistanceSingleton | null {
-        if (!HighScoreNamePersistanceSingleton.js_SINGLETON) {
-            HighScoreNamePersistanceSingleton.js_SINGLETON = true;
-            HighScoreNamePersistanceSingleton.jv_SINGLETON = new HighScoreNamePersistanceSingleton().jinit_HighScoreNamePersistanceSingleton_0();
-        }
+        HighScoreNamePersistanceSingleton.jclinit();
         return HighScoreNamePersistanceSingleton.jv_SINGLETON;
     }
     static set SINGLETON(value: HighScoreNamePersistanceSingleton | null) {
-        HighScoreNamePersistanceSingleton.js_SINGLETON = true;
+        HighScoreNamePersistanceSingleton.jclinit();
         HighScoreNamePersistanceSingleton.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        HighScoreNamePersistanceSingleton.jv_SINGLETON = new HighScoreNamePersistanceSingleton().jinit_HighScoreNamePersistanceSingleton_0();
     }
     logUtil: LogUtil | null = null;
     tsUtil: TsUtil | null = null;

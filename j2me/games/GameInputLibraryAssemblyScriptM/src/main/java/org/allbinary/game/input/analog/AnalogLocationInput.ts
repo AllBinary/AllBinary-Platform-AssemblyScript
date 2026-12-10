@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.analog.AnalogLocationInput";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnalogLocationInput.jclinitDone) return;
+        AnalogLocationInput.jclinitDone = true;
+        AnalogLocationInput.jclinit_NULL_ANALOG_LOCATION_INPUT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ANALOG_LOCATION_INPUT: AnalogLocationInput | null = null;
-    @lazy static js_NULL_ANALOG_LOCATION_INPUT: bool = false;
     static get NULL_ANALOG_LOCATION_INPUT(): AnalogLocationInput | null {
-        if (!AnalogLocationInput.js_NULL_ANALOG_LOCATION_INPUT) {
-            AnalogLocationInput.js_NULL_ANALOG_LOCATION_INPUT = true;
-            AnalogLocationInput.jv_NULL_ANALOG_LOCATION_INPUT = new AnalogLocationInput().jinit_AnalogLocationInput_1(-1);
-        }
+        AnalogLocationInput.jclinit();
         return AnalogLocationInput.jv_NULL_ANALOG_LOCATION_INPUT;
     }
     static set NULL_ANALOG_LOCATION_INPUT(value: AnalogLocationInput | null) {
-        AnalogLocationInput.js_NULL_ANALOG_LOCATION_INPUT = true;
+        AnalogLocationInput.jclinit();
         AnalogLocationInput.jv_NULL_ANALOG_LOCATION_INPUT = value;
+    }
+    static jclinit_NULL_ANALOG_LOCATION_INPUT(): void {
+        AnalogLocationInput.jv_NULL_ANALOG_LOCATION_INPUT = new AnalogLocationInput().jinit_AnalogLocationInput_1(-1);
     }
     playerId: i32 = 0;
     customGPoint: CustomGPoint | null = null;

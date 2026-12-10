@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LicenseInterfaceSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseInterfaceSingleton.jclinitDone) return;
+        LicenseInterfaceSingleton.jclinitDone = true;
+        LicenseInterfaceSingleton.jclinit_licenseInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_licenseInterface: AbeLicenseInterface | null = null;
-    @lazy static js_licenseInterface: bool = false;
     static get licenseInterface(): AbeLicenseInterface | null {
-        if (!LicenseInterfaceSingleton.js_licenseInterface) {
-            LicenseInterfaceSingleton.js_licenseInterface = true;
-            LicenseInterfaceSingleton.jv_licenseInterface = AbeNoLicense.getInstance();
-        }
+        LicenseInterfaceSingleton.jclinit();
         return LicenseInterfaceSingleton.jv_licenseInterface;
     }
     static set licenseInterface(value: AbeLicenseInterface | null) {
-        LicenseInterfaceSingleton.js_licenseInterface = true;
+        LicenseInterfaceSingleton.jclinit();
         LicenseInterfaceSingleton.jv_licenseInterface = value;
+    }
+    static jclinit_licenseInterface(): void {
+        LicenseInterfaceSingleton.jv_licenseInterface = AbeNoLicense.getInstance();
     }
 
     jinit_LicenseInterfaceSingleton_0(): LicenseInterfaceSingleton {

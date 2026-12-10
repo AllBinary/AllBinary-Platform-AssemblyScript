@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoGameNotificationHudSingleton.jclinitDone) return;
+        NoGameNotificationHudSingleton.jclinitDone = true;
+        NoGameNotificationHudSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoGameNotificationHudSingleton | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoGameNotificationHudSingleton | null {
-        if (!NoGameNotificationHudSingleton.js_instance) {
-            NoGameNotificationHudSingleton.js_instance = true;
-            NoGameNotificationHudSingleton.jv_instance = new NoGameNotificationHudSingleton().jinit_NoGameNotificationHudSingleton_0();
-        }
+        NoGameNotificationHudSingleton.jclinit();
         return NoGameNotificationHudSingleton.jv_instance;
     }
     static set instance(value: NoGameNotificationHudSingleton | null) {
-        NoGameNotificationHudSingleton.js_instance = true;
+        NoGameNotificationHudSingleton.jclinit();
         NoGameNotificationHudSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoGameNotificationHudSingleton.jv_instance = new NoGameNotificationHudSingleton().jinit_NoGameNotificationHudSingleton_0();
     }
     logUtil: LogUtil | null = null;
     gameNotificationHud: GameNotificationHud | null = null;

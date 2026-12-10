@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.animation.VectorExplosionGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VectorExplosionGenerator.jclinitDone) return;
+        VectorExplosionGenerator.jclinitDone = true;
+        VectorExplosionGenerator.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: VectorExplosionGenerator | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): VectorExplosionGenerator | null {
-        if (!VectorExplosionGenerator.js_instance) {
-            VectorExplosionGenerator.js_instance = true;
-            VectorExplosionGenerator.jv_instance = new VectorExplosionGenerator().jinit_VectorExplosionGenerator_0();
-        }
+        VectorExplosionGenerator.jclinit();
         return VectorExplosionGenerator.jv_instance;
     }
     static set instance(value: VectorExplosionGenerator | null) {
-        VectorExplosionGenerator.js_instance = true;
+        VectorExplosionGenerator.jclinit();
         VectorExplosionGenerator.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        VectorExplosionGenerator.jv_instance = new VectorExplosionGenerator().jinit_VectorExplosionGenerator_0();
     }
     RANDOM: VectorExplosionType | null = null;
     ROTATION: VectorExplosionType | null = null;

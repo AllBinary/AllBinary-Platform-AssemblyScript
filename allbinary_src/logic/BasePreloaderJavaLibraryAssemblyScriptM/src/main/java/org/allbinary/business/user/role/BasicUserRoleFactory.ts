@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.user.role.BasicUserRoleFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicUserRoleFactory.jclinitDone) return;
+        BasicUserRoleFactory.jclinitDone = true;
+        BasicUserRoleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicUserRoleFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicUserRoleFactory | null {
-        if (!BasicUserRoleFactory.js_instance) {
-            BasicUserRoleFactory.js_instance = true;
-            BasicUserRoleFactory.jv_instance = new BasicUserRoleFactory().jinit_BasicUserRoleFactory_0();
-        }
+        BasicUserRoleFactory.jclinit();
         return BasicUserRoleFactory.jv_instance;
     }
     static set instance(value: BasicUserRoleFactory | null) {
-        BasicUserRoleFactory.js_instance = true;
+        BasicUserRoleFactory.jclinit();
         BasicUserRoleFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicUserRoleFactory.jv_instance = new BasicUserRoleFactory().jinit_BasicUserRoleFactory_0();
     }
     INACTIVITYTIMEOUT: i64 = 0;
     CUSTOMERTIMEOUT: i64 = 0;

@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileListFetcher";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileListFetcher.jclinitDone) return;
+        FileListFetcher.jclinitDone = true;
+        FileListFetcher.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileListFetcher | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileListFetcher | null {
-        if (!FileListFetcher.js_instance) {
-            FileListFetcher.js_instance = true;
-            FileListFetcher.jv_instance = new FileListFetcher().jinit_FileListFetcher_0();
-        }
+        FileListFetcher.jclinit();
         return FileListFetcher.jv_instance;
     }
     static set instance(value: FileListFetcher | null) {
-        FileListFetcher.js_instance = true;
+        FileListFetcher.jclinit();
         FileListFetcher.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileListFetcher.jv_instance = new FileListFetcher().jinit_FileListFetcher_0();
     }
     subDirectory: SubDirectory | null = null;
 

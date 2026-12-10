@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.style.color.ColorData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ColorData.jclinitDone) return;
+        ColorData.jclinitDone = true;
+        ColorData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ColorData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ColorData | null {
-        if (!ColorData.js_instance) {
-            ColorData.js_instance = true;
-            ColorData.jv_instance = new ColorData().jinit_ColorData_0();
-        }
+        ColorData.jclinit();
         return ColorData.jv_instance;
     }
     static set instance(value: ColorData | null) {
-        ColorData.js_instance = true;
+        ColorData.jclinit();
         ColorData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ColorData.jv_instance = new ColorData().jinit_ColorData_0();
     }
     NAME: string | null = null;
 

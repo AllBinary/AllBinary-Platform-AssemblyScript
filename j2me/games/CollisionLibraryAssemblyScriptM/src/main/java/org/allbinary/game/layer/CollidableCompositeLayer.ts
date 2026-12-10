@@ -34,18 +34,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.CollidableCompositeLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CollidableCompositeLayer.jclinitDone) return;
+        CollidableCompositeLayer.jclinitDone = true;
+        CollidableCompositeLayer.jclinit_NULL_COLLIDABLE_COMPOSITE_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COLLIDABLE_COMPOSITE_LAYER: Object | null = null;
-    @lazy static js_NULL_COLLIDABLE_COMPOSITE_LAYER: bool = false;
     static get NULL_COLLIDABLE_COMPOSITE_LAYER(): Object | null {
-        if (!CollidableCompositeLayer.js_NULL_COLLIDABLE_COMPOSITE_LAYER) {
-            CollidableCompositeLayer.js_NULL_COLLIDABLE_COMPOSITE_LAYER = true;
-            CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        CollidableCompositeLayer.jclinit();
         return CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER;
     }
     static set NULL_COLLIDABLE_COMPOSITE_LAYER(value: Object | null) {
-        CollidableCompositeLayer.js_NULL_COLLIDABLE_COMPOSITE_LAYER = true;
+        CollidableCompositeLayer.jclinit();
         CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER = value;
+    }
+    static jclinit_NULL_COLLIDABLE_COMPOSITE_LAYER(): void {
+        CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil.getInstance()!.NULL_OBJECT;
     }
     collidableInferface: CollidableBaseBehavior | null = null;
 

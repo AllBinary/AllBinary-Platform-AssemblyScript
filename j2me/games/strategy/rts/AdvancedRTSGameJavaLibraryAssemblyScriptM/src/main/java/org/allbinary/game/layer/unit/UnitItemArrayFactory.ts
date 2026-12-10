@@ -37,18 +37,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.UnitItemArrayFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitItemArrayFactory.jclinitDone) return;
+        UnitItemArrayFactory.jclinitDone = true;
+        UnitItemArrayFactory.jclinit_ITEMS(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_ITEMS: StaticArray<ABCustomItem | null> | null = null;
-    @lazy static js_ITEMS: bool = false;
     static get ITEMS(): StaticArray<ABCustomItem | null> | null {
-        if (!UnitItemArrayFactory.js_ITEMS) {
-            UnitItemArrayFactory.js_ITEMS = true;
-            UnitItemArrayFactory.jv_ITEMS = CustomItemUtil.getInstance()!.CUSTOM_ITEM_ARRAY;
-        }
+        UnitItemArrayFactory.jclinit();
         return UnitItemArrayFactory.jv_ITEMS;
     }
     static set ITEMS(value: StaticArray<ABCustomItem | null> | null) {
-        UnitItemArrayFactory.js_ITEMS = true;
+        UnitItemArrayFactory.jclinit();
         UnitItemArrayFactory.jv_ITEMS = value;
+    }
+    static jclinit_ITEMS(): void {
+        UnitItemArrayFactory.jv_ITEMS = CustomItemUtil.getInstance()!.CUSTOM_ITEM_ARRAY;
     }
     commonSeps: CommonSeps | null = null;
     basicColor: BasicColor | null = null;

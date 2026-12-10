@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RegistrationConfiguration.jclinitDone) return;
+        RegistrationConfiguration.jclinitDone = true;
+        RegistrationConfiguration.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RegistrationConfiguration | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RegistrationConfiguration | null {
-        if (!RegistrationConfiguration.js_SINGLETON) {
-            RegistrationConfiguration.js_SINGLETON = true;
-            RegistrationConfiguration.jv_SINGLETON = new RegistrationConfiguration().jinit_RegistrationConfiguration_0();
-        }
+        RegistrationConfiguration.jclinit();
         return RegistrationConfiguration.jv_SINGLETON;
     }
     static set SINGLETON(value: RegistrationConfiguration | null) {
-        RegistrationConfiguration.js_SINGLETON = true;
+        RegistrationConfiguration.jclinit();
         RegistrationConfiguration.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RegistrationConfiguration.jv_SINGLETON = new RegistrationConfiguration().jinit_RegistrationConfiguration_0();
     }
     registrationCode: string | null = null;
     NAME: string | null = null;

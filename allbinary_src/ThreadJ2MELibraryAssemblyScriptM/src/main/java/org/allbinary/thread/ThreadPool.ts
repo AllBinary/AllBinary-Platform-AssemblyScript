@@ -26,19 +26,26 @@
     jclassName(): string {
         return "org.allbinary.thread.ThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreadPool.jclinitDone) return;
+        ThreadPool.jclinitDone = true;
+        ThreadPool.jclinit_NORMAL_PRIORITY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static readonly ROOT_NAME: string | null = "-PooledThread-";
     @lazy static jv_NORMAL_PRIORITY: i32 = 0;
-    @lazy static js_NORMAL_PRIORITY: bool = false;
     static get NORMAL_PRIORITY(): i32 {
-        if (!ThreadPool.js_NORMAL_PRIORITY) {
-            ThreadPool.js_NORMAL_PRIORITY = true;
-            ThreadPool.jv_NORMAL_PRIORITY = JThread.NORM_PRIORITY;
-        }
+        ThreadPool.jclinit();
         return ThreadPool.jv_NORMAL_PRIORITY;
     }
     static set NORMAL_PRIORITY(value: i32) {
-        ThreadPool.js_NORMAL_PRIORITY = true;
+        ThreadPool.jclinit();
         ThreadPool.jv_NORMAL_PRIORITY = value;
+    }
+    static jclinit_NORMAL_PRIORITY(): void {
+        ThreadPool.jv_NORMAL_PRIORITY = JThread.NORM_PRIORITY;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

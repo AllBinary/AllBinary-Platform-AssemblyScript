@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.identification.BasicGroupFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicGroupFactory.jclinitDone) return;
+        BasicGroupFactory.jclinitDone = true;
+        BasicGroupFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!BasicGroupFactory.js_instance) {
-            BasicGroupFactory.js_instance = true;
-            BasicGroupFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        BasicGroupFactory.jclinit();
         return BasicGroupFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        BasicGroupFactory.js_instance = true;
+        BasicGroupFactory.jclinit();
         BasicGroupFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicGroupFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     NAME: string | null = null;
     NO_SUCH_GROUP: string | null = null;

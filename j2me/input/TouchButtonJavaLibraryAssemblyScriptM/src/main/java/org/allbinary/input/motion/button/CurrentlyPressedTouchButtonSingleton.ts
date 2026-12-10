@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CurrentlyPressedTouchButtonSingleton.jclinitDone) return;
+        CurrentlyPressedTouchButtonSingleton.jclinitDone = true;
+        CurrentlyPressedTouchButtonSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CurrentlyPressedTouchButtonSingleton | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CurrentlyPressedTouchButtonSingleton | null {
-        if (!CurrentlyPressedTouchButtonSingleton.js_instance) {
-            CurrentlyPressedTouchButtonSingleton.js_instance = true;
-            CurrentlyPressedTouchButtonSingleton.jv_instance = new CurrentlyPressedTouchButtonSingleton().jinit_CurrentlyPressedTouchButtonSingleton_0();
-        }
+        CurrentlyPressedTouchButtonSingleton.jclinit();
         return CurrentlyPressedTouchButtonSingleton.jv_instance;
     }
     static set instance(value: CurrentlyPressedTouchButtonSingleton | null) {
-        CurrentlyPressedTouchButtonSingleton.js_instance = true;
+        CurrentlyPressedTouchButtonSingleton.jclinit();
         CurrentlyPressedTouchButtonSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CurrentlyPressedTouchButtonSingleton.jv_instance = new CurrentlyPressedTouchButtonSingleton().jinit_CurrentlyPressedTouchButtonSingleton_0();
     }
     list: BasicArrayList | null = null;
 

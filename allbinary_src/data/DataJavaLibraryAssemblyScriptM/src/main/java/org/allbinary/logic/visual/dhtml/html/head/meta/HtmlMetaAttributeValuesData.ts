@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeValuesData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HtmlMetaAttributeValuesData.jclinitDone) return;
+        HtmlMetaAttributeValuesData.jclinitDone = true;
+        HtmlMetaAttributeValuesData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HtmlMetaAttributeValuesData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HtmlMetaAttributeValuesData | null {
-        if (!HtmlMetaAttributeValuesData.js_instance) {
-            HtmlMetaAttributeValuesData.js_instance = true;
-            HtmlMetaAttributeValuesData.jv_instance = new HtmlMetaAttributeValuesData().jinit_HtmlMetaAttributeValuesData_0();
-        }
+        HtmlMetaAttributeValuesData.jclinit();
         return HtmlMetaAttributeValuesData.jv_instance;
     }
     static set instance(value: HtmlMetaAttributeValuesData | null) {
-        HtmlMetaAttributeValuesData.js_instance = true;
+        HtmlMetaAttributeValuesData.jclinit();
         HtmlMetaAttributeValuesData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HtmlMetaAttributeValuesData.jv_instance = new HtmlMetaAttributeValuesData().jinit_HtmlMetaAttributeValuesData_0();
     }
     ABSTRACT: string | null = null;
     DESCRIPTION: string | null = null;

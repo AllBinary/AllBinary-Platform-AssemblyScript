@@ -22,31 +22,38 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.GeographicMapCellType";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapCellType.jclinitDone) return;
+        GeographicMapCellType.jclinitDone = true;
+        GeographicMapCellType.jclinit_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(); if (JThrowable.pending !== null) return;
+        GeographicMapCellType.jclinit_NULL_GEOGRAPHIC_MAP_CELL_TYPE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: StaticArray<GeographicMapCellType | null> | null = null;
-    @lazy static js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: bool = false;
     static get NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(): StaticArray<GeographicMapCellType | null> | null {
-        if (!GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY) {
-            GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = true;
-            GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = new StaticArray<GeographicMapCellType | null>(0);
-        }
+        GeographicMapCellType.jclinit();
         return GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
     }
     static set NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(value: StaticArray<GeographicMapCellType | null> | null) {
-        GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = true;
+        GeographicMapCellType.jclinit();
         GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = value;
     }
+    static jclinit_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(): void {
+        GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = new StaticArray<GeographicMapCellType | null>(0);
+    }
     @lazy static jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE: GeographicMapCellType | null = null;
-    @lazy static js_NULL_GEOGRAPHIC_MAP_CELL_TYPE: bool = false;
     static get NULL_GEOGRAPHIC_MAP_CELL_TYPE(): GeographicMapCellType | null {
-        if (!GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE) {
-            GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE = true;
-            GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = new GeographicMapCellType().jinit_GeographicMapCellType_2(JInteger.MIN_VALUE, 0);
-        }
+        GeographicMapCellType.jclinit();
         return GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE;
     }
     static set NULL_GEOGRAPHIC_MAP_CELL_TYPE(value: GeographicMapCellType | null) {
-        GeographicMapCellType.js_NULL_GEOGRAPHIC_MAP_CELL_TYPE = true;
+        GeographicMapCellType.jclinit();
         GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = value;
+    }
+    static jclinit_NULL_GEOGRAPHIC_MAP_CELL_TYPE(): void {
+        GeographicMapCellType.jv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = new GeographicMapCellType().jinit_GeographicMapCellType_2(JInteger.MIN_VALUE, 0);
     }
     logUtil: LogUtil | null = null;
     type: i32 = 0;

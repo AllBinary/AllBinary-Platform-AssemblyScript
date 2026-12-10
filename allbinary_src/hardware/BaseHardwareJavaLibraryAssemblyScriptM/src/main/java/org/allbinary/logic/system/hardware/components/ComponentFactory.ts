@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.hardware.components.ComponentFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ComponentFactory.jclinitDone) return;
+        ComponentFactory.jclinitDone = true;
+        ComponentFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ComponentFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ComponentFactory | null {
-        if (!ComponentFactory.js_instance) {
-            ComponentFactory.js_instance = true;
-            ComponentFactory.jv_instance = new ComponentFactory().jinit_ComponentFactory_0();
-        }
+        ComponentFactory.jclinit();
         return ComponentFactory.jv_instance;
     }
     static set instance(value: ComponentFactory | null) {
-        ComponentFactory.js_instance = true;
+        ComponentFactory.jclinit();
         ComponentFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ComponentFactory.jv_instance = new ComponentFactory().jinit_ComponentFactory_0();
     }
     VGA: Component | null = null;
     IDE: Component | null = null;

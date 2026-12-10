@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.http.file.upload.FileUploadData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileUploadData.jclinitDone) return;
+        FileUploadData.jclinitDone = true;
+        FileUploadData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileUploadData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileUploadData | null {
-        if (!FileUploadData.js_instance) {
-            FileUploadData.js_instance = true;
-            FileUploadData.jv_instance = new FileUploadData().jinit_FileUploadData_0();
-        }
+        FileUploadData.jclinit();
         return FileUploadData.jv_instance;
     }
     static set instance(value: FileUploadData | null) {
-        FileUploadData.js_instance = true;
+        FileUploadData.jclinit();
         FileUploadData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileUploadData.jv_instance = new FileUploadData().jinit_FileUploadData_0();
     }
     FILE: string | null = null;
     UPLOAD_TO_FILE_PATH: string | null = null;

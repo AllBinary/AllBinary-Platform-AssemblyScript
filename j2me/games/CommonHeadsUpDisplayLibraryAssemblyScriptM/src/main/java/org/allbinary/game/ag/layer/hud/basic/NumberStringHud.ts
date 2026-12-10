@@ -50,14 +50,14 @@
     }
     
 
-    jinit_NumberStringHud_6(prependString: string | null, max: i32, location: i32, direction: i32, bufferZone: i32, basicColor: BasicColor | null): NumberStringHud {
+    jinit_NumberStringHud_6(prependString: string | null, max_: i32, location: i32, direction: i32, bufferZone: i32, basicColor: BasicColor | null): NumberStringHud {
         super.jinit_BasicHud_4(location, direction, bufferZone, basicColor);
         this.jfields_NumberStringHud();
         this.prependString = prependString;
         this.PREPEND_STRING = JString.toCharArray0(prependString); if (JThrowable.pending !== null) return this;
         this.valueString = PrimitiveLongSingleton.getInstance()!.NUMBER_CHAR_ARRAYS![0]; if (JThrowable.pending !== null) return this;
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(max + 1); if (JThrowable.pending !== null) return this;
-        this.max = max;
+        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(max_ + 1); if (JThrowable.pending !== null) return this;
+        this.max = max_;
         this.value = 0;
         if (direction == 0) {
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_1(BasicHudFactory.getInstance()!.DIRECTION_EXCEPTION)); return this; }

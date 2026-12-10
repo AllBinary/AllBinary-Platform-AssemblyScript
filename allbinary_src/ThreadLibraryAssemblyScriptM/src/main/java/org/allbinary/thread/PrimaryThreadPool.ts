@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.thread.PrimaryThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PrimaryThreadPool.jclinitDone) return;
+        PrimaryThreadPool.jclinitDone = true;
+        PrimaryThreadPool.jclinit_THREAD_POOL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_THREAD_POOL: ThreadPool | null = null;
-    @lazy static js_THREAD_POOL: bool = false;
     static get THREAD_POOL(): ThreadPool | null {
-        if (!PrimaryThreadPool.js_THREAD_POOL) {
-            PrimaryThreadPool.js_THREAD_POOL = true;
-            PrimaryThreadPool.jv_THREAD_POOL = new ThreadPool().jinit_ThreadPool_3("Primary", 1, ThreadPool.NORMAL_PRIORITY);
-        }
+        PrimaryThreadPool.jclinit();
         return PrimaryThreadPool.jv_THREAD_POOL;
     }
     static set THREAD_POOL(value: ThreadPool | null) {
-        PrimaryThreadPool.js_THREAD_POOL = true;
+        PrimaryThreadPool.jclinit();
         PrimaryThreadPool.jv_THREAD_POOL = value;
+    }
+    static jclinit_THREAD_POOL(): void {
+        PrimaryThreadPool.jv_THREAD_POOL = new ThreadPool().jinit_ThreadPool_3("Primary", 1, ThreadPool.NORMAL_PRIORITY);
     }
     
 

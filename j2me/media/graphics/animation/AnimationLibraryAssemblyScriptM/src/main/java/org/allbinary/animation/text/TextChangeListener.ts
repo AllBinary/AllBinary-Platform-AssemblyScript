@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.animation.text.TextChangeListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TextChangeListener.jclinitDone) return;
+        TextChangeListener.jclinitDone = true;
+        TextChangeListener.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TextChangeListener | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TextChangeListener | null {
-        if (!TextChangeListener.js_instance) {
-            TextChangeListener.js_instance = true;
-            TextChangeListener.jv_instance = new TextChangeListener().jinit_TextChangeListener_0();
-        }
+        TextChangeListener.jclinit();
         return TextChangeListener.jv_instance;
     }
     static set instance(value: TextChangeListener | null) {
-        TextChangeListener.js_instance = true;
+        TextChangeListener.jclinit();
         TextChangeListener.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TextChangeListener.jv_instance = new TextChangeListener().jinit_TextChangeListener_0();
     }
 
     jinit_TextChangeListener_0(): TextChangeListener {

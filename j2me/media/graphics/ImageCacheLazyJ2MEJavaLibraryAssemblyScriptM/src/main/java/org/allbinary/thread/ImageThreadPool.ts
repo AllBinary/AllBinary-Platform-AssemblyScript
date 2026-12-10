@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.thread.ImageThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageThreadPool.jclinitDone) return;
+        ImageThreadPool.jclinitDone = true;
+        ImageThreadPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadPool | null {
-        if (!ImageThreadPool.js_instance) {
-            ImageThreadPool.js_instance = true;
-            ImageThreadPool.jv_instance = new ImageThreadPool().jinit_ImageThreadPool_3("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY);
-        }
+        ImageThreadPool.jclinit();
         return ImageThreadPool.jv_instance;
     }
     static set instance(value: ThreadPool | null) {
-        ImageThreadPool.js_instance = true;
+        ImageThreadPool.jclinit();
         ImageThreadPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageThreadPool.jv_instance = new ImageThreadPool().jinit_ImageThreadPool_3("ImageLoader", 1, ThreadPool.NORMAL_PRIORITY);
     }
     logUtil: LogUtil | null = null;
 

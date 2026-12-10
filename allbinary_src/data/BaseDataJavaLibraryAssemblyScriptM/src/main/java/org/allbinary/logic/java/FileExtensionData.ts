@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.FileExtensionData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileExtensionData.jclinitDone) return;
+        FileExtensionData.jclinitDone = true;
+        FileExtensionData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileExtensionData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileExtensionData | null {
-        if (!FileExtensionData.js_instance) {
-            FileExtensionData.js_instance = true;
-            FileExtensionData.jv_instance = new FileExtensionData().jinit_FileExtensionData_0();
-        }
+        FileExtensionData.jclinit();
         return FileExtensionData.jv_instance;
     }
     static set instance(value: FileExtensionData | null) {
-        FileExtensionData.js_instance = true;
+        FileExtensionData.jclinit();
         FileExtensionData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileExtensionData.jv_instance = new FileExtensionData().jinit_FileExtensionData_0();
     }
     DOT_JAVA_SOURCE: string | null = null;
     JAVA_SOURCE: string | null = null;

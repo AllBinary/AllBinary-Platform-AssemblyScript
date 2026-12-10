@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.GeographicMapDirectionUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapDirectionUtil.jclinitDone) return;
+        GeographicMapDirectionUtil.jclinitDone = true;
+        GeographicMapDirectionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GeographicMapDirectionUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GeographicMapDirectionUtil | null {
-        if (!GeographicMapDirectionUtil.js_instance) {
-            GeographicMapDirectionUtil.js_instance = true;
-            GeographicMapDirectionUtil.jv_instance = new GeographicMapDirectionUtil().jinit_GeographicMapDirectionUtil_0();
-        }
+        GeographicMapDirectionUtil.jclinit();
         return GeographicMapDirectionUtil.jv_instance;
     }
     static set instance(value: GeographicMapDirectionUtil | null) {
-        GeographicMapDirectionUtil.js_instance = true;
+        GeographicMapDirectionUtil.jclinit();
         GeographicMapDirectionUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GeographicMapDirectionUtil.jv_instance = new GeographicMapDirectionUtil().jinit_GeographicMapDirectionUtil_0();
     }
     MESSAGE: string | null = null;
     ERROR: string | null = null;

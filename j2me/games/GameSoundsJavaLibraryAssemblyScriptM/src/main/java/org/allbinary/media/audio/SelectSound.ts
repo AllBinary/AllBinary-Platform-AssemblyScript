@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.SelectSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SelectSound.jclinitDone) return;
+        SelectSound.jclinitDone = true;
+        SelectSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!SelectSound.js_soundInterface) {
-            SelectSound.js_soundInterface = true;
-            SelectSound.jv_soundInterface = new SelectSound().jinit_SelectSound_0();
-        }
+        SelectSound.jclinit();
         return SelectSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        SelectSound.js_soundInterface = true;
+        SelectSound.jclinit();
         SelectSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        SelectSound.jv_soundInterface = new SelectSound().jinit_SelectSound_0();
     }
     
 

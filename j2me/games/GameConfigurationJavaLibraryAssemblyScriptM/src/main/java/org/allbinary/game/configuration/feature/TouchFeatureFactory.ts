@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.TouchFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchFeatureFactory.jclinitDone) return;
+        TouchFeatureFactory.jclinitDone = true;
+        TouchFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TouchFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TouchFeatureFactory | null {
-        if (!TouchFeatureFactory.js_instance) {
-            TouchFeatureFactory.js_instance = true;
-            TouchFeatureFactory.jv_instance = new TouchFeatureFactory().jinit_TouchFeatureFactory_0();
-        }
+        TouchFeatureFactory.jclinit();
         return TouchFeatureFactory.jv_instance;
     }
     static set instance(value: TouchFeatureFactory | null) {
-        TouchFeatureFactory.js_instance = true;
+        TouchFeatureFactory.jclinit();
         TouchFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchFeatureFactory.jv_instance = new TouchFeatureFactory().jinit_TouchFeatureFactory_0();
     }
     TOUCH_ENABLED: TouchFeature | null = null;
     SHOW_SCREEN_BUTTONS: TouchFeature | null = null;

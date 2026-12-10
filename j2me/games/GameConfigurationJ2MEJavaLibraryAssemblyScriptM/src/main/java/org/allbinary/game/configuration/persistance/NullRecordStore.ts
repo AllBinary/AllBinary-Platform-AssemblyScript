@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.persistance.NullRecordStore";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRecordStore.jclinitDone) return;
+        NullRecordStore.jclinitDone = true;
+        NullRecordStore.jclinit_NULL_RECORD_STORE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_RECORD_STORE: NullRecordStore | null = null;
-    @lazy static js_NULL_RECORD_STORE: bool = false;
     static get NULL_RECORD_STORE(): NullRecordStore | null {
-        if (!NullRecordStore.js_NULL_RECORD_STORE) {
-            NullRecordStore.js_NULL_RECORD_STORE = true;
-            NullRecordStore.jv_NULL_RECORD_STORE = new NullRecordStore().jinit_NullRecordStore_0();
-        }
+        NullRecordStore.jclinit();
         return NullRecordStore.jv_NULL_RECORD_STORE;
     }
     static set NULL_RECORD_STORE(value: NullRecordStore | null) {
-        NullRecordStore.js_NULL_RECORD_STORE = true;
+        NullRecordStore.jclinit();
         NullRecordStore.jv_NULL_RECORD_STORE = value;
+    }
+    static jclinit_NULL_RECORD_STORE(): void {
+        NullRecordStore.jv_NULL_RECORD_STORE = new NullRecordStore().jinit_NullRecordStore_0();
     }
 
     jinit_NullRecordStore_0(): NullRecordStore {

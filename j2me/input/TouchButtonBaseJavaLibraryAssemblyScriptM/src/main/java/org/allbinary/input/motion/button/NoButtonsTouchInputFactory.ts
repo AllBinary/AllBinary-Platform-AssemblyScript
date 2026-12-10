@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.NoButtonsTouchInputFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoButtonsTouchInputFactory.jclinitDone) return;
+        NoButtonsTouchInputFactory.jclinitDone = true;
+        NoButtonsTouchInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BaseTouchInput | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BaseTouchInput | null {
-        if (!NoButtonsTouchInputFactory.js_instance) {
-            NoButtonsTouchInputFactory.js_instance = true;
-            NoButtonsTouchInputFactory.jv_instance = new BaseTouchInput().jinit_BaseTouchInput_0();
-        }
+        NoButtonsTouchInputFactory.jclinit();
         return NoButtonsTouchInputFactory.jv_instance;
     }
     static set instance(value: BaseTouchInput | null) {
-        NoButtonsTouchInputFactory.js_instance = true;
+        NoButtonsTouchInputFactory.jclinit();
         NoButtonsTouchInputFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoButtonsTouchInputFactory.jv_instance = new BaseTouchInput().jinit_BaseTouchInput_0();
     }
 
     jinit_NoButtonsTouchInputFactory_0(): NoButtonsTouchInputFactory {

@@ -29,57 +29,64 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.scroller.BasePatrolAI";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasePatrolAI.jclinitDone) return;
+        BasePatrolAI.jclinitDone = true;
+        BasePatrolAI.jclinit_MAX_DISTANCE(); if (JThrowable.pending !== null) return;
+        BasePatrolAI.jclinit_DIRECTION_ARRAY(); if (JThrowable.pending !== null) return;
+        BasePatrolAI.jclinit_FIRING_DISTANCE(); if (JThrowable.pending !== null) return;
+        BasePatrolAI.jclinit_SPEED(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_MAX_DISTANCE: JInteger | null = null;
-    @lazy static js_MAX_DISTANCE: bool = false;
     static get MAX_DISTANCE(): JInteger | null {
-        if (!BasePatrolAI.js_MAX_DISTANCE) {
-            BasePatrolAI.js_MAX_DISTANCE = true;
-            BasePatrolAI.jv_MAX_DISTANCE = SmallIntegerSingletonFactory.getInstance()!.getAt(2);
-        }
+        BasePatrolAI.jclinit();
         return BasePatrolAI.jv_MAX_DISTANCE;
     }
     static set MAX_DISTANCE(value: JInteger | null) {
-        BasePatrolAI.js_MAX_DISTANCE = true;
+        BasePatrolAI.jclinit();
         BasePatrolAI.jv_MAX_DISTANCE = value;
     }
+    static jclinit_MAX_DISTANCE(): void {
+        BasePatrolAI.jv_MAX_DISTANCE = SmallIntegerSingletonFactory.getInstance()!.getAt(2);
+    }
     @lazy static jv_DIRECTION_ARRAY: JInteger | null = null;
-    @lazy static js_DIRECTION_ARRAY: bool = false;
     static get DIRECTION_ARRAY(): JInteger | null {
-        if (!BasePatrolAI.js_DIRECTION_ARRAY) {
-            BasePatrolAI.js_DIRECTION_ARRAY = true;
-            BasePatrolAI.jv_DIRECTION_ARRAY = SmallIntegerSingletonFactory.getInstance()!.getAt(3);
-        }
+        BasePatrolAI.jclinit();
         return BasePatrolAI.jv_DIRECTION_ARRAY;
     }
     static set DIRECTION_ARRAY(value: JInteger | null) {
-        BasePatrolAI.js_DIRECTION_ARRAY = true;
+        BasePatrolAI.jclinit();
         BasePatrolAI.jv_DIRECTION_ARRAY = value;
     }
+    static jclinit_DIRECTION_ARRAY(): void {
+        BasePatrolAI.jv_DIRECTION_ARRAY = SmallIntegerSingletonFactory.getInstance()!.getAt(3);
+    }
     @lazy static jv_FIRING_DISTANCE: JInteger | null = null;
-    @lazy static js_FIRING_DISTANCE: bool = false;
     static get FIRING_DISTANCE(): JInteger | null {
-        if (!BasePatrolAI.js_FIRING_DISTANCE) {
-            BasePatrolAI.js_FIRING_DISTANCE = true;
-            BasePatrolAI.jv_FIRING_DISTANCE = SmallIntegerSingletonFactory.getInstance()!.getAt(4);
-        }
+        BasePatrolAI.jclinit();
         return BasePatrolAI.jv_FIRING_DISTANCE;
     }
     static set FIRING_DISTANCE(value: JInteger | null) {
-        BasePatrolAI.js_FIRING_DISTANCE = true;
+        BasePatrolAI.jclinit();
         BasePatrolAI.jv_FIRING_DISTANCE = value;
     }
+    static jclinit_FIRING_DISTANCE(): void {
+        BasePatrolAI.jv_FIRING_DISTANCE = SmallIntegerSingletonFactory.getInstance()!.getAt(4);
+    }
     @lazy static jv_SPEED: JInteger | null = null;
-    @lazy static js_SPEED: bool = false;
     static get SPEED(): JInteger | null {
-        if (!BasePatrolAI.js_SPEED) {
-            BasePatrolAI.js_SPEED = true;
-            BasePatrolAI.jv_SPEED = SmallIntegerSingletonFactory.getInstance()!.getAt(5);
-        }
+        BasePatrolAI.jclinit();
         return BasePatrolAI.jv_SPEED;
     }
     static set SPEED(value: JInteger | null) {
-        BasePatrolAI.js_SPEED = true;
+        BasePatrolAI.jclinit();
         BasePatrolAI.jv_SPEED = value;
+    }
+    static jclinit_SPEED(): void {
+        BasePatrolAI.jv_SPEED = SmallIntegerSingletonFactory.getInstance()!.getAt(5);
     }
     maxDistance: JInteger | null = null;
     currentDistance: i32 = 0;

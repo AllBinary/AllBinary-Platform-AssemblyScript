@@ -32,18 +32,25 @@
     jclassName(): string {
         return "org.allbinary.game.part.weapon.BasicWeaponPart";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicWeaponPart.jclinitDone) return;
+        BasicWeaponPart.jclinitDone = true;
+        BasicWeaponPart.jclinit_NULL_BASIC_WEAPON_PART(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_BASIC_WEAPON_PART: BasicWeaponPart | null = null;
-    @lazy static js_NULL_BASIC_WEAPON_PART: bool = false;
     static get NULL_BASIC_WEAPON_PART(): BasicWeaponPart | null {
-        if (!BasicWeaponPart.js_NULL_BASIC_WEAPON_PART) {
-            BasicWeaponPart.js_NULL_BASIC_WEAPON_PART = true;
-            BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance()!.getInstance1(0));
-        }
+        BasicWeaponPart.jclinit();
         return BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART;
     }
     static set NULL_BASIC_WEAPON_PART(value: BasicWeaponPart | null) {
-        BasicWeaponPart.js_NULL_BASIC_WEAPON_PART = true;
+        BasicWeaponPart.jclinit();
         BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART = value;
+    }
+    static jclinit_NULL_BASIC_WEAPON_PART(): void {
+        BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance()!.getInstance1(0));
     }
     animationInterface: Animation | null = null;
     ownerLayerInterface: AllBinaryLayer | null = null;

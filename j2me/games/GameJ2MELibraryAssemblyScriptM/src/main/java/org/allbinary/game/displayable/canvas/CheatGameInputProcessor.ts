@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.CheatGameInputProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CheatGameInputProcessor.jclinitDone) return;
+        CheatGameInputProcessor.jclinitDone = true;
+        CheatGameInputProcessor.jclinit_inputProcessor(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_inputProcessor: SpecialGameInputInterface | null = null;
-    @lazy static js_inputProcessor: bool = false;
     static get inputProcessor(): SpecialGameInputInterface | null {
-        if (!CheatGameInputProcessor.js_inputProcessor) {
-            CheatGameInputProcessor.js_inputProcessor = true;
-            CheatGameInputProcessor.jv_inputProcessor = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT;
-        }
+        CheatGameInputProcessor.jclinit();
         return CheatGameInputProcessor.jv_inputProcessor;
     }
     static set inputProcessor(value: SpecialGameInputInterface | null) {
-        CheatGameInputProcessor.js_inputProcessor = true;
+        CheatGameInputProcessor.jclinit();
         CheatGameInputProcessor.jv_inputProcessor = value;
+    }
+    static jclinit_inputProcessor(): void {
+        CheatGameInputProcessor.jv_inputProcessor = SpecialGameInputFactory.NO_SPECIAL_GAME_INPUT;
     }
     PROCESS_GAME: string | null = null;
     gameCanvas: AllBinaryGameCanvas | null = null;

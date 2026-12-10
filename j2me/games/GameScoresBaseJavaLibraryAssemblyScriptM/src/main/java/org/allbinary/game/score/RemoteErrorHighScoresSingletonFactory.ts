@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RemoteErrorHighScoresSingletonFactory.jclinitDone) return;
+        RemoteErrorHighScoresSingletonFactory.jclinitDone = true;
+        RemoteErrorHighScoresSingletonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: HighScores | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): HighScores | null {
-        if (!RemoteErrorHighScoresSingletonFactory.js_SINGLETON) {
-            RemoteErrorHighScoresSingletonFactory.js_SINGLETON = true;
-            RemoteErrorHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(CommonStrings.getInstance()!.LOADING, "Remote High Scores Did Not Load", CommonStrings.getInstance()!.PERIODS);
-        }
+        RemoteErrorHighScoresSingletonFactory.jclinit();
         return RemoteErrorHighScoresSingletonFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: HighScores | null) {
-        RemoteErrorHighScoresSingletonFactory.js_SINGLETON = true;
+        RemoteErrorHighScoresSingletonFactory.jclinit();
         RemoteErrorHighScoresSingletonFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RemoteErrorHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(CommonStrings.getInstance()!.LOADING, "Remote High Scores Did Not Load", CommonStrings.getInstance()!.PERIODS);
     }
 
     jinit_RemoteErrorHighScoresSingletonFactory_0(): RemoteErrorHighScoresSingletonFactory {

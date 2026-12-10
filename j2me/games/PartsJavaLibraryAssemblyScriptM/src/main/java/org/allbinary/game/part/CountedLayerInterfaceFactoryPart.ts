@@ -32,18 +32,25 @@
     jclassName(): string {
         return "org.allbinary.game.part.CountedLayerInterfaceFactoryPart";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CountedLayerInterfaceFactoryPart.jclinitDone) return;
+        CountedLayerInterfaceFactoryPart.jclinitDone = true;
+        CountedLayerInterfaceFactoryPart.jclinit_NULL_COUNTED_LAYER_INTERFACE_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COUNTED_LAYER_INTERFACE_FACTORY: CountedLayerInterfaceFactoryPart | null = null;
-    @lazy static js_NULL_COUNTED_LAYER_INTERFACE_FACTORY: bool = false;
     static get NULL_COUNTED_LAYER_INTERFACE_FACTORY(): CountedLayerInterfaceFactoryPart | null {
-        if (!CountedLayerInterfaceFactoryPart.js_NULL_COUNTED_LAYER_INTERFACE_FACTORY) {
-            CountedLayerInterfaceFactoryPart.js_NULL_COUNTED_LAYER_INTERFACE_FACTORY = true;
-            CountedLayerInterfaceFactoryPart.jv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = new CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY);
-        }
+        CountedLayerInterfaceFactoryPart.jclinit();
         return CountedLayerInterfaceFactoryPart.jv_NULL_COUNTED_LAYER_INTERFACE_FACTORY;
     }
     static set NULL_COUNTED_LAYER_INTERFACE_FACTORY(value: CountedLayerInterfaceFactoryPart | null) {
-        CountedLayerInterfaceFactoryPart.js_NULL_COUNTED_LAYER_INTERFACE_FACTORY = true;
+        CountedLayerInterfaceFactoryPart.jclinit();
         CountedLayerInterfaceFactoryPart.jv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = value;
+    }
+    static jclinit_NULL_COUNTED_LAYER_INTERFACE_FACTORY(): void {
+        CountedLayerInterfaceFactoryPart.jv_NULL_COUNTED_LAYER_INTERFACE_FACTORY = new CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY);
     }
     updateMyFontProcessor: MyFontProcessor | null = null;
     myFontProcessor: MyFontProcessor | null = null;

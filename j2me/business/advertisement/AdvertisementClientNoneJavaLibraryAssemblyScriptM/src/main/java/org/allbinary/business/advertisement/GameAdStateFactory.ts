@@ -8,18 +8,25 @@
     jclassName(): string {
         return "org.allbinary.business.advertisement.GameAdStateFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameAdStateFactory.jclinitDone) return;
+        GameAdStateFactory.jclinitDone = true;
+        GameAdStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameAdStateFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameAdStateFactory | null {
-        if (!GameAdStateFactory.js_instance) {
-            GameAdStateFactory.js_instance = true;
-            GameAdStateFactory.jv_instance = new GameAdStateFactory().jinit_GameAdStateFactory_0();
-        }
+        GameAdStateFactory.jclinit();
         return GameAdStateFactory.jv_instance;
     }
     static set instance(value: GameAdStateFactory | null) {
-        GameAdStateFactory.js_instance = true;
+        GameAdStateFactory.jclinit();
         GameAdStateFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameAdStateFactory.jv_instance = new GameAdStateFactory().jinit_GameAdStateFactory_0();
     }
     gameAdStateArray: StaticArray<GameAdState | null> | null = null;
     gameAdState: GameAdState | null = null;

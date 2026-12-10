@@ -21,31 +21,38 @@
     jclassName(): string {
         return "org.allbinary.time.TimeUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TimeUtil.jclinitDone) return;
+        TimeUtil.jclinitDone = true;
+        TimeUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+        TimeUtil.jclinit_calendar(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TimeUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TimeUtil | null {
-        if (!TimeUtil.js_instance) {
-            TimeUtil.js_instance = true;
-            TimeUtil.jv_instance = new TimeUtil().jinit_TimeUtil_0();
-        }
+        TimeUtil.jclinit();
         return TimeUtil.jv_instance;
     }
     static set instance(value: TimeUtil | null) {
-        TimeUtil.js_instance = true;
+        TimeUtil.jclinit();
         TimeUtil.jv_instance = value;
     }
+    static jclinit_instance(): void {
+        TimeUtil.jv_instance = new TimeUtil().jinit_TimeUtil_0();
+    }
     @lazy static jv_calendar: JCalendar | null = null;
-    @lazy static js_calendar: bool = false;
     static get calendar(): JCalendar | null {
-        if (!TimeUtil.js_calendar) {
-            TimeUtil.js_calendar = true;
-            TimeUtil.jv_calendar = JCalendar.getInstance();
-        }
+        TimeUtil.jclinit();
         return TimeUtil.jv_calendar;
     }
     static set calendar(value: JCalendar | null) {
-        TimeUtil.js_calendar = true;
+        TimeUtil.jclinit();
         TimeUtil.jv_calendar = value;
+    }
+    static jclinit_calendar(): void {
+        TimeUtil.jv_calendar = JCalendar.getInstance();
     }
 
     jinit_TimeUtil_0(): TimeUtil {

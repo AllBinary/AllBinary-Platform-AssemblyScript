@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thread.NullABRunnable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullABRunnable.jclinitDone) return;
+        NullABRunnable.jclinitDone = true;
+        NullABRunnable.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NullABRunnable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NullABRunnable | null {
-        if (!NullABRunnable.js_instance) {
-            NullABRunnable.js_instance = true;
-            NullABRunnable.jv_instance = new NullABRunnable().jinit_NullABRunnable_0();
-        }
+        NullABRunnable.jclinit();
         return NullABRunnable.jv_instance;
     }
     static set instance(value: NullABRunnable | null) {
-        NullABRunnable.js_instance = true;
+        NullABRunnable.jclinit();
         NullABRunnable.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullABRunnable.jv_instance = new NullABRunnable().jinit_NullABRunnable_0();
     }
 
     jinit_NullABRunnable_0(): NullABRunnable {

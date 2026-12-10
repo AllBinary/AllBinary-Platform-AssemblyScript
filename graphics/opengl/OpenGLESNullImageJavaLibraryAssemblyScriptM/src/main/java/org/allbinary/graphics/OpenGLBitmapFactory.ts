@@ -12,18 +12,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.OpenGLBitmapFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLBitmapFactory.jclinitDone) return;
+        OpenGLBitmapFactory.jclinitDone = true;
+        OpenGLBitmapFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLBitmapFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLBitmapFactory | null {
-        if (!OpenGLBitmapFactory.js_instance) {
-            OpenGLBitmapFactory.js_instance = true;
-            OpenGLBitmapFactory.jv_instance = new OpenGLBitmapFactory().jinit_OpenGLBitmapFactory_0();
-        }
+        OpenGLBitmapFactory.jclinit();
         return OpenGLBitmapFactory.jv_instance;
     }
     static set instance(value: OpenGLBitmapFactory | null) {
-        OpenGLBitmapFactory.js_instance = true;
+        OpenGLBitmapFactory.jclinit();
         OpenGLBitmapFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLBitmapFactory.jv_instance = new OpenGLBitmapFactory().jinit_OpenGLBitmapFactory_0();
     }
     ARGB_8888: OpenGLBitmapConfig | null = null;
 

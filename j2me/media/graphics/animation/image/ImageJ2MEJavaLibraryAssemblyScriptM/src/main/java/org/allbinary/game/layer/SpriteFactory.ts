@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.SpriteFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SpriteFactory.jclinitDone) return;
+        SpriteFactory.jclinitDone = true;
+        SpriteFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SpriteFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SpriteFactory | null {
-        if (!SpriteFactory.js_instance) {
-            SpriteFactory.js_instance = true;
-            SpriteFactory.jv_instance = new SpriteFactory().jinit_SpriteFactory_0();
-        }
+        SpriteFactory.jclinit();
         return SpriteFactory.jv_instance;
     }
     static set instance(value: SpriteFactory | null) {
-        SpriteFactory.js_instance = true;
+        SpriteFactory.jclinit();
         SpriteFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SpriteFactory.jv_instance = new SpriteFactory().jinit_SpriteFactory_0();
     }
     logUtil: LogUtil | null = null;
 

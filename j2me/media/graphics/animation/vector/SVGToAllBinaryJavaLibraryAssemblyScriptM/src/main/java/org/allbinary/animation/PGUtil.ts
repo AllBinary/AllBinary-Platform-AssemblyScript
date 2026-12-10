@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.animation.PGUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PGUtil.jclinitDone) return;
+        PGUtil.jclinitDone = true;
+        PGUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PGUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PGUtil | null {
-        if (!PGUtil.js_instance) {
-            PGUtil.js_instance = true;
-            PGUtil.jv_instance = new PGUtil().jinit_PGUtil_0();
-        }
+        PGUtil.jclinit();
         return PGUtil.jv_instance;
     }
     static set instance(value: PGUtil | null) {
-        PGUtil.js_instance = true;
+        PGUtil.jclinit();
         PGUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PGUtil.jv_instance = new PGUtil().jinit_PGUtil_0();
     }
 
     jinit_PGUtil_0(): PGUtil {

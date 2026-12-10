@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.midlet.LicenseLevelUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseLevelUtil.jclinitDone) return;
+        LicenseLevelUtil.jclinitDone = true;
+        LicenseLevelUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LicenseLevelUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LicenseLevelUtil | null {
-        if (!LicenseLevelUtil.js_instance) {
-            LicenseLevelUtil.js_instance = true;
-            LicenseLevelUtil.jv_instance = new LicenseLevelUtil().jinit_LicenseLevelUtil_0();
-        }
+        LicenseLevelUtil.jclinit();
         return LicenseLevelUtil.jv_instance;
     }
     static set instance(value: LicenseLevelUtil | null) {
-        LicenseLevelUtil.js_instance = true;
+        LicenseLevelUtil.jclinit();
         LicenseLevelUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseLevelUtil.jv_instance = new LicenseLevelUtil().jinit_LicenseLevelUtil_0();
     }
 
     jinit_LicenseLevelUtil_0(): LicenseLevelUtil {

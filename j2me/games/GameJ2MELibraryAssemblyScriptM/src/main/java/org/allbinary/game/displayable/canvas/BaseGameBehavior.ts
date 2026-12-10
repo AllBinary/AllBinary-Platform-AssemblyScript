@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.BaseGameBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BaseGameBehavior.jclinitDone) return;
+        BaseGameBehavior.jclinitDone = true;
+        BaseGameBehavior.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: BaseGameBehavior | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): BaseGameBehavior | null {
-        if (!BaseGameBehavior.js_instanceC) {
-            BaseGameBehavior.js_instanceC = true;
-            BaseGameBehavior.jv_instanceC = new BaseGameBehavior().jinit_BaseGameBehavior_0();
-        }
+        BaseGameBehavior.jclinit();
         return BaseGameBehavior.jv_instanceC;
     }
     static set instanceC(value: BaseGameBehavior | null) {
-        BaseGameBehavior.js_instanceC = true;
+        BaseGameBehavior.jclinit();
         BaseGameBehavior.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        BaseGameBehavior.jv_instanceC = new BaseGameBehavior().jinit_BaseGameBehavior_0();
     }
 
     jinit_BaseGameBehavior_0(): BaseGameBehavior {

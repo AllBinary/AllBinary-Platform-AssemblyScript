@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.scroller.TimedFireAI";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TimedFireAI.jclinitDone) return;
+        TimedFireAI.jclinitDone = true;
+        TimedFireAI.jclinit_TIME(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_TIME: JInteger | null = null;
-    @lazy static js_TIME: bool = false;
     static get TIME(): JInteger | null {
-        if (!TimedFireAI.js_TIME) {
-            TimedFireAI.js_TIME = true;
-            TimedFireAI.jv_TIME = SmallIntegerSingletonFactory.getInstance()!.getAt(1);
-        }
+        TimedFireAI.jclinit();
         return TimedFireAI.jv_TIME;
     }
     static set TIME(value: JInteger | null) {
-        TimedFireAI.js_TIME = true;
+        TimedFireAI.jclinit();
         TimedFireAI.jv_TIME = value;
+    }
+    static jclinit_TIME(): void {
+        TimedFireAI.jv_TIME = SmallIntegerSingletonFactory.getInstance()!.getAt(1);
     }
     maxFireDelayTimeHelper: TimeDelayHelper | null = null;
     delay: i32 = 0;

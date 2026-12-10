@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.device.OpenGLESGraphicsCompositeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLESGraphicsCompositeFactory.jclinitDone) return;
+        OpenGLESGraphicsCompositeFactory.jclinitDone = true;
+        OpenGLESGraphicsCompositeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLESGraphicsCompositeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLESGraphicsCompositeFactory | null {
-        if (!OpenGLESGraphicsCompositeFactory.js_instance) {
-            OpenGLESGraphicsCompositeFactory.js_instance = true;
-            OpenGLESGraphicsCompositeFactory.jv_instance = new OpenGLESGraphicsCompositeFactory().jinit_OpenGLESGraphicsCompositeFactory_0();
-        }
+        OpenGLESGraphicsCompositeFactory.jclinit();
         return OpenGLESGraphicsCompositeFactory.jv_instance;
     }
     static set instance(value: OpenGLESGraphicsCompositeFactory | null) {
-        OpenGLESGraphicsCompositeFactory.js_instance = true;
+        OpenGLESGraphicsCompositeFactory.jclinit();
         OpenGLESGraphicsCompositeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLESGraphicsCompositeFactory.jv_instance = new OpenGLESGraphicsCompositeFactory().jinit_OpenGLESGraphicsCompositeFactory_0();
     }
     openGLESGraphicsFactory: OpenGLESGraphicsFactory | null = null;
 

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.DowngradeSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DowngradeSound.jclinitDone) return;
+        DowngradeSound.jclinitDone = true;
+        DowngradeSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!DowngradeSound.js_soundInterface) {
-            DowngradeSound.js_soundInterface = true;
-            DowngradeSound.jv_soundInterface = new DowngradeSound().jinit_DowngradeSound_0();
-        }
+        DowngradeSound.jclinit();
         return DowngradeSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        DowngradeSound.js_soundInterface = true;
+        DowngradeSound.jclinit();
         DowngradeSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        DowngradeSound.jv_soundInterface = new DowngradeSound().jinit_DowngradeSound_0();
     }
     
 

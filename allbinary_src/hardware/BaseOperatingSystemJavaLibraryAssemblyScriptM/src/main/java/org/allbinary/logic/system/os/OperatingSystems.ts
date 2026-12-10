@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.os.OperatingSystems";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OperatingSystems.jclinitDone) return;
+        OperatingSystems.jclinitDone = true;
+        OperatingSystems.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OperatingSystems | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OperatingSystems | null {
-        if (!OperatingSystems.js_instance) {
-            OperatingSystems.js_instance = true;
-            OperatingSystems.jv_instance = new OperatingSystems().jinit_OperatingSystems_0();
-        }
+        OperatingSystems.jclinit();
         return OperatingSystems.jv_instance;
     }
     static set instance(value: OperatingSystems | null) {
-        OperatingSystems.js_instance = true;
+        OperatingSystems.jclinit();
         OperatingSystems.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OperatingSystems.jv_instance = new OperatingSystems().jinit_OperatingSystems_0();
     }
     LINUX: string | null = null;
     WINDOWS: string | null = null;

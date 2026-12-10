@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.AbKeys";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbKeys.jclinitDone) return;
+        AbKeys.jclinitDone = true;
+        AbKeys.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbKeys | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbKeys | null {
-        if (!AbKeys.js_instance) {
-            AbKeys.js_instance = true;
-            AbKeys.jv_instance = new AbKeys().jinit_AbKeys_0();
-        }
+        AbKeys.jclinit();
         return AbKeys.jv_instance;
     }
     static set instance(value: AbKeys | null) {
-        AbKeys.js_instance = true;
+        AbKeys.jclinit();
         AbKeys.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbKeys.jv_instance = new AbKeys().jinit_AbKeys_0();
     }
     logUtil: LogUtil | null = null;
 

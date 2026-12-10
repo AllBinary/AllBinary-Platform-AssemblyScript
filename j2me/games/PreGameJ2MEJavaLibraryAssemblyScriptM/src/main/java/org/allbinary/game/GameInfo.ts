@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.GameInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameInfo.jclinitDone) return;
+        GameInfo.jclinitDone = true;
+        GameInfo.jclinit_NONE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NONE: GameInfo | null = null;
-    @lazy static js_NONE: bool = false;
     static get NONE(): GameInfo | null {
-        if (!GameInfo.js_NONE) {
-            GameInfo.js_NONE = true;
-            GameInfo.jv_NONE = new GameInfo().jinit_GameInfo_5(GameTypeFactory.getInstance()!.NONE, GameMode.NONE, PlayerTypesFactory.getInstance()!.PLAYER_TYPE_ONE, -1, -1);
-        }
+        GameInfo.jclinit();
         return GameInfo.jv_NONE;
     }
     static set NONE(value: GameInfo | null) {
-        GameInfo.js_NONE = true;
+        GameInfo.jclinit();
         GameInfo.jv_NONE = value;
+    }
+    static jclinit_NONE(): void {
+        GameInfo.jv_NONE = new GameInfo().jinit_GameInfo_5(GameTypeFactory.getInstance()!.NONE, GameMode.NONE, PlayerTypesFactory.getInstance()!.PLAYER_TYPE_ONE, -1, -1);
     }
     @lazy static readonly LEVEL_NAME: string | null = "LEVEL";
     logUtil: LogUtil | null = null;

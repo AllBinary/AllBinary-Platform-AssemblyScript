@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.globals.PATH_GLOBALS";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PATH_GLOBALS.jclinitDone) return;
+        PATH_GLOBALS.jclinitDone = true;
+        PATH_GLOBALS.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PATH_GLOBALS | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PATH_GLOBALS | null {
-        if (!PATH_GLOBALS.js_instance) {
-            PATH_GLOBALS.js_instance = true;
-            PATH_GLOBALS.jv_instance = new PATH_GLOBALS().jinit_PATH_GLOBALS_0();
-        }
+        PATH_GLOBALS.jclinit();
         return PATH_GLOBALS.jv_instance;
     }
     static set instance(value: PATH_GLOBALS | null) {
-        PATH_GLOBALS.js_instance = true;
+        PATH_GLOBALS.jclinit();
         PATH_GLOBALS.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PATH_GLOBALS.jv_instance = new PATH_GLOBALS().jinit_PATH_GLOBALS_0();
     }
     DATA_PATH: string | null = null;
     INIT_PATH: string | null = null;

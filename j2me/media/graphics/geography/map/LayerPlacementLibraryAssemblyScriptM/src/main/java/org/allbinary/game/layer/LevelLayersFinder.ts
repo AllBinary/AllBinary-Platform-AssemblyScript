@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.LevelLayersFinder";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LevelLayersFinder.jclinitDone) return;
+        LevelLayersFinder.jclinitDone = true;
+        LevelLayersFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LevelLayersFinder | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LevelLayersFinder | null {
-        if (!LevelLayersFinder.js_instance) {
-            LevelLayersFinder.js_instance = true;
-            LevelLayersFinder.jv_instance = new LevelLayersFinder().jinit_LevelLayersFinder_0();
-        }
+        LevelLayersFinder.jclinit();
         return LevelLayersFinder.jv_instance;
     }
     static set instance(value: LevelLayersFinder | null) {
-        LevelLayersFinder.js_instance = true;
+        LevelLayersFinder.jclinit();
         LevelLayersFinder.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LevelLayersFinder.jv_instance = new LevelLayersFinder().jinit_LevelLayersFinder_0();
     }
     enumerationUtil: EnumerationUtil | null = null;
 

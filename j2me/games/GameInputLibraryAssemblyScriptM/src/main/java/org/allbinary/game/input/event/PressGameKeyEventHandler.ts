@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.PressGameKeyEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PressGameKeyEventHandler.jclinitDone) return;
+        PressGameKeyEventHandler.jclinitDone = true;
+        PressGameKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PressGameKeyEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PressGameKeyEventHandler | null {
-        if (!PressGameKeyEventHandler.js_instance) {
-            PressGameKeyEventHandler.js_instance = true;
-            PressGameKeyEventHandler.jv_instance = new PressGameKeyEventHandler().jinit_PressGameKeyEventHandler_0();
-        }
+        PressGameKeyEventHandler.jclinit();
         return PressGameKeyEventHandler.jv_instance;
     }
     static set instance(value: PressGameKeyEventHandler | null) {
-        PressGameKeyEventHandler.js_instance = true;
+        PressGameKeyEventHandler.jclinit();
         PressGameKeyEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PressGameKeyEventHandler.jv_instance = new PressGameKeyEventHandler().jinit_PressGameKeyEventHandler_0();
     }
     list: BasicArrayList | null = null;
 

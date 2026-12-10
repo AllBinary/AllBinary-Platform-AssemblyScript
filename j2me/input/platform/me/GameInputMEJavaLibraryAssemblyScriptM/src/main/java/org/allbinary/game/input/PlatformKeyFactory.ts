@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.PlatformKeyFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlatformKeyFactory.jclinitDone) return;
+        PlatformKeyFactory.jclinitDone = true;
+        PlatformKeyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!PlatformKeyFactory.js_instance) {
-            PlatformKeyFactory.js_instance = true;
-            PlatformKeyFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        PlatformKeyFactory.jclinit();
         return PlatformKeyFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        PlatformKeyFactory.js_instance = true;
+        PlatformKeyFactory.jclinit();
         PlatformKeyFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PlatformKeyFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
 
     jinit_PlatformKeyFactory_0(): PlatformKeyFactory {

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.string.CommonPhoneStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommonPhoneStrings.jclinitDone) return;
+        CommonPhoneStrings.jclinitDone = true;
+        CommonPhoneStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommonPhoneStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommonPhoneStrings | null {
-        if (!CommonPhoneStrings.js_instance) {
-            CommonPhoneStrings.js_instance = true;
-            CommonPhoneStrings.jv_instance = new CommonPhoneStrings().jinit_CommonPhoneStrings_0();
-        }
+        CommonPhoneStrings.jclinit();
         return CommonPhoneStrings.jv_instance;
     }
     static set instance(value: CommonPhoneStrings | null) {
-        CommonPhoneStrings.js_instance = true;
+        CommonPhoneStrings.jclinit();
         CommonPhoneStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommonPhoneStrings.jv_instance = new CommonPhoneStrings().jinit_CommonPhoneStrings_0();
     }
     UP: string | null = null;
     DOWN: string | null = null;

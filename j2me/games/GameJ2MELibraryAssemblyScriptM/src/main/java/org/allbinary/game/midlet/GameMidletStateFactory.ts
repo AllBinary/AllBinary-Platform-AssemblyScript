@@ -12,18 +12,25 @@
     jclassName(): string {
         return "org.allbinary.game.midlet.GameMidletStateFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameMidletStateFactory.jclinitDone) return;
+        GameMidletStateFactory.jclinitDone = true;
+        GameMidletStateFactory.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_INSTANCE: GameMidletStateFactory | null = null;
-    @lazy static js_INSTANCE: bool = false;
     static get INSTANCE(): GameMidletStateFactory | null {
-        if (!GameMidletStateFactory.js_INSTANCE) {
-            GameMidletStateFactory.js_INSTANCE = true;
-            GameMidletStateFactory.jv_INSTANCE = new GameMidletStateFactory().jinit_GameMidletStateFactory_0();
-        }
+        GameMidletStateFactory.jclinit();
         return GameMidletStateFactory.jv_INSTANCE;
     }
     static set INSTANCE(value: GameMidletStateFactory | null) {
-        GameMidletStateFactory.js_INSTANCE = true;
+        GameMidletStateFactory.jclinit();
         GameMidletStateFactory.jv_INSTANCE = value;
+    }
+    static jclinit_INSTANCE(): void {
+        GameMidletStateFactory.jv_INSTANCE = new GameMidletStateFactory().jinit_GameMidletStateFactory_0();
     }
     logUtil: LogUtil | null = null;
     currentGameState: GameState | null = null;

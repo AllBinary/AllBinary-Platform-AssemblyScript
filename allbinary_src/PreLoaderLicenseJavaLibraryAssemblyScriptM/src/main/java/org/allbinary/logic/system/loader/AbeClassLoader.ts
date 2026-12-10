@@ -34,20 +34,35 @@
     jclassName(): string {
         return "org.allbinary.logic.system.loader.AbeClassLoader";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbeClassLoader.jclinitDone) return;
+        AbeClassLoader.jclinitDone = true;
+        AbeClassLoader.jclinit_classes(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_classes: JMap | null = null;
-    @lazy static js_classes: bool = false;
     static get classes(): JMap | null {
-        if (!AbeClassLoader.js_classes) {
-            AbeClassLoader.js_classes = true;
-            AbeClassLoader.jv_classes = StdUtil.getInstance()!.createHashMap();
-        }
+        AbeClassLoader.jclinit();
         return AbeClassLoader.jv_classes;
     }
     static set classes(value: JMap | null) {
-        AbeClassLoader.js_classes = true;
+        AbeClassLoader.jclinit();
         AbeClassLoader.jv_classes = value;
     }
-    @lazy static PATH: string | null = null;
+    static jclinit_classes(): void {
+        AbeClassLoader.jv_classes = StdUtil.getInstance()!.createHashMap();
+    }
+    @lazy static jv_PATH: string | null = null;
+    static get PATH(): string | null {
+        AbeClassLoader.jclinit();
+        return AbeClassLoader.jv_PATH;
+    }
+    static set PATH(value: string | null) {
+        AbeClassLoader.jclinit();
+        AbeClassLoader.jv_PATH = value;
+    }
     logUtil: LogUtil | null = null;
     abCryptUtil: AbCryptUtil | null = null;
     LOAD_CLASS: string | null = null;

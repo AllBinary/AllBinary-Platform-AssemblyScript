@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.ShaderManager";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ShaderManager.jclinitDone) return;
+        ShaderManager.jclinitDone = true;
+        ShaderManager.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ShaderManager | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ShaderManager | null {
-        if (!ShaderManager.js_instance) {
-            ShaderManager.js_instance = true;
-            ShaderManager.jv_instance = new ShaderManager().jinit_ShaderManager_2(-1, -1);
-        }
+        ShaderManager.jclinit();
         return ShaderManager.jv_instance;
     }
     static set instance(value: ShaderManager | null) {
-        ShaderManager.js_instance = true;
+        ShaderManager.jclinit();
         ShaderManager.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ShaderManager.jv_instance = new ShaderManager().jinit_ShaderManager_2(-1, -1);
     }
     commonStrings: CommonStrings | null = null;
     LOAD_SHADER: string | null = null;

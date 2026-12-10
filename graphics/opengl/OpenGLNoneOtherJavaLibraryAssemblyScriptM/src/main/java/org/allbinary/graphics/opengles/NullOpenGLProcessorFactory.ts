@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.NullOpenGLProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullOpenGLProcessorFactory.jclinitDone) return;
+        NullOpenGLProcessorFactory.jclinitDone = true;
+        NullOpenGLProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLProcessor | null {
-        if (!NullOpenGLProcessorFactory.js_instance) {
-            NullOpenGLProcessorFactory.js_instance = true;
-            NullOpenGLProcessorFactory.jv_instance = new OpenGLProcessor().jinit_OpenGLProcessor_0();
-        }
+        NullOpenGLProcessorFactory.jclinit();
         return NullOpenGLProcessorFactory.jv_instance;
     }
     static set instance(value: OpenGLProcessor | null) {
-        NullOpenGLProcessorFactory.js_instance = true;
+        NullOpenGLProcessorFactory.jclinit();
         NullOpenGLProcessorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullOpenGLProcessorFactory.jv_instance = new OpenGLProcessor().jinit_OpenGLProcessor_0();
     }
 
     jinit_NullOpenGLProcessorFactory_0(): NullOpenGLProcessorFactory {

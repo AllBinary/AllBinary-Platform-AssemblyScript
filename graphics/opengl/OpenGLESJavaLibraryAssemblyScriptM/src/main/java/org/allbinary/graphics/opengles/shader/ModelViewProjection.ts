@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.ModelViewProjection";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ModelViewProjection.jclinitDone) return;
+        ModelViewProjection.jclinitDone = true;
+        ModelViewProjection.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ModelViewProjection | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ModelViewProjection | null {
-        if (!ModelViewProjection.js_instance) {
-            ModelViewProjection.js_instance = true;
-            ModelViewProjection.jv_instance = new ModelViewProjection().jinit_ModelViewProjection_0();
-        }
+        ModelViewProjection.jclinit();
         return ModelViewProjection.jv_instance;
     }
     static set instance(value: ModelViewProjection | null) {
-        ModelViewProjection.js_instance = true;
+        ModelViewProjection.jclinit();
         ModelViewProjection.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ModelViewProjection.jv_instance = new ModelViewProjection().jinit_ModelViewProjection_0();
     }
 
     jinit_ModelViewProjection_0(): ModelViewProjection {

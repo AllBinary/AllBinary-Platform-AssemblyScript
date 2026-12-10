@@ -9,18 +9,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.item.ABCustomGaugeItem";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ABCustomGaugeItem.jclinitDone) return;
+        ABCustomGaugeItem.jclinitDone = true;
+        ABCustomGaugeItem.jclinit_NULL_GAUGE_ITEM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GAUGE_ITEM: ABCustomGaugeItem | null = null;
-    @lazy static js_NULL_GAUGE_ITEM: bool = false;
     static get NULL_GAUGE_ITEM(): ABCustomGaugeItem | null {
-        if (!ABCustomGaugeItem.js_NULL_GAUGE_ITEM) {
-            ABCustomGaugeItem.js_NULL_GAUGE_ITEM = true;
-            ABCustomGaugeItem.jv_NULL_GAUGE_ITEM = new ABCustomGaugeItem().jinit_ABCustomGaugeItem_5(StringUtil.getInstance()!.EMPTY_STRING, 1, 0, BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE);
-        }
+        ABCustomGaugeItem.jclinit();
         return ABCustomGaugeItem.jv_NULL_GAUGE_ITEM;
     }
     static set NULL_GAUGE_ITEM(value: ABCustomGaugeItem | null) {
-        ABCustomGaugeItem.js_NULL_GAUGE_ITEM = true;
+        ABCustomGaugeItem.jclinit();
         ABCustomGaugeItem.jv_NULL_GAUGE_ITEM = value;
+    }
+    static jclinit_NULL_GAUGE_ITEM(): void {
+        ABCustomGaugeItem.jv_NULL_GAUGE_ITEM = new ABCustomGaugeItem().jinit_ABCustomGaugeItem_5(StringUtil.getInstance()!.EMPTY_STRING, 1, 0, BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE);
     }
     
 

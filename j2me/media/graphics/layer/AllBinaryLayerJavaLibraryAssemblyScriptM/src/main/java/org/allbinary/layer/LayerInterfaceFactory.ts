@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.layer.LayerInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerInterfaceFactory.jclinitDone) return;
+        LayerInterfaceFactory.jclinitDone = true;
+        LayerInterfaceFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: LayerInterfaceFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): LayerInterfaceFactory | null {
-        if (!LayerInterfaceFactory.js_SINGLETON) {
-            LayerInterfaceFactory.js_SINGLETON = true;
-            LayerInterfaceFactory.jv_SINGLETON = new LayerInterfaceFactory().jinit_LayerInterfaceFactory_0();
-        }
+        LayerInterfaceFactory.jclinit();
         return LayerInterfaceFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: LayerInterfaceFactory | null) {
-        LayerInterfaceFactory.js_SINGLETON = true;
+        LayerInterfaceFactory.jclinit();
         LayerInterfaceFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        LayerInterfaceFactory.jv_SINGLETON = new LayerInterfaceFactory().jinit_LayerInterfaceFactory_0();
     }
     logUtil: LogUtil | null = null;
     list: BasicArrayList | null = null;

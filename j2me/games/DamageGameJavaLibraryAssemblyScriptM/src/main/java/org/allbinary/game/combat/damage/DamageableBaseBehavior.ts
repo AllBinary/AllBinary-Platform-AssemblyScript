@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.damage.DamageableBaseBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DamageableBaseBehavior.jclinitDone) return;
+        DamageableBaseBehavior.jclinitDone = true;
+        DamageableBaseBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DamageableBaseBehavior | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DamageableBaseBehavior | null {
-        if (!DamageableBaseBehavior.js_instance) {
-            DamageableBaseBehavior.js_instance = true;
-            DamageableBaseBehavior.jv_instance = new DamageableBaseBehavior().jinit_DamageableBaseBehavior_0();
-        }
+        DamageableBaseBehavior.jclinit();
         return DamageableBaseBehavior.jv_instance;
     }
     static set instance(value: DamageableBaseBehavior | null) {
-        DamageableBaseBehavior.js_instance = true;
+        DamageableBaseBehavior.jclinit();
         DamageableBaseBehavior.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DamageableBaseBehavior.jv_instance = new DamageableBaseBehavior().jinit_DamageableBaseBehavior_0();
     }
 
     jinit_DamageableBaseBehavior_0(): DamageableBaseBehavior {

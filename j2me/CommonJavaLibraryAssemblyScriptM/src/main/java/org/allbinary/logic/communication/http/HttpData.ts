@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.http.HttpData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HttpData.jclinitDone) return;
+        HttpData.jclinitDone = true;
+        HttpData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: HttpData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): HttpData | null {
-        if (!HttpData.js_instance) {
-            HttpData.js_instance = true;
-            HttpData.jv_instance = new HttpData().jinit_HttpData_0();
-        }
+        HttpData.jclinit();
         return HttpData.jv_instance;
     }
     static set instance(value: HttpData | null) {
-        HttpData.js_instance = true;
+        HttpData.jclinit();
         HttpData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        HttpData.jv_instance = new HttpData().jinit_HttpData_0();
     }
     EQUALS: string | null = null;
     PARAM_SEP: string | null = null;

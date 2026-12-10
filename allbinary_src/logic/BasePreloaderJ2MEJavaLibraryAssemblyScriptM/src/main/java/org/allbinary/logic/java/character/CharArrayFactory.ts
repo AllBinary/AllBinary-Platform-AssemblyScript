@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.character.CharArrayFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CharArrayFactory.jclinitDone) return;
+        CharArrayFactory.jclinitDone = true;
+        CharArrayFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CharArrayFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CharArrayFactory | null {
-        if (!CharArrayFactory.js_instance) {
-            CharArrayFactory.js_instance = true;
-            CharArrayFactory.jv_instance = new CharArrayFactory().jinit_CharArrayFactory_0();
-        }
+        CharArrayFactory.jclinit();
         return CharArrayFactory.jv_instance;
     }
     static set instance(value: CharArrayFactory | null) {
-        CharArrayFactory.js_instance = true;
+        CharArrayFactory.jclinit();
         CharArrayFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CharArrayFactory.jv_instance = new CharArrayFactory().jinit_CharArrayFactory_0();
     }
     zeroCharArray: StaticArray<u16> | null = null;
 

@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.terrain.TerrainEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TerrainEventHandler.jclinitDone) return;
+        TerrainEventHandler.jclinitDone = true;
+        TerrainEventHandler.jclinit_hashtable(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_hashtable: ABHashtable | null = null;
-    @lazy static js_hashtable: bool = false;
     static get hashtable(): ABHashtable | null {
-        if (!TerrainEventHandler.js_hashtable) {
-            TerrainEventHandler.js_hashtable = true;
-            TerrainEventHandler.jv_hashtable = StdUtil.getInstance()!.NULL_TABLE;
-        }
+        TerrainEventHandler.jclinit();
         return TerrainEventHandler.jv_hashtable;
     }
     static set hashtable(value: ABHashtable | null) {
-        TerrainEventHandler.js_hashtable = true;
+        TerrainEventHandler.jclinit();
         TerrainEventHandler.jv_hashtable = value;
+    }
+    static jclinit_hashtable(): void {
+        TerrainEventHandler.jv_hashtable = StdUtil.getInstance()!.NULL_TABLE;
     }
     list: BasicArrayList | null = null;
 
@@ -54,7 +61,7 @@
     
 
     static getInstance1(anyType: Object | null): TerrainEventHandler | null {
-        let eventHandlerCanBeNull: Object | null = TerrainEventHandler.hashtable!.get(anyType); if (JThrowable.pending !== null) return null;
+        let eventHandlerCanBeNull: Object | null = changetype<Object | null>(TerrainEventHandler.hashtable!.get(anyType)); if (JThrowable.pending !== null) return null;
         if (eventHandlerCanBeNull == null) {
             eventHandlerCanBeNull = new TerrainEventHandler().jinit_TerrainEventHandler_0(); if (JThrowable.pending !== null) return null;
             TerrainEventHandler.hashtable!.put(anyType, eventHandlerCanBeNull); if (JThrowable.pending !== null) return null;

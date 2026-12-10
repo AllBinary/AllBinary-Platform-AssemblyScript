@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.PlayerStateUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlayerStateUtil.jclinitDone) return;
+        PlayerStateUtil.jclinitDone = true;
+        PlayerStateUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PlayerStateUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PlayerStateUtil | null {
-        if (!PlayerStateUtil.js_instance) {
-            PlayerStateUtil.js_instance = true;
-            PlayerStateUtil.jv_instance = new PlayerStateUtil().jinit_PlayerStateUtil_0();
-        }
+        PlayerStateUtil.jclinit();
         return PlayerStateUtil.jv_instance;
     }
     static set instance(value: PlayerStateUtil | null) {
-        PlayerStateUtil.js_instance = true;
+        PlayerStateUtil.jclinit();
         PlayerStateUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PlayerStateUtil.jv_instance = new PlayerStateUtil().jinit_PlayerStateUtil_0();
     }
     commonStrings: CommonStrings | null = null;
     UNREALIZED: string | null = null;

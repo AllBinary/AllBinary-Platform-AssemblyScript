@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.NullVehicleLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullVehicleLayer.jclinitDone) return;
+        NullVehicleLayer.jclinitDone = true;
+        NullVehicleLayer.jclinit_NULL_VEHICLE_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_VEHICLE_LAYER: NullVehicleLayer | null = null;
-    @lazy static js_NULL_VEHICLE_LAYER: bool = false;
     static get NULL_VEHICLE_LAYER(): NullVehicleLayer | null {
-        if (!NullVehicleLayer.js_NULL_VEHICLE_LAYER) {
-            NullVehicleLayer.js_NULL_VEHICLE_LAYER = true;
-            NullVehicleLayer.jv_NULL_VEHICLE_LAYER = new NullVehicleLayer().jinit_NullVehicleLayer_0();
-        }
+        NullVehicleLayer.jclinit();
         return NullVehicleLayer.jv_NULL_VEHICLE_LAYER;
     }
     static set NULL_VEHICLE_LAYER(value: NullVehicleLayer | null) {
-        NullVehicleLayer.js_NULL_VEHICLE_LAYER = true;
+        NullVehicleLayer.jclinit();
         NullVehicleLayer.jv_NULL_VEHICLE_LAYER = value;
+    }
+    static jclinit_NULL_VEHICLE_LAYER(): void {
+        NullVehicleLayer.jv_NULL_VEHICLE_LAYER = new NullVehicleLayer().jinit_NullVehicleLayer_0();
     }
 
     jinit_NullVehicleLayer_0(): NullVehicleLayer {

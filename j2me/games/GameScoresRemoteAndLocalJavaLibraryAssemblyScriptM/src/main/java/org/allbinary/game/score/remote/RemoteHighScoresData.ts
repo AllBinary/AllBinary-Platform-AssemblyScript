@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.remote.RemoteHighScoresData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RemoteHighScoresData.jclinitDone) return;
+        RemoteHighScoresData.jclinitDone = true;
+        RemoteHighScoresData.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RemoteHighScoresData | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RemoteHighScoresData | null {
-        if (!RemoteHighScoresData.js_SINGLETON) {
-            RemoteHighScoresData.js_SINGLETON = true;
-            RemoteHighScoresData.jv_SINGLETON = new RemoteHighScoresData().jinit_RemoteHighScoresData_0();
-        }
+        RemoteHighScoresData.jclinit();
         return RemoteHighScoresData.jv_SINGLETON;
     }
     static set SINGLETON(value: RemoteHighScoresData | null) {
-        RemoteHighScoresData.js_SINGLETON = true;
+        RemoteHighScoresData.jclinit();
         RemoteHighScoresData.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RemoteHighScoresData.jv_SINGLETON = new RemoteHighScoresData().jinit_RemoteHighScoresData_0();
     }
     HIGH_SCORES: string | null = null;
     CUSTOMER_USER_NAME: string | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.physics.velocity.DragVelocityBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DragVelocityBehavior.jclinitDone) return;
+        DragVelocityBehavior.jclinitDone = true;
+        DragVelocityBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DragVelocityBehavior | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DragVelocityBehavior | null {
-        if (!DragVelocityBehavior.js_instance) {
-            DragVelocityBehavior.js_instance = true;
-            DragVelocityBehavior.jv_instance = new DragVelocityBehavior().jinit_DragVelocityBehavior_0();
-        }
+        DragVelocityBehavior.jclinit();
         return DragVelocityBehavior.jv_instance;
     }
     static set instance(value: DragVelocityBehavior | null) {
-        DragVelocityBehavior.js_instance = true;
+        DragVelocityBehavior.jclinit();
         DragVelocityBehavior.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DragVelocityBehavior.jv_instance = new DragVelocityBehavior().jinit_DragVelocityBehavior_0();
     }
 
     jinit_DragVelocityBehavior_0(): DragVelocityBehavior {

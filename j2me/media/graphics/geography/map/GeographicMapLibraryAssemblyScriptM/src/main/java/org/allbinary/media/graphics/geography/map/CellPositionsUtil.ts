@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.CellPositionsUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CellPositionsUtil.jclinitDone) return;
+        CellPositionsUtil.jclinitDone = true;
+        CellPositionsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CellPositionsUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CellPositionsUtil | null {
-        if (!CellPositionsUtil.js_instance) {
-            CellPositionsUtil.js_instance = true;
-            CellPositionsUtil.jv_instance = new CellPositionsUtil().jinit_CellPositionsUtil_0();
-        }
+        CellPositionsUtil.jclinit();
         return CellPositionsUtil.jv_instance;
     }
     static set instance(value: CellPositionsUtil | null) {
-        CellPositionsUtil.js_instance = true;
+        CellPositionsUtil.jclinit();
         CellPositionsUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CellPositionsUtil.jv_instance = new CellPositionsUtil().jinit_CellPositionsUtil_0();
     }
     reusableSingleThreadedSurroundingList: BasicArrayList | null = null;
     surroundArray: StaticArray<StaticArray<i32> | null> | null = null;

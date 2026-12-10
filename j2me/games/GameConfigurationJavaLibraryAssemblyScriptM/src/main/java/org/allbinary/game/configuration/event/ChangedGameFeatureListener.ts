@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.event.ChangedGameFeatureListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ChangedGameFeatureListener.jclinitDone) return;
+        ChangedGameFeatureListener.jclinitDone = true;
+        ChangedGameFeatureListener.jclinit_gameFeatureListener(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_gameFeatureListener: ChangedGameFeatureListener | null = null;
-    @lazy static js_gameFeatureListener: bool = false;
     static get gameFeatureListener(): ChangedGameFeatureListener | null {
-        if (!ChangedGameFeatureListener.js_gameFeatureListener) {
-            ChangedGameFeatureListener.js_gameFeatureListener = true;
-            ChangedGameFeatureListener.jv_gameFeatureListener = new ChangedGameFeatureListener().jinit_ChangedGameFeatureListener_0();
-        }
+        ChangedGameFeatureListener.jclinit();
         return ChangedGameFeatureListener.jv_gameFeatureListener;
     }
     static set gameFeatureListener(value: ChangedGameFeatureListener | null) {
-        ChangedGameFeatureListener.js_gameFeatureListener = true;
+        ChangedGameFeatureListener.jclinit();
         ChangedGameFeatureListener.jv_gameFeatureListener = value;
+    }
+    static jclinit_gameFeatureListener(): void {
+        ChangedGameFeatureListener.jv_gameFeatureListener = new ChangedGameFeatureListener().jinit_ChangedGameFeatureListener_0();
     }
 
     jinit_ChangedGameFeatureListener_0(): ChangedGameFeatureListener {

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.CanvasStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CanvasStrings.jclinitDone) return;
+        CanvasStrings.jclinitDone = true;
+        CanvasStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CanvasStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CanvasStrings | null {
-        if (!CanvasStrings.js_instance) {
-            CanvasStrings.js_instance = true;
-            CanvasStrings.jv_instance = new CanvasStrings().jinit_CanvasStrings_0();
-        }
+        CanvasStrings.jclinit();
         return CanvasStrings.jv_instance;
     }
     static set instance(value: CanvasStrings | null) {
-        CanvasStrings.js_instance = true;
+        CanvasStrings.jclinit();
         CanvasStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CanvasStrings.jv_instance = new CanvasStrings().jinit_CanvasStrings_0();
     }
     CONSTRUCTOR: string | null = null;
     PAUSE: string | null = null;

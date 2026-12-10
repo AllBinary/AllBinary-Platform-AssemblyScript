@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.android.AndroidInfoFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AndroidInfoFactory.jclinitDone) return;
+        AndroidInfoFactory.jclinitDone = true;
+        AndroidInfoFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AndroidInfoFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AndroidInfoFactory | null {
-        if (!AndroidInfoFactory.js_instance) {
-            AndroidInfoFactory.js_instance = true;
-            AndroidInfoFactory.jv_instance = new AndroidInfoFactory().jinit_AndroidInfoFactory_0();
-        }
+        AndroidInfoFactory.jclinit();
         return AndroidInfoFactory.jv_instance;
     }
     static set instance(value: AndroidInfoFactory | null) {
-        AndroidInfoFactory.js_instance = true;
+        AndroidInfoFactory.jclinit();
         AndroidInfoFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AndroidInfoFactory.jv_instance = new AndroidInfoFactory().jinit_AndroidInfoFactory_0();
     }
     version: i32 = 0;
 

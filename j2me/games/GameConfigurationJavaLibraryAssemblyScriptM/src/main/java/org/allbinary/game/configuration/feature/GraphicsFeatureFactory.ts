@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.GraphicsFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GraphicsFeatureFactory.jclinitDone) return;
+        GraphicsFeatureFactory.jclinitDone = true;
+        GraphicsFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GraphicsFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GraphicsFeatureFactory | null {
-        if (!GraphicsFeatureFactory.js_instance) {
-            GraphicsFeatureFactory.js_instance = true;
-            GraphicsFeatureFactory.jv_instance = new GraphicsFeatureFactory().jinit_GraphicsFeatureFactory_0();
-        }
+        GraphicsFeatureFactory.jclinit();
         return GraphicsFeatureFactory.jv_instance;
     }
     static set instance(value: GraphicsFeatureFactory | null) {
-        GraphicsFeatureFactory.js_instance = true;
+        GraphicsFeatureFactory.jclinit();
         GraphicsFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GraphicsFeatureFactory.jv_instance = new GraphicsFeatureFactory().jinit_GraphicsFeatureFactory_0();
     }
     NONE: GraphicsFeature | null = null;
     TRANSPARENT_IMAGE_CREATION: GraphicsFeature | null = null;

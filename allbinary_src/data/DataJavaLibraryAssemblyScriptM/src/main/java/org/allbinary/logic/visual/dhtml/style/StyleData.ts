@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.dhtml.style.StyleData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StyleData.jclinitDone) return;
+        StyleData.jclinitDone = true;
+        StyleData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StyleData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StyleData | null {
-        if (!StyleData.js_instance) {
-            StyleData.js_instance = true;
-            StyleData.jv_instance = new StyleData().jinit_StyleData_0();
-        }
+        StyleData.jclinit();
         return StyleData.jv_instance;
     }
     static set instance(value: StyleData | null) {
-        StyleData.js_instance = true;
+        StyleData.jclinit();
         StyleData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StyleData.jv_instance = new StyleData().jinit_StyleData_0();
     }
     NAME: string | null = null;
     NAMEMAXLEN: i32 = 0;

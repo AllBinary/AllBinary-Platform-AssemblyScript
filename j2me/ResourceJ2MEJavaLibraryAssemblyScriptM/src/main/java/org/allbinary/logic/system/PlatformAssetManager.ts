@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.PlatformAssetManager";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlatformAssetManager.jclinitDone) return;
+        PlatformAssetManager.jclinitDone = true;
+        PlatformAssetManager.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PlatformAssetManager | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PlatformAssetManager | null {
-        if (!PlatformAssetManager.js_instance) {
-            PlatformAssetManager.js_instance = true;
-            PlatformAssetManager.jv_instance = new PlatformAssetManager().jinit_PlatformAssetManager_0();
-        }
+        PlatformAssetManager.jclinit();
         return PlatformAssetManager.jv_instance;
     }
     static set instance(value: PlatformAssetManager | null) {
-        PlatformAssetManager.js_instance = true;
+        PlatformAssetManager.jclinit();
         PlatformAssetManager.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PlatformAssetManager.jv_instance = new PlatformAssetManager().jinit_PlatformAssetManager_0();
     }
 
     jinit_PlatformAssetManager_0(): PlatformAssetManager {

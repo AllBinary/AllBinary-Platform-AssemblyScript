@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.font.MyFontProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MyFontProcessor.jclinitDone) return;
+        MyFontProcessor.jclinitDone = true;
+        MyFontProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MyFontProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MyFontProcessor | null {
-        if (!MyFontProcessor.js_instance) {
-            MyFontProcessor.js_instance = true;
-            MyFontProcessor.jv_instance = new MyFontProcessor().jinit_MyFontProcessor_0();
-        }
+        MyFontProcessor.jclinit();
         return MyFontProcessor.jv_instance;
     }
     static set instance(value: MyFontProcessor | null) {
-        MyFontProcessor.js_instance = true;
+        MyFontProcessor.jclinit();
         MyFontProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MyFontProcessor.jv_instance = new MyFontProcessor().jinit_MyFontProcessor_0();
     }
 
     jinit_MyFontProcessor_0(): MyFontProcessor {

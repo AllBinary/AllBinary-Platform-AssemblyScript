@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.input.AllBinarySensorManager";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinarySensorManager.jclinitDone) return;
+        AllBinarySensorManager.jclinitDone = true;
+        AllBinarySensorManager.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!AllBinarySensorManager.js_instance) {
-            AllBinarySensorManager.js_instance = true;
-            AllBinarySensorManager.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        AllBinarySensorManager.jclinit();
         return AllBinarySensorManager.jv_instance;
     }
     static set instance(value: Object | null) {
-        AllBinarySensorManager.js_instance = true;
+        AllBinarySensorManager.jclinit();
         AllBinarySensorManager.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AllBinarySensorManager.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

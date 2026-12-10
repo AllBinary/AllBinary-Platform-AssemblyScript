@@ -24,19 +24,16 @@
 
     @lazy static jclinitDone: bool = false;
     @lazy static jv_capitalEventHandlerArray: StaticArray<CapitalEventHandler | null> | null = null;
-    @lazy static js_capitalEventHandlerArray: bool = false;
     static get capitalEventHandlerArray(): StaticArray<CapitalEventHandler | null> | null {
         CapitalEventHandlerFactory.jclinit();
-        if (!CapitalEventHandlerFactory.js_capitalEventHandlerArray) {
-            CapitalEventHandlerFactory.js_capitalEventHandlerArray = true;
-            CapitalEventHandlerFactory.jv_capitalEventHandlerArray = new StaticArray<CapitalEventHandler | null>(10);
-        }
         return CapitalEventHandlerFactory.jv_capitalEventHandlerArray;
     }
     static set capitalEventHandlerArray(value: StaticArray<CapitalEventHandler | null> | null) {
         CapitalEventHandlerFactory.jclinit();
-        CapitalEventHandlerFactory.js_capitalEventHandlerArray = true;
         CapitalEventHandlerFactory.jv_capitalEventHandlerArray = value;
+    }
+    static jclinit_capitalEventHandlerArray(): void {
+        CapitalEventHandlerFactory.jv_capitalEventHandlerArray = new StaticArray<CapitalEventHandler | null>(10);
     }
 
     jinit_CapitalEventHandlerFactory_0(): CapitalEventHandlerFactory {
@@ -48,6 +45,7 @@
     static jclinit(): void {
         if (CapitalEventHandlerFactory.jclinitDone) return;
         CapitalEventHandlerFactory.jclinitDone = true;
+        CapitalEventHandlerFactory.jclinit_capitalEventHandlerArray(); if (JThrowable.pending !== null) return;
         for (let index: i32 = CapitalEventHandlerFactory.capitalEventHandlerArray!.length - 1; index >= 0; index--) {
             CapitalEventHandlerFactory.capitalEventHandlerArray![index] = new CapitalEventHandler().jinit_CapitalEventHandler_0(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbeLicenseInterfaceFactory.jclinitDone) return;
+        AbeLicenseInterfaceFactory.jclinitDone = true;
+        AbeLicenseInterfaceFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: AbeLicenseInterfaceFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): AbeLicenseInterfaceFactory | null {
-        if (!AbeLicenseInterfaceFactory.js_SINGLETON) {
-            AbeLicenseInterfaceFactory.js_SINGLETON = true;
-            AbeLicenseInterfaceFactory.jv_SINGLETON = new AbeLicenseInterfaceFactory().jinit_AbeLicenseInterfaceFactory_0();
-        }
+        AbeLicenseInterfaceFactory.jclinit();
         return AbeLicenseInterfaceFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: AbeLicenseInterfaceFactory | null) {
-        AbeLicenseInterfaceFactory.js_SINGLETON = true;
+        AbeLicenseInterfaceFactory.jclinit();
         AbeLicenseInterfaceFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        AbeLicenseInterfaceFactory.jv_SINGLETON = new AbeLicenseInterfaceFactory().jinit_AbeLicenseInterfaceFactory_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

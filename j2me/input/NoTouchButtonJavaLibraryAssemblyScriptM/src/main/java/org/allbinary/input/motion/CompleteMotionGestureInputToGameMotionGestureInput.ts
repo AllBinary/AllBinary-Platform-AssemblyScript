@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CompleteMotionGestureInputToGameMotionGestureInput.jclinitDone) return;
+        CompleteMotionGestureInputToGameMotionGestureInput.jclinitDone = true;
+        CompleteMotionGestureInputToGameMotionGestureInput.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CompleteMotionGestureInputToGameMotionGestureInput | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CompleteMotionGestureInputToGameMotionGestureInput | null {
-        if (!CompleteMotionGestureInputToGameMotionGestureInput.js_instance) {
-            CompleteMotionGestureInputToGameMotionGestureInput.js_instance = true;
-            CompleteMotionGestureInputToGameMotionGestureInput.jv_instance = new CompleteMotionGestureInputToGameMotionGestureInput().jinit_CompleteMotionGestureInputToGameMotionGestureInput_0();
-        }
+        CompleteMotionGestureInputToGameMotionGestureInput.jclinit();
         return CompleteMotionGestureInputToGameMotionGestureInput.jv_instance;
     }
     static set instance(value: CompleteMotionGestureInputToGameMotionGestureInput | null) {
-        CompleteMotionGestureInputToGameMotionGestureInput.js_instance = true;
+        CompleteMotionGestureInputToGameMotionGestureInput.jclinit();
         CompleteMotionGestureInputToGameMotionGestureInput.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CompleteMotionGestureInputToGameMotionGestureInput.jv_instance = new CompleteMotionGestureInputToGameMotionGestureInput().jinit_CompleteMotionGestureInputToGameMotionGestureInput_0();
     }
     commonStrings: CommonStrings | null = null;
 

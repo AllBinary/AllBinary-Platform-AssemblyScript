@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.control.workflow.WorkFlowData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WorkFlowData.jclinitDone) return;
+        WorkFlowData.jclinitDone = true;
+        WorkFlowData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: WorkFlowData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): WorkFlowData | null {
-        if (!WorkFlowData.js_instance) {
-            WorkFlowData.js_instance = true;
-            WorkFlowData.jv_instance = new WorkFlowData().jinit_WorkFlowData_0();
-        }
+        WorkFlowData.jclinit();
         return WorkFlowData.jv_instance;
     }
     static set instance(value: WorkFlowData | null) {
-        WorkFlowData.js_instance = true;
+        WorkFlowData.jclinit();
         WorkFlowData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        WorkFlowData.jv_instance = new WorkFlowData().jinit_WorkFlowData_0();
     }
     WORKFLOWS: string | null = null;
     WORKFLOW: string | null = null;

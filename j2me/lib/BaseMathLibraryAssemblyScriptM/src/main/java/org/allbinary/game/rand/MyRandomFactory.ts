@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.rand.MyRandomFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MyRandomFactory.jclinitDone) return;
+        MyRandomFactory.jclinitDone = true;
+        MyRandomFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MyRandomFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MyRandomFactory | null {
-        if (!MyRandomFactory.js_instance) {
-            MyRandomFactory.js_instance = true;
-            MyRandomFactory.jv_instance = new MyRandomFactory().jinit_MyRandomFactory_0();
-        }
+        MyRandomFactory.jclinit();
         return MyRandomFactory.jv_instance;
     }
     static set instance(value: MyRandomFactory | null) {
-        MyRandomFactory.js_instance = true;
+        MyRandomFactory.jclinit();
         MyRandomFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MyRandomFactory.jv_instance = new MyRandomFactory().jinit_MyRandomFactory_0();
     }
     mathUtil: MathUtil | null = null;
     rand: JRandom | null = null;
@@ -63,14 +70,14 @@
     }
     
 
-    setSeed(seed: i64): void {
-        this.rand = new JRandom().jinit_JRandom_1(seed); if (JThrowable.pending !== null) return;
+    setSeed(seed_: i64): void {
+        this.rand = new JRandom().jinit_JRandom_1(seed_); if (JThrowable.pending !== null) return;
     }
     
 
     getNextInt(range: i32): i32 {
-        let div: i32 = (JInteger.MAX_VALUE / range) + 1;
-        return (this.rand!.nextInt0() / div);
+        let div_: i32 = (JInteger.MAX_VALUE / range) + 1;
+        return (this.rand!.nextInt0() / div_);
     }
     
 

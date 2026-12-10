@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.characters.CharacterSetData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CharacterSetData.jclinitDone) return;
+        CharacterSetData.jclinitDone = true;
+        CharacterSetData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CharacterSetData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CharacterSetData | null {
-        if (!CharacterSetData.js_instance) {
-            CharacterSetData.js_instance = true;
-            CharacterSetData.jv_instance = new CharacterSetData().jinit_CharacterSetData_0();
-        }
+        CharacterSetData.jclinit();
         return CharacterSetData.jv_instance;
     }
     static set instance(value: CharacterSetData | null) {
-        CharacterSetData.js_instance = true;
+        CharacterSetData.jclinit();
         CharacterSetData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CharacterSetData.jv_instance = new CharacterSetData().jinit_CharacterSetData_0();
     }
     US_ASCII: string | null = null;
     ISO_8859_1: string | null = null;

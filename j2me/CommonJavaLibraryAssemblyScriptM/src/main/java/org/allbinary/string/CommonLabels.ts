@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.string.CommonLabels";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommonLabels.jclinitDone) return;
+        CommonLabels.jclinitDone = true;
+        CommonLabels.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommonLabels | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommonLabels | null {
-        if (!CommonLabels.js_instance) {
-            CommonLabels.js_instance = true;
-            CommonLabels.jv_instance = new CommonLabels().jinit_CommonLabels_0();
-        }
+        CommonLabels.jclinit();
         return CommonLabels.jv_instance;
     }
     static set instance(value: CommonLabels | null) {
-        CommonLabels.js_instance = true;
+        CommonLabels.jclinit();
         CommonLabels.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommonLabels.jv_instance = new CommonLabels().jinit_CommonLabels_0();
     }
     WIDTH_LABEL: string | null = null;
     HEIGHT_LABEL: string | null = null;

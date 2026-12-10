@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.ShaderStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ShaderStrings.jclinitDone) return;
+        ShaderStrings.jclinitDone = true;
+        ShaderStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ShaderStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ShaderStrings | null {
-        if (!ShaderStrings.js_instance) {
-            ShaderStrings.js_instance = true;
-            ShaderStrings.jv_instance = new ShaderStrings().jinit_ShaderStrings_0();
-        }
+        ShaderStrings.jclinit();
         return ShaderStrings.jv_instance;
     }
     static set instance(value: ShaderStrings | null) {
-        ShaderStrings.js_instance = true;
+        ShaderStrings.jclinit();
         ShaderStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ShaderStrings.jv_instance = new ShaderStrings().jinit_ShaderStrings_0();
     }
     NO_PROGRAM_HANDLE: string | null = null;
     UNIFORM_BLOCK_HANDLE: string | null = null;

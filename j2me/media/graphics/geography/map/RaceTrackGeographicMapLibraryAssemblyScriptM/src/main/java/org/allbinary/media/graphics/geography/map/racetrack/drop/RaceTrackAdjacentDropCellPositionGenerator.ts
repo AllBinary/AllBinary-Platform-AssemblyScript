@@ -44,18 +44,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.drop.RaceTrackAdjacentDropCellPositionGenerator";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RaceTrackAdjacentDropCellPositionGenerator.jclinitDone) return;
+        RaceTrackAdjacentDropCellPositionGenerator.jclinitDone = true;
+        RaceTrackAdjacentDropCellPositionGenerator.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: RaceTrackAdjacentDropCellPositionGenerator | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): RaceTrackAdjacentDropCellPositionGenerator | null {
-        if (!RaceTrackAdjacentDropCellPositionGenerator.js_SINGLETON) {
-            RaceTrackAdjacentDropCellPositionGenerator.js_SINGLETON = true;
-            RaceTrackAdjacentDropCellPositionGenerator.jv_SINGLETON = new RaceTrackAdjacentDropCellPositionGenerator().jinit_RaceTrackAdjacentDropCellPositionGenerator_0();
-        }
+        RaceTrackAdjacentDropCellPositionGenerator.jclinit();
         return RaceTrackAdjacentDropCellPositionGenerator.jv_SINGLETON;
     }
     static set SINGLETON(value: RaceTrackAdjacentDropCellPositionGenerator | null) {
-        RaceTrackAdjacentDropCellPositionGenerator.js_SINGLETON = true;
+        RaceTrackAdjacentDropCellPositionGenerator.jclinit();
         RaceTrackAdjacentDropCellPositionGenerator.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        RaceTrackAdjacentDropCellPositionGenerator.jv_SINGLETON = new RaceTrackAdjacentDropCellPositionGenerator().jinit_RaceTrackAdjacentDropCellPositionGenerator_0();
     }
     layerCoveringCellPositionsUtil: LayerCoveringCellPositionsUtil | null = null;
     groupCommonFactory: GroupCommonFactory | null = null;

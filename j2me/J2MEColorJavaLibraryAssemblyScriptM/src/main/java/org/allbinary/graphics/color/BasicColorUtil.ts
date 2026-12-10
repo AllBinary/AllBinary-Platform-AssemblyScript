@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.color.BasicColorUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicColorUtil.jclinitDone) return;
+        BasicColorUtil.jclinitDone = true;
+        BasicColorUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicColorUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicColorUtil | null {
-        if (!BasicColorUtil.js_instance) {
-            BasicColorUtil.js_instance = true;
-            BasicColorUtil.jv_instance = new BasicColorUtil().jinit_BasicColorUtil_0();
-        }
+        BasicColorUtil.jclinit();
         return BasicColorUtil.jv_instance;
     }
     static set instance(value: BasicColorUtil | null) {
-        BasicColorUtil.js_instance = true;
+        BasicColorUtil.jclinit();
         BasicColorUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicColorUtil.jv_instance = new BasicColorUtil().jinit_BasicColorUtil_0();
     }
     ZERO_ARRAY: StaticArray<BasicColor | null> | null = null;
     ALPHA: i32 = 0;

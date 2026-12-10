@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.NoScoreable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoScoreable.jclinitDone) return;
+        NoScoreable.jclinitDone = true;
+        NoScoreable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NoScoreable | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NoScoreable | null {
-        if (!NoScoreable.js_SINGLETON) {
-            NoScoreable.js_SINGLETON = true;
-            NoScoreable.jv_SINGLETON = new NoScoreable().jinit_NoScoreable_0();
-        }
+        NoScoreable.jclinit();
         return NoScoreable.jv_SINGLETON;
     }
     static set SINGLETON(value: NoScoreable | null) {
-        NoScoreable.js_SINGLETON = true;
+        NoScoreable.jclinit();
         NoScoreable.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NoScoreable.jv_SINGLETON = new NoScoreable().jinit_NoScoreable_0();
     }
     
 

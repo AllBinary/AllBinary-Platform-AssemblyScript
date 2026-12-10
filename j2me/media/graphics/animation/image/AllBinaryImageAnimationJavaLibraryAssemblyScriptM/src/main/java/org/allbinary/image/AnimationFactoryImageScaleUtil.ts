@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.image.AnimationFactoryImageScaleUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnimationFactoryImageScaleUtil.jclinitDone) return;
+        AnimationFactoryImageScaleUtil.jclinitDone = true;
+        AnimationFactoryImageScaleUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnimationFactoryImageScaleUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnimationFactoryImageScaleUtil | null {
-        if (!AnimationFactoryImageScaleUtil.js_instance) {
-            AnimationFactoryImageScaleUtil.js_instance = true;
-            AnimationFactoryImageScaleUtil.jv_instance = new AnimationFactoryImageScaleUtil().jinit_AnimationFactoryImageScaleUtil_0();
-        }
+        AnimationFactoryImageScaleUtil.jclinit();
         return AnimationFactoryImageScaleUtil.jv_instance;
     }
     static set instance(value: AnimationFactoryImageScaleUtil | null) {
-        AnimationFactoryImageScaleUtil.js_instance = true;
+        AnimationFactoryImageScaleUtil.jclinit();
         AnimationFactoryImageScaleUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnimationFactoryImageScaleUtil.jv_instance = new AnimationFactoryImageScaleUtil().jinit_AnimationFactoryImageScaleUtil_0();
     }
     imageScaleUtil: ImageJ2MEScaleUtil | null = null;
 

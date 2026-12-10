@@ -39,12 +39,12 @@
     }
     
 
-    jinit_TextFieldItemValidator_4(textFieldItem: ABTextFieldItem | null, min: i32, max: i32, allowOnEmpty: bool): TextFieldItemValidator {
+    jinit_TextFieldItemValidator_4(textFieldItem: ABTextFieldItem | null, min_: i32, max_: i32, allowOnEmpty: bool): TextFieldItemValidator {
         super.jinit_ValidatorBase_0();
         this.jfields_TextFieldItemValidator();
         this.textFieldItem = textFieldItem;
-        this.min = min;
-        this.max = max;
+        this.min = min_;
+        this.max = max_;
         this.allowOnEmpty = allowOnEmpty;
         return this;
     }

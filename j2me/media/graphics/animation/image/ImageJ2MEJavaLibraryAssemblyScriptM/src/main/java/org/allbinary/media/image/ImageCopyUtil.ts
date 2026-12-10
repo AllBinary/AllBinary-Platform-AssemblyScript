@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageCopyUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageCopyUtil.jclinitDone) return;
+        ImageCopyUtil.jclinitDone = true;
+        ImageCopyUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageCopyUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageCopyUtil | null {
-        if (!ImageCopyUtil.js_instance) {
-            ImageCopyUtil.js_instance = true;
-            ImageCopyUtil.jv_instance = new ImageCopyUtil().jinit_ImageCopyUtil_0();
-        }
+        ImageCopyUtil.jclinit();
         return ImageCopyUtil.jv_instance;
     }
     static set instance(value: ImageCopyUtil | null) {
-        ImageCopyUtil.js_instance = true;
+        ImageCopyUtil.jclinit();
         ImageCopyUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageCopyUtil.jv_instance = new ImageCopyUtil().jinit_ImageCopyUtil_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

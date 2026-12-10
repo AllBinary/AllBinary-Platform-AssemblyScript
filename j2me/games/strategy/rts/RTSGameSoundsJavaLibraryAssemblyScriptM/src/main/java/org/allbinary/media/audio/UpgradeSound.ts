@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.UpgradeSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UpgradeSound.jclinitDone) return;
+        UpgradeSound.jclinitDone = true;
+        UpgradeSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!UpgradeSound.js_soundInterface) {
-            UpgradeSound.js_soundInterface = true;
-            UpgradeSound.jv_soundInterface = new UpgradeSound().jinit_UpgradeSound_0();
-        }
+        UpgradeSound.jclinit();
         return UpgradeSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        UpgradeSound.js_soundInterface = true;
+        UpgradeSound.jclinit();
         UpgradeSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        UpgradeSound.jv_soundInterface = new UpgradeSound().jinit_UpgradeSound_0();
     }
     
 

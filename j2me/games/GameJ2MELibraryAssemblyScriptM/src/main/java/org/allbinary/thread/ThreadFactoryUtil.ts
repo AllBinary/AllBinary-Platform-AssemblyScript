@@ -31,18 +31,25 @@
     jclassName(): string {
         return "org.allbinary.thread.ThreadFactoryUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreadFactoryUtil.jclinitDone) return;
+        ThreadFactoryUtil.jclinitDone = true;
+        ThreadFactoryUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadFactoryUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadFactoryUtil | null {
-        if (!ThreadFactoryUtil.js_instance) {
-            ThreadFactoryUtil.js_instance = true;
-            ThreadFactoryUtil.jv_instance = new ThreadFactoryUtil().jinit_ThreadFactoryUtil_0();
-        }
+        ThreadFactoryUtil.jclinit();
         return ThreadFactoryUtil.jv_instance;
     }
     static set instance(value: ThreadFactoryUtil | null) {
-        ThreadFactoryUtil.js_instance = true;
+        ThreadFactoryUtil.jclinit();
         ThreadFactoryUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThreadFactoryUtil.jv_instance = new ThreadFactoryUtil().jinit_ThreadFactoryUtil_0();
     }
     logUtil: LogUtil | null = null;
 

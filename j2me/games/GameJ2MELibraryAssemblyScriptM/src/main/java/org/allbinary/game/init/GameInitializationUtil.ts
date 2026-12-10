@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.init.GameInitializationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameInitializationUtil.jclinitDone) return;
+        GameInitializationUtil.jclinitDone = true;
+        GameInitializationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameInitializationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameInitializationUtil | null {
-        if (!GameInitializationUtil.js_instance) {
-            GameInitializationUtil.js_instance = true;
-            GameInitializationUtil.jv_instance = new GameInitializationUtil().jinit_GameInitializationUtil_0();
-        }
+        GameInitializationUtil.jclinit();
         return GameInitializationUtil.jv_instance;
     }
     static set instance(value: GameInitializationUtil | null) {
-        GameInitializationUtil.js_instance = true;
+        GameInitializationUtil.jclinit();
         GameInitializationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameInitializationUtil.jv_instance = new GameInitializationUtil().jinit_GameInitializationUtil_0();
     }
     EVENT: GameInitializedEvent | null = null;
 

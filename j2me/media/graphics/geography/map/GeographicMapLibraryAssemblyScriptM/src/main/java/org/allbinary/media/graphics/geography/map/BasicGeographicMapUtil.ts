@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicGeographicMapUtil.jclinitDone) return;
+        BasicGeographicMapUtil.jclinitDone = true;
+        BasicGeographicMapUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicGeographicMapUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicGeographicMapUtil | null {
-        if (!BasicGeographicMapUtil.js_instance) {
-            BasicGeographicMapUtil.js_instance = true;
-            BasicGeographicMapUtil.jv_instance = new BasicGeographicMapUtil().jinit_BasicGeographicMapUtil_0();
-        }
+        BasicGeographicMapUtil.jclinit();
         return BasicGeographicMapUtil.jv_instance;
     }
     static set instance(value: BasicGeographicMapUtil | null) {
-        BasicGeographicMapUtil.js_instance = true;
+        BasicGeographicMapUtil.jclinit();
         BasicGeographicMapUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicGeographicMapUtil.jv_instance = new BasicGeographicMapUtil().jinit_BasicGeographicMapUtil_0();
     }
     logUtil: LogUtil | null = null;
 

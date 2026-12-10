@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LockedResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LockedResources.jclinitDone) return;
+        LockedResources.jclinitDone = true;
+        LockedResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LockedResources | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LockedResources | null {
-        if (!LockedResources.js_instance) {
-            LockedResources.js_instance = true;
-            LockedResources.jv_instance = new LockedResources().jinit_LockedResources_0();
-        }
+        LockedResources.jclinit();
         return LockedResources.jv_instance;
     }
     static set instance(value: LockedResources | null) {
-        LockedResources.js_instance = true;
+        LockedResources.jclinit();
         LockedResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LockedResources.jv_instance = new LockedResources().jinit_LockedResources_0();
     }
     LOCKED_DEMO_GAME_FEATURE_RESOURCE: string | null = null;
 

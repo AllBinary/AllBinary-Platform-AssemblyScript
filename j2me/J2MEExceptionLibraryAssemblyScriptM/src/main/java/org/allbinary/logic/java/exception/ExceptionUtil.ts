@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.java.exception.ExceptionUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ExceptionUtil.jclinitDone) return;
+        ExceptionUtil.jclinitDone = true;
+        ExceptionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ExceptionUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ExceptionUtil | null {
-        if (!ExceptionUtil.js_instance) {
-            ExceptionUtil.js_instance = true;
-            ExceptionUtil.jv_instance = new ExceptionUtil().jinit_ExceptionUtil_0();
-        }
+        ExceptionUtil.jclinit();
         return ExceptionUtil.jv_instance;
     }
     static set instance(value: ExceptionUtil | null) {
-        ExceptionUtil.js_instance = true;
+        ExceptionUtil.jclinit();
         ExceptionUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ExceptionUtil.jv_instance = new ExceptionUtil().jinit_ExceptionUtil_0();
     }
     PRETEND_EXCEPTION: JException | null = null;
     NONE: string | null = null;

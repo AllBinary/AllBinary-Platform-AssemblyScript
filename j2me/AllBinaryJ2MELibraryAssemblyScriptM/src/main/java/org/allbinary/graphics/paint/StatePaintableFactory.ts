@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.paint.StatePaintableFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StatePaintableFactory.jclinitDone) return;
+        StatePaintableFactory.jclinitDone = true;
+        StatePaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StatePaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StatePaintable | null {
-        if (!StatePaintableFactory.js_instance) {
-            StatePaintableFactory.js_instance = true;
-            StatePaintableFactory.jv_instance = new StatePaintable().jinit_StatePaintable_0();
-        }
+        StatePaintableFactory.jclinit();
         return StatePaintableFactory.jv_instance;
     }
     static set instance(value: StatePaintable | null) {
-        StatePaintableFactory.js_instance = true;
+        StatePaintableFactory.jclinit();
         StatePaintableFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StatePaintableFactory.jv_instance = new StatePaintable().jinit_StatePaintable_0();
     }
 
     jinit_StatePaintableFactory_0(): StatePaintableFactory {

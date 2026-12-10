@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageModifierUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageModifierUtil.jclinitDone) return;
+        ImageModifierUtil.jclinitDone = true;
+        ImageModifierUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageModifierUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageModifierUtil | null {
-        if (!ImageModifierUtil.js_instance) {
-            ImageModifierUtil.js_instance = true;
-            ImageModifierUtil.jv_instance = new ImageModifierUtil().jinit_ImageModifierUtil_0();
-        }
+        ImageModifierUtil.jclinit();
         return ImageModifierUtil.jv_instance;
     }
     static set instance(value: ImageModifierUtil | null) {
-        ImageModifierUtil.js_instance = true;
+        ImageModifierUtil.jclinit();
         ImageModifierUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageModifierUtil.jv_instance = new ImageModifierUtil().jinit_ImageModifierUtil_0();
     }
 
     jinit_ImageModifierUtil_0(): ImageModifierUtil {

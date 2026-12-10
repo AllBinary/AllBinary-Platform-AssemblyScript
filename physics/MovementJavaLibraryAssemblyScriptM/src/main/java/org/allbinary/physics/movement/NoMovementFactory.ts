@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.physics.movement.NoMovementFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoMovementFactory.jclinitDone) return;
+        NoMovementFactory.jclinitDone = true;
+        NoMovementFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoMovementFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoMovementFactory | null {
-        if (!NoMovementFactory.js_instance) {
-            NoMovementFactory.js_instance = true;
-            NoMovementFactory.jv_instance = new NoMovementFactory().jinit_NoMovementFactory_0();
-        }
+        NoMovementFactory.jclinit();
         return NoMovementFactory.jv_instance;
     }
     static set instance(value: NoMovementFactory | null) {
-        NoMovementFactory.js_instance = true;
+        NoMovementFactory.jclinit();
         NoMovementFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoMovementFactory.jv_instance = new NoMovementFactory().jinit_NoMovementFactory_0();
     }
     movement: Movement | null = null;
 

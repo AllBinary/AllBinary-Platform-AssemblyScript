@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.animation.FixedPoint";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FixedPoint.jclinitDone) return;
+        FixedPoint.jclinitDone = true;
+        FixedPoint.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FixedPoint | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FixedPoint | null {
-        if (!FixedPoint.js_instance) {
-            FixedPoint.js_instance = true;
-            FixedPoint.jv_instance = new FixedPoint().jinit_FixedPoint_0();
-        }
+        FixedPoint.jclinit();
         return FixedPoint.jv_instance;
     }
     static set instance(value: FixedPoint | null) {
-        FixedPoint.js_instance = true;
+        FixedPoint.jclinit();
         FixedPoint.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FixedPoint.jv_instance = new FixedPoint().jinit_FixedPoint_0();
     }
     ONE: i32 = 0;
 

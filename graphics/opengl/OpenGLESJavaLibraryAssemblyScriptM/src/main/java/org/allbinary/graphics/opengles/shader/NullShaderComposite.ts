@@ -24,22 +24,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.NullShaderComposite";
     }
-    @lazy static jv_instance: NullShaderComposite | null = null;
-    @lazy static js_instance: bool = false;
-    static get instance(): NullShaderComposite | null {
-        if (!NullShaderComposite.js_instance) {
-            NullShaderComposite.js_instance = true;
-            NullShaderComposite.jv_instance = changetype<NullShaderComposite | null>(0) /* Java anonymous class: not converted
-        
 
-        init(gl: GL10 | null): void {
-        } */;
-        }
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullShaderComposite.jclinitDone) return;
+        NullShaderComposite.jclinitDone = true;
+        NullShaderComposite.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
+    @lazy static jv_instance: NullShaderComposite | null = null;
+    static get instance(): NullShaderComposite | null {
+        NullShaderComposite.jclinit();
         return NullShaderComposite.jv_instance;
     }
     static set instance(value: NullShaderComposite | null) {
-        NullShaderComposite.js_instance = true;
+        NullShaderComposite.jclinit();
         NullShaderComposite.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullShaderComposite.jv_instance = new NullShaderComposite_Anon_instance_1().jinit_NullShaderComposite_Anon_instance_1_8(OpenGLCapabilities.getInstance()!.VERSION_2_0, StaticArray.fromArray<Shader | null>([new Shader().jinit_Shader_0(), new Shader().jinit_Shader_0()]), CompositeShaderUpdater.getInstance(), ShaderInitializer.getInstance(), ModelViewProjection.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance(), NullOpenGLProcessorFactory.getInstance());
     }
     
 
@@ -53,5 +56,22 @@
         this.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory.getInstance(); if (JThrowable.pending !== null) return this;
         return this;
     }
+}
+
+@global export class NullShaderComposite_Anon_instance_1 extends NullShaderComposite {
+
+    jclassName(): string {
+        return "org.allbinary.graphics.opengles.shader.NullShaderComposite_Anon_instance_1";
+    }
+        
+
+        jinit_NullShaderComposite_Anon_instance_1_8(jarg0: string | null, jarg1: StaticArray<Shader | null> | null, jarg2: CompositeShaderUpdater | null, jarg3: ShaderInitializer | null, jarg4: ModelViewProjection | null, jarg5: OpenGLProcessor | null, jarg6: OpenGLProcessor | null, jarg7: OpenGLProcessor | null): NullShaderComposite_Anon_instance_1 {
+            super.jinit_NullShaderComposite_8(jarg0, jarg1, jarg2, jarg3, jarg4, jarg5, jarg6, jarg7);
+            return this;
+        }
+        
+
+        init(gl: GL10 | null): void {
+        }
 }
 

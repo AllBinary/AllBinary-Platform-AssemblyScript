@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.util.BasicArrayListUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicArrayListUtil.jclinitDone) return;
+        BasicArrayListUtil.jclinitDone = true;
+        BasicArrayListUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BasicArrayListUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BasicArrayListUtil | null {
-        if (!BasicArrayListUtil.js_instance) {
-            BasicArrayListUtil.js_instance = true;
-            BasicArrayListUtil.jv_instance = new BasicArrayListUtil().jinit_BasicArrayListUtil_0();
-        }
+        BasicArrayListUtil.jclinit();
         return BasicArrayListUtil.jv_instance;
     }
     static set instance(value: BasicArrayListUtil | null) {
-        BasicArrayListUtil.js_instance = true;
+        BasicArrayListUtil.jclinit();
         BasicArrayListUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BasicArrayListUtil.jv_instance = new BasicArrayListUtil().jinit_BasicArrayListUtil_0();
     }
     NULL_ARRAY_OF_ARRAY: StaticArray<StaticArray<BasicArrayList | null> | null> | null = null;
     myRandomFactory: MyRandomFactory | null = null;

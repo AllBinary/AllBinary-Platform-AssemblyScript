@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.configuration.ApplicationConfiguration";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ApplicationConfiguration.jclinitDone) return;
+        ApplicationConfiguration.jclinitDone = true;
+        ApplicationConfiguration.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!ApplicationConfiguration.js_instance) {
-            ApplicationConfiguration.js_instance = true;
-            ApplicationConfiguration.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        ApplicationConfiguration.jclinit();
         return ApplicationConfiguration.jv_instance;
     }
     static set instance(value: Object | null) {
-        ApplicationConfiguration.js_instance = true;
+        ApplicationConfiguration.jclinit();
         ApplicationConfiguration.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ApplicationConfiguration.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     fullscreen: bool = false;

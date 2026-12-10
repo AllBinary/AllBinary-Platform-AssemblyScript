@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.MathUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MathUtil.jclinitDone) return;
+        MathUtil.jclinitDone = true;
+        MathUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MathUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MathUtil | null {
-        if (!MathUtil.js_instance) {
-            MathUtil.js_instance = true;
-            MathUtil.jv_instance = new MathUtil().jinit_MathUtil_0();
-        }
+        MathUtil.jclinit();
         return MathUtil.jv_instance;
     }
     static set instance(value: MathUtil | null) {
-        MathUtil.js_instance = true;
+        MathUtil.jclinit();
         MathUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MathUtil.jv_instance = new MathUtil().jinit_MathUtil_0();
     }
     ACCURACY: i32 = 0;
 

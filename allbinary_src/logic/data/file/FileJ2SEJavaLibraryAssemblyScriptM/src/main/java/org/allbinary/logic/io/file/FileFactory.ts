@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileFactory.jclinitDone) return;
+        FileFactory.jclinitDone = true;
+        FileFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileFactory | null {
-        if (!FileFactory.js_instance) {
-            FileFactory.js_instance = true;
-            FileFactory.jv_instance = new FileFactory().jinit_FileFactory_0();
-        }
+        FileFactory.jclinit();
         return FileFactory.jv_instance;
     }
     static set instance(value: FileFactory | null) {
-        FileFactory.js_instance = true;
+        FileFactory.jclinit();
         FileFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileFactory.jv_instance = new FileFactory().jinit_FileFactory_0();
     }
 
     jinit_FileFactory_0(): FileFactory {

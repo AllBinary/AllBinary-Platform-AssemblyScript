@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.SmallIntegerSingletonFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SmallIntegerSingletonFactory.jclinitDone) return;
+        SmallIntegerSingletonFactory.jclinitDone = true;
+        SmallIntegerSingletonFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SmallIntegerSingletonFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SmallIntegerSingletonFactory | null {
-        if (!SmallIntegerSingletonFactory.js_instance) {
-            SmallIntegerSingletonFactory.js_instance = true;
-            SmallIntegerSingletonFactory.jv_instance = new SmallIntegerSingletonFactory().jinit_SmallIntegerSingletonFactory_0();
-        }
+        SmallIntegerSingletonFactory.jclinit();
         return SmallIntegerSingletonFactory.jv_instance;
     }
     static set instance(value: SmallIntegerSingletonFactory | null) {
-        SmallIntegerSingletonFactory.js_instance = true;
+        SmallIntegerSingletonFactory.jclinit();
         SmallIntegerSingletonFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SmallIntegerSingletonFactory.jv_instance = new SmallIntegerSingletonFactory().jinit_SmallIntegerSingletonFactory_0();
     }
     NEGATIVE_MAX: i32 = 0;
     POSITIVE_MAX: i32 = 0;

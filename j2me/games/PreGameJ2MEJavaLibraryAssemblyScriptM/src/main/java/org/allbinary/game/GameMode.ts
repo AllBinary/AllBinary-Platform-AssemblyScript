@@ -21,44 +21,51 @@
     jclassName(): string {
         return "org.allbinary.game.GameMode";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameMode.jclinitDone) return;
+        GameMode.jclinitDone = true;
+        GameMode.jclinit_NONE(); if (JThrowable.pending !== null) return;
+        GameMode.jclinit_SERVER(); if (JThrowable.pending !== null) return;
+        GameMode.jclinit_CLIENT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NONE: GameMode | null = null;
-    @lazy static js_NONE: bool = false;
     static get NONE(): GameMode | null {
-        if (!GameMode.js_NONE) {
-            GameMode.js_NONE = true;
-            GameMode.jv_NONE = new GameMode().jinit_GameMode_1(StringUtil.getInstance()!.NULL_STRING);
-        }
+        GameMode.jclinit();
         return GameMode.jv_NONE;
     }
     static set NONE(value: GameMode | null) {
-        GameMode.js_NONE = true;
+        GameMode.jclinit();
         GameMode.jv_NONE = value;
     }
+    static jclinit_NONE(): void {
+        GameMode.jv_NONE = new GameMode().jinit_GameMode_1(StringUtil.getInstance()!.NULL_STRING);
+    }
     @lazy static jv_SERVER: GameMode | null = null;
-    @lazy static js_SERVER: bool = false;
     static get SERVER(): GameMode | null {
-        if (!GameMode.js_SERVER) {
-            GameMode.js_SERVER = true;
-            GameMode.jv_SERVER = new GameMode().jinit_GameMode_1("Server");
-        }
+        GameMode.jclinit();
         return GameMode.jv_SERVER;
     }
     static set SERVER(value: GameMode | null) {
-        GameMode.js_SERVER = true;
+        GameMode.jclinit();
         GameMode.jv_SERVER = value;
     }
+    static jclinit_SERVER(): void {
+        GameMode.jv_SERVER = new GameMode().jinit_GameMode_1("Server");
+    }
     @lazy static jv_CLIENT: GameMode | null = null;
-    @lazy static js_CLIENT: bool = false;
     static get CLIENT(): GameMode | null {
-        if (!GameMode.js_CLIENT) {
-            GameMode.js_CLIENT = true;
-            GameMode.jv_CLIENT = new GameMode().jinit_GameMode_1("Client");
-        }
+        GameMode.jclinit();
         return GameMode.jv_CLIENT;
     }
     static set CLIENT(value: GameMode | null) {
-        GameMode.js_CLIENT = true;
+        GameMode.jclinit();
         GameMode.jv_CLIENT = value;
+    }
+    static jclinit_CLIENT(): void {
+        GameMode.jv_CLIENT = new GameMode().jinit_GameMode_1("Client");
     }
     name: string | null = null;
 

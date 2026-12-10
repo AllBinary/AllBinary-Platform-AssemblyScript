@@ -25,21 +25,28 @@
     jclassName(): string {
         return "org.allbinary.game.layer.unit.UnitGameResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitGameResources.jclinitDone) return;
+        UnitGameResources.jclinitDone = true;
+        UnitGameResources.jclinit_ICON_BUILD(); if (JThrowable.pending !== null) return;
+    }
     @lazy static readonly ICON: string | null = "_icon";
     @lazy static readonly BUILD: string | null = "_build";
     @lazy static readonly DESTROY: string | null = "_destroy";
     @lazy static jv_ICON_BUILD: string | null = null;
-    @lazy static js_ICON_BUILD: bool = false;
     static get ICON_BUILD(): string | null {
-        if (!UnitGameResources.js_ICON_BUILD) {
-            UnitGameResources.js_ICON_BUILD = true;
-            UnitGameResources.jv_ICON_BUILD = jstr("_icon") + jstr(UnitGameResources.BUILD);
-        }
+        UnitGameResources.jclinit();
         return UnitGameResources.jv_ICON_BUILD;
     }
     static set ICON_BUILD(value: string | null) {
-        UnitGameResources.js_ICON_BUILD = true;
+        UnitGameResources.jclinit();
         UnitGameResources.jv_ICON_BUILD = value;
+    }
+    static jclinit_ICON_BUILD(): void {
+        UnitGameResources.jv_ICON_BUILD = jstr("_icon") + jstr(UnitGameResources.BUILD);
     }
     NAME: string | null = null;
     RESOURCE_ICON_ANIMATION: string | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.content.NotificationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NotificationUtil.jclinitDone) return;
+        NotificationUtil.jclinitDone = true;
+        NotificationUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NotificationUtil | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NotificationUtil | null {
-        if (!NotificationUtil.js_SINGLETON) {
-            NotificationUtil.js_SINGLETON = true;
-            NotificationUtil.jv_SINGLETON = new NotificationUtil().jinit_NotificationUtil_0();
-        }
+        NotificationUtil.jclinit();
         return NotificationUtil.jv_SINGLETON;
     }
     static set SINGLETON(value: NotificationUtil | null) {
-        NotificationUtil.js_SINGLETON = true;
+        NotificationUtil.jclinit();
         NotificationUtil.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NotificationUtil.jv_SINGLETON = new NotificationUtil().jinit_NotificationUtil_0();
     }
 
     jinit_NotificationUtil_0(): NotificationUtil {

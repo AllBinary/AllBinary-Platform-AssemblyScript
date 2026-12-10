@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.animation.caption.CaptionAnimationHelperBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CaptionAnimationHelperBase.jclinitDone) return;
+        CaptionAnimationHelperBase.jclinitDone = true;
+        CaptionAnimationHelperBase.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_INSTANCE: CaptionAnimationHelperBase | null = null;
-    @lazy static js_INSTANCE: bool = false;
     static get INSTANCE(): CaptionAnimationHelperBase | null {
-        if (!CaptionAnimationHelperBase.js_INSTANCE) {
-            CaptionAnimationHelperBase.js_INSTANCE = true;
-            CaptionAnimationHelperBase.jv_INSTANCE = new CaptionAnimationHelperBase().jinit_CaptionAnimationHelperBase_0();
-        }
+        CaptionAnimationHelperBase.jclinit();
         return CaptionAnimationHelperBase.jv_INSTANCE;
     }
     static set INSTANCE(value: CaptionAnimationHelperBase | null) {
-        CaptionAnimationHelperBase.js_INSTANCE = true;
+        CaptionAnimationHelperBase.jclinit();
         CaptionAnimationHelperBase.jv_INSTANCE = value;
+    }
+    static jclinit_INSTANCE(): void {
+        CaptionAnimationHelperBase.jv_INSTANCE = new CaptionAnimationHelperBase().jinit_CaptionAnimationHelperBase_0();
     }
 
     jinit_CaptionAnimationHelperBase_0(): CaptionAnimationHelperBase {

@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLESImageExclusionUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLESImageExclusionUtil.jclinitDone) return;
+        OpenGLESImageExclusionUtil.jclinitDone = true;
+        OpenGLESImageExclusionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLESImageExclusionUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLESImageExclusionUtil | null {
-        if (!OpenGLESImageExclusionUtil.js_instance) {
-            OpenGLESImageExclusionUtil.js_instance = true;
-            OpenGLESImageExclusionUtil.jv_instance = new OpenGLESImageExclusionUtil().jinit_OpenGLESImageExclusionUtil_0();
-        }
+        OpenGLESImageExclusionUtil.jclinit();
         return OpenGLESImageExclusionUtil.jv_instance;
     }
     static set instance(value: OpenGLESImageExclusionUtil | null) {
-        OpenGLESImageExclusionUtil.js_instance = true;
+        OpenGLESImageExclusionUtil.jclinit();
         OpenGLESImageExclusionUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLESImageExclusionUtil.jv_instance = new OpenGLESImageExclusionUtil().jinit_OpenGLESImageExclusionUtil_0();
     }
     list: BasicArrayList | null = null;
 

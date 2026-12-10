@@ -108,8 +108,8 @@
                 newCapacity = minSize;
             }
             let copy: StaticArray<u16> | null = new StaticArray<u16>(newCapacity);
-            let min: i32 = this.min(this.charArray!.length, newCapacity); if (JThrowable.pending !== null) return;
-            JSystem.arraycopy(this.charArray, 0, copy, 0, min); if (JThrowable.pending !== null) return;
+            let min_: i32 = this.min(this.charArray!.length, newCapacity); if (JThrowable.pending !== null) return;
+            JSystem.arraycopy(this.charArray, 0, copy, 0, min_); if (JThrowable.pending !== null) return;
             this.charArray = copy;
         } if (JThrowable.pending !== null) return;
     }

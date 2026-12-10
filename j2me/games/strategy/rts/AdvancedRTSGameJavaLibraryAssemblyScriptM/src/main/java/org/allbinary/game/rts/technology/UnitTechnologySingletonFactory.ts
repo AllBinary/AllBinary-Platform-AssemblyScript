@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.rts.technology.UnitTechnologySingletonFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UnitTechnologySingletonFactory.jclinitDone) return;
+        UnitTechnologySingletonFactory.jclinitDone = true;
+        UnitTechnologySingletonFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: UnitTechnologySingletonFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): UnitTechnologySingletonFactory | null {
-        if (!UnitTechnologySingletonFactory.js_instance) {
-            UnitTechnologySingletonFactory.js_instance = true;
-            UnitTechnologySingletonFactory.jv_instance = new UnitTechnologySingletonFactory().jinit_UnitTechnologySingletonFactory_0();
-        }
+        UnitTechnologySingletonFactory.jclinit();
         return UnitTechnologySingletonFactory.jv_instance;
     }
     static set instance(value: UnitTechnologySingletonFactory | null) {
-        UnitTechnologySingletonFactory.js_instance = true;
+        UnitTechnologySingletonFactory.jclinit();
         UnitTechnologySingletonFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        UnitTechnologySingletonFactory.jv_instance = new UnitTechnologySingletonFactory().jinit_UnitTechnologySingletonFactory_0();
     }
     damage: i32 = 0;
     health: i32 = 0;

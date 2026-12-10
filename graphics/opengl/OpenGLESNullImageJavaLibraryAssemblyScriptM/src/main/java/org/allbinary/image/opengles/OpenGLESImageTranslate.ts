@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLESImageTranslate";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLESImageTranslate.jclinitDone) return;
+        OpenGLESImageTranslate.jclinitDone = true;
+        OpenGLESImageTranslate.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLESImageTranslate | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLESImageTranslate | null {
-        if (!OpenGLESImageTranslate.js_instance) {
-            OpenGLESImageTranslate.js_instance = true;
-            OpenGLESImageTranslate.jv_instance = new OpenGLESImageTranslate().jinit_OpenGLESImageTranslate_0();
-        }
+        OpenGLESImageTranslate.jclinit();
         return OpenGLESImageTranslate.jv_instance;
     }
     static set instance(value: OpenGLESImageTranslate | null) {
-        OpenGLESImageTranslate.js_instance = true;
+        OpenGLESImageTranslate.jclinit();
         OpenGLESImageTranslate.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLESImageTranslate.jv_instance = new OpenGLESImageTranslate().jinit_OpenGLESImageTranslate_0();
     }
 
     jinit_OpenGLESImageTranslate_0(): OpenGLESImageTranslate {

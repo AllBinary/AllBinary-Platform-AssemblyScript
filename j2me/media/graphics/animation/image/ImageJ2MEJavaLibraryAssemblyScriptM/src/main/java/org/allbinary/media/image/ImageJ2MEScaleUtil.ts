@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageJ2MEScaleUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageJ2MEScaleUtil.jclinitDone) return;
+        ImageJ2MEScaleUtil.jclinitDone = true;
+        ImageJ2MEScaleUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageJ2MEScaleUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageJ2MEScaleUtil | null {
-        if (!ImageJ2MEScaleUtil.js_instance) {
-            ImageJ2MEScaleUtil.js_instance = true;
-            ImageJ2MEScaleUtil.jv_instance = new ImageJ2MEScaleUtil().jinit_ImageJ2MEScaleUtil_0();
-        }
+        ImageJ2MEScaleUtil.jclinit();
         return ImageJ2MEScaleUtil.jv_instance;
     }
     static set instance(value: ImageJ2MEScaleUtil | null) {
-        ImageJ2MEScaleUtil.js_instance = true;
+        ImageJ2MEScaleUtil.jclinit();
         ImageJ2MEScaleUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageJ2MEScaleUtil.jv_instance = new ImageJ2MEScaleUtil().jinit_ImageJ2MEScaleUtil_0();
     }
     
 

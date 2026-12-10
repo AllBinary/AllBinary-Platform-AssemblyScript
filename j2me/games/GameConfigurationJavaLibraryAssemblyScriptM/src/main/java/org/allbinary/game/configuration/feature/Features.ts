@@ -32,18 +32,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.Features";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Features.jclinitDone) return;
+        Features.jclinitDone = true;
+        Features.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: Object | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): Object | null {
-        if (!Features.js_SINGLETON) {
-            Features.js_SINGLETON = true;
-            Features.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        Features.jclinit();
         return Features.jv_SINGLETON;
     }
     static set SINGLETON(value: Object | null) {
-        Features.js_SINGLETON = true;
+        Features.jclinit();
         Features.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        Features.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

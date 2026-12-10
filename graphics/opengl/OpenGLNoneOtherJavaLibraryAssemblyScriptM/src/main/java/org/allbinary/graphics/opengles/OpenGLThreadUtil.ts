@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLThreadUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLThreadUtil.jclinitDone) return;
+        OpenGLThreadUtil.jclinitDone = true;
+        OpenGLThreadUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLThreadUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLThreadUtil | null {
-        if (!OpenGLThreadUtil.js_instance) {
-            OpenGLThreadUtil.js_instance = true;
-            OpenGLThreadUtil.jv_instance = new OpenGLThreadUtil().jinit_OpenGLThreadUtil_0();
-        }
+        OpenGLThreadUtil.jclinit();
         return OpenGLThreadUtil.jv_instance;
     }
     static set instance(value: OpenGLThreadUtil | null) {
-        OpenGLThreadUtil.js_instance = true;
+        OpenGLThreadUtil.jclinit();
         OpenGLThreadUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLThreadUtil.jv_instance = new OpenGLThreadUtil().jinit_OpenGLThreadUtil_0();
     }
 
     jinit_OpenGLThreadUtil_0(): OpenGLThreadUtil {

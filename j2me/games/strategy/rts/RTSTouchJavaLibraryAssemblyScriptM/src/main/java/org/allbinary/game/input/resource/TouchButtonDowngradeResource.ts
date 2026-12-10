@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.resource.TouchButtonDowngradeResource";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchButtonDowngradeResource.jclinitDone) return;
+        TouchButtonDowngradeResource.jclinitDone = true;
+        TouchButtonDowngradeResource.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TouchButtonResource | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TouchButtonResource | null {
-        if (!TouchButtonDowngradeResource.js_instance) {
-            TouchButtonDowngradeResource.js_instance = true;
-            TouchButtonDowngradeResource.jv_instance = new TouchButtonDowngradeResource().jinit_TouchButtonDowngradeResource_0();
-        }
+        TouchButtonDowngradeResource.jclinit();
         return TouchButtonDowngradeResource.jv_instance;
     }
     static set instance(value: TouchButtonResource | null) {
-        TouchButtonDowngradeResource.js_instance = true;
+        TouchButtonDowngradeResource.jclinit();
         TouchButtonDowngradeResource.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchButtonDowngradeResource.jv_instance = new TouchButtonDowngradeResource().jinit_TouchButtonDowngradeResource_0();
     }
     
 

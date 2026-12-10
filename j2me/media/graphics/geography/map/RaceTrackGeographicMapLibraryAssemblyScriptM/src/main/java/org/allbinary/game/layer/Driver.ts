@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.Driver";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Driver.jclinitDone) return;
+        Driver.jclinitDone = true;
+        Driver.jclinit_NULL_DRIVER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_DRIVER: Driver | null = null;
-    @lazy static js_NULL_DRIVER: bool = false;
     static get NULL_DRIVER(): Driver | null {
-        if (!Driver.js_NULL_DRIVER) {
-            Driver.js_NULL_DRIVER = true;
-            Driver.jv_NULL_DRIVER = new Driver().jinit_Driver_3(SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0), new Aggression().jinit_Aggression_3(SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0)));
-        }
+        Driver.jclinit();
         return Driver.jv_NULL_DRIVER;
     }
     static set NULL_DRIVER(value: Driver | null) {
-        Driver.js_NULL_DRIVER = true;
+        Driver.jclinit();
         Driver.jv_NULL_DRIVER = value;
+    }
+    static jclinit_NULL_DRIVER(): void {
+        Driver.jv_NULL_DRIVER = new Driver().jinit_Driver_3(SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0), new Aggression().jinit_Aggression_3(SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0)));
     }
     turnSpeed: JInteger | null = null;
     trackPathSelectionSkill: JInteger | null = null;

@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.weapon.CollidableWeaponBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CollidableWeaponBehavior.jclinitDone) return;
+        CollidableWeaponBehavior.jclinitDone = true;
+        CollidableWeaponBehavior.jclinit_NULL_COLLIDABLE_WEAPON_BEHAVIOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR: Object | null = null;
-    @lazy static js_NULL_COLLIDABLE_WEAPON_BEHAVIOR: bool = false;
     static get NULL_COLLIDABLE_WEAPON_BEHAVIOR(): Object | null {
-        if (!CollidableWeaponBehavior.js_NULL_COLLIDABLE_WEAPON_BEHAVIOR) {
-            CollidableWeaponBehavior.js_NULL_COLLIDABLE_WEAPON_BEHAVIOR = true;
-            CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        CollidableWeaponBehavior.jclinit();
         return CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR;
     }
     static set NULL_COLLIDABLE_WEAPON_BEHAVIOR(value: Object | null) {
-        CollidableWeaponBehavior.js_NULL_COLLIDABLE_WEAPON_BEHAVIOR = true;
+        CollidableWeaponBehavior.jclinit();
         CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = value;
+    }
+    static jclinit_NULL_COLLIDABLE_WEAPON_BEHAVIOR(): void {
+        CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil.getInstance()!.NULL_OBJECT;
     }
     collided: bool = false;
     collisionHelper: CollisionHelper | null = null;

@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.LogFormatUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogFormatUtil.jclinitDone) return;
+        LogFormatUtil.jclinitDone = true;
+        LogFormatUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LogFormatUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LogFormatUtil | null {
-        if (!LogFormatUtil.js_instance) {
-            LogFormatUtil.js_instance = true;
-            LogFormatUtil.jv_instance = new LogFormatUtil().jinit_LogFormatUtil_0();
-        }
+        LogFormatUtil.jclinit();
         return LogFormatUtil.jv_instance;
     }
     static set instance(value: LogFormatUtil | null) {
-        LogFormatUtil.js_instance = true;
+        LogFormatUtil.jclinit();
         LogFormatUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LogFormatUtil.jv_instance = new LogFormatUtil().jinit_LogFormatUtil_0();
     }
     timeStampUtil: TimeStampUtil | null = null;
     commonSeps: CommonSeps | null = null;

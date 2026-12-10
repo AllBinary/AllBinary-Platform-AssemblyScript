@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.GameKey";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameKey.jclinitDone) return;
+        GameKey.jclinitDone = true;
+        GameKey.jclinit_NULL_GAME_KEY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GAME_KEY: GameKey | null = null;
-    @lazy static js_NULL_GAME_KEY: bool = false;
     static get NULL_GAME_KEY(): GameKey | null {
-        if (!GameKey.js_NULL_GAME_KEY) {
-            GameKey.js_NULL_GAME_KEY = true;
-            GameKey.jv_NULL_GAME_KEY = new GameKey().jinit_GameKey_2(-1, StringUtil.getInstance()!.NULL_STRING);
-        }
+        GameKey.jclinit();
         return GameKey.jv_NULL_GAME_KEY;
     }
     static set NULL_GAME_KEY(value: GameKey | null) {
-        GameKey.js_NULL_GAME_KEY = true;
+        GameKey.jclinit();
         GameKey.jv_NULL_GAME_KEY = value;
+    }
+    static jclinit_NULL_GAME_KEY(): void {
+        GameKey.jv_NULL_GAME_KEY = new GameKey().jinit_GameKey_2(-1, StringUtil.getInstance()!.NULL_STRING);
     }
     
 

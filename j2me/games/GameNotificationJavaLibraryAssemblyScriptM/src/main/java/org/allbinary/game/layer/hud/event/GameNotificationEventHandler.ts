@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.hud.event.GameNotificationEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameNotificationEventHandler.jclinitDone) return;
+        GameNotificationEventHandler.jclinitDone = true;
+        GameNotificationEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameNotificationEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameNotificationEventHandler | null {
-        if (!GameNotificationEventHandler.js_instance) {
-            GameNotificationEventHandler.js_instance = true;
-            GameNotificationEventHandler.jv_instance = new GameNotificationEventHandler().jinit_GameNotificationEventHandler_0();
-        }
+        GameNotificationEventHandler.jclinit();
         return GameNotificationEventHandler.jv_instance;
     }
     static set instance(value: GameNotificationEventHandler | null) {
-        GameNotificationEventHandler.js_instance = true;
+        GameNotificationEventHandler.jclinit();
         GameNotificationEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameNotificationEventHandler.jv_instance = new GameNotificationEventHandler().jinit_GameNotificationEventHandler_0();
     }
     enabled: bool = false;
 

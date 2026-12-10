@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.SensorFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SensorFeatureFactory.jclinitDone) return;
+        SensorFeatureFactory.jclinitDone = true;
+        SensorFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SensorFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SensorFeatureFactory | null {
-        if (!SensorFeatureFactory.js_instance) {
-            SensorFeatureFactory.js_instance = true;
-            SensorFeatureFactory.jv_instance = new SensorFeatureFactory().jinit_SensorFeatureFactory_0();
-        }
+        SensorFeatureFactory.jclinit();
         return SensorFeatureFactory.jv_instance;
     }
     static set instance(value: SensorFeatureFactory | null) {
-        SensorFeatureFactory.js_instance = true;
+        SensorFeatureFactory.jclinit();
         SensorFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SensorFeatureFactory.jv_instance = new SensorFeatureFactory().jinit_SensorFeatureFactory_0();
     }
     NO_ORIENTATION: SensorFeature | null = null;
     ORIENTATION_SENSORS: SensorFeature | null = null;

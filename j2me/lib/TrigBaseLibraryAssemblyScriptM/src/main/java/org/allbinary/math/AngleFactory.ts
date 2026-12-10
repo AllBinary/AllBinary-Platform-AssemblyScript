@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.math.AngleFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AngleFactory.jclinitDone) return;
+        AngleFactory.jclinitDone = true;
+        AngleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AngleFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AngleFactory | null {
-        if (!AngleFactory.js_instance) {
-            AngleFactory.js_instance = true;
-            AngleFactory.jv_instance = new AngleFactory().jinit_AngleFactory_0();
-        }
+        AngleFactory.jclinit();
         return AngleFactory.jv_instance;
     }
     static set instance(value: AngleFactory | null) {
-        AngleFactory.js_instance = true;
+        AngleFactory.jclinit();
         AngleFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AngleFactory.jv_instance = new AngleFactory().jinit_AngleFactory_0();
     }
     logUtil: LogUtil | null = null;
     TOTAL_ANGLE: i16 = 0;

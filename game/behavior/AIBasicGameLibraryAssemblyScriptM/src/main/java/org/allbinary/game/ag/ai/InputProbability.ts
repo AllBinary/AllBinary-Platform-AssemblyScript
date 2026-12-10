@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.InputProbability";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InputProbability.jclinitDone) return;
+        InputProbability.jclinitDone = true;
+        InputProbability.jclinit_INPUT_PROBABILITY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_INPUT_PROBABILITY: JInteger | null = null;
-    @lazy static js_INPUT_PROBABILITY: bool = false;
     static get INPUT_PROBABILITY(): JInteger | null {
-        if (!InputProbability.js_INPUT_PROBABILITY) {
-            InputProbability.js_INPUT_PROBABILITY = true;
-            InputProbability.jv_INPUT_PROBABILITY = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
-        }
+        InputProbability.jclinit();
         return InputProbability.jv_INPUT_PROBABILITY;
     }
     static set INPUT_PROBABILITY(value: JInteger | null) {
-        InputProbability.js_INPUT_PROBABILITY = true;
+        InputProbability.jclinit();
         InputProbability.jv_INPUT_PROBABILITY = value;
+    }
+    static jclinit_INPUT_PROBABILITY(): void {
+        InputProbability.jv_INPUT_PROBABILITY = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
     }
     likelyhoodIntegerArray: StaticArray<StaticArray<JInteger | null> | null> | null = null;
     repeatLikelyhoodIntegerArray: StaticArray<JInteger | null> | null = null;
@@ -50,12 +57,12 @@
     }
     
 
-    jinit_InputProbability_4(likelyhoodIntegerArray: StaticArray<StaticArray<JInteger | null> | null> | null, repeatLikelyhoodIntegerArray: StaticArray<JInteger | null> | null, max: i32, timeDelayHelper: TimeDelayHelper | null): InputProbability {
+    jinit_InputProbability_4(likelyhoodIntegerArray: StaticArray<StaticArray<JInteger | null> | null> | null, repeatLikelyhoodIntegerArray: StaticArray<JInteger | null> | null, max_: i32, timeDelayHelper: TimeDelayHelper | null): InputProbability {
         super.jinit_JObject_0();
         this.jfields_InputProbability();
         this.likelyhoodIntegerArray = likelyhoodIntegerArray;
         this.repeatLikelyhoodIntegerArray = repeatLikelyhoodIntegerArray;
-        this.max = max;
+        this.max = max_;
         this.timeDelayHelper = timeDelayHelper;
         return this;
     }

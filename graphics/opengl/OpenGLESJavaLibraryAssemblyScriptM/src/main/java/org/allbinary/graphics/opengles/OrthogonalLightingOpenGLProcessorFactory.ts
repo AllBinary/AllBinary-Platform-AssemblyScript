@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OrthogonalLightingOpenGLProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OrthogonalLightingOpenGLProcessorFactory.jclinitDone) return;
+        OrthogonalLightingOpenGLProcessorFactory.jclinitDone = true;
+        OrthogonalLightingOpenGLProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OrthogonalLightingOpenGLProcessorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OrthogonalLightingOpenGLProcessorFactory | null {
-        if (!OrthogonalLightingOpenGLProcessorFactory.js_instance) {
-            OrthogonalLightingOpenGLProcessorFactory.js_instance = true;
-            OrthogonalLightingOpenGLProcessorFactory.jv_instance = new OrthogonalLightingOpenGLProcessorFactory().jinit_OrthogonalLightingOpenGLProcessorFactory_0();
-        }
+        OrthogonalLightingOpenGLProcessorFactory.jclinit();
         return OrthogonalLightingOpenGLProcessorFactory.jv_instance;
     }
     static set instance(value: OrthogonalLightingOpenGLProcessorFactory | null) {
-        OrthogonalLightingOpenGLProcessorFactory.js_instance = true;
+        OrthogonalLightingOpenGLProcessorFactory.jclinit();
         OrthogonalLightingOpenGLProcessorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OrthogonalLightingOpenGLProcessorFactory.jv_instance = new OrthogonalLightingOpenGLProcessorFactory().jinit_OrthogonalLightingOpenGLProcessorFactory_0();
     }
     sceneLightingOrthogonalModeOpenGLProcessor: OpenGLProcessor | null = null;
     sceneLightsOrthogonalModeOpenGLProcessor: OpenGLProcessor | null = null;

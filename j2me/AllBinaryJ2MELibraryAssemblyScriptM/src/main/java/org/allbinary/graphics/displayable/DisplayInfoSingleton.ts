@@ -38,18 +38,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.DisplayInfoSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DisplayInfoSingleton.jclinitDone) return;
+        DisplayInfoSingleton.jclinitDone = true;
+        DisplayInfoSingleton.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: DisplayInfoSingleton | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): DisplayInfoSingleton | null {
-        if (!DisplayInfoSingleton.js_SINGLETON) {
-            DisplayInfoSingleton.js_SINGLETON = true;
-            DisplayInfoSingleton.jv_SINGLETON = new DisplayInfoSingleton().jinit_DisplayInfoSingleton_0();
-        }
+        DisplayInfoSingleton.jclinit();
         return DisplayInfoSingleton.jv_SINGLETON;
     }
     static set SINGLETON(value: DisplayInfoSingleton | null) {
-        DisplayInfoSingleton.js_SINGLETON = true;
+        DisplayInfoSingleton.jclinit();
         DisplayInfoSingleton.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        DisplayInfoSingleton.jv_SINGLETON = new DisplayInfoSingleton().jinit_DisplayInfoSingleton_0();
     }
     logUtil: LogUtil | null = null;
     commonLabels: CommonLabels | null = null;

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.special.AnalogInputBuilder";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnalogInputBuilder.jclinitDone) return;
+        AnalogInputBuilder.jclinitDone = true;
+        AnalogInputBuilder.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnalogInputBuilder | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnalogInputBuilder | null {
-        if (!AnalogInputBuilder.js_instance) {
-            AnalogInputBuilder.js_instance = true;
-            AnalogInputBuilder.jv_instance = new AnalogInputBuilder().jinit_AnalogInputBuilder_0();
-        }
+        AnalogInputBuilder.jclinit();
         return AnalogInputBuilder.jv_instance;
     }
     static set instance(value: AnalogInputBuilder | null) {
-        AnalogInputBuilder.js_instance = true;
+        AnalogInputBuilder.jclinit();
         AnalogInputBuilder.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnalogInputBuilder.jv_instance = new AnalogInputBuilder().jinit_AnalogInputBuilder_0();
     }
 
     jinit_AnalogInputBuilder_0(): AnalogInputBuilder {

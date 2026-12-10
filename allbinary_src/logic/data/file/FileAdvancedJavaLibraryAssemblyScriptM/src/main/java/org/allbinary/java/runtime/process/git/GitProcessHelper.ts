@@ -32,18 +32,25 @@
     jclassName(): string {
         return "org.allbinary.java.runtime.process.git.GitProcessHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GitProcessHelper.jclinitDone) return;
+        GitProcessHelper.jclinitDone = true;
+        GitProcessHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GitProcessHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GitProcessHelper | null {
-        if (!GitProcessHelper.js_instance) {
-            GitProcessHelper.js_instance = true;
-            GitProcessHelper.jv_instance = new GitProcessHelper().jinit_GitProcessHelper_0();
-        }
+        GitProcessHelper.jclinit();
         return GitProcessHelper.jv_instance;
     }
     static set instance(value: GitProcessHelper | null) {
-        GitProcessHelper.js_instance = true;
+        GitProcessHelper.jclinit();
         GitProcessHelper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GitProcessHelper.jv_instance = new GitProcessHelper().jinit_GitProcessHelper_0();
     }
     trackedStrings: TrackedStrings | null = null;
 

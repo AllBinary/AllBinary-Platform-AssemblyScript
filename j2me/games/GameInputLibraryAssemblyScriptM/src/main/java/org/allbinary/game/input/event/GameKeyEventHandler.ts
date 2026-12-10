@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.event.GameKeyEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameKeyEventHandler.jclinitDone) return;
+        GameKeyEventHandler.jclinitDone = true;
+        GameKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameKeyEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameKeyEventHandler | null {
-        if (!GameKeyEventHandler.js_instance) {
-            GameKeyEventHandler.js_instance = true;
-            GameKeyEventHandler.jv_instance = new GameKeyEventHandler().jinit_GameKeyEventHandler_0();
-        }
+        GameKeyEventHandler.jclinit();
         return GameKeyEventHandler.jv_instance;
     }
     static set instance(value: GameKeyEventHandler | null) {
-        GameKeyEventHandler.js_instance = true;
+        GameKeyEventHandler.jclinit();
         GameKeyEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameKeyEventHandler.jv_instance = new GameKeyEventHandler().jinit_GameKeyEventHandler_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

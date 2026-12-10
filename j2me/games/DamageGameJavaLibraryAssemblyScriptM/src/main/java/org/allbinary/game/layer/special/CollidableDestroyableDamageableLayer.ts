@@ -44,18 +44,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CollidableDestroyableDamageableLayer.jclinitDone) return;
+        CollidableDestroyableDamageableLayer.jclinitDone = true;
+        CollidableDestroyableDamageableLayer.jclinit_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER: Object | null = null;
-    @lazy static js_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER: bool = false;
     static get NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(): Object | null {
-        if (!CollidableDestroyableDamageableLayer.js_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) {
-            CollidableDestroyableDamageableLayer.js_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = true;
-            CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        CollidableDestroyableDamageableLayer.jclinit();
         return CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER;
     }
     static set NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(value: Object | null) {
-        CollidableDestroyableDamageableLayer.js_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = true;
+        CollidableDestroyableDamageableLayer.jclinit();
         CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = value;
+    }
+    static jclinit_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(): void {
+        CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil.getInstance()!.NULL_OBJECT;
     }
     @lazy static readonly READYFOREXPLOSION: string | null = "ReadyForExplosion: ";
     groupInterface: StaticArray<Group | null> | null = null;

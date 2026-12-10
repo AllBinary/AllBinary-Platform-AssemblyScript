@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullDemoPaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullDemoPaintable.jclinitDone) return;
+        NullDemoPaintable.jclinitDone = true;
+        NullDemoPaintable.jclinit_NULL_DEMO_PAINTABLE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_DEMO_PAINTABLE: NullDemoPaintable | null = null;
-    @lazy static js_NULL_DEMO_PAINTABLE: bool = false;
     static get NULL_DEMO_PAINTABLE(): NullDemoPaintable | null {
-        if (!NullDemoPaintable.js_NULL_DEMO_PAINTABLE) {
-            NullDemoPaintable.js_NULL_DEMO_PAINTABLE = true;
-            NullDemoPaintable.jv_NULL_DEMO_PAINTABLE = new NullDemoPaintable().jinit_NullDemoPaintable_0();
-        }
+        NullDemoPaintable.jclinit();
         return NullDemoPaintable.jv_NULL_DEMO_PAINTABLE;
     }
     static set NULL_DEMO_PAINTABLE(value: NullDemoPaintable | null) {
-        NullDemoPaintable.js_NULL_DEMO_PAINTABLE = true;
+        NullDemoPaintable.jclinit();
         NullDemoPaintable.jv_NULL_DEMO_PAINTABLE = value;
+    }
+    static jclinit_NULL_DEMO_PAINTABLE(): void {
+        NullDemoPaintable.jv_NULL_DEMO_PAINTABLE = new NullDemoPaintable().jinit_NullDemoPaintable_0();
     }
 
     jinit_NullDemoPaintable_0(): NullDemoPaintable {

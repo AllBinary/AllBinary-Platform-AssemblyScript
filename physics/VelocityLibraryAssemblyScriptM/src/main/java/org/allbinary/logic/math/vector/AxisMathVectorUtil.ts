@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.vector.AxisMathVectorUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AxisMathVectorUtil.jclinitDone) return;
+        AxisMathVectorUtil.jclinitDone = true;
+        AxisMathVectorUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AxisMathVectorUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AxisMathVectorUtil | null {
-        if (!AxisMathVectorUtil.js_instance) {
-            AxisMathVectorUtil.js_instance = true;
-            AxisMathVectorUtil.jv_instance = new AxisMathVectorUtil().jinit_AxisMathVectorUtil_0();
-        }
+        AxisMathVectorUtil.jclinit();
         return AxisMathVectorUtil.jv_instance;
     }
     static set instance(value: AxisMathVectorUtil | null) {
-        AxisMathVectorUtil.js_instance = true;
+        AxisMathVectorUtil.jclinit();
         AxisMathVectorUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AxisMathVectorUtil.jv_instance = new AxisMathVectorUtil().jinit_AxisMathVectorUtil_0();
     }
     noDecimalTrigTable: NoDecimalTrigTable | null = null;
 

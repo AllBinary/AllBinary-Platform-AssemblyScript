@@ -19,18 +19,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.WorkSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WorkSound.jclinitDone) return;
+        WorkSound.jclinitDone = true;
+        WorkSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!WorkSound.js_soundInterface) {
-            WorkSound.js_soundInterface = true;
-            WorkSound.jv_soundInterface = new WorkSound().jinit_WorkSound_0();
-        }
+        WorkSound.jclinit();
         return WorkSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        WorkSound.js_soundInterface = true;
+        WorkSound.jclinit();
         WorkSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        WorkSound.jv_soundInterface = new WorkSound().jinit_WorkSound_0();
     }
     
 

@@ -34,18 +34,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.hardware.linux.PCComponentFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PCComponentFactory.jclinitDone) return;
+        PCComponentFactory.jclinitDone = true;
+        PCComponentFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PCComponentFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PCComponentFactory | null {
-        if (!PCComponentFactory.js_instance) {
-            PCComponentFactory.js_instance = true;
-            PCComponentFactory.jv_instance = new PCComponentFactory().jinit_PCComponentFactory_0();
-        }
+        PCComponentFactory.jclinit();
         return PCComponentFactory.jv_instance;
     }
     static set instance(value: PCComponentFactory | null) {
-        PCComponentFactory.js_instance = true;
+        PCComponentFactory.jclinit();
         PCComponentFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PCComponentFactory.jv_instance = new PCComponentFactory().jinit_PCComponentFactory_0();
     }
     logUtil: LogUtil | null = null;
     componentFactory: ComponentFactory | null = null;

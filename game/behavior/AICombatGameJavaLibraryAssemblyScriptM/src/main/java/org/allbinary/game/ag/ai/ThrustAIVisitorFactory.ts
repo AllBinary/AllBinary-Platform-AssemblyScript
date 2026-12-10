@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.ThrustAIVisitorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThrustAIVisitorFactory.jclinitDone) return;
+        ThrustAIVisitorFactory.jclinitDone = true;
+        ThrustAIVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThrustAIVisitor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThrustAIVisitor | null {
-        if (!ThrustAIVisitorFactory.js_instance) {
-            ThrustAIVisitorFactory.js_instance = true;
-            ThrustAIVisitorFactory.jv_instance = new ThrustAIVisitor().jinit_ThrustAIVisitor_0();
-        }
+        ThrustAIVisitorFactory.jclinit();
         return ThrustAIVisitorFactory.jv_instance;
     }
     static set instance(value: ThrustAIVisitor | null) {
-        ThrustAIVisitorFactory.js_instance = true;
+        ThrustAIVisitorFactory.jclinit();
         ThrustAIVisitorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThrustAIVisitorFactory.jv_instance = new ThrustAIVisitor().jinit_ThrustAIVisitor_0();
     }
 
     jinit_ThrustAIVisitorFactory_0(): ThrustAIVisitorFactory {

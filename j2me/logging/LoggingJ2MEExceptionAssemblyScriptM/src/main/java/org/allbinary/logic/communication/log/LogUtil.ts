@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.LogUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogUtil.jclinitDone) return;
+        LogUtil.jclinitDone = true;
+        LogUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LogUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LogUtil | null {
-        if (!LogUtil.js_instance) {
-            LogUtil.js_instance = true;
-            LogUtil.jv_instance = new LogUtil().jinit_LogUtil_0();
-        }
+        LogUtil.jclinit();
         return LogUtil.jv_instance;
     }
     static set instance(value: LogUtil | null) {
-        LogUtil.js_instance = true;
+        LogUtil.jclinit();
         LogUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LogUtil.jv_instance = new LogUtil().jinit_LogUtil_0();
     }
     logFormatUtil: LogFormatUtil | null = null;
     LOG_SUCCESS: string | null = null;

@@ -40,12 +40,12 @@
     }
     
 
-    jinit_NumberTextFieldItemValidator_4(textFieldItem: ABTextFieldItem | null, maxChars: i32, min: i32, max: i32): NumberTextFieldItemValidator {
+    jinit_NumberTextFieldItemValidator_4(textFieldItem: ABTextFieldItem | null, maxChars: i32, min_: i32, max_: i32): NumberTextFieldItemValidator {
         super.jinit_ValidatorBase_0();
         this.jfields_NumberTextFieldItemValidator();
         this.textFieldItem = textFieldItem;
-        this.min = min;
-        this.max = max;
+        this.min = min_;
+        this.max = max_;
         this.maxChars = maxChars;
         return this;
     }

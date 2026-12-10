@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.NoHighScoresFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoHighScoresFactory.jclinitDone) return;
+        NoHighScoresFactory.jclinitDone = true;
+        NoHighScoresFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoHighScoresFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoHighScoresFactory | null {
-        if (!NoHighScoresFactory.js_instance) {
-            NoHighScoresFactory.js_instance = true;
-            NoHighScoresFactory.jv_instance = new NoHighScoresFactory().jinit_NoHighScoresFactory_0();
-        }
+        NoHighScoresFactory.jclinit();
         return NoHighScoresFactory.jv_instance;
     }
     static set instance(value: NoHighScoresFactory | null) {
-        NoHighScoresFactory.js_instance = true;
+        NoHighScoresFactory.jclinit();
         NoHighScoresFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoHighScoresFactory.jv_instance = new NoHighScoresFactory().jinit_NoHighScoresFactory_0();
     }
     logUtil: LogUtil | null = null;
     NO_HIGH_SCORES: StaticArray<HighScores | null> | null = null;

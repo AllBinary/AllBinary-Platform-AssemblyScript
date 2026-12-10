@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.layer.event.LayerManagerEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerManagerEventHandler.jclinitDone) return;
+        LayerManagerEventHandler.jclinitDone = true;
+        LayerManagerEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerManagerEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerManagerEventHandler | null {
-        if (!LayerManagerEventHandler.js_instance) {
-            LayerManagerEventHandler.js_instance = true;
-            LayerManagerEventHandler.jv_instance = new LayerManagerEventHandler().jinit_LayerManagerEventHandler_0();
-        }
+        LayerManagerEventHandler.jclinit();
         return LayerManagerEventHandler.jv_instance;
     }
     static set instance(value: LayerManagerEventHandler | null) {
-        LayerManagerEventHandler.js_instance = true;
+        LayerManagerEventHandler.jclinit();
         LayerManagerEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerManagerEventHandler.jv_instance = new LayerManagerEventHandler().jinit_LayerManagerEventHandler_0();
     }
     list: BasicArrayList | null = null;
     CREATE: string | null = null;

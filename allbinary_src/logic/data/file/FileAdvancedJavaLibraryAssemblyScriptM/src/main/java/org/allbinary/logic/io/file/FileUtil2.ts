@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileUtil2";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileUtil2.jclinitDone) return;
+        FileUtil2.jclinitDone = true;
+        FileUtil2.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileUtil2 | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileUtil2 | null {
-        if (!FileUtil2.js_instance) {
-            FileUtil2.js_instance = true;
-            FileUtil2.jv_instance = new FileUtil2().jinit_FileUtil2_0();
-        }
+        FileUtil2.jclinit();
         return FileUtil2.jv_instance;
     }
     static set instance(value: FileUtil2 | null) {
-        FileUtil2.js_instance = true;
+        FileUtil2.jclinit();
         FileUtil2.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileUtil2.jv_instance = new FileUtil2().jinit_FileUtil2_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -61,7 +68,7 @@
     }
     
 
-    loadFileAsList(file: AbFile | null, max: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
+    loadFileAsList(file: AbFile | null, max_: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
         let inputStream: AbFileInputStream | null = null;
         do {
             inputStream = AbFileInputStream.createFromAbFile(file); if (JThrowable.pending !== null) break;
@@ -69,7 +76,7 @@
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.ADD, e); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return SimpleFileUtil.getInstance()!.loadFileAsList(inputStream, max, byteArray1);
+        return SimpleFileUtil.getInstance()!.loadFileAsList(inputStream, max_, byteArray1);
     }
 }
 

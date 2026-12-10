@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.destroy.DestroyableBaseBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DestroyableBaseBehavior.jclinitDone) return;
+        DestroyableBaseBehavior.jclinitDone = true;
+        DestroyableBaseBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DestroyableBaseBehavior | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DestroyableBaseBehavior | null {
-        if (!DestroyableBaseBehavior.js_instance) {
-            DestroyableBaseBehavior.js_instance = true;
-            DestroyableBaseBehavior.jv_instance = new DestroyableBaseBehavior().jinit_DestroyableBaseBehavior_0();
-        }
+        DestroyableBaseBehavior.jclinit();
         return DestroyableBaseBehavior.jv_instance;
     }
     static set instance(value: DestroyableBaseBehavior | null) {
-        DestroyableBaseBehavior.js_instance = true;
+        DestroyableBaseBehavior.jclinit();
         DestroyableBaseBehavior.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DestroyableBaseBehavior.jv_instance = new DestroyableBaseBehavior().jinit_DestroyableBaseBehavior_0();
     }
 
     jinit_DestroyableBaseBehavior_0(): DestroyableBaseBehavior {

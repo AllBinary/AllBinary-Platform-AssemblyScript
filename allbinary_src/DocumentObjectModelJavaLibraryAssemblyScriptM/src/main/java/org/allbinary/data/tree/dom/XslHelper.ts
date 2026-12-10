@@ -33,18 +33,25 @@
     jclassName(): string {
         return "org.allbinary.data.tree.dom.XslHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (XslHelper.jclinitDone) return;
+        XslHelper.jclinitDone = true;
+        XslHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: XslHelper | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): XslHelper | null {
-        if (!XslHelper.js_instance) {
-            XslHelper.js_instance = true;
-            XslHelper.jv_instance = new XslHelper().jinit_XslHelper_0();
-        }
+        XslHelper.jclinit();
         return XslHelper.jv_instance;
     }
     static set instance(value: XslHelper | null) {
-        XslHelper.js_instance = true;
+        XslHelper.jclinit();
         XslHelper.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        XslHelper.jv_instance = new XslHelper().jinit_XslHelper_0();
     }
     
 

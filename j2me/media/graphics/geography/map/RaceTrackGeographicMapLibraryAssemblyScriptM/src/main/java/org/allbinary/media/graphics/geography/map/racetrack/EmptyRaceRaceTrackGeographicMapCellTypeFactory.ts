@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.EmptyRaceRaceTrackGeographicMapCellTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitDone) return;
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitDone = true;
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: EmptyRaceRaceTrackGeographicMapCellTypeFactory | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): EmptyRaceRaceTrackGeographicMapCellTypeFactory | null {
-        if (!EmptyRaceRaceTrackGeographicMapCellTypeFactory.js_instanceC) {
-            EmptyRaceRaceTrackGeographicMapCellTypeFactory.js_instanceC = true;
-            EmptyRaceRaceTrackGeographicMapCellTypeFactory.jv_instanceC = new EmptyRaceRaceTrackGeographicMapCellTypeFactory().jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory_0();
-        }
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinit();
         return EmptyRaceRaceTrackGeographicMapCellTypeFactory.jv_instanceC;
     }
     static set instanceC(value: EmptyRaceRaceTrackGeographicMapCellTypeFactory | null) {
-        EmptyRaceRaceTrackGeographicMapCellTypeFactory.js_instanceC = true;
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinit();
         EmptyRaceRaceTrackGeographicMapCellTypeFactory.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory.jv_instanceC = new EmptyRaceRaceTrackGeographicMapCellTypeFactory().jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory_0();
     }
     
 

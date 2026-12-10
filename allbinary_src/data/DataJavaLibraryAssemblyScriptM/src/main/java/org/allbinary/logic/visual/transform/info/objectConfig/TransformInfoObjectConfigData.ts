@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TransformInfoObjectConfigData.jclinitDone) return;
+        TransformInfoObjectConfigData.jclinitDone = true;
+        TransformInfoObjectConfigData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TransformInfoObjectConfigData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TransformInfoObjectConfigData | null {
-        if (!TransformInfoObjectConfigData.js_instance) {
-            TransformInfoObjectConfigData.js_instance = true;
-            TransformInfoObjectConfigData.jv_instance = new TransformInfoObjectConfigData().jinit_TransformInfoObjectConfigData_0();
-        }
+        TransformInfoObjectConfigData.jclinit();
         return TransformInfoObjectConfigData.jv_instance;
     }
     static set instance(value: TransformInfoObjectConfigData | null) {
-        TransformInfoObjectConfigData.js_instance = true;
+        TransformInfoObjectConfigData.jclinit();
         TransformInfoObjectConfigData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TransformInfoObjectConfigData.jv_instance = new TransformInfoObjectConfigData().jinit_TransformInfoObjectConfigData_0();
     }
     NAME: string | null = null;
     VARKEY: string | null = null;

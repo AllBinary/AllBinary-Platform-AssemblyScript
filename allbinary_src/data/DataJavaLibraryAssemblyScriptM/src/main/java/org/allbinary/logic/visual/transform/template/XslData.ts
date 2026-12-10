@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.template.XslData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (XslData.jclinitDone) return;
+        XslData.jclinitDone = true;
+        XslData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: XslData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): XslData | null {
-        if (!XslData.js_instance) {
-            XslData.js_instance = true;
-            XslData.jv_instance = new XslData().jinit_XslData_0();
-        }
+        XslData.jclinit();
         return XslData.jv_instance;
     }
     static set instance(value: XslData | null) {
-        XslData.js_instance = true;
+        XslData.jclinit();
         XslData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        XslData.jv_instance = new XslData().jinit_XslData_0();
     }
     NAME: string | null = null;
     ROOT_IMPORT_URI: string | null = null;

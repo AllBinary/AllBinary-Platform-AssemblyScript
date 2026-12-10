@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.NullAudioFormat";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullAudioFormat.jclinitDone) return;
+        NullAudioFormat.jclinitDone = true;
+        NullAudioFormat.jclinit_NULL_AUDIO_FORMAT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_AUDIO_FORMAT: AudioFormat | null = null;
-    @lazy static js_NULL_AUDIO_FORMAT: bool = false;
     static get NULL_AUDIO_FORMAT(): AudioFormat | null {
-        if (!NullAudioFormat.js_NULL_AUDIO_FORMAT) {
-            NullAudioFormat.js_NULL_AUDIO_FORMAT = true;
-            NullAudioFormat.jv_NULL_AUDIO_FORMAT = new AudioFormat().jinit_AudioFormat_7(AudioFormat.Encoding!.PCM_UNSIGNED, (<f32>0.0), 0, 0, 0, (<f32>0.0), false);
-        }
+        NullAudioFormat.jclinit();
         return NullAudioFormat.jv_NULL_AUDIO_FORMAT;
     }
     static set NULL_AUDIO_FORMAT(value: AudioFormat | null) {
-        NullAudioFormat.js_NULL_AUDIO_FORMAT = true;
+        NullAudioFormat.jclinit();
         NullAudioFormat.jv_NULL_AUDIO_FORMAT = value;
+    }
+    static jclinit_NULL_AUDIO_FORMAT(): void {
+        NullAudioFormat.jv_NULL_AUDIO_FORMAT = new AudioFormat().jinit_AudioFormat_7(AudioFormat.Encoding!.PCM_UNSIGNED, (<f32>0.0), 0, 0, 0, (<f32>0.0), false);
     }
 
     jinit_NullAudioFormat_0(): NullAudioFormat {

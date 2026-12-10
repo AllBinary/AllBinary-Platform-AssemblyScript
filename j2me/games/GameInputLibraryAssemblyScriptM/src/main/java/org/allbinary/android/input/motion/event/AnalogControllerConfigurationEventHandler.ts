@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AnalogControllerConfigurationEventHandler.jclinitDone) return;
+        AnalogControllerConfigurationEventHandler.jclinitDone = true;
+        AnalogControllerConfigurationEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AnalogControllerConfigurationEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AnalogControllerConfigurationEventHandler | null {
-        if (!AnalogControllerConfigurationEventHandler.js_instance) {
-            AnalogControllerConfigurationEventHandler.js_instance = true;
-            AnalogControllerConfigurationEventHandler.jv_instance = new AnalogControllerConfigurationEventHandler().jinit_AnalogControllerConfigurationEventHandler_0();
-        }
+        AnalogControllerConfigurationEventHandler.jclinit();
         return AnalogControllerConfigurationEventHandler.jv_instance;
     }
     static set instance(value: AnalogControllerConfigurationEventHandler | null) {
-        AnalogControllerConfigurationEventHandler.js_instance = true;
+        AnalogControllerConfigurationEventHandler.jclinit();
         AnalogControllerConfigurationEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AnalogControllerConfigurationEventHandler.jv_instance = new AnalogControllerConfigurationEventHandler().jinit_AnalogControllerConfigurationEventHandler_0();
     }
     list: BasicArrayList | null = null;
 

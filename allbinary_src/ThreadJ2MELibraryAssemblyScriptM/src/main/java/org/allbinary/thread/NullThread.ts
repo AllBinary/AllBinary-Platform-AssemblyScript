@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thread.NullThread";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullThread.jclinitDone) return;
+        NullThread.jclinitDone = true;
+        NullThread.jclinit_NULL_THREAD(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_THREAD: JThread | null = null;
-    @lazy static js_NULL_THREAD: bool = false;
     static get NULL_THREAD(): JThread | null {
-        if (!NullThread.js_NULL_THREAD) {
-            NullThread.js_NULL_THREAD = true;
-            NullThread.jv_NULL_THREAD = new JThread().jinit_JThread_0();
-        }
+        NullThread.jclinit();
         return NullThread.jv_NULL_THREAD;
     }
     static set NULL_THREAD(value: JThread | null) {
-        NullThread.js_NULL_THREAD = true;
+        NullThread.jclinit();
         NullThread.jv_NULL_THREAD = value;
+    }
+    static jclinit_NULL_THREAD(): void {
+        NullThread.jv_NULL_THREAD = new JThread().jinit_JThread_0();
     }
 
     jinit_NullThread_0(): NullThread {

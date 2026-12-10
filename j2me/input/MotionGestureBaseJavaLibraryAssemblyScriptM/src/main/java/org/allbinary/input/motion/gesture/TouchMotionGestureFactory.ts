@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.gesture.TouchMotionGestureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchMotionGestureFactory.jclinitDone) return;
+        TouchMotionGestureFactory.jclinitDone = true;
+        TouchMotionGestureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!TouchMotionGestureFactory.js_instance) {
-            TouchMotionGestureFactory.js_instance = true;
-            TouchMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        TouchMotionGestureFactory.jclinit();
         return TouchMotionGestureFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        TouchMotionGestureFactory.js_instance = true;
+        TouchMotionGestureFactory.jclinit();
         TouchMotionGestureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     LEFT: MotionGestureInput | null = null;
     RIGHT: MotionGestureInput | null = null;

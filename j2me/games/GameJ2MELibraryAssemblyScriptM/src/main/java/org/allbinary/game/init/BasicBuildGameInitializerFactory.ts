@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.init.BasicBuildGameInitializerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicBuildGameInitializerFactory.jclinitDone) return;
+        BasicBuildGameInitializerFactory.jclinitDone = true;
+        BasicBuildGameInitializerFactory.jclinit_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: BasicBuildGameInitializerFactory | null = null;
-    @lazy static js_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: bool = false;
     static get NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(): BasicBuildGameInitializerFactory | null {
-        if (!BasicBuildGameInitializerFactory.js_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) {
-            BasicBuildGameInitializerFactory.js_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = true;
-            BasicBuildGameInitializerFactory.jv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = new BasicBuildGameInitializerFactory().jinit_BasicBuildGameInitializerFactory_0();
-        }
+        BasicBuildGameInitializerFactory.jclinit();
         return BasicBuildGameInitializerFactory.jv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY;
     }
     static set NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(value: BasicBuildGameInitializerFactory | null) {
-        BasicBuildGameInitializerFactory.js_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = true;
+        BasicBuildGameInitializerFactory.jclinit();
         BasicBuildGameInitializerFactory.jv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = value;
+    }
+    static jclinit_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(): void {
+        BasicBuildGameInitializerFactory.jv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = new BasicBuildGameInitializerFactory().jinit_BasicBuildGameInitializerFactory_0();
     }
 
     jinit_BasicBuildGameInitializerFactory_0(): BasicBuildGameInitializerFactory {

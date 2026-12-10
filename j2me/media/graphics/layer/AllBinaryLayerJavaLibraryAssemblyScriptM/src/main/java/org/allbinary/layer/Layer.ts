@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.layer.Layer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Layer.jclinitDone) return;
+        Layer.jclinitDone = true;
+        Layer.jclinit_ID(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_ID: JInteger | null = null;
-    @lazy static js_ID: bool = false;
     static get ID(): JInteger | null {
-        if (!Layer.js_ID) {
-            Layer.js_ID = true;
-            Layer.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
-        }
+        Layer.jclinit();
         return Layer.jv_ID;
     }
     static set ID(value: JInteger | null) {
-        Layer.js_ID = true;
+        Layer.jclinit();
         Layer.jv_ID = value;
+    }
+    static jclinit_ID(): void {
+        Layer.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
     }
     logUtil: LogUtil | null = null;
     x: i32 = 0;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.GameFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameFeatureFactory.jclinitDone) return;
+        GameFeatureFactory.jclinitDone = true;
+        GameFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameFeatureFactory | null {
-        if (!GameFeatureFactory.js_instance) {
-            GameFeatureFactory.js_instance = true;
-            GameFeatureFactory.jv_instance = new GameFeatureFactory().jinit_GameFeatureFactory_0();
-        }
+        GameFeatureFactory.jclinit();
         return GameFeatureFactory.jv_instance;
     }
     static set instance(value: GameFeatureFactory | null) {
-        GameFeatureFactory.js_instance = true;
+        GameFeatureFactory.jclinit();
         GameFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameFeatureFactory.jv_instance = new GameFeatureFactory().jinit_GameFeatureFactory_0();
     }
     SOUND: GameFeature | null = null;
     MUSIC: GameFeature | null = null;

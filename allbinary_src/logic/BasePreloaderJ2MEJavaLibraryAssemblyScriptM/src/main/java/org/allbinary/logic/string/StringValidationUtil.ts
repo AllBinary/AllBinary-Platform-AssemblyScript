@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.string.StringValidationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StringValidationUtil.jclinitDone) return;
+        StringValidationUtil.jclinitDone = true;
+        StringValidationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StringValidationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StringValidationUtil | null {
-        if (!StringValidationUtil.js_instance) {
-            StringValidationUtil.js_instance = true;
-            StringValidationUtil.jv_instance = new StringValidationUtil().jinit_StringValidationUtil_0();
-        }
+        StringValidationUtil.jclinit();
         return StringValidationUtil.jv_instance;
     }
     static set instance(value: StringValidationUtil | null) {
-        StringValidationUtil.js_instance = true;
+        StringValidationUtil.jclinit();
         StringValidationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StringValidationUtil.jv_instance = new StringValidationUtil().jinit_StringValidationUtil_0();
     }
     stringUtil: StringUtil | null = null;
     tsUtil: TsUtil | null = null;
@@ -89,16 +96,16 @@
     }
     
 
-    isValidRequired(value: string | null, min: i32, max: i32): bool {
-        if (JString.length0(value) < min || JString.length0(value) > max) {
+    isValidRequired(value: string | null, min_: i32, max_: i32): bool {
+        if (JString.length0(value) < min_ || JString.length0(value) > max_) {
             return false;
         } if (JThrowable.pending !== null) return false;
         return true;
     }
     
 
-    isValidRequiredNumber(value: string | null, min: i32, max: i32): bool {
-        if (this.isEmpty(value) || JString.length0(value) < min || JString.length0(value) > max) {
+    isValidRequiredNumber(value: string | null, min_: i32, max_: i32): bool {
+        if (this.isEmpty(value) || JString.length0(value) < min_ || JString.length0(value) > max_) {
             return false;
         } if (JThrowable.pending !== null) return false;
         if (!this.isNumber(value)) {
@@ -108,9 +115,9 @@
     }
     
 
-    isValidNotRequired(value: string | null, min: i32, max: i32): bool {
+    isValidNotRequired(value: string | null, min_: i32, max_: i32): bool {
         if (JString.length0(value) > 0) {
-            if (JString.length0(value) < min || JString.length0(value) > max) {
+            if (JString.length0(value) < min_ || JString.length0(value) > max_) {
                 return false;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -118,9 +125,9 @@
     }
     
 
-    isValidNotRequiredNumber(value: string | null, min: i32, max: i32): bool {
+    isValidNotRequiredNumber(value: string | null, min_: i32, max_: i32): bool {
         if (JString.length0(value) > 0) {
-            if (this.tsUtil!.compareTo(value, this.stringUtil!.NULL_STRING) == 0 || JString.length0(value) < min || JString.length0(value) > max) {
+            if (this.tsUtil!.compareTo(value, this.stringUtil!.NULL_STRING) == 0 || JString.length0(value) < min_ || JString.length0(value) > max_) {
                 return false;
             } if (JThrowable.pending !== null) return false;
             if (!this.isNumber(value)) {

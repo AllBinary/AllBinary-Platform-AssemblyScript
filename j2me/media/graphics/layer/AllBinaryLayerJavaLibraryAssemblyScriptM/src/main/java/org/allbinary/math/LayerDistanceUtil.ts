@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.math.LayerDistanceUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerDistanceUtil.jclinitDone) return;
+        LayerDistanceUtil.jclinitDone = true;
+        LayerDistanceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerDistanceUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerDistanceUtil | null {
-        if (!LayerDistanceUtil.js_instance) {
-            LayerDistanceUtil.js_instance = true;
-            LayerDistanceUtil.jv_instance = new LayerDistanceUtil().jinit_LayerDistanceUtil_0();
-        }
+        LayerDistanceUtil.jclinit();
         return LayerDistanceUtil.jv_instance;
     }
     static set instance(value: LayerDistanceUtil | null) {
-        LayerDistanceUtil.js_instance = true;
+        LayerDistanceUtil.jclinit();
         LayerDistanceUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerDistanceUtil.jv_instance = new LayerDistanceUtil().jinit_LayerDistanceUtil_0();
     }
     mathUtil: MathUtil | null = null;
 

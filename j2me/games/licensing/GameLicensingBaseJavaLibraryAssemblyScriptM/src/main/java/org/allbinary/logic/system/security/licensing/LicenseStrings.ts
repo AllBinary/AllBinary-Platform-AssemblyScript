@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LicenseStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseStrings.jclinitDone) return;
+        LicenseStrings.jclinitDone = true;
+        LicenseStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LicenseStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LicenseStrings | null {
-        if (!LicenseStrings.js_instance) {
-            LicenseStrings.js_instance = true;
-            LicenseStrings.jv_instance = new LicenseStrings().jinit_LicenseStrings_0();
-        }
+        LicenseStrings.jclinit();
         return LicenseStrings.jv_instance;
     }
     static set instance(value: LicenseStrings | null) {
-        LicenseStrings.js_instance = true;
+        LicenseStrings.jclinit();
         LicenseStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseStrings.jv_instance = new LicenseStrings().jinit_LicenseStrings_0();
     }
     LOCKED: string | null = null;
 

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.GraphicsStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GraphicsStrings.jclinitDone) return;
+        GraphicsStrings.jclinitDone = true;
+        GraphicsStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GraphicsStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GraphicsStrings | null {
-        if (!GraphicsStrings.js_instance) {
-            GraphicsStrings.js_instance = true;
-            GraphicsStrings.jv_instance = new GraphicsStrings().jinit_GraphicsStrings_0();
-        }
+        GraphicsStrings.jclinit();
         return GraphicsStrings.jv_instance;
     }
     static set instance(value: GraphicsStrings | null) {
-        GraphicsStrings.js_instance = true;
+        GraphicsStrings.jclinit();
         GraphicsStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GraphicsStrings.jv_instance = new GraphicsStrings().jinit_GraphicsStrings_0();
     }
     ANIMATION: string | null = null;
     ANGLE: string | null = null;

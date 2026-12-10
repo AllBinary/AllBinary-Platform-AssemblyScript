@@ -7,18 +7,25 @@
     jclassName(): string {
         return "org.platform.graphics.OpenGLImageUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLImageUtil.jclinitDone) return;
+        OpenGLImageUtil.jclinitDone = true;
+        OpenGLImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLImageUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLImageUtil | null {
-        if (!OpenGLImageUtil.js_instance) {
-            OpenGLImageUtil.js_instance = true;
-            OpenGLImageUtil.jv_instance = new OpenGLImageUtil().jinit_OpenGLImageUtil_0();
-        }
+        OpenGLImageUtil.jclinit();
         return OpenGLImageUtil.jv_instance;
     }
     static set instance(value: OpenGLImageUtil | null) {
-        OpenGLImageUtil.js_instance = true;
+        OpenGLImageUtil.jclinit();
         OpenGLImageUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLImageUtil.jv_instance = new OpenGLImageUtil().jinit_OpenGLImageUtil_0();
     }
 
     jinit_OpenGLImageUtil_0(): OpenGLImageUtil {

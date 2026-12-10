@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.physics.acceleration.GravityUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GravityUtil.jclinitDone) return;
+        GravityUtil.jclinitDone = true;
+        GravityUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GravityUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GravityUtil | null {
-        if (!GravityUtil.js_instance) {
-            GravityUtil.js_instance = true;
-            GravityUtil.jv_instance = new GravityUtil().jinit_GravityUtil_0();
-        }
+        GravityUtil.jclinit();
         return GravityUtil.jv_instance;
     }
     static set instance(value: GravityUtil | null) {
-        GravityUtil.js_instance = true;
+        GravityUtil.jclinit();
         GravityUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GravityUtil.jv_instance = new GravityUtil().jinit_GravityUtil_0();
     }
     GAME_GRAVITY_VELOCITY: i32 = 0;
     MAX_GAME_VELOCITY: i32 = 0;

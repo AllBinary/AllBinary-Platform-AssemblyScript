@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.loader.WebappClassLoaderInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (WebappClassLoaderInfo.jclinitDone) return;
+        WebappClassLoaderInfo.jclinitDone = true;
+        WebappClassLoaderInfo.jclinit_classLoader(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_classLoader: Object | null = null;
-    @lazy static js_classLoader: bool = false;
     static get classLoader(): Object | null {
-        if (!WebappClassLoaderInfo.js_classLoader) {
-            WebappClassLoaderInfo.js_classLoader = true;
-            WebappClassLoaderInfo.jv_classLoader = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        WebappClassLoaderInfo.jclinit();
         return WebappClassLoaderInfo.jv_classLoader;
     }
     static set classLoader(value: Object | null) {
-        WebappClassLoaderInfo.js_classLoader = true;
+        WebappClassLoaderInfo.jclinit();
         WebappClassLoaderInfo.jv_classLoader = value;
+    }
+    static jclinit_classLoader(): void {
+        WebappClassLoaderInfo.jv_classLoader = NullUtil.getInstance()!.NULL_OBJECT;
     }
     
 

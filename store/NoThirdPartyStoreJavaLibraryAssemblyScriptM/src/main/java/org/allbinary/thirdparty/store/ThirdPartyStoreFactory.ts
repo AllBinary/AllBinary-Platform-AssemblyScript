@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thirdparty.store.ThirdPartyStoreFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThirdPartyStoreFactory.jclinitDone) return;
+        ThirdPartyStoreFactory.jclinitDone = true;
+        ThirdPartyStoreFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoThirdPartyStore | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoThirdPartyStore | null {
-        if (!ThirdPartyStoreFactory.js_instance) {
-            ThirdPartyStoreFactory.js_instance = true;
-            ThirdPartyStoreFactory.jv_instance = new NoThirdPartyStore().jinit_NoThirdPartyStore_0();
-        }
+        ThirdPartyStoreFactory.jclinit();
         return ThirdPartyStoreFactory.jv_instance;
     }
     static set instance(value: NoThirdPartyStore | null) {
-        ThirdPartyStoreFactory.js_instance = true;
+        ThirdPartyStoreFactory.jclinit();
         ThirdPartyStoreFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThirdPartyStoreFactory.jv_instance = new NoThirdPartyStore().jinit_NoThirdPartyStore_0();
     }
     
 

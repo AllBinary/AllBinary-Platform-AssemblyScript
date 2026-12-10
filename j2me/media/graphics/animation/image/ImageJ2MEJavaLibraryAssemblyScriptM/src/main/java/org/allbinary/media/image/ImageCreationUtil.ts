@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageCreationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageCreationUtil.jclinitDone) return;
+        ImageCreationUtil.jclinitDone = true;
+        ImageCreationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageCreationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageCreationUtil | null {
-        if (!ImageCreationUtil.js_instance) {
-            ImageCreationUtil.js_instance = true;
-            ImageCreationUtil.jv_instance = new ImageCreationUtil().jinit_ImageCreationUtil_0();
-        }
+        ImageCreationUtil.jclinit();
         return ImageCreationUtil.jv_instance;
     }
     static set instance(value: ImageCreationUtil | null) {
-        ImageCreationUtil.js_instance = true;
+        ImageCreationUtil.jclinit();
         ImageCreationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageCreationUtil.jv_instance = new ImageCreationUtil().jinit_ImageCreationUtil_0();
     }
     
 

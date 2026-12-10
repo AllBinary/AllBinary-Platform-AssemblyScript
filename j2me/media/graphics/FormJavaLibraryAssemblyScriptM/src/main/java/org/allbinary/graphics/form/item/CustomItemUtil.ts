@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.item.CustomItemUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CustomItemUtil.jclinitDone) return;
+        CustomItemUtil.jclinitDone = true;
+        CustomItemUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CustomItemUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CustomItemUtil | null {
-        if (!CustomItemUtil.js_instance) {
-            CustomItemUtil.js_instance = true;
-            CustomItemUtil.jv_instance = new CustomItemUtil().jinit_CustomItemUtil_0();
-        }
+        CustomItemUtil.jclinit();
         return CustomItemUtil.jv_instance;
     }
     static set instance(value: CustomItemUtil | null) {
-        CustomItemUtil.js_instance = true;
+        CustomItemUtil.jclinit();
         CustomItemUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CustomItemUtil.jv_instance = new CustomItemUtil().jinit_CustomItemUtil_0();
     }
     CUSTOM_ITEM_ARRAY: StaticArray<ABCustomItem | null> | null = null;
 

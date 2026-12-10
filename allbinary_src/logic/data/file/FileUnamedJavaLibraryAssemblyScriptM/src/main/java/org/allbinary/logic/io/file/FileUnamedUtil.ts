@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.FileUnamedUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FileUnamedUtil.jclinitDone) return;
+        FileUnamedUtil.jclinitDone = true;
+        FileUnamedUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FileUnamedUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FileUnamedUtil | null {
-        if (!FileUnamedUtil.js_instance) {
-            FileUnamedUtil.js_instance = true;
-            FileUnamedUtil.jv_instance = new FileUnamedUtil().jinit_FileUnamedUtil_0();
-        }
+        FileUnamedUtil.jclinit();
         return FileUnamedUtil.jv_instance;
     }
     static set instance(value: FileUnamedUtil | null) {
-        FileUnamedUtil.js_instance = true;
+        FileUnamedUtil.jclinit();
         FileUnamedUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FileUnamedUtil.jv_instance = new FileUnamedUtil().jinit_FileUnamedUtil_0();
     }
     commonSeps: CommonSeps | null = null;
 

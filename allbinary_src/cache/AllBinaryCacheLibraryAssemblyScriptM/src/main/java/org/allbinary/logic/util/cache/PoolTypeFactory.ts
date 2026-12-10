@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.logic.util.cache.PoolTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PoolTypeFactory.jclinitDone) return;
+        PoolTypeFactory.jclinitDone = true;
+        PoolTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PoolTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PoolTypeFactory | null {
-        if (!PoolTypeFactory.js_instance) {
-            PoolTypeFactory.js_instance = true;
-            PoolTypeFactory.jv_instance = new PoolTypeFactory().jinit_PoolTypeFactory_0();
-        }
+        PoolTypeFactory.jclinit();
         return PoolTypeFactory.jv_instance;
     }
     static set instance(value: PoolTypeFactory | null) {
-        PoolTypeFactory.js_instance = true;
+        PoolTypeFactory.jclinit();
         PoolTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PoolTypeFactory.jv_instance = new PoolTypeFactory().jinit_PoolTypeFactory_0();
     }
     VECTOR_POOL: PoolType | null = null;
 

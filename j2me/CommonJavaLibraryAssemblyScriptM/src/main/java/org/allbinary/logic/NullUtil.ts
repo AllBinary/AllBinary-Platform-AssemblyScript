@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.NullUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullUtil.jclinitDone) return;
+        NullUtil.jclinitDone = true;
+        NullUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NullUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NullUtil | null {
-        if (!NullUtil.js_instance) {
-            NullUtil.js_instance = true;
-            NullUtil.jv_instance = new NullUtil().jinit_NullUtil_0();
-        }
+        NullUtil.jclinit();
         return NullUtil.jv_instance;
     }
     static set instance(value: NullUtil | null) {
-        NullUtil.js_instance = true;
+        NullUtil.jclinit();
         NullUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullUtil.jv_instance = new NullUtil().jinit_NullUtil_0();
     }
     NULL_OBJECT: Object | null = null;
     NULL_CLASS: JClass | null = null;

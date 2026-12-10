@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingletonDebug";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CurrentlyPressedTouchButtonSingletonDebug.jclinitDone) return;
+        CurrentlyPressedTouchButtonSingletonDebug.jclinitDone = true;
+        CurrentlyPressedTouchButtonSingletonDebug.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: CurrentlyPressedTouchButtonSingletonDebug | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): CurrentlyPressedTouchButtonSingletonDebug | null {
-        if (!CurrentlyPressedTouchButtonSingletonDebug.js_instanceC) {
-            CurrentlyPressedTouchButtonSingletonDebug.js_instanceC = true;
-            CurrentlyPressedTouchButtonSingletonDebug.jv_instanceC = new CurrentlyPressedTouchButtonSingletonDebug().jinit_CurrentlyPressedTouchButtonSingletonDebug_0();
-        }
+        CurrentlyPressedTouchButtonSingletonDebug.jclinit();
         return CurrentlyPressedTouchButtonSingletonDebug.jv_instanceC;
     }
     static set instanceC(value: CurrentlyPressedTouchButtonSingletonDebug | null) {
-        CurrentlyPressedTouchButtonSingletonDebug.js_instanceC = true;
+        CurrentlyPressedTouchButtonSingletonDebug.jclinit();
         CurrentlyPressedTouchButtonSingletonDebug.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        CurrentlyPressedTouchButtonSingletonDebug.jv_instanceC = new CurrentlyPressedTouchButtonSingletonDebug().jinit_CurrentlyPressedTouchButtonSingletonDebug_0();
     }
     string: string | null = null;
     listString: string | null = null;

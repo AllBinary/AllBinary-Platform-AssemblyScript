@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.ScaleFactorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScaleFactorFactory.jclinitDone) return;
+        ScaleFactorFactory.jclinitDone = true;
+        ScaleFactorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScaleFactorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScaleFactorFactory | null {
-        if (!ScaleFactorFactory.js_instance) {
-            ScaleFactorFactory.js_instance = true;
-            ScaleFactorFactory.jv_instance = new ScaleFactorFactory().jinit_ScaleFactorFactory_0();
-        }
+        ScaleFactorFactory.jclinit();
         return ScaleFactorFactory.jv_instance;
     }
     static set instance(value: ScaleFactorFactory | null) {
-        ScaleFactorFactory.js_instance = true;
+        ScaleFactorFactory.jclinit();
         ScaleFactorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScaleFactorFactory.jv_instance = new ScaleFactorFactory().jinit_ScaleFactorFactory_0();
     }
     DEFAULT_SCALE_FACTOR: i32 = 0;
     DEFAULT_SCALE_VALUE: i32 = 0;

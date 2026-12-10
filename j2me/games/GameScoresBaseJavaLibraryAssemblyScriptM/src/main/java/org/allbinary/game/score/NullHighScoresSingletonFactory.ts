@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.NullHighScoresSingletonFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullHighScoresSingletonFactory.jclinitDone) return;
+        NullHighScoresSingletonFactory.jclinitDone = true;
+        NullHighScoresSingletonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: HighScores | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): HighScores | null {
-        if (!NullHighScoresSingletonFactory.js_SINGLETON) {
-            NullHighScoresSingletonFactory.js_SINGLETON = true;
-            NullHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(CommonStrings.getInstance()!.LOADING, "High Scores Not Loaded", CommonStrings.getInstance()!.PERIODS);
-        }
+        NullHighScoresSingletonFactory.jclinit();
         return NullHighScoresSingletonFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: HighScores | null) {
-        NullHighScoresSingletonFactory.js_SINGLETON = true;
+        NullHighScoresSingletonFactory.jclinit();
         NullHighScoresSingletonFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NullHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(CommonStrings.getInstance()!.LOADING, "High Scores Not Loaded", CommonStrings.getInstance()!.PERIODS);
     }
 
     jinit_NullHighScoresSingletonFactory_0(): NullHighScoresSingletonFactory {

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.time.NoTimeDelayHelper";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoTimeDelayHelper.jclinitDone) return;
+        NoTimeDelayHelper.jclinitDone = true;
+        NoTimeDelayHelper.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: NoTimeDelayHelper | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): NoTimeDelayHelper | null {
-        if (!NoTimeDelayHelper.js_SINGLETON) {
-            NoTimeDelayHelper.js_SINGLETON = true;
-            NoTimeDelayHelper.jv_SINGLETON = new NoTimeDelayHelper().jinit_NoTimeDelayHelper_0();
-        }
+        NoTimeDelayHelper.jclinit();
         return NoTimeDelayHelper.jv_SINGLETON;
     }
     static set SINGLETON(value: NoTimeDelayHelper | null) {
-        NoTimeDelayHelper.js_SINGLETON = true;
+        NoTimeDelayHelper.jclinit();
         NoTimeDelayHelper.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        NoTimeDelayHelper.jv_SINGLETON = new NoTimeDelayHelper().jinit_NoTimeDelayHelper_0();
     }
     
 

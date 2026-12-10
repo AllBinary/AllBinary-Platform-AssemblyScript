@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.EarlySoundsFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (EarlySoundsFactory.jclinitDone) return;
+        EarlySoundsFactory.jclinitDone = true;
+        EarlySoundsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: EarlySoundsFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): EarlySoundsFactory | null {
-        if (!EarlySoundsFactory.js_instance) {
-            EarlySoundsFactory.js_instance = true;
-            EarlySoundsFactory.jv_instance = new EarlySoundsFactory().jinit_EarlySoundsFactory_0();
-        }
+        EarlySoundsFactory.jclinit();
         return EarlySoundsFactory.jv_instance;
     }
     static set instance(value: EarlySoundsFactory | null) {
-        EarlySoundsFactory.js_instance = true;
+        EarlySoundsFactory.jclinit();
         EarlySoundsFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        EarlySoundsFactory.jv_instance = new EarlySoundsFactory().jinit_EarlySoundsFactory_0();
     }
 
     jinit_EarlySoundsFactory_0(): EarlySoundsFactory {

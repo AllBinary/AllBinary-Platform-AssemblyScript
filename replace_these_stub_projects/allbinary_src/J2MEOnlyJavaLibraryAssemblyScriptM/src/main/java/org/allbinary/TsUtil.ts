@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.TsUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TsUtil.jclinitDone) return;
+        TsUtil.jclinitDone = true;
+        TsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TsUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TsUtil | null {
-        if (!TsUtil.js_instance) {
-            TsUtil.js_instance = true;
-            TsUtil.jv_instance = new TsUtil().jinit_TsUtil_0();
-        }
+        TsUtil.jclinit();
         return TsUtil.jv_instance;
     }
     static set instance(value: TsUtil | null) {
-        TsUtil.js_instance = true;
+        TsUtil.jclinit();
         TsUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TsUtil.jv_instance = new TsUtil().jinit_TsUtil_0();
     }
 
     jinit_TsUtil_0(): TsUtil {

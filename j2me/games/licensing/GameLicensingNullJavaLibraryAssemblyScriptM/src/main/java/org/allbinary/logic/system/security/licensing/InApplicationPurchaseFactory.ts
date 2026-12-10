@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InApplicationPurchaseFactory.jclinitDone) return;
+        InApplicationPurchaseFactory.jclinitDone = true;
+        InApplicationPurchaseFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InApplicationPurchaseFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InApplicationPurchaseFactory | null {
-        if (!InApplicationPurchaseFactory.js_instance) {
-            InApplicationPurchaseFactory.js_instance = true;
-            InApplicationPurchaseFactory.jv_instance = new InApplicationPurchaseFactory().jinit_InApplicationPurchaseFactory_0();
-        }
+        InApplicationPurchaseFactory.jclinit();
         return InApplicationPurchaseFactory.jv_instance;
     }
     static set instance(value: InApplicationPurchaseFactory | null) {
-        InApplicationPurchaseFactory.js_instance = true;
+        InApplicationPurchaseFactory.jclinit();
         InApplicationPurchaseFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InApplicationPurchaseFactory.jv_instance = new InApplicationPurchaseFactory().jinit_InApplicationPurchaseFactory_0();
     }
     
 

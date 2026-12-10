@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.input.accelerometer.AccelerometerSensorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AccelerometerSensorFactory.jclinitDone) return;
+        AccelerometerSensorFactory.jclinitDone = true;
+        AccelerometerSensorFactory.jclinit_allBinaryAccelerometerSensor(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_allBinaryAccelerometerSensor: AllBinaryOrientationSensor | null = null;
-    @lazy static js_allBinaryAccelerometerSensor: bool = false;
     static get allBinaryAccelerometerSensor(): AllBinaryOrientationSensor | null {
-        if (!AccelerometerSensorFactory.js_allBinaryAccelerometerSensor) {
-            AccelerometerSensorFactory.js_allBinaryAccelerometerSensor = true;
-            AccelerometerSensorFactory.jv_allBinaryAccelerometerSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR;
-        }
+        AccelerometerSensorFactory.jclinit();
         return AccelerometerSensorFactory.jv_allBinaryAccelerometerSensor;
     }
     static set allBinaryAccelerometerSensor(value: AllBinaryOrientationSensor | null) {
-        AccelerometerSensorFactory.js_allBinaryAccelerometerSensor = true;
+        AccelerometerSensorFactory.jclinit();
         AccelerometerSensorFactory.jv_allBinaryAccelerometerSensor = value;
+    }
+    static jclinit_allBinaryAccelerometerSensor(): void {
+        AccelerometerSensorFactory.jv_allBinaryAccelerometerSensor = AllBinaryOrientationSensor.NULL_ALLBINARY_ORIENTATION_SENSOR;
     }
 
     jinit_AccelerometerSensorFactory_0(): AccelerometerSensorFactory {

@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.building.event.BuildingEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BuildingEventHandler.jclinitDone) return;
+        BuildingEventHandler.jclinitDone = true;
+        BuildingEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_eventHandler: BuildingEventHandler | null = null;
-    @lazy static js_eventHandler: bool = false;
     static get eventHandler(): BuildingEventHandler | null {
-        if (!BuildingEventHandler.js_eventHandler) {
-            BuildingEventHandler.js_eventHandler = true;
-            BuildingEventHandler.jv_eventHandler = new BuildingEventHandler().jinit_BuildingEventHandler_0();
-        }
+        BuildingEventHandler.jclinit();
         return BuildingEventHandler.jv_eventHandler;
     }
     static set eventHandler(value: BuildingEventHandler | null) {
-        BuildingEventHandler.js_eventHandler = true;
+        BuildingEventHandler.jclinit();
         BuildingEventHandler.jv_eventHandler = value;
+    }
+    static jclinit_eventHandler(): void {
+        BuildingEventHandler.jv_eventHandler = new BuildingEventHandler().jinit_BuildingEventHandler_0();
     }
     
 

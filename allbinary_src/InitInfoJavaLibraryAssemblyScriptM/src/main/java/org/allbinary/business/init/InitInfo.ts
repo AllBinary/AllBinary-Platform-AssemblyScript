@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.business.init.InitInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (InitInfo.jclinitDone) return;
+        InitInfo.jclinitDone = true;
+        InitInfo.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: InitInfo | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): InitInfo | null {
-        if (!InitInfo.js_instance) {
-            InitInfo.js_instance = true;
-            InitInfo.jv_instance = new InitInfo().jinit_InitInfo_0();
-        }
+        InitInfo.jclinit();
         return InitInfo.jv_instance;
     }
     static set instance(value: InitInfo | null) {
-        InitInfo.js_instance = true;
+        InitInfo.jclinit();
         InitInfo.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        InitInfo.jv_instance = new InitInfo().jinit_InitInfo_0();
     }
     TESTING: string | null = null;
     MAINPATH: string | null = null;

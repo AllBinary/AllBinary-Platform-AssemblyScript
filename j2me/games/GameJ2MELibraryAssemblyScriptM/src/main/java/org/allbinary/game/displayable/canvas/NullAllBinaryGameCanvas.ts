@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.NullAllBinaryGameCanvas";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullAllBinaryGameCanvas.jclinitDone) return;
+        NullAllBinaryGameCanvas.jclinitDone = true;
+        NullAllBinaryGameCanvas.jclinit_NULL_ALLBINARY_GAME_CANVAS(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ALLBINARY_GAME_CANVAS: NullAllBinaryGameCanvas | null = null;
-    @lazy static js_NULL_ALLBINARY_GAME_CANVAS: bool = false;
     static get NULL_ALLBINARY_GAME_CANVAS(): NullAllBinaryGameCanvas | null {
-        if (!NullAllBinaryGameCanvas.js_NULL_ALLBINARY_GAME_CANVAS) {
-            NullAllBinaryGameCanvas.js_NULL_ALLBINARY_GAME_CANVAS = true;
-            NullAllBinaryGameCanvas.jv_NULL_ALLBINARY_GAME_CANVAS = new NullAllBinaryGameCanvas().jinit_NullAllBinaryGameCanvas_0();
-        }
+        NullAllBinaryGameCanvas.jclinit();
         return NullAllBinaryGameCanvas.jv_NULL_ALLBINARY_GAME_CANVAS;
     }
     static set NULL_ALLBINARY_GAME_CANVAS(value: NullAllBinaryGameCanvas | null) {
-        NullAllBinaryGameCanvas.js_NULL_ALLBINARY_GAME_CANVAS = true;
+        NullAllBinaryGameCanvas.jclinit();
         NullAllBinaryGameCanvas.jv_NULL_ALLBINARY_GAME_CANVAS = value;
+    }
+    static jclinit_NULL_ALLBINARY_GAME_CANVAS(): void {
+        NullAllBinaryGameCanvas.jv_NULL_ALLBINARY_GAME_CANVAS = new NullAllBinaryGameCanvas().jinit_NullAllBinaryGameCanvas_0();
     }
 
     jinit_NullAllBinaryGameCanvas_0(): NullAllBinaryGameCanvas {

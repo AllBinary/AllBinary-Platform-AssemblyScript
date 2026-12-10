@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.thread.PathFindingThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathFindingThreadPool.jclinitDone) return;
+        PathFindingThreadPool.jclinitDone = true;
+        PathFindingThreadPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadPool | null {
-        if (!PathFindingThreadPool.js_instance) {
-            PathFindingThreadPool.js_instance = true;
-            PathFindingThreadPool.jv_instance = new PathFindingThreadPool().jinit_PathFindingThreadPool_3("PathFinding", 1, 1);
-        }
+        PathFindingThreadPool.jclinit();
         return PathFindingThreadPool.jv_instance;
     }
     static set instance(value: ThreadPool | null) {
-        PathFindingThreadPool.js_instance = true;
+        PathFindingThreadPool.jclinit();
         PathFindingThreadPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PathFindingThreadPool.jv_instance = new PathFindingThreadPool().jinit_PathFindingThreadPool_3("PathFinding", 1, 1);
     }
     
 

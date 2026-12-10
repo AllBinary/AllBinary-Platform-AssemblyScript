@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.color.ColorChangeEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ColorChangeEventHandler.jclinitDone) return;
+        ColorChangeEventHandler.jclinitDone = true;
+        ColorChangeEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_eventHandler: ColorChangeEventHandler | null = null;
-    @lazy static js_eventHandler: bool = false;
     static get eventHandler(): ColorChangeEventHandler | null {
-        if (!ColorChangeEventHandler.js_eventHandler) {
-            ColorChangeEventHandler.js_eventHandler = true;
-            ColorChangeEventHandler.jv_eventHandler = new ColorChangeEventHandler().jinit_ColorChangeEventHandler_0();
-        }
+        ColorChangeEventHandler.jclinit();
         return ColorChangeEventHandler.jv_eventHandler;
     }
     static set eventHandler(value: ColorChangeEventHandler | null) {
-        ColorChangeEventHandler.js_eventHandler = true;
+        ColorChangeEventHandler.jclinit();
         ColorChangeEventHandler.jv_eventHandler = value;
+    }
+    static jclinit_eventHandler(): void {
+        ColorChangeEventHandler.jv_eventHandler = new ColorChangeEventHandler().jinit_ColorChangeEventHandler_0();
     }
     
 

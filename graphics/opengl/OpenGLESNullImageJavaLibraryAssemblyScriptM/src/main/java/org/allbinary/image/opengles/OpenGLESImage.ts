@@ -31,31 +31,38 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLESImage";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLESImage.jclinitDone) return;
+        OpenGLESImage.jclinitDone = true;
+        OpenGLESImage.jclinit_NULL_OPENGL_IMAGE(); if (JThrowable.pending !== null) return;
+        OpenGLESImage.jclinit_texture2dList(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_OPENGL_IMAGE: OpenGLESImage | null = null;
-    @lazy static js_NULL_OPENGL_IMAGE: bool = false;
     static get NULL_OPENGL_IMAGE(): OpenGLESImage | null {
-        if (!OpenGLESImage.js_NULL_OPENGL_IMAGE) {
-            OpenGLESImage.js_NULL_OPENGL_IMAGE = true;
-            OpenGLESImage.jv_NULL_OPENGL_IMAGE = new OpenGLESImage().jinit_OpenGLESImage_3(NullImage.NULL_IMAGE, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY);
-        }
+        OpenGLESImage.jclinit();
         return OpenGLESImage.jv_NULL_OPENGL_IMAGE;
     }
     static set NULL_OPENGL_IMAGE(value: OpenGLESImage | null) {
-        OpenGLESImage.js_NULL_OPENGL_IMAGE = true;
+        OpenGLESImage.jclinit();
         OpenGLESImage.jv_NULL_OPENGL_IMAGE = value;
     }
+    static jclinit_NULL_OPENGL_IMAGE(): void {
+        OpenGLESImage.jv_NULL_OPENGL_IMAGE = new OpenGLESImage().jinit_OpenGLESImage_3(NullImage.NULL_IMAGE, PlatformBitmapBaseFactory.NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory.NULL_PLATFORM_TEXTURE_BASE_FACTORY);
+    }
     @lazy static jv_texture2dList: BasicArrayList | null = null;
-    @lazy static js_texture2dList: bool = false;
     static get texture2dList(): BasicArrayList | null {
-        if (!OpenGLESImage.js_texture2dList) {
-            OpenGLESImage.js_texture2dList = true;
-            OpenGLESImage.jv_texture2dList = new BasicArrayListD().jinit_BasicArrayListD_0();
-        }
+        OpenGLESImage.jclinit();
         return OpenGLESImage.jv_texture2dList;
     }
     static set texture2dList(value: BasicArrayList | null) {
-        OpenGLESImage.js_texture2dList = true;
+        OpenGLESImage.jclinit();
         OpenGLESImage.jv_texture2dList = value;
+    }
+    static jclinit_texture2dList(): void {
+        OpenGLESImage.jv_texture2dList = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     static readonly TYPE: i32 = 4;
     commonStrings: CommonStrings | null = null;

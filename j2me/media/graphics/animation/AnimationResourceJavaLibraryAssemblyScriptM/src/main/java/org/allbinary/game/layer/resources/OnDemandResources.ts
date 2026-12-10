@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.resources.OnDemandResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OnDemandResources.jclinitDone) return;
+        OnDemandResources.jclinitDone = true;
+        OnDemandResources.jclinit_NULL_ON_DEMAND_RESOURCES(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ON_DEMAND_RESOURCES: OnDemandResources | null = null;
-    @lazy static js_NULL_ON_DEMAND_RESOURCES: bool = false;
     static get NULL_ON_DEMAND_RESOURCES(): OnDemandResources | null {
-        if (!OnDemandResources.js_NULL_ON_DEMAND_RESOURCES) {
-            OnDemandResources.js_NULL_ON_DEMAND_RESOURCES = true;
-            OnDemandResources.jv_NULL_ON_DEMAND_RESOURCES = new OnDemandResources().jinit_OnDemandResources_0();
-        }
+        OnDemandResources.jclinit();
         return OnDemandResources.jv_NULL_ON_DEMAND_RESOURCES;
     }
     static set NULL_ON_DEMAND_RESOURCES(value: OnDemandResources | null) {
-        OnDemandResources.js_NULL_ON_DEMAND_RESOURCES = true;
+        OnDemandResources.jclinit();
         OnDemandResources.jv_NULL_ON_DEMAND_RESOURCES = value;
+    }
+    static jclinit_NULL_ON_DEMAND_RESOURCES(): void {
+        OnDemandResources.jv_NULL_ON_DEMAND_RESOURCES = new OnDemandResources().jinit_OnDemandResources_0();
     }
     logUtil: LogUtil | null = null;
 

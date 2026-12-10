@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.globals.URLGLOBALS";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (URLGLOBALS.jclinitDone) return;
+        URLGLOBALS.jclinitDone = true;
+        URLGLOBALS.jclinit_urlGlobalsInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_urlGlobalsInterface: UrlGlobalsInterface | null = null;
-    @lazy static js_urlGlobalsInterface: bool = false;
     static get urlGlobalsInterface(): UrlGlobalsInterface | null {
-        if (!URLGLOBALS.js_urlGlobalsInterface) {
-            URLGLOBALS.js_urlGlobalsInterface = true;
-            URLGLOBALS.jv_urlGlobalsInterface = AppUrlGlobals.NULL_APP_URL_GLOBALS;
-        }
+        URLGLOBALS.jclinit();
         return URLGLOBALS.jv_urlGlobalsInterface;
     }
     static set urlGlobalsInterface(value: UrlGlobalsInterface | null) {
-        URLGLOBALS.js_urlGlobalsInterface = true;
+        URLGLOBALS.jclinit();
         URLGLOBALS.jv_urlGlobalsInterface = value;
+    }
+    static jclinit_urlGlobalsInterface(): void {
+        URLGLOBALS.jv_urlGlobalsInterface = AppUrlGlobals.NULL_APP_URL_GLOBALS;
     }
 
     jinit_URLGLOBALS_0(): URLGLOBALS {

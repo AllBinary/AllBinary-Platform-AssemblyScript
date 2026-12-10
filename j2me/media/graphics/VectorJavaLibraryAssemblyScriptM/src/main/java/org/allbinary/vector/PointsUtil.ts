@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.vector.PointsUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PointsUtil.jclinitDone) return;
+        PointsUtil.jclinitDone = true;
+        PointsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PointsUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PointsUtil | null {
-        if (!PointsUtil.js_instance) {
-            PointsUtil.js_instance = true;
-            PointsUtil.jv_instance = new PointsUtil().jinit_PointsUtil_0();
-        }
+        PointsUtil.jclinit();
         return PointsUtil.jv_instance;
     }
     static set instance(value: PointsUtil | null) {
-        PointsUtil.js_instance = true;
+        PointsUtil.jclinit();
         PointsUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PointsUtil.jv_instance = new PointsUtil().jinit_PointsUtil_0();
     }
 
     jinit_PointsUtil_0(): PointsUtil {

@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.permutations.OrderedObjectArrayPermutationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OrderedObjectArrayPermutationUtil.jclinitDone) return;
+        OrderedObjectArrayPermutationUtil.jclinitDone = true;
+        OrderedObjectArrayPermutationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OrderedObjectArrayPermutationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OrderedObjectArrayPermutationUtil | null {
-        if (!OrderedObjectArrayPermutationUtil.js_instance) {
-            OrderedObjectArrayPermutationUtil.js_instance = true;
-            OrderedObjectArrayPermutationUtil.jv_instance = new OrderedObjectArrayPermutationUtil().jinit_OrderedObjectArrayPermutationUtil_0();
-        }
+        OrderedObjectArrayPermutationUtil.jclinit();
         return OrderedObjectArrayPermutationUtil.jv_instance;
     }
     static set instance(value: OrderedObjectArrayPermutationUtil | null) {
-        OrderedObjectArrayPermutationUtil.js_instance = true;
+        OrderedObjectArrayPermutationUtil.jclinit();
         OrderedObjectArrayPermutationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OrderedObjectArrayPermutationUtil.jv_instance = new OrderedObjectArrayPermutationUtil().jinit_OrderedObjectArrayPermutationUtil_0();
     }
     TOTAL_ITERATIONS_TABLE: string | null = null;
     FINISHED: string | null = null;

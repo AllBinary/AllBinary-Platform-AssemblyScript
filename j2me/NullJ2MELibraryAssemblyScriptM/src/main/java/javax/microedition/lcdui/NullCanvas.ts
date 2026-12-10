@@ -7,18 +7,25 @@
     jclassName(): string {
         return "javax.microedition.lcdui.NullCanvas";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullCanvas.jclinitDone) return;
+        NullCanvas.jclinitDone = true;
+        NullCanvas.jclinit_NULL_CANVAS(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CANVAS: NullCanvas | null = null;
-    @lazy static js_NULL_CANVAS: bool = false;
     static get NULL_CANVAS(): NullCanvas | null {
-        if (!NullCanvas.js_NULL_CANVAS) {
-            NullCanvas.js_NULL_CANVAS = true;
-            NullCanvas.jv_NULL_CANVAS = new NullCanvas().jinit_NullCanvas_0();
-        }
+        NullCanvas.jclinit();
         return NullCanvas.jv_NULL_CANVAS;
     }
     static set NULL_CANVAS(value: NullCanvas | null) {
-        NullCanvas.js_NULL_CANVAS = true;
+        NullCanvas.jclinit();
         NullCanvas.jv_NULL_CANVAS = value;
+    }
+    static jclinit_NULL_CANVAS(): void {
+        NullCanvas.jv_NULL_CANVAS = new NullCanvas().jinit_NullCanvas_0();
     }
     
 

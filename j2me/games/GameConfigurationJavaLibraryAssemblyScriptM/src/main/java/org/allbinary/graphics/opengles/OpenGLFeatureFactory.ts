@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLFeatureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLFeatureFactory.jclinitDone) return;
+        OpenGLFeatureFactory.jclinitDone = true;
+        OpenGLFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLFeatureFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLFeatureFactory | null {
-        if (!OpenGLFeatureFactory.js_instance) {
-            OpenGLFeatureFactory.js_instance = true;
-            OpenGLFeatureFactory.jv_instance = new OpenGLFeatureFactory().jinit_OpenGLFeatureFactory_0();
-        }
+        OpenGLFeatureFactory.jclinit();
         return OpenGLFeatureFactory.jv_instance;
     }
     static set instance(value: OpenGLFeatureFactory | null) {
-        OpenGLFeatureFactory.js_instance = true;
+        OpenGLFeatureFactory.jclinit();
         OpenGLFeatureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLFeatureFactory.jv_instance = new OpenGLFeatureFactory().jinit_OpenGLFeatureFactory_0();
     }
     OPENGL_OPTIONS: OpenGLFeature | null = null;
     OPENGL: OpenGLFeature | null = null;

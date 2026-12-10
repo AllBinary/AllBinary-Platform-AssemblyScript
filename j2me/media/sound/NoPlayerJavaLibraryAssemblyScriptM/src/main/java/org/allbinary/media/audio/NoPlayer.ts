@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.NoPlayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoPlayer.jclinitDone) return;
+        NoPlayer.jclinitDone = true;
+        NoPlayer.jclinit_NO_PLAYER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NO_PLAYER: NoPlayer | null = null;
-    @lazy static js_NO_PLAYER: bool = false;
     static get NO_PLAYER(): NoPlayer | null {
-        if (!NoPlayer.js_NO_PLAYER) {
-            NoPlayer.js_NO_PLAYER = true;
-            NoPlayer.jv_NO_PLAYER = new NoPlayer().jinit_NoPlayer_0();
-        }
+        NoPlayer.jclinit();
         return NoPlayer.jv_NO_PLAYER;
     }
     static set NO_PLAYER(value: NoPlayer | null) {
-        NoPlayer.js_NO_PLAYER = true;
+        NoPlayer.jclinit();
         NoPlayer.jv_NO_PLAYER = value;
+    }
+    static jclinit_NO_PLAYER(): void {
+        NoPlayer.jv_NO_PLAYER = new NoPlayer().jinit_NoPlayer_0();
     }
     
 

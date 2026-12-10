@@ -20,31 +20,38 @@
     jclassName(): string {
         return "org.allbinary.graphics.RectangleFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RectangleFactory.jclinitDone) return;
+        RectangleFactory.jclinitDone = true;
+        RectangleFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+        RectangleFactory.jclinit_ARRAY_OF_ARRAYS(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: Rectangle | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): Rectangle | null {
-        if (!RectangleFactory.js_SINGLETON) {
-            RectangleFactory.js_SINGLETON = true;
-            RectangleFactory.jv_SINGLETON = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, 0, 0);
-        }
+        RectangleFactory.jclinit();
         return RectangleFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: Rectangle | null) {
-        RectangleFactory.js_SINGLETON = true;
+        RectangleFactory.jclinit();
         RectangleFactory.jv_SINGLETON = value;
     }
+    static jclinit_SINGLETON(): void {
+        RectangleFactory.jv_SINGLETON = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, 0, 0);
+    }
     @lazy static jv_ARRAY_OF_ARRAYS: StaticArray<StaticArray<Rectangle | null> | null> | null = null;
-    @lazy static js_ARRAY_OF_ARRAYS: bool = false;
     static get ARRAY_OF_ARRAYS(): StaticArray<StaticArray<Rectangle | null> | null> | null {
-        if (!RectangleFactory.js_ARRAY_OF_ARRAYS) {
-            RectangleFactory.js_ARRAY_OF_ARRAYS = true;
-            RectangleFactory.jv_ARRAY_OF_ARRAYS = JArrays.new2<Rectangle | null>(0, 0);
-        }
+        RectangleFactory.jclinit();
         return RectangleFactory.jv_ARRAY_OF_ARRAYS;
     }
     static set ARRAY_OF_ARRAYS(value: StaticArray<StaticArray<Rectangle | null> | null> | null) {
-        RectangleFactory.js_ARRAY_OF_ARRAYS = true;
+        RectangleFactory.jclinit();
         RectangleFactory.jv_ARRAY_OF_ARRAYS = value;
+    }
+    static jclinit_ARRAY_OF_ARRAYS(): void {
+        RectangleFactory.jv_ARRAY_OF_ARRAYS = JArrays.new2<Rectangle | null>(0, 0);
     }
 
     jinit_RectangleFactory_0(): RectangleFactory {

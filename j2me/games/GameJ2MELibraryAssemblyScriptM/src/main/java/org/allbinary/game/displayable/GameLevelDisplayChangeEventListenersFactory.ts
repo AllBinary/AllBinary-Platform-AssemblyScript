@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameLevelDisplayChangeEventListenersFactory.jclinitDone) return;
+        GameLevelDisplayChangeEventListenersFactory.jclinitDone = true;
+        GameLevelDisplayChangeEventListenersFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameLevelDisplayChangeEventListenersFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameLevelDisplayChangeEventListenersFactory | null {
-        if (!GameLevelDisplayChangeEventListenersFactory.js_instance) {
-            GameLevelDisplayChangeEventListenersFactory.js_instance = true;
-            GameLevelDisplayChangeEventListenersFactory.jv_instance = new GameLevelDisplayChangeEventListenersFactory().jinit_GameLevelDisplayChangeEventListenersFactory_0();
-        }
+        GameLevelDisplayChangeEventListenersFactory.jclinit();
         return GameLevelDisplayChangeEventListenersFactory.jv_instance;
     }
     static set instance(value: GameLevelDisplayChangeEventListenersFactory | null) {
-        GameLevelDisplayChangeEventListenersFactory.js_instance = true;
+        GameLevelDisplayChangeEventListenersFactory.jclinit();
         GameLevelDisplayChangeEventListenersFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameLevelDisplayChangeEventListenersFactory.jv_instance = new GameLevelDisplayChangeEventListenersFactory().jinit_GameLevelDisplayChangeEventListenersFactory_0();
     }
     list: BasicArrayList | null = null;
 

@@ -51,12 +51,7 @@
     this.FIRST_RUNNABLE = new FirstRunnable().jwithOuter_FirstRunnable(this).jinit_FirstRunnable_1(this);
     this.SECOND_RUNNABLE = new SecondRunnable().jwithOuter_SecondRunnable(this).jinit_SecondRunnable_1(this);
     this.END_RUNNABLE = new EndRunnable().jwithOuter_EndRunnable(this).jinit_EndRunnable_1(this);
-    this.ALREADY_ENDED_RUNNABLE = changetype<ARunnable | null>(0) /* Java anonymous class: not converted
-        
-
-        run(): void {
-            { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
-        } */;
+    this.ALREADY_ENDED_RUNNABLE = new MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1().jinit_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1_0();
     this.currentPassRunnable = this.FIRST_RUNNABLE;
     }
     
@@ -264,6 +259,24 @@
 
         run(): void {
             this.multipassWaypointPathRunnable!.processEndRunnable(); if (JThrowable.pending !== null) return;
+        }
+}
+
+@global export class MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 extends ARunnable {
+
+    jclassName(): string {
+        return "org.allbinary.game.layer.MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1";
+    }
+        
+
+        jinit_MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1_0(): MultipassWaypointPathRunnable_Anon_ALREADY_ENDED_RUNNABLE_1 {
+            super.jinit_ARunnable_0();
+            return this;
+        }
+        
+
+        run(): void {
+            { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
         }
 }
 

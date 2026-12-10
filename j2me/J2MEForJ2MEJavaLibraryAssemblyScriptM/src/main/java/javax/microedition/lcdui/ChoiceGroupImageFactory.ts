@@ -21,18 +21,25 @@
     jclassName(): string {
         return "javax.microedition.lcdui.ChoiceGroupImageFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ChoiceGroupImageFactory.jclinitDone) return;
+        ChoiceGroupImageFactory.jclinitDone = true;
+        ChoiceGroupImageFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ChoiceGroupImageFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ChoiceGroupImageFactory | null {
-        if (!ChoiceGroupImageFactory.js_instance) {
-            ChoiceGroupImageFactory.js_instance = true;
-            ChoiceGroupImageFactory.jv_instance = new ChoiceGroupImageFactory().jinit_ChoiceGroupImageFactory_0();
-        }
+        ChoiceGroupImageFactory.jclinit();
         return ChoiceGroupImageFactory.jv_instance;
     }
     static set instance(value: ChoiceGroupImageFactory | null) {
-        ChoiceGroupImageFactory.js_instance = true;
+        ChoiceGroupImageFactory.jclinit();
         ChoiceGroupImageFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ChoiceGroupImageFactory.jv_instance = new ChoiceGroupImageFactory().jinit_ChoiceGroupImageFactory_0();
     }
     multiOff: StaticArray<i8> | null = null;
     multiOn: StaticArray<i8> | null = null;

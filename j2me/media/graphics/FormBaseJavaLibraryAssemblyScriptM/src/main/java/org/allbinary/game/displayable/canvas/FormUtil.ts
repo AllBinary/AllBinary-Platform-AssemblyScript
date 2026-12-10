@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.FormUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FormUtil.jclinitDone) return;
+        FormUtil.jclinitDone = true;
+        FormUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: FormUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): FormUtil | null {
-        if (!FormUtil.js_instance) {
-            FormUtil.js_instance = true;
-            FormUtil.jv_instance = new FormUtil().jinit_FormUtil_0();
-        }
+        FormUtil.jclinit();
         return FormUtil.jv_instance;
     }
     static set instance(value: FormUtil | null) {
-        FormUtil.js_instance = true;
+        FormUtil.jclinit();
         FormUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        FormUtil.jv_instance = new FormUtil().jinit_FormUtil_0();
     }
 
     jinit_FormUtil_0(): FormUtil {

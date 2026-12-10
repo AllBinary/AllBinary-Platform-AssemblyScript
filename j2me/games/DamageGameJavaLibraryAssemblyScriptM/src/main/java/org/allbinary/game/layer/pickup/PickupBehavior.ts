@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.PickupBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PickupBehavior.jclinitDone) return;
+        PickupBehavior.jclinitDone = true;
+        PickupBehavior.jclinit_NULL_PICKUP_BEHAVIOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PICKUP_BEHAVIOR: Object | null = null;
-    @lazy static js_NULL_PICKUP_BEHAVIOR: bool = false;
     static get NULL_PICKUP_BEHAVIOR(): Object | null {
-        if (!PickupBehavior.js_NULL_PICKUP_BEHAVIOR) {
-            PickupBehavior.js_NULL_PICKUP_BEHAVIOR = true;
-            PickupBehavior.jv_NULL_PICKUP_BEHAVIOR = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        PickupBehavior.jclinit();
         return PickupBehavior.jv_NULL_PICKUP_BEHAVIOR;
     }
     static set NULL_PICKUP_BEHAVIOR(value: Object | null) {
-        PickupBehavior.js_NULL_PICKUP_BEHAVIOR = true;
+        PickupBehavior.jclinit();
         PickupBehavior.jv_NULL_PICKUP_BEHAVIOR = value;
+    }
+    static jclinit_NULL_PICKUP_BEHAVIOR(): void {
+        PickupBehavior.jv_NULL_PICKUP_BEHAVIOR = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     countedIndex: i32 = 0;

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.string.CommonStateStrings";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommonStateStrings.jclinitDone) return;
+        CommonStateStrings.jclinitDone = true;
+        CommonStateStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommonStateStrings | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommonStateStrings | null {
-        if (!CommonStateStrings.js_instance) {
-            CommonStateStrings.js_instance = true;
-            CommonStateStrings.jv_instance = new CommonStateStrings().jinit_CommonStateStrings_0();
-        }
+        CommonStateStrings.jclinit();
         return CommonStateStrings.jv_instance;
     }
     static set instance(value: CommonStateStrings | null) {
-        CommonStateStrings.js_instance = true;
+        CommonStateStrings.jclinit();
         CommonStateStrings.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommonStateStrings.jv_instance = new CommonStateStrings().jinit_CommonStateStrings_0();
     }
     CONTEXT: string | null = null;
     FINISH: string | null = null;

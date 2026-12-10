@@ -34,18 +34,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.file.zip.ZipFileUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ZipFileUtil.jclinitDone) return;
+        ZipFileUtil.jclinitDone = true;
+        ZipFileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ZipFileUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ZipFileUtil | null {
-        if (!ZipFileUtil.js_instance) {
-            ZipFileUtil.js_instance = true;
-            ZipFileUtil.jv_instance = new ZipFileUtil().jinit_ZipFileUtil_0();
-        }
+        ZipFileUtil.jclinit();
         return ZipFileUtil.jv_instance;
     }
     static set instance(value: ZipFileUtil | null) {
-        ZipFileUtil.js_instance = true;
+        ZipFileUtil.jclinit();
         ZipFileUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ZipFileUtil.jv_instance = new ZipFileUtil().jinit_ZipFileUtil_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeographicMapCellTypeFactory.jclinitDone) return;
+        GeographicMapCellTypeFactory.jclinitDone = true;
+        GeographicMapCellTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GeographicMapCellTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GeographicMapCellTypeFactory | null {
-        if (!GeographicMapCellTypeFactory.js_instance) {
-            GeographicMapCellTypeFactory.js_instance = true;
-            GeographicMapCellTypeFactory.jv_instance = new GeographicMapCellTypeFactory().jinit_GeographicMapCellTypeFactory_0();
-        }
+        GeographicMapCellTypeFactory.jclinit();
         return GeographicMapCellTypeFactory.jv_instance;
     }
     static set instance(value: GeographicMapCellTypeFactory | null) {
-        GeographicMapCellTypeFactory.js_instance = true;
+        GeographicMapCellTypeFactory.jclinit();
         GeographicMapCellTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GeographicMapCellTypeFactory.jv_instance = new GeographicMapCellTypeFactory().jinit_GeographicMapCellTypeFactory_0();
     }
     logUtil: LogUtil | null = null;
     geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null = null;

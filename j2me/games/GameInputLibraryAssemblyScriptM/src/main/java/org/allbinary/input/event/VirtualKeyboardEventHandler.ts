@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.event.VirtualKeyboardEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (VirtualKeyboardEventHandler.jclinitDone) return;
+        VirtualKeyboardEventHandler.jclinitDone = true;
+        VirtualKeyboardEventHandler.jclinit_gameKeyEventHandler(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_gameKeyEventHandler: VirtualKeyboardEventHandler | null = null;
-    @lazy static js_gameKeyEventHandler: bool = false;
     static get gameKeyEventHandler(): VirtualKeyboardEventHandler | null {
-        if (!VirtualKeyboardEventHandler.js_gameKeyEventHandler) {
-            VirtualKeyboardEventHandler.js_gameKeyEventHandler = true;
-            VirtualKeyboardEventHandler.jv_gameKeyEventHandler = new VirtualKeyboardEventHandler().jinit_VirtualKeyboardEventHandler_0();
-        }
+        VirtualKeyboardEventHandler.jclinit();
         return VirtualKeyboardEventHandler.jv_gameKeyEventHandler;
     }
     static set gameKeyEventHandler(value: VirtualKeyboardEventHandler | null) {
-        VirtualKeyboardEventHandler.js_gameKeyEventHandler = true;
+        VirtualKeyboardEventHandler.jclinit();
         VirtualKeyboardEventHandler.jv_gameKeyEventHandler = value;
+    }
+    static jclinit_gameKeyEventHandler(): void {
+        VirtualKeyboardEventHandler.jv_gameKeyEventHandler = new VirtualKeyboardEventHandler().jinit_VirtualKeyboardEventHandler_0();
     }
     SHOW_EVENT: VirtualKeyboardEvent | null = null;
     HIDE_EVENT: VirtualKeyboardEvent | null = null;

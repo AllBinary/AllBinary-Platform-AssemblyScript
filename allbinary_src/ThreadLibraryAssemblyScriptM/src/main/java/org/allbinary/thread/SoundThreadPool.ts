@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.thread.SoundThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SoundThreadPool.jclinitDone) return;
+        SoundThreadPool.jclinitDone = true;
+        SoundThreadPool.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadPool | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadPool | null {
-        if (!SoundThreadPool.js_instance) {
-            SoundThreadPool.js_instance = true;
-            SoundThreadPool.jv_instance = new ThreadPool().jinit_ThreadPool_3("Sound", 1, ThreadPool.NORMAL_PRIORITY);
-        }
+        SoundThreadPool.jclinit();
         return SoundThreadPool.jv_instance;
     }
     static set instance(value: ThreadPool | null) {
-        SoundThreadPool.js_instance = true;
+        SoundThreadPool.jclinit();
         SoundThreadPool.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SoundThreadPool.jv_instance = new ThreadPool().jinit_ThreadPool_3("Sound", 1, ThreadPool.NORMAL_PRIORITY);
     }
 
     jinit_SoundThreadPool_0(): SoundThreadPool {

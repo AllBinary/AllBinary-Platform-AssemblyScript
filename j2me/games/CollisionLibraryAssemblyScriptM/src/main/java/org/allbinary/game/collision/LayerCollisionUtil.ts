@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.game.collision.LayerCollisionUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerCollisionUtil.jclinitDone) return;
+        LayerCollisionUtil.jclinitDone = true;
+        LayerCollisionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerCollisionUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerCollisionUtil | null {
-        if (!LayerCollisionUtil.js_instance) {
-            LayerCollisionUtil.js_instance = true;
-            LayerCollisionUtil.jv_instance = new LayerCollisionUtil().jinit_LayerCollisionUtil_0();
-        }
+        LayerCollisionUtil.jclinit();
         return LayerCollisionUtil.jv_instance;
     }
     static set instance(value: LayerCollisionUtil | null) {
-        LayerCollisionUtil.js_instance = true;
+        LayerCollisionUtil.jclinit();
         LayerCollisionUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerCollisionUtil.jv_instance = new LayerCollisionUtil().jinit_LayerCollisionUtil_0();
     }
     collisionProcessor: CollisionProcessor | null = null;
 

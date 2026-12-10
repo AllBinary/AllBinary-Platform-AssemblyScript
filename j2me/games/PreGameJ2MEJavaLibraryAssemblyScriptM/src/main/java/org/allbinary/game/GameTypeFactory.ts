@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.GameTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameTypeFactory.jclinitDone) return;
+        GameTypeFactory.jclinitDone = true;
+        GameTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameTypeFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameTypeFactory | null {
-        if (!GameTypeFactory.js_instance) {
-            GameTypeFactory.js_instance = true;
-            GameTypeFactory.jv_instance = new GameTypeFactory().jinit_GameTypeFactory_0();
-        }
+        GameTypeFactory.jclinit();
         return GameTypeFactory.jv_instance;
     }
     static set instance(value: GameTypeFactory | null) {
-        GameTypeFactory.js_instance = true;
+        GameTypeFactory.jclinit();
         GameTypeFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameTypeFactory.jv_instance = new GameTypeFactory().jinit_GameTypeFactory_0();
     }
     NULL_GAME_TYPE_ARRAY: StaticArray<GameType | null> | null = null;
     NONE: GameType | null = null;

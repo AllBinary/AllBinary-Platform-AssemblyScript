@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.AbCryptUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbCryptUtil.jclinitDone) return;
+        AbCryptUtil.jclinitDone = true;
+        AbCryptUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbCryptUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbCryptUtil | null {
-        if (!AbCryptUtil.js_instance) {
-            AbCryptUtil.js_instance = true;
-            AbCryptUtil.jv_instance = new AbCryptUtil().jinit_AbCryptUtil_0();
-        }
+        AbCryptUtil.jclinit();
         return AbCryptUtil.jv_instance;
     }
     static set instance(value: AbCryptUtil | null) {
-        AbCryptUtil.js_instance = true;
+        AbCryptUtil.jclinit();
         AbCryptUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbCryptUtil.jv_instance = new AbCryptUtil().jinit_AbCryptUtil_0();
     }
     streamUtil: StreamUtil | null = null;
 

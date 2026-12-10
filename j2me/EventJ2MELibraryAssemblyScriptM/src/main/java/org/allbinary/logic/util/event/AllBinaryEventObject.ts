@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.logic.util.event.AllBinaryEventObject";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryEventObject.jclinitDone) return;
+        AllBinaryEventObject.jclinitDone = true;
+        AllBinaryEventObject.jclinit_NULL_EVENT(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_EVENT: AllBinaryEventObject | null = null;
-    @lazy static js_NULL_EVENT: bool = false;
     static get NULL_EVENT(): AllBinaryEventObject | null {
-        if (!AllBinaryEventObject.js_NULL_EVENT) {
-            AllBinaryEventObject.js_NULL_EVENT = true;
-            AllBinaryEventObject.jv_NULL_EVENT = new AllBinaryEventObject().jinit_AllBinaryEventObject_1(NullUtil.getInstance()!.NULL_OBJECT);
-        }
+        AllBinaryEventObject.jclinit();
         return AllBinaryEventObject.jv_NULL_EVENT;
     }
     static set NULL_EVENT(value: AllBinaryEventObject | null) {
-        AllBinaryEventObject.js_NULL_EVENT = true;
+        AllBinaryEventObject.jclinit();
         AllBinaryEventObject.jv_NULL_EVENT = value;
+    }
+    static jclinit_NULL_EVENT(): void {
+        AllBinaryEventObject.jv_NULL_EVENT = new AllBinaryEventObject().jinit_AllBinaryEventObject_1(NullUtil.getInstance()!.NULL_OBJECT);
     }
     source: Object | null = null;
 

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.math.DistanceUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DistanceUtil.jclinitDone) return;
+        DistanceUtil.jclinitDone = true;
+        DistanceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DistanceUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DistanceUtil | null {
-        if (!DistanceUtil.js_instance) {
-            DistanceUtil.js_instance = true;
-            DistanceUtil.jv_instance = new DistanceUtil().jinit_DistanceUtil_0();
-        }
+        DistanceUtil.jclinit();
         return DistanceUtil.jv_instance;
     }
     static set instance(value: DistanceUtil | null) {
-        DistanceUtil.js_instance = true;
+        DistanceUtil.jclinit();
         DistanceUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DistanceUtil.jv_instance = new DistanceUtil().jinit_DistanceUtil_0();
     }
     mathUtil: MathUtil | null = null;
 

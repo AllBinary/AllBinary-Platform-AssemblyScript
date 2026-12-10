@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCost";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathFindingNodeCost.jclinitDone) return;
+        PathFindingNodeCost.jclinitDone = true;
+        PathFindingNodeCost.jclinit_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: StaticArray<StaticArray<PathFindingNodeCost | null> | null> | null = null;
-    @lazy static js_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY: bool = false;
     static get NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(): StaticArray<StaticArray<PathFindingNodeCost | null> | null> | null {
-        if (!PathFindingNodeCost.js_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY) {
-            PathFindingNodeCost.js_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = true;
-            PathFindingNodeCost.jv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = JArrays.new2<PathFindingNodeCost | null>(0, 0);
-        }
+        PathFindingNodeCost.jclinit();
         return PathFindingNodeCost.jv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
     }
     static set NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(value: StaticArray<StaticArray<PathFindingNodeCost | null> | null> | null) {
-        PathFindingNodeCost.js_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = true;
+        PathFindingNodeCost.jclinit();
         PathFindingNodeCost.jv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = value;
+    }
+    static jclinit_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(): void {
+        PathFindingNodeCost.jv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = JArrays.new2<PathFindingNodeCost | null>(0, 0);
     }
     commonSeps: CommonSeps | null = null;
     pathFindingNodeCostInfoP: PathFindingNodeCostInfo | null = null;

@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.AboutCommandProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AboutCommandProcessor.jclinitDone) return;
+        AboutCommandProcessor.jclinitDone = true;
+        AboutCommandProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AboutCommandProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AboutCommandProcessor | null {
-        if (!AboutCommandProcessor.js_instance) {
-            AboutCommandProcessor.js_instance = true;
-            AboutCommandProcessor.jv_instance = new AboutCommandProcessor().jinit_AboutCommandProcessor_0();
-        }
+        AboutCommandProcessor.jclinit();
         return AboutCommandProcessor.jv_instance;
     }
     static set instance(value: AboutCommandProcessor | null) {
-        AboutCommandProcessor.js_instance = true;
+        AboutCommandProcessor.jclinit();
         AboutCommandProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AboutCommandProcessor.jv_instance = new AboutCommandProcessor().jinit_AboutCommandProcessor_0();
     }
 
     jinit_AboutCommandProcessor_0(): AboutCommandProcessor {

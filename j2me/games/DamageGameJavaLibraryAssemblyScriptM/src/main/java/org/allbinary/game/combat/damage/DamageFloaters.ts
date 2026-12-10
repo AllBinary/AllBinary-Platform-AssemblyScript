@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.damage.DamageFloaters";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DamageFloaters.jclinitDone) return;
+        DamageFloaters.jclinitDone = true;
+        DamageFloaters.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: DamageFloaters | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): DamageFloaters | null {
-        if (!DamageFloaters.js_SINGLETON) {
-            DamageFloaters.js_SINGLETON = true;
-            DamageFloaters.jv_SINGLETON = new DamageFloaters().jinit_DamageFloaters_0();
-        }
+        DamageFloaters.jclinit();
         return DamageFloaters.jv_SINGLETON;
     }
     static set SINGLETON(value: DamageFloaters | null) {
-        DamageFloaters.js_SINGLETON = true;
+        DamageFloaters.jclinit();
         DamageFloaters.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        DamageFloaters.jv_SINGLETON = new DamageFloaters().jinit_DamageFloaters_0();
     }
 
     jinit_DamageFloaters_0(): DamageFloaters {

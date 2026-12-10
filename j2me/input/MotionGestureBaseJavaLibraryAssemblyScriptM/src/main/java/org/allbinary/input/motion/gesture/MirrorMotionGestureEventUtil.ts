@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MirrorMotionGestureEventUtil.jclinitDone) return;
+        MirrorMotionGestureEventUtil.jclinitDone = true;
+        MirrorMotionGestureEventUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MirrorMotionGestureEventUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MirrorMotionGestureEventUtil | null {
-        if (!MirrorMotionGestureEventUtil.js_instance) {
-            MirrorMotionGestureEventUtil.js_instance = true;
-            MirrorMotionGestureEventUtil.jv_instance = new MirrorMotionGestureEventUtil().jinit_MirrorMotionGestureEventUtil_0();
-        }
+        MirrorMotionGestureEventUtil.jclinit();
         return MirrorMotionGestureEventUtil.jv_instance;
     }
     static set instance(value: MirrorMotionGestureEventUtil | null) {
-        MirrorMotionGestureEventUtil.js_instance = true;
+        MirrorMotionGestureEventUtil.jclinit();
         MirrorMotionGestureEventUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MirrorMotionGestureEventUtil.jv_instance = new MirrorMotionGestureEventUtil().jinit_MirrorMotionGestureEventUtil_0();
     }
     motionEventCircularPool: MotionEventCircularPool | null = null;
 

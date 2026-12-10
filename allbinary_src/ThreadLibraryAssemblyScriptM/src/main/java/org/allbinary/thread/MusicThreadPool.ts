@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.thread.MusicThreadPool";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MusicThreadPool.jclinitDone) return;
+        MusicThreadPool.jclinitDone = true;
+        MusicThreadPool.jclinit_THREAD_POOL(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_THREAD_POOL: ThreadPool | null = null;
-    @lazy static js_THREAD_POOL: bool = false;
     static get THREAD_POOL(): ThreadPool | null {
-        if (!MusicThreadPool.js_THREAD_POOL) {
-            MusicThreadPool.js_THREAD_POOL = true;
-            MusicThreadPool.jv_THREAD_POOL = new ThreadPool().jinit_ThreadPool_3("Music", 2, ThreadPool.NORMAL_PRIORITY);
-        }
+        MusicThreadPool.jclinit();
         return MusicThreadPool.jv_THREAD_POOL;
     }
     static set THREAD_POOL(value: ThreadPool | null) {
-        MusicThreadPool.js_THREAD_POOL = true;
+        MusicThreadPool.jclinit();
         MusicThreadPool.jv_THREAD_POOL = value;
+    }
+    static jclinit_THREAD_POOL(): void {
+        MusicThreadPool.jv_THREAD_POOL = new ThreadPool().jinit_ThreadPool_3("Music", 2, ThreadPool.NORMAL_PRIORITY);
     }
     
 

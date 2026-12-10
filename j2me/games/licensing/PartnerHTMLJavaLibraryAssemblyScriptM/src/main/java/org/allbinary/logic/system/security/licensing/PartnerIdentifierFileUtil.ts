@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.PartnerIdentifierFileUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PartnerIdentifierFileUtil.jclinitDone) return;
+        PartnerIdentifierFileUtil.jclinitDone = true;
+        PartnerIdentifierFileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: PartnerIdentifierFileUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): PartnerIdentifierFileUtil | null {
-        if (!PartnerIdentifierFileUtil.js_instance) {
-            PartnerIdentifierFileUtil.js_instance = true;
-            PartnerIdentifierFileUtil.jv_instance = new PartnerIdentifierFileUtil().jinit_PartnerIdentifierFileUtil_0();
-        }
+        PartnerIdentifierFileUtil.jclinit();
         return PartnerIdentifierFileUtil.jv_instance;
     }
     static set instance(value: PartnerIdentifierFileUtil | null) {
-        PartnerIdentifierFileUtil.js_instance = true;
+        PartnerIdentifierFileUtil.jclinit();
         PartnerIdentifierFileUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        PartnerIdentifierFileUtil.jv_instance = new PartnerIdentifierFileUtil().jinit_PartnerIdentifierFileUtil_0();
     }
     logUtil: LogUtil | null = null;
     FILE_NAME: string | null = null;

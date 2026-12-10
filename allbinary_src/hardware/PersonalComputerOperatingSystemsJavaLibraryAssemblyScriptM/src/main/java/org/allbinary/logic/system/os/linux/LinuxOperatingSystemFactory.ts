@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LinuxOperatingSystemFactory.jclinitDone) return;
+        LinuxOperatingSystemFactory.jclinitDone = true;
+        LinuxOperatingSystemFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LinuxOperatingSystemFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LinuxOperatingSystemFactory | null {
-        if (!LinuxOperatingSystemFactory.js_instance) {
-            LinuxOperatingSystemFactory.js_instance = true;
-            LinuxOperatingSystemFactory.jv_instance = new LinuxOperatingSystemFactory().jinit_LinuxOperatingSystemFactory_0();
-        }
+        LinuxOperatingSystemFactory.jclinit();
         return LinuxOperatingSystemFactory.jv_instance;
     }
     static set instance(value: LinuxOperatingSystemFactory | null) {
-        LinuxOperatingSystemFactory.js_instance = true;
+        LinuxOperatingSystemFactory.jclinit();
         LinuxOperatingSystemFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LinuxOperatingSystemFactory.jv_instance = new LinuxOperatingSystemFactory().jinit_LinuxOperatingSystemFactory_0();
     }
     logUtil: LogUtil | null = null;
 

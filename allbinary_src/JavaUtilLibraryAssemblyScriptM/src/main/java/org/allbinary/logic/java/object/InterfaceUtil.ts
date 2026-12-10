@@ -45,7 +45,7 @@
     }
     
 
-    static getClass(interfaceName: string | null, interfaces: StaticArray<JClass | null> | null): JClass | null {
+    static getClass2(interfaceName: string | null, interfaces: StaticArray<JClass | null> | null): JClass | null {
         if (interfaceName != null && interfaces != null && interfaces!.length > 0) {
             for (let index: i32 = 0; index < interfaces!.length; index++) {
                 if (JString.indexOf1(interfaces![index]!.getName(), interfaceName) >= 0) {

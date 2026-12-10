@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.android.view.AllBinaryRenderer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryRenderer.jclinitDone) return;
+        AllBinaryRenderer.jclinitDone = true;
+        AllBinaryRenderer.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AllBinaryRenderer | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AllBinaryRenderer | null {
-        if (!AllBinaryRenderer.js_instance) {
-            AllBinaryRenderer.js_instance = true;
-            AllBinaryRenderer.jv_instance = new AllBinaryRenderer().jinit_AllBinaryRenderer_0();
-        }
+        AllBinaryRenderer.jclinit();
         return AllBinaryRenderer.jv_instance;
     }
     static set instance(value: AllBinaryRenderer | null) {
-        AllBinaryRenderer.js_instance = true;
+        AllBinaryRenderer.jclinit();
         AllBinaryRenderer.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AllBinaryRenderer.jv_instance = new AllBinaryRenderer().jinit_AllBinaryRenderer_0();
     }
 
     jinit_AllBinaryRenderer_0(): AllBinaryRenderer {

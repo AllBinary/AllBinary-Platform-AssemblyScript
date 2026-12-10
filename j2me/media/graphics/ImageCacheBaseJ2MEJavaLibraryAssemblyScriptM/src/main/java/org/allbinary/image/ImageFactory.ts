@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.image.ImageFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageFactory.jclinitDone) return;
+        ImageFactory.jclinitDone = true;
+        ImageFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageFactory | null {
-        if (!ImageFactory.js_instance) {
-            ImageFactory.js_instance = true;
-            ImageFactory.jv_instance = new ImageFactory().jinit_ImageFactory_0();
-        }
+        ImageFactory.jclinit();
         return ImageFactory.jv_instance;
     }
     static set instance(value: ImageFactory | null) {
-        ImageFactory.js_instance = true;
+        ImageFactory.jclinit();
         ImageFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageFactory.jv_instance = new ImageFactory().jinit_ImageFactory_0();
     }
 
     jinit_ImageFactory_0(): ImageFactory {

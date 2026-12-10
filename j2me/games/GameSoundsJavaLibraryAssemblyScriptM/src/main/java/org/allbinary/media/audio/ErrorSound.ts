@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.ErrorSound";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ErrorSound.jclinitDone) return;
+        ErrorSound.jclinitDone = true;
+        ErrorSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_soundInterface: Sound | null = null;
-    @lazy static js_soundInterface: bool = false;
     static get soundInterface(): Sound | null {
-        if (!ErrorSound.js_soundInterface) {
-            ErrorSound.js_soundInterface = true;
-            ErrorSound.jv_soundInterface = new ErrorSound().jinit_ErrorSound_0();
-        }
+        ErrorSound.jclinit();
         return ErrorSound.jv_soundInterface;
     }
     static set soundInterface(value: Sound | null) {
-        ErrorSound.js_soundInterface = true;
+        ErrorSound.jclinit();
         ErrorSound.jv_soundInterface = value;
+    }
+    static jclinit_soundInterface(): void {
+        ErrorSound.jv_soundInterface = new ErrorSound().jinit_ErrorSound_0();
     }
     
 

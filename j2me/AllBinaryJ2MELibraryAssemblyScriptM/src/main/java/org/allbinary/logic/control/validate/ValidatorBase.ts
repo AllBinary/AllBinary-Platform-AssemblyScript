@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.logic.control.validate.ValidatorBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ValidatorBase.jclinitDone) return;
+        ValidatorBase.jclinitDone = true;
+        ValidatorBase.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ValidatorBase | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ValidatorBase | null {
-        if (!ValidatorBase.js_instance) {
-            ValidatorBase.js_instance = true;
-            ValidatorBase.jv_instance = new ValidatorBase().jinit_ValidatorBase_0();
-        }
+        ValidatorBase.jclinit();
         return ValidatorBase.jv_instance;
     }
     static set instance(value: ValidatorBase | null) {
-        ValidatorBase.js_instance = true;
+        ValidatorBase.jclinit();
         ValidatorBase.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ValidatorBase.jv_instance = new ValidatorBase().jinit_ValidatorBase_0();
     }
     
 

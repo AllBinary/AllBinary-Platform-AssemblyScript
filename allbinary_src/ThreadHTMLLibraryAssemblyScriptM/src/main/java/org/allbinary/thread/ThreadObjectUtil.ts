@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.thread.ThreadObjectUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ThreadObjectUtil.jclinitDone) return;
+        ThreadObjectUtil.jclinitDone = true;
+        ThreadObjectUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ThreadObjectUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ThreadObjectUtil | null {
-        if (!ThreadObjectUtil.js_instance) {
-            ThreadObjectUtil.js_instance = true;
-            ThreadObjectUtil.jv_instance = new ThreadObjectUtil().jinit_ThreadObjectUtil_0();
-        }
+        ThreadObjectUtil.jclinit();
         return ThreadObjectUtil.jv_instance;
     }
     static set instance(value: ThreadObjectUtil | null) {
-        ThreadObjectUtil.js_instance = true;
+        ThreadObjectUtil.jclinit();
         ThreadObjectUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ThreadObjectUtil.jv_instance = new ThreadObjectUtil().jinit_ThreadObjectUtil_0();
     }
     NULL_PRIORITY_RUNNABLE: PriorityRunnable | null = null;
 

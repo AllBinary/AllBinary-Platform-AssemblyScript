@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.canvas.CombatGameCanvas";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CombatGameCanvas.jclinitDone) return;
+        CombatGameCanvas.jclinitDone = true;
+        CombatGameCanvas.jclinit_basicLayerProcessor(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_basicLayerProcessor: StaticArray<BasicLayerProcessor | null> | null = null;
-    @lazy static js_basicLayerProcessor: bool = false;
     static get basicLayerProcessor(): StaticArray<BasicLayerProcessor | null> | null {
-        if (!CombatGameCanvas.js_basicLayerProcessor) {
-            CombatGameCanvas.js_basicLayerProcessor = true;
-            CombatGameCanvas.jv_basicLayerProcessor = new StaticArray<BasicLayerProcessor | null>(0);
-        }
+        CombatGameCanvas.jclinit();
         return CombatGameCanvas.jv_basicLayerProcessor;
     }
     static set basicLayerProcessor(value: StaticArray<BasicLayerProcessor | null> | null) {
-        CombatGameCanvas.js_basicLayerProcessor = true;
+        CombatGameCanvas.jclinit();
         CombatGameCanvas.jv_basicLayerProcessor = value;
+    }
+    static jclinit_basicLayerProcessor(): void {
+        CombatGameCanvas.jv_basicLayerProcessor = new StaticArray<BasicLayerProcessor | null>(0);
     }
     
 

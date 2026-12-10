@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.CombatBaseBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CombatBaseBehavior.jclinitDone) return;
+        CombatBaseBehavior.jclinitDone = true;
+        CombatBaseBehavior.jclinit_NULL_COMBAT_BEHAVIOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COMBAT_BEHAVIOR: CombatBaseBehavior | null = null;
-    @lazy static js_NULL_COMBAT_BEHAVIOR: bool = false;
     static get NULL_COMBAT_BEHAVIOR(): CombatBaseBehavior | null {
-        if (!CombatBaseBehavior.js_NULL_COMBAT_BEHAVIOR) {
-            CombatBaseBehavior.js_NULL_COMBAT_BEHAVIOR = true;
-            CombatBaseBehavior.jv_NULL_COMBAT_BEHAVIOR = new CombatBaseBehavior().jinit_CombatBaseBehavior_2(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance());
-        }
+        CombatBaseBehavior.jclinit();
         return CombatBaseBehavior.jv_NULL_COMBAT_BEHAVIOR;
     }
     static set NULL_COMBAT_BEHAVIOR(value: CombatBaseBehavior | null) {
-        CombatBaseBehavior.js_NULL_COMBAT_BEHAVIOR = true;
+        CombatBaseBehavior.jclinit();
         CombatBaseBehavior.jv_NULL_COMBAT_BEHAVIOR = value;
+    }
+    static jclinit_NULL_COMBAT_BEHAVIOR(): void {
+        CombatBaseBehavior.jv_NULL_COMBAT_BEHAVIOR = new CombatBaseBehavior().jinit_CombatBaseBehavior_2(DamageableBaseBehavior.getInstance(), DestroyableBaseBehavior.getInstance());
     }
     damageableBaseBehavior: DamageableBaseBehavior | null = null;
     destroyableBaseBehavior: DestroyableBaseBehavior | null = null;

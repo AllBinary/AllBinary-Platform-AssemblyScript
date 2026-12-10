@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.communication.log.config.type.LogConfigTypes";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LogConfigTypes.jclinitDone) return;
+        LogConfigTypes.jclinitDone = true;
+        LogConfigTypes.jclinit_LOGGING(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_LOGGING: BasicArrayList | null = null;
-    @lazy static js_LOGGING: bool = false;
     static get LOGGING(): BasicArrayList | null {
-        if (!LogConfigTypes.js_LOGGING) {
-            LogConfigTypes.js_LOGGING = true;
-            LogConfigTypes.jv_LOGGING = new BasicArrayListD().jinit_BasicArrayListD_0();
-        }
+        LogConfigTypes.jclinit();
         return LogConfigTypes.jv_LOGGING;
     }
     static set LOGGING(value: BasicArrayList | null) {
-        LogConfigTypes.js_LOGGING = true;
+        LogConfigTypes.jclinit();
         LogConfigTypes.jv_LOGGING = value;
+    }
+    static jclinit_LOGGING(): void {
+        LogConfigTypes.jv_LOGGING = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     
 

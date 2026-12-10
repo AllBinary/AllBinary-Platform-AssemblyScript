@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MineWeaponResources.jclinitDone) return;
+        MineWeaponResources.jclinitDone = true;
+        MineWeaponResources.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!MineWeaponResources.js_instance) {
-            MineWeaponResources.js_instance = true;
-            MineWeaponResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        MineWeaponResources.jclinit();
         return MineWeaponResources.jv_instance;
     }
     static set instance(value: Object | null) {
-        MineWeaponResources.js_instance = true;
+        MineWeaponResources.jclinit();
         MineWeaponResources.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MineWeaponResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     DROP_TEXT_RESOURCE: string | null = null;
     DROP_RESOURCE: string | null = null;

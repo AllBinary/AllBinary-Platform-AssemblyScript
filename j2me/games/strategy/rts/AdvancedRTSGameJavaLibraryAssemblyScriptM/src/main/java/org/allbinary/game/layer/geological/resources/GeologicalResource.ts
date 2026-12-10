@@ -44,9 +44,9 @@
     
 
     add(value: i32): void {
-        let max: i32 = JInteger.MAX_VALUE;
-        if (this.getTotal() + value > max) {
-            this.setTotal(max); if (JThrowable.pending !== null) return;
+        let max_: i32 = JInteger.MAX_VALUE;
+        if (this.getTotal() + value > max_) {
+            this.setTotal(max_); if (JThrowable.pending !== null) return;
         } else {
             this.setTotal(this.getTotal() + value); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

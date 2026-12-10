@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.motion.action.NoCompleteMotionGestureInputEventListener";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NoCompleteMotionGestureInputEventListener.jclinitDone) return;
+        NoCompleteMotionGestureInputEventListener.jclinitDone = true;
+        NoCompleteMotionGestureInputEventListener.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NoCompleteMotionGestureInputEventListener | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NoCompleteMotionGestureInputEventListener | null {
-        if (!NoCompleteMotionGestureInputEventListener.js_instance) {
-            NoCompleteMotionGestureInputEventListener.js_instance = true;
-            NoCompleteMotionGestureInputEventListener.jv_instance = new NoCompleteMotionGestureInputEventListener().jinit_NoCompleteMotionGestureInputEventListener_0();
-        }
+        NoCompleteMotionGestureInputEventListener.jclinit();
         return NoCompleteMotionGestureInputEventListener.jv_instance;
     }
     static set instance(value: NoCompleteMotionGestureInputEventListener | null) {
-        NoCompleteMotionGestureInputEventListener.js_instance = true;
+        NoCompleteMotionGestureInputEventListener.jclinit();
         NoCompleteMotionGestureInputEventListener.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NoCompleteMotionGestureInputEventListener.jv_instance = new NoCompleteMotionGestureInputEventListener().jinit_NoCompleteMotionGestureInputEventListener_0();
     }
     
 

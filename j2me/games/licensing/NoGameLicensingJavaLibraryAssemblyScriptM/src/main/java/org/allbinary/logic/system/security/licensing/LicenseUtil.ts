@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.logic.system.security.licensing.LicenseUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseUtil.jclinitDone) return;
+        LicenseUtil.jclinitDone = true;
+        LicenseUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LicenseUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LicenseUtil | null {
-        if (!LicenseUtil.js_instance) {
-            LicenseUtil.js_instance = true;
-            LicenseUtil.jv_instance = new LicenseUtil().jinit_LicenseUtil_0();
-        }
+        LicenseUtil.jclinit();
         return LicenseUtil.jv_instance;
     }
     static set instance(value: LicenseUtil | null) {
-        LicenseUtil.js_instance = true;
+        LicenseUtil.jclinit();
         LicenseUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseUtil.jv_instance = new LicenseUtil().jinit_LicenseUtil_0();
     }
 
     jinit_LicenseUtil_0(): LicenseUtil {

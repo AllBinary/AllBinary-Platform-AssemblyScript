@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.ShaderInitializer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ShaderInitializer.jclinitDone) return;
+        ShaderInitializer.jclinitDone = true;
+        ShaderInitializer.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ShaderInitializer | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ShaderInitializer | null {
-        if (!ShaderInitializer.js_instance) {
-            ShaderInitializer.js_instance = true;
-            ShaderInitializer.jv_instance = new ShaderInitializer().jinit_ShaderInitializer_0();
-        }
+        ShaderInitializer.jclinit();
         return ShaderInitializer.jv_instance;
     }
     static set instance(value: ShaderInitializer | null) {
-        ShaderInitializer.js_instance = true;
+        ShaderInitializer.jclinit();
         ShaderInitializer.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ShaderInitializer.jv_instance = new ShaderInitializer().jinit_ShaderInitializer_0();
     }
     commonStrings: CommonStrings | null = null;
 

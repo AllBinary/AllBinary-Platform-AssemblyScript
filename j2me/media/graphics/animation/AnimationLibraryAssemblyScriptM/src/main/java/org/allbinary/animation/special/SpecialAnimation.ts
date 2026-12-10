@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.animation.special.SpecialAnimation";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SpecialAnimation.jclinitDone) return;
+        SpecialAnimation.jclinitDone = true;
+        SpecialAnimation.jclinit_NULL_SPECIAL_ANIMATION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_SPECIAL_ANIMATION: SpecialAnimation | null = null;
-    @lazy static js_NULL_SPECIAL_ANIMATION: bool = false;
     static get NULL_SPECIAL_ANIMATION(): SpecialAnimation | null {
-        if (!SpecialAnimation.js_NULL_SPECIAL_ANIMATION) {
-            SpecialAnimation.js_NULL_SPECIAL_ANIMATION = true;
-            SpecialAnimation.jv_NULL_SPECIAL_ANIMATION = new SpecialAnimation().jinit_SpecialAnimation_1(new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
-        }
+        SpecialAnimation.jclinit();
         return SpecialAnimation.jv_NULL_SPECIAL_ANIMATION;
     }
     static set NULL_SPECIAL_ANIMATION(value: SpecialAnimation | null) {
-        SpecialAnimation.js_NULL_SPECIAL_ANIMATION = true;
+        SpecialAnimation.jclinit();
         SpecialAnimation.jv_NULL_SPECIAL_ANIMATION = value;
+    }
+    static jclinit_NULL_SPECIAL_ANIMATION(): void {
+        SpecialAnimation.jv_NULL_SPECIAL_ANIMATION = new SpecialAnimation().jinit_SpecialAnimation_1(new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
     }
     
 

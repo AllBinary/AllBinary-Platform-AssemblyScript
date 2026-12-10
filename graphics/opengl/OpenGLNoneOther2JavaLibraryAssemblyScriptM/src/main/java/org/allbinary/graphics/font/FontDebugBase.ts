@@ -9,18 +9,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.font.FontDebugBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FontDebugBase.jclinitDone) return;
+        FontDebugBase.jclinitDone = true;
+        FontDebugBase.jclinit_instanceBase(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceBase: FontDebugBase | null = null;
-    @lazy static js_instanceBase: bool = false;
     static get instanceBase(): FontDebugBase | null {
-        if (!FontDebugBase.js_instanceBase) {
-            FontDebugBase.js_instanceBase = true;
-            FontDebugBase.jv_instanceBase = new FontDebugBase().jinit_FontDebugBase_0();
-        }
+        FontDebugBase.jclinit();
         return FontDebugBase.jv_instanceBase;
     }
     static set instanceBase(value: FontDebugBase | null) {
-        FontDebugBase.js_instanceBase = true;
+        FontDebugBase.jclinit();
         FontDebugBase.jv_instanceBase = value;
+    }
+    static jclinit_instanceBase(): void {
+        FontDebugBase.jv_instanceBase = new FontDebugBase().jinit_FontDebugBase_0();
     }
     SET_FONT: string | null = null;
 

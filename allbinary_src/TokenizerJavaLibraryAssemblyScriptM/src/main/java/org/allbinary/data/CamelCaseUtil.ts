@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.data.CamelCaseUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CamelCaseUtil.jclinitDone) return;
+        CamelCaseUtil.jclinitDone = true;
+        CamelCaseUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CamelCaseUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CamelCaseUtil | null {
-        if (!CamelCaseUtil.js_instance) {
-            CamelCaseUtil.js_instance = true;
-            CamelCaseUtil.jv_instance = new CamelCaseUtil().jinit_CamelCaseUtil_0();
-        }
+        CamelCaseUtil.jclinit();
         return CamelCaseUtil.jv_instance;
     }
     static set instance(value: CamelCaseUtil | null) {
-        CamelCaseUtil.js_instance = true;
+        CamelCaseUtil.jclinit();
         CamelCaseUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CamelCaseUtil.jv_instance = new CamelCaseUtil().jinit_CamelCaseUtil_0();
     }
     commonSeps: CommonSeps | null = null;
 

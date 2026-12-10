@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.midlet.MidletExitProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MidletExitProcessorFactory.jclinitDone) return;
+        MidletExitProcessorFactory.jclinitDone = true;
+        MidletExitProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MidletExitProcessorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MidletExitProcessorFactory | null {
-        if (!MidletExitProcessorFactory.js_instance) {
-            MidletExitProcessorFactory.js_instance = true;
-            MidletExitProcessorFactory.jv_instance = new MidletExitProcessorFactory().jinit_MidletExitProcessorFactory_0();
-        }
+        MidletExitProcessorFactory.jclinit();
         return MidletExitProcessorFactory.jv_instance;
     }
     static set instance(value: MidletExitProcessorFactory | null) {
-        MidletExitProcessorFactory.js_instance = true;
+        MidletExitProcessorFactory.jclinit();
         MidletExitProcessorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MidletExitProcessorFactory.jv_instance = new MidletExitProcessorFactory().jinit_MidletExitProcessorFactory_0();
     }
 
     jinit_MidletExitProcessorFactory_0(): MidletExitProcessorFactory {

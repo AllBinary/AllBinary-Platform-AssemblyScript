@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StoreFrontInventoryStatisticsData.jclinitDone) return;
+        StoreFrontInventoryStatisticsData.jclinitDone = true;
+        StoreFrontInventoryStatisticsData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StoreFrontInventoryStatisticsData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StoreFrontInventoryStatisticsData | null {
-        if (!StoreFrontInventoryStatisticsData.js_instance) {
-            StoreFrontInventoryStatisticsData.js_instance = true;
-            StoreFrontInventoryStatisticsData.jv_instance = new StoreFrontInventoryStatisticsData().jinit_StoreFrontInventoryStatisticsData_0();
-        }
+        StoreFrontInventoryStatisticsData.jclinit();
         return StoreFrontInventoryStatisticsData.jv_instance;
     }
     static set instance(value: StoreFrontInventoryStatisticsData | null) {
-        StoreFrontInventoryStatisticsData.js_instance = true;
+        StoreFrontInventoryStatisticsData.jclinit();
         StoreFrontInventoryStatisticsData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StoreFrontInventoryStatisticsData.jv_instance = new StoreFrontInventoryStatisticsData().jinit_StoreFrontInventoryStatisticsData_0();
     }
     NAME: string | null = null;
     NUMBEROFITEMS: string | null = null;

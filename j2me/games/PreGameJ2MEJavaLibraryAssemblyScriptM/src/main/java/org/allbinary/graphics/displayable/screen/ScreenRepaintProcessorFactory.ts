@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScreenRepaintProcessorFactory.jclinitDone) return;
+        ScreenRepaintProcessorFactory.jclinitDone = true;
+        ScreenRepaintProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScreenRepaintProcessorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScreenRepaintProcessorFactory | null {
-        if (!ScreenRepaintProcessorFactory.js_instance) {
-            ScreenRepaintProcessorFactory.js_instance = true;
-            ScreenRepaintProcessorFactory.jv_instance = new ScreenRepaintProcessorFactory().jinit_ScreenRepaintProcessorFactory_0();
-        }
+        ScreenRepaintProcessorFactory.jclinit();
         return ScreenRepaintProcessorFactory.jv_instance;
     }
     static set instance(value: ScreenRepaintProcessorFactory | null) {
-        ScreenRepaintProcessorFactory.js_instance = true;
+        ScreenRepaintProcessorFactory.jclinit();
         ScreenRepaintProcessorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScreenRepaintProcessorFactory.jv_instance = new ScreenRepaintProcessorFactory().jinit_ScreenRepaintProcessorFactory_0();
     }
     
 

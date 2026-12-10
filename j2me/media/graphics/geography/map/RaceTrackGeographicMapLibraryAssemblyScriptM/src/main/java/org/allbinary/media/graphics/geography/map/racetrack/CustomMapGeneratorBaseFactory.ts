@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CustomMapGeneratorBaseFactory.jclinitDone) return;
+        CustomMapGeneratorBaseFactory.jclinitDone = true;
+        CustomMapGeneratorBaseFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CustomMapGeneratorBaseFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CustomMapGeneratorBaseFactory | null {
-        if (!CustomMapGeneratorBaseFactory.js_instance) {
-            CustomMapGeneratorBaseFactory.js_instance = true;
-            CustomMapGeneratorBaseFactory.jv_instance = new CustomMapGeneratorBaseFactory().jinit_CustomMapGeneratorBaseFactory_0();
-        }
+        CustomMapGeneratorBaseFactory.jclinit();
         return CustomMapGeneratorBaseFactory.jv_instance;
     }
     static set instance(value: CustomMapGeneratorBaseFactory | null) {
-        CustomMapGeneratorBaseFactory.js_instance = true;
+        CustomMapGeneratorBaseFactory.jclinit();
         CustomMapGeneratorBaseFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CustomMapGeneratorBaseFactory.jv_instance = new CustomMapGeneratorBaseFactory().jinit_CustomMapGeneratorBaseFactory_0();
     }
     
 

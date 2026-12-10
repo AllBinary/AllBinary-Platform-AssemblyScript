@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.SaveGameForm";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SaveGameForm.jclinitDone) return;
+        SaveGameForm.jclinitDone = true;
+        SaveGameForm.jclinit_FORM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_FORM: CommandForm | null = null;
-    @lazy static js_FORM: bool = false;
     static get FORM(): CommandForm | null {
-        if (!SaveGameForm.js_FORM) {
-            SaveGameForm.js_FORM = true;
-            SaveGameForm.jv_FORM = CommandForm.getNullCommandForm();
-        }
+        SaveGameForm.jclinit();
         return SaveGameForm.jv_FORM;
     }
     static set FORM(value: CommandForm | null) {
-        SaveGameForm.js_FORM = true;
+        SaveGameForm.jclinit();
         SaveGameForm.jv_FORM = value;
+    }
+    static jclinit_FORM(): void {
+        SaveGameForm.jv_FORM = CommandForm.getNullCommandForm();
     }
     meUtil: MIDPUtil | null = null;
 

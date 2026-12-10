@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.logic.string.StringUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StringUtil.jclinitDone) return;
+        StringUtil.jclinitDone = true;
+        StringUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StringUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StringUtil | null {
-        if (!StringUtil.js_instance) {
-            StringUtil.js_instance = true;
-            StringUtil.jv_instance = new StringUtil().jinit_StringUtil_0();
-        }
+        StringUtil.jclinit();
         return StringUtil.jv_instance;
     }
     static set instance(value: StringUtil | null) {
-        StringUtil.js_instance = true;
+        StringUtil.jclinit();
         StringUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StringUtil.jv_instance = new StringUtil().jinit_StringUtil_0();
     }
     INIT_STRING: string | null = null;
     NULL_STRING: string | null = null;

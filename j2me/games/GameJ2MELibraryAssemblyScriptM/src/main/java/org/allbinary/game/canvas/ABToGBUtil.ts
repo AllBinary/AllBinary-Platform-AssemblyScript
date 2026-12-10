@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.canvas.ABToGBUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ABToGBUtil.jclinitDone) return;
+        ABToGBUtil.jclinitDone = true;
+        ABToGBUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ABToGBUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ABToGBUtil | null {
-        if (!ABToGBUtil.js_instance) {
-            ABToGBUtil.js_instance = true;
-            ABToGBUtil.jv_instance = new ABToGBUtil().jinit_ABToGBUtil_0();
-        }
+        ABToGBUtil.jclinit();
         return ABToGBUtil.jv_instance;
     }
     static set instance(value: ABToGBUtil | null) {
-        ABToGBUtil.js_instance = true;
+        ABToGBUtil.jclinit();
         ABToGBUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ABToGBUtil.jv_instance = new ABToGBUtil().jinit_ABToGBUtil_0();
     }
     abCanvas: Canvas | null = null;
     allBinaryGameLayerManager: AllBinaryGameLayerManager | null = null;

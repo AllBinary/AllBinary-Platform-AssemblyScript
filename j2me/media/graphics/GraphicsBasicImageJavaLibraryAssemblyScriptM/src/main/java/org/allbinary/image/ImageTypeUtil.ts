@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.image.ImageTypeUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageTypeUtil.jclinitDone) return;
+        ImageTypeUtil.jclinitDone = true;
+        ImageTypeUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: ImageTypeUtil | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): ImageTypeUtil | null {
-        if (!ImageTypeUtil.js_SINGLETON) {
-            ImageTypeUtil.js_SINGLETON = true;
-            ImageTypeUtil.jv_SINGLETON = new ImageTypeUtil().jinit_ImageTypeUtil_0();
-        }
+        ImageTypeUtil.jclinit();
         return ImageTypeUtil.jv_SINGLETON;
     }
     static set SINGLETON(value: ImageTypeUtil | null) {
-        ImageTypeUtil.js_SINGLETON = true;
+        ImageTypeUtil.jclinit();
         ImageTypeUtil.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        ImageTypeUtil.jv_SINGLETON = new ImageTypeUtil().jinit_ImageTypeUtil_0();
     }
     PNG: string | null = null;
     JPG: string | null = null;

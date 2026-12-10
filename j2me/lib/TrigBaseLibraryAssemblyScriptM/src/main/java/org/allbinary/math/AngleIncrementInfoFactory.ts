@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.math.AngleIncrementInfoFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AngleIncrementInfoFactory.jclinitDone) return;
+        AngleIncrementInfoFactory.jclinitDone = true;
+        AngleIncrementInfoFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AngleIncrementInfoFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AngleIncrementInfoFactory | null {
-        if (!AngleIncrementInfoFactory.js_instance) {
-            AngleIncrementInfoFactory.js_instance = true;
-            AngleIncrementInfoFactory.jv_instance = new AngleIncrementInfoFactory().jinit_AngleIncrementInfoFactory_0();
-        }
+        AngleIncrementInfoFactory.jclinit();
         return AngleIncrementInfoFactory.jv_instance;
     }
     static set instance(value: AngleIncrementInfoFactory | null) {
-        AngleIncrementInfoFactory.js_instance = true;
+        AngleIncrementInfoFactory.jclinit();
         AngleIncrementInfoFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AngleIncrementInfoFactory.jv_instance = new AngleIncrementInfoFactory().jinit_AngleIncrementInfoFactory_0();
     }
     angleIncrementInfo: StaticArray<AngleIncrementInfo | null> | null = null;
 

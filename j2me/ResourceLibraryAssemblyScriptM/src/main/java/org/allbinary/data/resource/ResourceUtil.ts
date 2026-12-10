@@ -27,31 +27,38 @@
     jclassName(): string {
         return "org.allbinary.data.resource.ResourceUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ResourceUtil.jclinitDone) return;
+        ResourceUtil.jclinitDone = true;
+        ResourceUtil.jclinit_classLoader(); if (JThrowable.pending !== null) return;
+        ResourceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_classLoader: Object | null = null;
-    @lazy static js_classLoader: bool = false;
     static get classLoader(): Object | null {
-        if (!ResourceUtil.js_classLoader) {
-            ResourceUtil.js_classLoader = true;
-            ResourceUtil.jv_classLoader = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        ResourceUtil.jclinit();
         return ResourceUtil.jv_classLoader;
     }
     static set classLoader(value: Object | null) {
-        ResourceUtil.js_classLoader = true;
+        ResourceUtil.jclinit();
         ResourceUtil.jv_classLoader = value;
     }
+    static jclinit_classLoader(): void {
+        ResourceUtil.jv_classLoader = NullUtil.getInstance()!.NULL_OBJECT;
+    }
     @lazy static jv_instance: ResourceUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ResourceUtil | null {
-        if (!ResourceUtil.js_instance) {
-            ResourceUtil.js_instance = true;
-            ResourceUtil.jv_instance = new ResourceUtil().jinit_ResourceUtil_0();
-        }
+        ResourceUtil.jclinit();
         return ResourceUtil.jv_instance;
     }
     static set instance(value: ResourceUtil | null) {
-        ResourceUtil.js_instance = true;
+        ResourceUtil.jclinit();
         ResourceUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ResourceUtil.jv_instance = new ResourceUtil().jinit_ResourceUtil_0();
     }
     logUtil: LogUtil | null = null;
 

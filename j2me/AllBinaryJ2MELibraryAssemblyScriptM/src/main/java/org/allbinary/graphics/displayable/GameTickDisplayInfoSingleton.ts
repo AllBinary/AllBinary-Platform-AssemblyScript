@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameTickDisplayInfoSingleton.jclinitDone) return;
+        GameTickDisplayInfoSingleton.jclinitDone = true;
+        GameTickDisplayInfoSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameTickDisplayInfoSingleton | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameTickDisplayInfoSingleton | null {
-        if (!GameTickDisplayInfoSingleton.js_instance) {
-            GameTickDisplayInfoSingleton.js_instance = true;
-            GameTickDisplayInfoSingleton.jv_instance = new GameTickDisplayInfoSingleton().jinit_GameTickDisplayInfoSingleton_0();
-        }
+        GameTickDisplayInfoSingleton.jclinit();
         return GameTickDisplayInfoSingleton.jv_instance;
     }
     static set instance(value: GameTickDisplayInfoSingleton | null) {
-        GameTickDisplayInfoSingleton.js_instance = true;
+        GameTickDisplayInfoSingleton.jclinit();
         GameTickDisplayInfoSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameTickDisplayInfoSingleton.jv_instance = new GameTickDisplayInfoSingleton().jinit_GameTickDisplayInfoSingleton_0();
     }
     displayInfoSingleton: DisplayInfoSingleton | null = null;
     lastWidth: i32 = 0;

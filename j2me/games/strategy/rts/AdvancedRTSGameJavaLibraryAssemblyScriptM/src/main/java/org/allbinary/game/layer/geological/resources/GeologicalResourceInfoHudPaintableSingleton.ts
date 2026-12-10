@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.geological.resources.GeologicalResourceInfoHudPaintableSingleton";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GeologicalResourceInfoHudPaintableSingleton.jclinitDone) return;
+        GeologicalResourceInfoHudPaintableSingleton.jclinitDone = true;
+        GeologicalResourceInfoHudPaintableSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GeologicalResourceInfoHudPaintable | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GeologicalResourceInfoHudPaintable | null {
-        if (!GeologicalResourceInfoHudPaintableSingleton.js_instance) {
-            GeologicalResourceInfoHudPaintableSingleton.js_instance = true;
-            GeologicalResourceInfoHudPaintableSingleton.jv_instance = new GeologicalResourceInfoHudPaintable().jinit_GeologicalResourceInfoHudPaintable_0();
-        }
+        GeologicalResourceInfoHudPaintableSingleton.jclinit();
         return GeologicalResourceInfoHudPaintableSingleton.jv_instance;
     }
     static set instance(value: GeologicalResourceInfoHudPaintable | null) {
-        GeologicalResourceInfoHudPaintableSingleton.js_instance = true;
+        GeologicalResourceInfoHudPaintableSingleton.jclinit();
         GeologicalResourceInfoHudPaintableSingleton.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GeologicalResourceInfoHudPaintableSingleton.jv_instance = new GeologicalResourceInfoHudPaintable().jinit_GeologicalResourceInfoHudPaintable_0();
     }
 
     jinit_GeologicalResourceInfoHudPaintableSingleton_0(): GeologicalResourceInfoHudPaintableSingleton {

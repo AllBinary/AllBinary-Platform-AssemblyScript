@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.NullCloseable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullCloseable.jclinitDone) return;
+        NullCloseable.jclinitDone = true;
+        NullCloseable.jclinit_NULL_CLOSEABLE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_CLOSEABLE: NullCloseable | null = null;
-    @lazy static js_NULL_CLOSEABLE: bool = false;
     static get NULL_CLOSEABLE(): NullCloseable | null {
-        if (!NullCloseable.js_NULL_CLOSEABLE) {
-            NullCloseable.js_NULL_CLOSEABLE = true;
-            NullCloseable.jv_NULL_CLOSEABLE = new NullCloseable().jinit_NullCloseable_0();
-        }
+        NullCloseable.jclinit();
         return NullCloseable.jv_NULL_CLOSEABLE;
     }
     static set NULL_CLOSEABLE(value: NullCloseable | null) {
-        NullCloseable.js_NULL_CLOSEABLE = true;
+        NullCloseable.jclinit();
         NullCloseable.jv_NULL_CLOSEABLE = value;
+    }
+    static jclinit_NULL_CLOSEABLE(): void {
+        NullCloseable.jv_NULL_CLOSEABLE = new NullCloseable().jinit_NullCloseable_0();
     }
 
     jinit_NullCloseable_0(): NullCloseable {

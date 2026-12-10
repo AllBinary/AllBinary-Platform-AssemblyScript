@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.displayable.canvas.BaseMenuBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BaseMenuBehavior.jclinitDone) return;
+        BaseMenuBehavior.jclinitDone = true;
+        BaseMenuBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BaseMenuBehavior | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BaseMenuBehavior | null {
-        if (!BaseMenuBehavior.js_instance) {
-            BaseMenuBehavior.js_instance = true;
-            BaseMenuBehavior.jv_instance = new BaseMenuBehavior().jinit_BaseMenuBehavior_0();
-        }
+        BaseMenuBehavior.jclinit();
         return BaseMenuBehavior.jv_instance;
     }
     static set instance(value: BaseMenuBehavior | null) {
-        BaseMenuBehavior.js_instance = true;
+        BaseMenuBehavior.jclinit();
         BaseMenuBehavior.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BaseMenuBehavior.jv_instance = new BaseMenuBehavior().jinit_BaseMenuBehavior_0();
     }
 
     jinit_BaseMenuBehavior_0(): BaseMenuBehavior {

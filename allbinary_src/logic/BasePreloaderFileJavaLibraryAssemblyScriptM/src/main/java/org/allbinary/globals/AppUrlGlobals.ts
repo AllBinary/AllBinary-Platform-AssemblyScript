@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.globals.AppUrlGlobals";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AppUrlGlobals.jclinitDone) return;
+        AppUrlGlobals.jclinitDone = true;
+        AppUrlGlobals.jclinit_NULL_APP_URL_GLOBALS(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_APP_URL_GLOBALS: AppUrlGlobals | null = null;
-    @lazy static js_NULL_APP_URL_GLOBALS: bool = false;
     static get NULL_APP_URL_GLOBALS(): AppUrlGlobals | null {
-        if (!AppUrlGlobals.js_NULL_APP_URL_GLOBALS) {
-            AppUrlGlobals.js_NULL_APP_URL_GLOBALS = true;
-            AppUrlGlobals.jv_NULL_APP_URL_GLOBALS = new AppUrlGlobals().jinit_AppUrlGlobals_0();
-        }
+        AppUrlGlobals.jclinit();
         return AppUrlGlobals.jv_NULL_APP_URL_GLOBALS;
     }
     static set NULL_APP_URL_GLOBALS(value: AppUrlGlobals | null) {
-        AppUrlGlobals.js_NULL_APP_URL_GLOBALS = true;
+        AppUrlGlobals.jclinit();
         AppUrlGlobals.jv_NULL_APP_URL_GLOBALS = value;
+    }
+    static jclinit_NULL_APP_URL_GLOBALS(): void {
+        AppUrlGlobals.jv_NULL_APP_URL_GLOBALS = new AppUrlGlobals().jinit_AppUrlGlobals_0();
     }
     path: string | null = null;
 

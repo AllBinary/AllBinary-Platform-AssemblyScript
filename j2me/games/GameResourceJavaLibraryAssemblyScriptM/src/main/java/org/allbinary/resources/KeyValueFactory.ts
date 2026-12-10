@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.resources.KeyValueFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (KeyValueFactory.jclinitDone) return;
+        KeyValueFactory.jclinitDone = true;
+        KeyValueFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: KeyValueFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): KeyValueFactory | null {
-        if (!KeyValueFactory.js_instance) {
-            KeyValueFactory.js_instance = true;
-            KeyValueFactory.jv_instance = new KeyValueFactory().jinit_KeyValueFactory_0();
-        }
+        KeyValueFactory.jclinit();
         return KeyValueFactory.jv_instance;
     }
     static set instance(value: KeyValueFactory | null) {
-        KeyValueFactory.js_instance = true;
+        KeyValueFactory.jclinit();
         KeyValueFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        KeyValueFactory.jv_instance = new KeyValueFactory().jinit_KeyValueFactory_0();
     }
     MAP: ABHashtable | null = null;
 

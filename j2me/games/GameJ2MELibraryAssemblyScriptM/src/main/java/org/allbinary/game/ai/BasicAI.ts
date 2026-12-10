@@ -32,31 +32,38 @@
     jclassName(): string {
         return "org.allbinary.game.ai.BasicAI";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicAI.jclinitDone) return;
+        BasicAI.jclinitDone = true;
+        BasicAI.jclinit_AI_VISITOR(); if (JThrowable.pending !== null) return;
+        BasicAI.jclinit_ID(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_AI_VISITOR: JInteger | null = null;
-    @lazy static js_AI_VISITOR: bool = false;
     static get AI_VISITOR(): JInteger | null {
-        if (!BasicAI.js_AI_VISITOR) {
-            BasicAI.js_AI_VISITOR = true;
-            BasicAI.jv_AI_VISITOR = SmallIntegerSingletonFactory.getInstance()!.getAt(2);
-        }
+        BasicAI.jclinit();
         return BasicAI.jv_AI_VISITOR;
     }
     static set AI_VISITOR(value: JInteger | null) {
-        BasicAI.js_AI_VISITOR = true;
+        BasicAI.jclinit();
         BasicAI.jv_AI_VISITOR = value;
     }
+    static jclinit_AI_VISITOR(): void {
+        BasicAI.jv_AI_VISITOR = SmallIntegerSingletonFactory.getInstance()!.getAt(2);
+    }
     @lazy static jv_ID: JInteger | null = null;
-    @lazy static js_ID: bool = false;
     static get ID(): JInteger | null {
-        if (!BasicAI.js_ID) {
-            BasicAI.js_ID = true;
-            BasicAI.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(1);
-        }
+        BasicAI.jclinit();
         return BasicAI.jv_ID;
     }
     static set ID(value: JInteger | null) {
-        BasicAI.js_ID = true;
+        BasicAI.jclinit();
         BasicAI.jv_ID = value;
+    }
+    static jclinit_ID(): void {
+        BasicAI.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(1);
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

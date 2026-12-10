@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.tracking.TrackingEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TrackingEventHandler.jclinitDone) return;
+        TrackingEventHandler.jclinitDone = true;
+        TrackingEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TrackingEventHandler | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TrackingEventHandler | null {
-        if (!TrackingEventHandler.js_instance) {
-            TrackingEventHandler.js_instance = true;
-            TrackingEventHandler.jv_instance = new TrackingEventHandler().jinit_TrackingEventHandler_0();
-        }
+        TrackingEventHandler.jclinit();
         return TrackingEventHandler.jv_instance;
     }
     static set instance(value: TrackingEventHandler | null) {
-        TrackingEventHandler.js_instance = true;
+        TrackingEventHandler.jclinit();
         TrackingEventHandler.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TrackingEventHandler.jv_instance = new TrackingEventHandler().jinit_TrackingEventHandler_0();
     }
     
 

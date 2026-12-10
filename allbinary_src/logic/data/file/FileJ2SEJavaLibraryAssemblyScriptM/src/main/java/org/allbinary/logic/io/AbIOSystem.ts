@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.AbIOSystem";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AbIOSystem.jclinitDone) return;
+        AbIOSystem.jclinitDone = true;
+        AbIOSystem.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AbIOSystem | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AbIOSystem | null {
-        if (!AbIOSystem.js_instance) {
-            AbIOSystem.js_instance = true;
-            AbIOSystem.jv_instance = new AbIOSystem().jinit_AbIOSystem_0();
-        }
+        AbIOSystem.jclinit();
         return AbIOSystem.jv_instance;
     }
     static set instance(value: AbIOSystem | null) {
-        AbIOSystem.js_instance = true;
+        AbIOSystem.jclinit();
         AbIOSystem.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AbIOSystem.jv_instance = new AbIOSystem().jinit_AbIOSystem_0();
     }
     type: string | null = null;
 

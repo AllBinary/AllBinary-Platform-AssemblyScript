@@ -13,19 +13,26 @@
     jclassName(): string {
         return "org.allbinary.game.multiplayer.layer.RemoteInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RemoteInfo.jclinitDone) return;
+        RemoteInfo.jclinitDone = true;
+        RemoteInfo.jclinit_REMOTE_INFO(); if (JThrowable.pending !== null) return;
+    }
     static readonly NEW_PLAYER_ID: i32 = 0;
     @lazy static jv_REMOTE_INFO: RemoteInfo | null = null;
-    @lazy static js_REMOTE_INFO: bool = false;
     static get REMOTE_INFO(): RemoteInfo | null {
-        if (!RemoteInfo.js_REMOTE_INFO) {
-            RemoteInfo.js_REMOTE_INFO = true;
-            RemoteInfo.jv_REMOTE_INFO = new RemoteInfo().jinit_RemoteInfo_4(StringUtil.getInstance()!.EMPTY_STRING, -1, -1, RemoteInfo.NEW_PLAYER_ID);
-        }
+        RemoteInfo.jclinit();
         return RemoteInfo.jv_REMOTE_INFO;
     }
     static set REMOTE_INFO(value: RemoteInfo | null) {
-        RemoteInfo.js_REMOTE_INFO = true;
+        RemoteInfo.jclinit();
         RemoteInfo.jv_REMOTE_INFO = value;
+    }
+    static jclinit_REMOTE_INFO(): void {
+        RemoteInfo.jv_REMOTE_INFO = new RemoteInfo().jinit_RemoteInfo_4(StringUtil.getInstance()!.EMPTY_STRING, -1, -1, RemoteInfo.NEW_PLAYER_ID);
     }
     
 

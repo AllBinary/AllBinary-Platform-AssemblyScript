@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.logic.StdUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StdUtil.jclinitDone) return;
+        StdUtil.jclinitDone = true;
+        StdUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StdUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StdUtil | null {
-        if (!StdUtil.js_instance) {
-            StdUtil.js_instance = true;
-            StdUtil.jv_instance = new StdUtil().jinit_StdUtil_0();
-        }
+        StdUtil.jclinit();
         return StdUtil.jv_instance;
     }
     static set instance(value: StdUtil | null) {
-        StdUtil.js_instance = true;
+        StdUtil.jclinit();
         StdUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StdUtil.jv_instance = new StdUtil().jinit_StdUtil_0();
     }
     EMPTY_VECTOR: ABVector | null = null;
     NULL_TABLE: ABHashtable | null = null;

@@ -21,32 +21,39 @@
     jclassName(): string {
         return "org.allbinary.business.user.modules.configuration.UserConfigurationData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (UserConfigurationData.jclinitDone) return;
+        UserConfigurationData.jclinitDone = true;
+        UserConfigurationData.jclinit_UNCRYPTED_EXTENSION(); if (JThrowable.pending !== null) return;
+        UserConfigurationData.jclinit_ENCRYPTED_EXTENSION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static readonly NAME: string | null = "USER_CONFIGURATION_NAME";
     @lazy static jv_UNCRYPTED_EXTENSION: string | null = null;
-    @lazy static js_UNCRYPTED_EXTENSION: bool = false;
     static get UNCRYPTED_EXTENSION(): string | null {
-        if (!UserConfigurationData.js_UNCRYPTED_EXTENSION) {
-            UserConfigurationData.js_UNCRYPTED_EXTENSION = true;
-            UserConfigurationData.jv_UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.UNCRYPTED_EXTENSION;
-        }
+        UserConfigurationData.jclinit();
         return UserConfigurationData.jv_UNCRYPTED_EXTENSION;
     }
     static set UNCRYPTED_EXTENSION(value: string | null) {
-        UserConfigurationData.js_UNCRYPTED_EXTENSION = true;
+        UserConfigurationData.jclinit();
         UserConfigurationData.jv_UNCRYPTED_EXTENSION = value;
     }
+    static jclinit_UNCRYPTED_EXTENSION(): void {
+        UserConfigurationData.jv_UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.UNCRYPTED_EXTENSION;
+    }
     @lazy static jv_ENCRYPTED_EXTENSION: string | null = null;
-    @lazy static js_ENCRYPTED_EXTENSION: bool = false;
     static get ENCRYPTED_EXTENSION(): string | null {
-        if (!UserConfigurationData.js_ENCRYPTED_EXTENSION) {
-            UserConfigurationData.js_ENCRYPTED_EXTENSION = true;
-            UserConfigurationData.jv_ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.ENCRYPTED_EXTENSION;
-        }
+        UserConfigurationData.jclinit();
         return UserConfigurationData.jv_ENCRYPTED_EXTENSION;
     }
     static set ENCRYPTED_EXTENSION(value: string | null) {
-        UserConfigurationData.js_ENCRYPTED_EXTENSION = true;
+        UserConfigurationData.jclinit();
         UserConfigurationData.jv_ENCRYPTED_EXTENSION = value;
+    }
+    static jclinit_ENCRYPTED_EXTENSION(): void {
+        UserConfigurationData.jv_ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.ENCRYPTED_EXTENSION;
     }
     
 

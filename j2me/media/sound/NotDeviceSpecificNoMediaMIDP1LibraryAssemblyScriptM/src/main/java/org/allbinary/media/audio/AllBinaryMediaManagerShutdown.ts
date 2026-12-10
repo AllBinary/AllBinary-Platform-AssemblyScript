@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.audio.AllBinaryMediaManagerShutdown";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryMediaManagerShutdown.jclinitDone) return;
+        AllBinaryMediaManagerShutdown.jclinitDone = true;
+        AllBinaryMediaManagerShutdown.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AllBinaryMediaManagerShutdown | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AllBinaryMediaManagerShutdown | null {
-        if (!AllBinaryMediaManagerShutdown.js_instance) {
-            AllBinaryMediaManagerShutdown.js_instance = true;
-            AllBinaryMediaManagerShutdown.jv_instance = new AllBinaryMediaManagerShutdown().jinit_AllBinaryMediaManagerShutdown_0();
-        }
+        AllBinaryMediaManagerShutdown.jclinit();
         return AllBinaryMediaManagerShutdown.jv_instance;
     }
     static set instance(value: AllBinaryMediaManagerShutdown | null) {
-        AllBinaryMediaManagerShutdown.js_instance = true;
+        AllBinaryMediaManagerShutdown.jclinit();
         AllBinaryMediaManagerShutdown.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AllBinaryMediaManagerShutdown.jv_instance = new AllBinaryMediaManagerShutdown().jinit_AllBinaryMediaManagerShutdown_0();
     }
 
     jinit_AllBinaryMediaManagerShutdown_0(): AllBinaryMediaManagerShutdown {

@@ -22,41 +22,44 @@
     jclassName(): string {
         return "org.allbinary.animation.NullAnimationFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullAnimationFactory.jclinitDone) return;
+        NullAnimationFactory.jclinitDone = true;
+        NullAnimationFactory.jclinit_NULL_NOT_FOR_USE_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
+        NullAnimationFactory.jclinit_NULL_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_NOT_FOR_USE_ANIMATION_FACTORY: NullAnimationFactory | null = null;
-    @lazy static js_NULL_NOT_FOR_USE_ANIMATION_FACTORY: bool = false;
     static get NULL_NOT_FOR_USE_ANIMATION_FACTORY(): NullAnimationFactory | null {
-        if (!NullAnimationFactory.js_NULL_NOT_FOR_USE_ANIMATION_FACTORY) {
-            NullAnimationFactory.js_NULL_NOT_FOR_USE_ANIMATION_FACTORY = true;
-            NullAnimationFactory.jv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = new NullAnimationFactory().jinit_NullAnimationFactory_0();
-        }
+        NullAnimationFactory.jclinit();
         return NullAnimationFactory.jv_NULL_NOT_FOR_USE_ANIMATION_FACTORY;
     }
     static set NULL_NOT_FOR_USE_ANIMATION_FACTORY(value: NullAnimationFactory | null) {
-        NullAnimationFactory.js_NULL_NOT_FOR_USE_ANIMATION_FACTORY = true;
+        NullAnimationFactory.jclinit();
         NullAnimationFactory.jv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = value;
     }
+    static jclinit_NULL_NOT_FOR_USE_ANIMATION_FACTORY(): void {
+        NullAnimationFactory.jv_NULL_NOT_FOR_USE_ANIMATION_FACTORY = new NullAnimationFactory().jinit_NullAnimationFactory_0();
+    }
     @lazy static jv_NULL_ANIMATION_FACTORY: NullAnimationFactory | null = null;
-    @lazy static js_NULL_ANIMATION_FACTORY: bool = false;
     static get NULL_ANIMATION_FACTORY(): NullAnimationFactory | null {
-        if (!NullAnimationFactory.js_NULL_ANIMATION_FACTORY) {
-            NullAnimationFactory.js_NULL_ANIMATION_FACTORY = true;
-            NullAnimationFactory.jv_NULL_ANIMATION_FACTORY = new NullAnimationFactory().jinit_NullAnimationFactory_0();
-        }
+        NullAnimationFactory.jclinit();
         return NullAnimationFactory.jv_NULL_ANIMATION_FACTORY;
     }
     static set NULL_ANIMATION_FACTORY(value: NullAnimationFactory | null) {
-        NullAnimationFactory.js_NULL_ANIMATION_FACTORY = true;
+        NullAnimationFactory.jclinit();
         NullAnimationFactory.jv_NULL_ANIMATION_FACTORY = value;
+    }
+    static jclinit_NULL_ANIMATION_FACTORY(): void {
+        NullAnimationFactory.jv_NULL_ANIMATION_FACTORY = new NullAnimationFactory().jinit_NullAnimationFactory_0();
     }
     NULL_ANIMATION: Animation | null = null;
     EMPTY_ARRAY: StaticArray<Animation | null> | null = null;
 
     jfields_NullAnimationFactory(): void {
-    this.NULL_ANIMATION = changetype<Animation | null>(0) /* Java anonymous class: not converted
-        
-
-        paintXY(graphics: Graphics | null, x: i32, y: i32): void {
-        } */;
+    this.NULL_ANIMATION = new NullAnimationFactory_Anon_NULL_ANIMATION_1().jinit_NullAnimationFactory_Anon_NULL_ANIMATION_1_0();
     this.EMPTY_ARRAY = new StaticArray<Animation | null>(0);
     }
     
@@ -85,5 +88,22 @@
 
     setInitialScale(scaleProperties: ScaleProperties | null): void {
     }
+}
+
+@global export class NullAnimationFactory_Anon_NULL_ANIMATION_1 extends Animation {
+
+    jclassName(): string {
+        return "org.allbinary.animation.NullAnimationFactory_Anon_NULL_ANIMATION_1";
+    }
+        
+
+        jinit_NullAnimationFactory_Anon_NULL_ANIMATION_1_0(): NullAnimationFactory_Anon_NULL_ANIMATION_1 {
+            super.jinit_Animation_0();
+            return this;
+        }
+        
+
+        paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        }
 }
 

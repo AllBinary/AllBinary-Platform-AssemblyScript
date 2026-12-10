@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.paint.NullLocationPaintable";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullLocationPaintable.jclinitDone) return;
+        NullLocationPaintable.jclinitDone = true;
+        NullLocationPaintable.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: NullLocationPaintable | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): NullLocationPaintable | null {
-        if (!NullLocationPaintable.js_instanceC) {
-            NullLocationPaintable.js_instanceC = true;
-            NullLocationPaintable.jv_instanceC = new NullLocationPaintable().jinit_NullLocationPaintable_0();
-        }
+        NullLocationPaintable.jclinit();
         return NullLocationPaintable.jv_instanceC;
     }
     static set instanceC(value: NullLocationPaintable | null) {
-        NullLocationPaintable.js_instanceC = true;
+        NullLocationPaintable.jclinit();
         NullLocationPaintable.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        NullLocationPaintable.jv_instanceC = new NullLocationPaintable().jinit_NullLocationPaintable_0();
     }
 
     jinit_NullLocationPaintable_0(): NullLocationPaintable {

@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.TiledLayerUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TiledLayerUtil.jclinitDone) return;
+        TiledLayerUtil.jclinitDone = true;
+        TiledLayerUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TiledLayerUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TiledLayerUtil | null {
-        if (!TiledLayerUtil.js_instance) {
-            TiledLayerUtil.js_instance = true;
-            TiledLayerUtil.jv_instance = new TiledLayerUtil().jinit_TiledLayerUtil_0();
-        }
+        TiledLayerUtil.jclinit();
         return TiledLayerUtil.jv_instance;
     }
     static set instance(value: TiledLayerUtil | null) {
-        TiledLayerUtil.js_instance = true;
+        TiledLayerUtil.jclinit();
         TiledLayerUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TiledLayerUtil.jv_instance = new TiledLayerUtil().jinit_TiledLayerUtil_0();
     }
 
     jinit_TiledLayerUtil_0(): TiledLayerUtil {

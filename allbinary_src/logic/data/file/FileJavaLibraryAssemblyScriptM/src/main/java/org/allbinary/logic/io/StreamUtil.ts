@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.StreamUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (StreamUtil.jclinitDone) return;
+        StreamUtil.jclinitDone = true;
+        StreamUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StreamUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StreamUtil | null {
-        if (!StreamUtil.js_instance) {
-            StreamUtil.js_instance = true;
-            StreamUtil.jv_instance = new StreamUtil().jinit_StreamUtil_0();
-        }
+        StreamUtil.jclinit();
         return StreamUtil.jv_instance;
     }
     static set instance(value: StreamUtil | null) {
-        StreamUtil.js_instance = true;
+        StreamUtil.jclinit();
         StreamUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        StreamUtil.jv_instance = new StreamUtil().jinit_StreamUtil_0();
     }
     logUtil: LogUtil | null = null;
 

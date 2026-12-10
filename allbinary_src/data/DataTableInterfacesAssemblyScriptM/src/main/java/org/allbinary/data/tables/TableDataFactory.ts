@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.data.tables.TableDataFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TableDataFactory.jclinitDone) return;
+        TableDataFactory.jclinitDone = true;
+        TableDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TableDataFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TableDataFactory | null {
-        if (!TableDataFactory.js_instance) {
-            TableDataFactory.js_instance = true;
-            TableDataFactory.jv_instance = new TableDataFactory().jinit_TableDataFactory_0();
-        }
+        TableDataFactory.jclinit();
         return TableDataFactory.jv_instance;
     }
     static set instance(value: TableDataFactory | null) {
-        TableDataFactory.js_instance = true;
+        TableDataFactory.jclinit();
         TableDataFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TableDataFactory.jv_instance = new TableDataFactory().jinit_TableDataFactory_0();
     }
     INTEGER_MAX_VALUE_STRING: string | null = null;
     ZERO_STRING: string | null = null;

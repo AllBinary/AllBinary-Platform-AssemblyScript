@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.NullPlayerGameInputComposite";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullPlayerGameInputComposite.jclinitDone) return;
+        NullPlayerGameInputComposite.jclinitDone = true;
+        NullPlayerGameInputComposite.jclinit_NULL_PLAYER_GAME_INPUT_COMPOSITE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PLAYER_GAME_INPUT_COMPOSITE: NullPlayerGameInputComposite | null = null;
-    @lazy static js_NULL_PLAYER_GAME_INPUT_COMPOSITE: bool = false;
     static get NULL_PLAYER_GAME_INPUT_COMPOSITE(): NullPlayerGameInputComposite | null {
-        if (!NullPlayerGameInputComposite.js_NULL_PLAYER_GAME_INPUT_COMPOSITE) {
-            NullPlayerGameInputComposite.js_NULL_PLAYER_GAME_INPUT_COMPOSITE = true;
-            NullPlayerGameInputComposite.jv_NULL_PLAYER_GAME_INPUT_COMPOSITE = new NullPlayerGameInputComposite().jinit_NullPlayerGameInputComposite_0();
-        }
+        NullPlayerGameInputComposite.jclinit();
         return NullPlayerGameInputComposite.jv_NULL_PLAYER_GAME_INPUT_COMPOSITE;
     }
     static set NULL_PLAYER_GAME_INPUT_COMPOSITE(value: NullPlayerGameInputComposite | null) {
-        NullPlayerGameInputComposite.js_NULL_PLAYER_GAME_INPUT_COMPOSITE = true;
+        NullPlayerGameInputComposite.jclinit();
         NullPlayerGameInputComposite.jv_NULL_PLAYER_GAME_INPUT_COMPOSITE = value;
+    }
+    static jclinit_NULL_PLAYER_GAME_INPUT_COMPOSITE(): void {
+        NullPlayerGameInputComposite.jv_NULL_PLAYER_GAME_INPUT_COMPOSITE = new NullPlayerGameInputComposite().jinit_NullPlayerGameInputComposite_0();
     }
 
     jinit_NullPlayerGameInputComposite_0(): NullPlayerGameInputComposite {

@@ -23,27 +23,30 @@
     jclassName(): string {
         return "org.allbinary.graphics.threed.SWTJOGLProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SWTJOGLProcessor.jclinitDone) return;
+        SWTJOGLProcessor.jclinitDone = true;
+        SWTJOGLProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SWTJOGLProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SWTJOGLProcessor | null {
-        if (!SWTJOGLProcessor.js_instance) {
-            SWTJOGLProcessor.js_instance = true;
-            SWTJOGLProcessor.jv_instance = new SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
-        }
+        SWTJOGLProcessor.jclinit();
         return SWTJOGLProcessor.jv_instance;
     }
     static set instance(value: SWTJOGLProcessor | null) {
-        SWTJOGLProcessor.js_instance = true;
+        SWTJOGLProcessor.jclinit();
         SWTJOGLProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SWTJOGLProcessor.jv_instance = new SWTJOGLProcessor().jinit_SWTJOGLProcessor_0();
     }
     glHolder: GLHolder | null = null;
 
     jfields_SWTJOGLProcessor(): void {
-    this.glHolder = changetype<GLHolder | null>(0) /* Java anonymous class: not converted
-        
-
-        run(renderer: Object | null): void {
-        } */;
+    this.glHolder = new SWTJOGLProcessor_Anon_glHolder_1().jinit_SWTJOGLProcessor_Anon_glHolder_1_0();
     }
 
     jinit_SWTJOGLProcessor_0(): SWTJOGLProcessor {
@@ -142,5 +145,22 @@
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
+}
+
+@global export class SWTJOGLProcessor_Anon_glHolder_1 extends GLHolder {
+
+    jclassName(): string {
+        return "org.allbinary.graphics.threed.SWTJOGLProcessor_Anon_glHolder_1";
+    }
+        
+
+        jinit_SWTJOGLProcessor_Anon_glHolder_1_0(): SWTJOGLProcessor_Anon_glHolder_1 {
+            super.jinit_GLHolder_0();
+            return this;
+        }
+        
+
+        run(renderer: Object | null): void {
+        }
 }
 

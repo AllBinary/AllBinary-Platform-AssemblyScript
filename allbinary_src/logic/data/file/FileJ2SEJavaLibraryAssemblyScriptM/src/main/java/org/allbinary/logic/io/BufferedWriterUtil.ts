@@ -29,18 +29,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.BufferedWriterUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BufferedWriterUtil.jclinitDone) return;
+        BufferedWriterUtil.jclinitDone = true;
+        BufferedWriterUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BufferedWriterUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BufferedWriterUtil | null {
-        if (!BufferedWriterUtil.js_instance) {
-            BufferedWriterUtil.js_instance = true;
-            BufferedWriterUtil.jv_instance = new BufferedWriterUtil().jinit_BufferedWriterUtil_0();
-        }
+        BufferedWriterUtil.jclinit();
         return BufferedWriterUtil.jv_instance;
     }
     static set instance(value: BufferedWriterUtil | null) {
-        BufferedWriterUtil.js_instance = true;
+        BufferedWriterUtil.jclinit();
         BufferedWriterUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BufferedWriterUtil.jv_instance = new BufferedWriterUtil().jinit_BufferedWriterUtil_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

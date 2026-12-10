@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.game.BasicGameInfoFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicGameInfoFactory.jclinitDone) return;
+        BasicGameInfoFactory.jclinitDone = true;
+        BasicGameInfoFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: BasicGameInfoFactory | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): BasicGameInfoFactory | null {
-        if (!BasicGameInfoFactory.js_SINGLETON) {
-            BasicGameInfoFactory.js_SINGLETON = true;
-            BasicGameInfoFactory.jv_SINGLETON = new BasicGameInfoFactory().jinit_BasicGameInfoFactory_0();
-        }
+        BasicGameInfoFactory.jclinit();
         return BasicGameInfoFactory.jv_SINGLETON;
     }
     static set SINGLETON(value: BasicGameInfoFactory | null) {
-        BasicGameInfoFactory.js_SINGLETON = true;
+        BasicGameInfoFactory.jclinit();
         BasicGameInfoFactory.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        BasicGameInfoFactory.jv_SINGLETON = new BasicGameInfoFactory().jinit_BasicGameInfoFactory_0();
     }
     currentReleaseIndex: i32 = 0;
     currentDestroyIndex: i32 = 0;

@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.layer.NullLayer";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullLayer.jclinitDone) return;
+        NullLayer.jclinitDone = true;
+        NullLayer.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: NullLayer | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): NullLayer | null {
-        if (!NullLayer.js_instance) {
-            NullLayer.js_instance = true;
-            NullLayer.jv_instance = new NullLayer().jinit_NullLayer_0();
-        }
+        NullLayer.jclinit();
         return NullLayer.jv_instance;
     }
     static set instance(value: NullLayer | null) {
-        NullLayer.js_instance = true;
+        NullLayer.jclinit();
         NullLayer.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullLayer.jv_instance = new NullLayer().jinit_NullLayer_0();
     }
     
 

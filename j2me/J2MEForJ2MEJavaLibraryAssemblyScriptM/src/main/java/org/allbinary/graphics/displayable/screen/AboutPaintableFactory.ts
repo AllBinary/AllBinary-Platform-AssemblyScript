@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.AboutPaintableFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AboutPaintableFactory.jclinitDone) return;
+        AboutPaintableFactory.jclinitDone = true;
+        AboutPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: AboutPaintableFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): AboutPaintableFactory | null {
-        if (!AboutPaintableFactory.js_instance) {
-            AboutPaintableFactory.js_instance = true;
-            AboutPaintableFactory.jv_instance = new AboutPaintableFactory().jinit_AboutPaintableFactory_0();
-        }
+        AboutPaintableFactory.jclinit();
         return AboutPaintableFactory.jv_instance;
     }
     static set instance(value: AboutPaintableFactory | null) {
-        AboutPaintableFactory.js_instance = true;
+        AboutPaintableFactory.jclinit();
         AboutPaintableFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        AboutPaintableFactory.jv_instance = new AboutPaintableFactory().jinit_AboutPaintableFactory_0();
     }
     paintableArray: StaticArray<Paintable | null> | null = null;
 

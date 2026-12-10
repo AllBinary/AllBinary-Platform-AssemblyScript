@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLImageFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLImageFactory.jclinitDone) return;
+        OpenGLImageFactory.jclinitDone = true;
+        OpenGLImageFactory.jclinit_NULL_OPENGL_IMAGE_FACTORY(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_OPENGL_IMAGE_FACTORY: OpenGLImageFactory | null = null;
-    @lazy static js_NULL_OPENGL_IMAGE_FACTORY: bool = false;
     static get NULL_OPENGL_IMAGE_FACTORY(): OpenGLImageFactory | null {
-        if (!OpenGLImageFactory.js_NULL_OPENGL_IMAGE_FACTORY) {
-            OpenGLImageFactory.js_NULL_OPENGL_IMAGE_FACTORY = true;
-            OpenGLImageFactory.jv_NULL_OPENGL_IMAGE_FACTORY = new OpenGLImageFactory().jinit_OpenGLImageFactory_0();
-        }
+        OpenGLImageFactory.jclinit();
         return OpenGLImageFactory.jv_NULL_OPENGL_IMAGE_FACTORY;
     }
     static set NULL_OPENGL_IMAGE_FACTORY(value: OpenGLImageFactory | null) {
-        OpenGLImageFactory.js_NULL_OPENGL_IMAGE_FACTORY = true;
+        OpenGLImageFactory.jclinit();
         OpenGLImageFactory.jv_NULL_OPENGL_IMAGE_FACTORY = value;
+    }
+    static jclinit_NULL_OPENGL_IMAGE_FACTORY(): void {
+        OpenGLImageFactory.jv_NULL_OPENGL_IMAGE_FACTORY = new OpenGLImageFactory().jinit_OpenGLImageFactory_0();
     }
 
     jinit_OpenGLImageFactory_0(): OpenGLImageFactory {

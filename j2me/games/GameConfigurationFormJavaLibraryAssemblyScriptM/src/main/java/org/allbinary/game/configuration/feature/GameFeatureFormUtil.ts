@@ -33,18 +33,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.GameFeatureFormUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameFeatureFormUtil.jclinitDone) return;
+        GameFeatureFormUtil.jclinitDone = true;
+        GameFeatureFormUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: GameFeatureFormUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): GameFeatureFormUtil | null {
-        if (!GameFeatureFormUtil.js_instance) {
-            GameFeatureFormUtil.js_instance = true;
-            GameFeatureFormUtil.jv_instance = new GameFeatureFormUtil().jinit_GameFeatureFormUtil_0();
-        }
+        GameFeatureFormUtil.jclinit();
         return GameFeatureFormUtil.jv_instance;
     }
     static set instance(value: GameFeatureFormUtil | null) {
-        GameFeatureFormUtil.js_instance = true;
+        GameFeatureFormUtil.jclinit();
         GameFeatureFormUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameFeatureFormUtil.jv_instance = new GameFeatureFormUtil().jinit_GameFeatureFormUtil_0();
     }
     logUtil: LogUtil | null = null;
     meUtil: MIDPUtil | null = null;

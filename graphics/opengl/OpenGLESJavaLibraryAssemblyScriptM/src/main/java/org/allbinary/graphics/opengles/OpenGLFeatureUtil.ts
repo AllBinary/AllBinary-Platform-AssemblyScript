@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLFeatureUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLFeatureUtil.jclinitDone) return;
+        OpenGLFeatureUtil.jclinitDone = true;
+        OpenGLFeatureUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLFeatureUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLFeatureUtil | null {
-        if (!OpenGLFeatureUtil.js_instance) {
-            OpenGLFeatureUtil.js_instance = true;
-            OpenGLFeatureUtil.jv_instance = new OpenGLFeatureUtil().jinit_OpenGLFeatureUtil_0();
-        }
+        OpenGLFeatureUtil.jclinit();
         return OpenGLFeatureUtil.jv_instance;
     }
     static set instance(value: OpenGLFeatureUtil | null) {
-        OpenGLFeatureUtil.js_instance = true;
+        OpenGLFeatureUtil.jclinit();
         OpenGLFeatureUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLFeatureUtil.jv_instance = new OpenGLFeatureUtil().jinit_OpenGLFeatureUtil_0();
     }
     anyThreed: bool = false;
 

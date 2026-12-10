@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PickedUpLayerInterfaceFactoryBase.jclinitDone) return;
+        PickedUpLayerInterfaceFactoryBase.jclinitDone = true;
+        PickedUpLayerInterfaceFactoryBase.jclinit_NULL_PICKED_UP_LAYER_FACTORY_BASE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PICKED_UP_LAYER_FACTORY_BASE: PickedUpLayerInterfaceFactoryBase | null = null;
-    @lazy static js_NULL_PICKED_UP_LAYER_FACTORY_BASE: bool = false;
     static get NULL_PICKED_UP_LAYER_FACTORY_BASE(): PickedUpLayerInterfaceFactoryBase | null {
-        if (!PickedUpLayerInterfaceFactoryBase.js_NULL_PICKED_UP_LAYER_FACTORY_BASE) {
-            PickedUpLayerInterfaceFactoryBase.js_NULL_PICKED_UP_LAYER_FACTORY_BASE = true;
-            PickedUpLayerInterfaceFactoryBase.jv_NULL_PICKED_UP_LAYER_FACTORY_BASE = new PickedUpLayerInterfaceFactoryBase().jinit_PickedUpLayerInterfaceFactoryBase_0();
-        }
+        PickedUpLayerInterfaceFactoryBase.jclinit();
         return PickedUpLayerInterfaceFactoryBase.jv_NULL_PICKED_UP_LAYER_FACTORY_BASE;
     }
     static set NULL_PICKED_UP_LAYER_FACTORY_BASE(value: PickedUpLayerInterfaceFactoryBase | null) {
-        PickedUpLayerInterfaceFactoryBase.js_NULL_PICKED_UP_LAYER_FACTORY_BASE = true;
+        PickedUpLayerInterfaceFactoryBase.jclinit();
         PickedUpLayerInterfaceFactoryBase.jv_NULL_PICKED_UP_LAYER_FACTORY_BASE = value;
+    }
+    static jclinit_NULL_PICKED_UP_LAYER_FACTORY_BASE(): void {
+        PickedUpLayerInterfaceFactoryBase.jv_NULL_PICKED_UP_LAYER_FACTORY_BASE = new PickedUpLayerInterfaceFactoryBase().jinit_PickedUpLayerInterfaceFactoryBase_0();
     }
 
     jinit_PickedUpLayerInterfaceFactoryBase_0(): PickedUpLayerInterfaceFactoryBase {

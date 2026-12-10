@@ -6,18 +6,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.form.ScreenInfo";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScreenInfo.jclinitDone) return;
+        ScreenInfo.jclinitDone = true;
+        ScreenInfo.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScreenInfo | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScreenInfo | null {
-        if (!ScreenInfo.js_instance) {
-            ScreenInfo.js_instance = true;
-            ScreenInfo.jv_instance = new ScreenInfo().jinit_ScreenInfo_0();
-        }
+        ScreenInfo.jclinit();
         return ScreenInfo.jv_instance;
     }
     static set instance(value: ScreenInfo | null) {
-        ScreenInfo.js_instance = true;
+        ScreenInfo.jclinit();
         ScreenInfo.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScreenInfo.jv_instance = new ScreenInfo().jinit_ScreenInfo_0();
     }
     SMALL_WIDTH: i32 = 0;
     SMALL_HEIGHT: i32 = 0;

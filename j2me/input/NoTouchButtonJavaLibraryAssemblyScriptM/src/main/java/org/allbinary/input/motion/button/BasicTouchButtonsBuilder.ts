@@ -25,18 +25,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.BasicTouchButtonsBuilder";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BasicTouchButtonsBuilder.jclinitDone) return;
+        BasicTouchButtonsBuilder.jclinitDone = true;
+        BasicTouchButtonsBuilder.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: BasicTouchButtonsBuilder | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): BasicTouchButtonsBuilder | null {
-        if (!BasicTouchButtonsBuilder.js_SINGLETON) {
-            BasicTouchButtonsBuilder.js_SINGLETON = true;
-            BasicTouchButtonsBuilder.jv_SINGLETON = new BasicTouchButtonsBuilder().jinit_BasicTouchButtonsBuilder_0();
-        }
+        BasicTouchButtonsBuilder.jclinit();
         return BasicTouchButtonsBuilder.jv_SINGLETON;
     }
     static set SINGLETON(value: BasicTouchButtonsBuilder | null) {
-        BasicTouchButtonsBuilder.js_SINGLETON = true;
+        BasicTouchButtonsBuilder.jclinit();
         BasicTouchButtonsBuilder.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        BasicTouchButtonsBuilder.jv_SINGLETON = new BasicTouchButtonsBuilder().jinit_BasicTouchButtonsBuilder_0();
     }
     logUtil: LogUtil | null = null;
 

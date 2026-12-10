@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.resources.GameGraphicsResourceUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameGraphicsResourceUtil.jclinitDone) return;
+        GameGraphicsResourceUtil.jclinitDone = true;
+        GameGraphicsResourceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!GameGraphicsResourceUtil.js_instance) {
-            GameGraphicsResourceUtil.js_instance = true;
-            GameGraphicsResourceUtil.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        GameGraphicsResourceUtil.jclinit();
         return GameGraphicsResourceUtil.jv_instance;
     }
     static set instance(value: Object | null) {
-        GameGraphicsResourceUtil.js_instance = true;
+        GameGraphicsResourceUtil.jclinit();
         GameGraphicsResourceUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        GameGraphicsResourceUtil.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     SPRITE: string | null = null;

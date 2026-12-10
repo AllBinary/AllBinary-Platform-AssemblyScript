@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.shader.NullOpenGLTextureProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullOpenGLTextureProcessor.jclinitDone) return;
+        NullOpenGLTextureProcessor.jclinitDone = true;
+        NullOpenGLTextureProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLObject3dProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLObject3dProcessor | null {
-        if (!NullOpenGLTextureProcessor.js_instance) {
-            NullOpenGLTextureProcessor.js_instance = true;
-            NullOpenGLTextureProcessor.jv_instance = new OpenGLObject3dProcessor().jinit_OpenGLObject3dProcessor_0();
-        }
+        NullOpenGLTextureProcessor.jclinit();
         return NullOpenGLTextureProcessor.jv_instance;
     }
     static set instance(value: OpenGLObject3dProcessor | null) {
-        NullOpenGLTextureProcessor.js_instance = true;
+        NullOpenGLTextureProcessor.jclinit();
         NullOpenGLTextureProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        NullOpenGLTextureProcessor.jv_instance = new OpenGLObject3dProcessor().jinit_OpenGLObject3dProcessor_0();
     }
 
     jinit_NullOpenGLTextureProcessor_0(): NullOpenGLTextureProcessor {

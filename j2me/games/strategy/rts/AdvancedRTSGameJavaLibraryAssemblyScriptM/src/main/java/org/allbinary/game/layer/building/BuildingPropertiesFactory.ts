@@ -33,18 +33,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.building.BuildingPropertiesFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BuildingPropertiesFactory.jclinitDone) return;
+        BuildingPropertiesFactory.jclinitDone = true;
+        BuildingPropertiesFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: BuildingPropertiesFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): BuildingPropertiesFactory | null {
-        if (!BuildingPropertiesFactory.js_instance) {
-            BuildingPropertiesFactory.js_instance = true;
-            BuildingPropertiesFactory.jv_instance = new BuildingPropertiesFactory().jinit_BuildingPropertiesFactory_0();
-        }
+        BuildingPropertiesFactory.jclinit();
         return BuildingPropertiesFactory.jv_instance;
     }
     static set instance(value: BuildingPropertiesFactory | null) {
-        BuildingPropertiesFactory.js_instance = true;
+        BuildingPropertiesFactory.jclinit();
         BuildingPropertiesFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        BuildingPropertiesFactory.jv_instance = new BuildingPropertiesFactory().jinit_BuildingPropertiesFactory_0();
     }
     damageFloatersPaintableInterface: Paintable | null = null;
 

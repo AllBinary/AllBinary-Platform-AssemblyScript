@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.ag.game.vector.HealthVectorData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HealthVectorData.jclinitDone) return;
+        HealthVectorData.jclinitDone = true;
+        HealthVectorData.jclinit_points(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_points: StaticArray<StaticArray<StaticArray<i32> | null> | null> | null = null;
-    @lazy static js_points: bool = false;
     static get points(): StaticArray<StaticArray<StaticArray<i32> | null> | null> | null {
-        if (!HealthVectorData.js_points) {
-            HealthVectorData.js_points = true;
-            HealthVectorData.jv_points = StaticArray.fromArray<StaticArray<StaticArray<i32> | null> | null>([StaticArray.fromArray<StaticArray<i32> | null>([StaticArray.fromArray<i32>([2, 1]), StaticArray.fromArray<i32>([3, 2]), StaticArray.fromArray<i32>([3, 2]), StaticArray.fromArray<i32>([4, 1]), StaticArray.fromArray<i32>([4, 1]), StaticArray.fromArray<i32>([5, 1]), StaticArray.fromArray<i32>([5, 1]), StaticArray.fromArray<i32>([6, 2]), StaticArray.fromArray<i32>([6, 2]), StaticArray.fromArray<i32>([6, 3]), StaticArray.fromArray<i32>([6, 3]), StaticArray.fromArray<i32>([3, 6]), StaticArray.fromArray<i32>([3, 6]), StaticArray.fromArray<i32>([0, 3]), StaticArray.fromArray<i32>([0, 3]), StaticArray.fromArray<i32>([0, 2]), StaticArray.fromArray<i32>([0, 2]), StaticArray.fromArray<i32>([1, 1]), StaticArray.fromArray<i32>([1, 1]), StaticArray.fromArray<i32>([2, 1]), StaticArray.fromArray<i32>([1000, 1000])])]);
-        }
+        HealthVectorData.jclinit();
         return HealthVectorData.jv_points;
     }
     static set points(value: StaticArray<StaticArray<StaticArray<i32> | null> | null> | null) {
-        HealthVectorData.js_points = true;
+        HealthVectorData.jclinit();
         HealthVectorData.jv_points = value;
+    }
+    static jclinit_points(): void {
+        HealthVectorData.jv_points = StaticArray.fromArray<StaticArray<StaticArray<i32> | null> | null>([StaticArray.fromArray<StaticArray<i32> | null>([StaticArray.fromArray<i32>([2, 1]), StaticArray.fromArray<i32>([3, 2]), StaticArray.fromArray<i32>([3, 2]), StaticArray.fromArray<i32>([4, 1]), StaticArray.fromArray<i32>([4, 1]), StaticArray.fromArray<i32>([5, 1]), StaticArray.fromArray<i32>([5, 1]), StaticArray.fromArray<i32>([6, 2]), StaticArray.fromArray<i32>([6, 2]), StaticArray.fromArray<i32>([6, 3]), StaticArray.fromArray<i32>([6, 3]), StaticArray.fromArray<i32>([3, 6]), StaticArray.fromArray<i32>([3, 6]), StaticArray.fromArray<i32>([0, 3]), StaticArray.fromArray<i32>([0, 3]), StaticArray.fromArray<i32>([0, 2]), StaticArray.fromArray<i32>([0, 2]), StaticArray.fromArray<i32>([1, 1]), StaticArray.fromArray<i32>([1, 1]), StaticArray.fromArray<i32>([2, 1]), StaticArray.fromArray<i32>([1000, 1000])])]);
     }
 
     jinit_HealthVectorData_0(): HealthVectorData {

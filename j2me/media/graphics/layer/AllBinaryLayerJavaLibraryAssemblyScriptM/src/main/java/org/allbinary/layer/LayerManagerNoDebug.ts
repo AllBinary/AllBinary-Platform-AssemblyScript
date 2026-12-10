@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.layer.LayerManagerNoDebug";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LayerManagerNoDebug.jclinitDone) return;
+        LayerManagerNoDebug.jclinitDone = true;
+        LayerManagerNoDebug.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: LayerManagerNoDebug | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): LayerManagerNoDebug | null {
-        if (!LayerManagerNoDebug.js_instance) {
-            LayerManagerNoDebug.js_instance = true;
-            LayerManagerNoDebug.jv_instance = new LayerManagerNoDebug().jinit_LayerManagerNoDebug_0();
-        }
+        LayerManagerNoDebug.jclinit();
         return LayerManagerNoDebug.jv_instance;
     }
     static set instance(value: LayerManagerNoDebug | null) {
-        LayerManagerNoDebug.js_instance = true;
+        LayerManagerNoDebug.jclinit();
         LayerManagerNoDebug.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LayerManagerNoDebug.jv_instance = new LayerManagerNoDebug().jinit_LayerManagerNoDebug_0();
     }
 
     jinit_LayerManagerNoDebug_0(): LayerManagerNoDebug {

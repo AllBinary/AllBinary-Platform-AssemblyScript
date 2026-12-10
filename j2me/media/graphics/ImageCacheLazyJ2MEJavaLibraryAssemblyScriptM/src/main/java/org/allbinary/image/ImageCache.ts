@@ -47,18 +47,25 @@
     jclassName(): string {
         return "org.allbinary.image.ImageCache";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageCache.jclinitDone) return;
+        ImageCache.jclinitDone = true;
+        ImageCache.jclinit_NULL_IMAGE_CACHE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_IMAGE_CACHE: ImageCache | null = null;
-    @lazy static js_NULL_IMAGE_CACHE: bool = false;
     static get NULL_IMAGE_CACHE(): ImageCache | null {
-        if (!ImageCache.js_NULL_IMAGE_CACHE) {
-            ImageCache.js_NULL_IMAGE_CACHE = true;
-            ImageCache.jv_NULL_IMAGE_CACHE = new ImageCache().jinit_ImageCache_0();
-        }
+        ImageCache.jclinit();
         return ImageCache.jv_NULL_IMAGE_CACHE;
     }
     static set NULL_IMAGE_CACHE(value: ImageCache | null) {
-        ImageCache.js_NULL_IMAGE_CACHE = true;
+        ImageCache.jclinit();
         ImageCache.jv_NULL_IMAGE_CACHE = value;
+    }
+    static jclinit_NULL_IMAGE_CACHE(): void {
+        ImageCache.jv_NULL_IMAGE_CACHE = new ImageCache().jinit_ImageCache_0();
     }
     tsUtil: TsUtil | null = null;
     concurrentImageLoadingProcessor: BaseImageLoadingProcessor | null = null;

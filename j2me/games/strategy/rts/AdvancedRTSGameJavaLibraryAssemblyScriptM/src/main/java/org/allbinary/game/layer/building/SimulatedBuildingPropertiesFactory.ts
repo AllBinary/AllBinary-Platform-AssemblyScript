@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.building.SimulatedBuildingPropertiesFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SimulatedBuildingPropertiesFactory.jclinitDone) return;
+        SimulatedBuildingPropertiesFactory.jclinitDone = true;
+        SimulatedBuildingPropertiesFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: SimulatedBuildingPropertiesFactory | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): SimulatedBuildingPropertiesFactory | null {
-        if (!SimulatedBuildingPropertiesFactory.js_instanceC) {
-            SimulatedBuildingPropertiesFactory.js_instanceC = true;
-            SimulatedBuildingPropertiesFactory.jv_instanceC = new SimulatedBuildingPropertiesFactory().jinit_SimulatedBuildingPropertiesFactory_0();
-        }
+        SimulatedBuildingPropertiesFactory.jclinit();
         return SimulatedBuildingPropertiesFactory.jv_instanceC;
     }
     static set instanceC(value: SimulatedBuildingPropertiesFactory | null) {
-        SimulatedBuildingPropertiesFactory.js_instanceC = true;
+        SimulatedBuildingPropertiesFactory.jclinit();
         SimulatedBuildingPropertiesFactory.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        SimulatedBuildingPropertiesFactory.jv_instanceC = new SimulatedBuildingPropertiesFactory().jinit_SimulatedBuildingPropertiesFactory_0();
     }
 
     jinit_SimulatedBuildingPropertiesFactory_0(): SimulatedBuildingPropertiesFactory {

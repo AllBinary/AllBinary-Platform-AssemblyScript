@@ -34,18 +34,25 @@
     jclassName(): string {
         return "org.allbinary.game.layer.RTSLayerUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RTSLayerUtil.jclinitDone) return;
+        RTSLayerUtil.jclinitDone = true;
+        RTSLayerUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: RTSLayerUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): RTSLayerUtil | null {
-        if (!RTSLayerUtil.js_instance) {
-            RTSLayerUtil.js_instance = true;
-            RTSLayerUtil.jv_instance = new RTSLayerUtil().jinit_RTSLayerUtil_0();
-        }
+        RTSLayerUtil.jclinit();
         return RTSLayerUtil.jv_instance;
     }
     static set instance(value: RTSLayerUtil | null) {
-        RTSLayerUtil.js_instance = true;
+        RTSLayerUtil.jclinit();
         RTSLayerUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RTSLayerUtil.jv_instance = new RTSLayerUtil().jinit_RTSLayerUtil_0();
     }
     logUtil: LogUtil | null = null;
     groupCommonFactory: GroupCommonFactory | null = null;

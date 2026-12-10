@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.business.category.CategoryData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CategoryData.jclinitDone) return;
+        CategoryData.jclinitDone = true;
+        CategoryData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CategoryData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CategoryData | null {
-        if (!CategoryData.js_instance) {
-            CategoryData.js_instance = true;
-            CategoryData.jv_instance = new CategoryData().jinit_CategoryData_0();
-        }
+        CategoryData.jclinit();
         return CategoryData.jv_instance;
     }
     static set instance(value: CategoryData | null) {
-        CategoryData.js_instance = true;
+        CategoryData.jclinit();
         CategoryData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CategoryData.jv_instance = new CategoryData().jinit_CategoryData_0();
     }
     PARENT: string | null = null;
     NAME: string | null = null;

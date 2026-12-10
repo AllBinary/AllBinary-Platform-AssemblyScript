@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.platform.graphics.PlatformBitmapBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PlatformBitmapBase.jclinitDone) return;
+        PlatformBitmapBase.jclinitDone = true;
+        PlatformBitmapBase.jclinit_NULL_PLATFORM_BITMAP_BASE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PLATFORM_BITMAP_BASE: PlatformBitmapBase | null = null;
-    @lazy static js_NULL_PLATFORM_BITMAP_BASE: bool = false;
     static get NULL_PLATFORM_BITMAP_BASE(): PlatformBitmapBase | null {
-        if (!PlatformBitmapBase.js_NULL_PLATFORM_BITMAP_BASE) {
-            PlatformBitmapBase.js_NULL_PLATFORM_BITMAP_BASE = true;
-            PlatformBitmapBase.jv_NULL_PLATFORM_BITMAP_BASE = new PlatformBitmapBase().jinit_PlatformBitmapBase_0();
-        }
+        PlatformBitmapBase.jclinit();
         return PlatformBitmapBase.jv_NULL_PLATFORM_BITMAP_BASE;
     }
     static set NULL_PLATFORM_BITMAP_BASE(value: PlatformBitmapBase | null) {
-        PlatformBitmapBase.js_NULL_PLATFORM_BITMAP_BASE = true;
+        PlatformBitmapBase.jclinit();
         PlatformBitmapBase.jv_NULL_PLATFORM_BITMAP_BASE = value;
+    }
+    static jclinit_NULL_PLATFORM_BITMAP_BASE(): void {
+        PlatformBitmapBase.jv_NULL_PLATFORM_BITMAP_BASE = new PlatformBitmapBase().jinit_PlatformBitmapBase_0();
     }
     alpha: i32 = 0;
     basicColor: BasicColor | null = null;

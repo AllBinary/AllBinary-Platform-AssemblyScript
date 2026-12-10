@@ -20,409 +20,416 @@
     jclassName(): string {
         return "org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PaymentGatewayData.jclinitDone) return;
+        PaymentGatewayData.jclinitDone = true;
+        PaymentGatewayData.jclinit_ID(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_NAME(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_VALUE(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_MODE(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SERVERPROTOCOL(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SERVER(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SERVERPORT(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SERVERPATH(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_TESTPROTOCOL(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_TESTSERVER(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_TESTPORT(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_TESTPATH(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_TIMEOUT(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYPROTOCOL(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYSERVER(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYPATH(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYUSERNAME(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYPASSWORD(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYPORT(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_PROXYTIMEOUT(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL1(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL2(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL3(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL4(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL5(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL6(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL7(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL8(); if (JThrowable.pending !== null) return;
+        PaymentGatewayData.jclinit_SPECIAL9(); if (JThrowable.pending !== null) return;
+    }
     static readonly CRYPTNUM: i32 = 5;
     @lazy static jv_ID: PaymentGatewayData | null = null;
-    @lazy static js_ID: bool = false;
     static get ID(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_ID) {
-            PaymentGatewayData.js_ID = true;
-            PaymentGatewayData.jv_ID = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_ID");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_ID;
     }
     static set ID(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_ID = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_ID = value;
     }
+    static jclinit_ID(): void {
+        PaymentGatewayData.jv_ID = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_ID");
+    }
     @lazy static jv_NAME: PaymentGatewayData | null = null;
-    @lazy static js_NAME: bool = false;
     static get NAME(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_NAME) {
-            PaymentGatewayData.js_NAME = true;
-            PaymentGatewayData.jv_NAME = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_NAME");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_NAME;
     }
     static set NAME(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_NAME = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_NAME = value;
     }
+    static jclinit_NAME(): void {
+        PaymentGatewayData.jv_NAME = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_NAME");
+    }
     @lazy static jv_VALUE: PaymentGatewayData | null = null;
-    @lazy static js_VALUE: bool = false;
     static get VALUE(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_VALUE) {
-            PaymentGatewayData.js_VALUE = true;
-            PaymentGatewayData.jv_VALUE = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_VALUE");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_VALUE;
     }
     static set VALUE(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_VALUE = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_VALUE = value;
     }
+    static jclinit_VALUE(): void {
+        PaymentGatewayData.jv_VALUE = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_VALUE");
+    }
     @lazy static jv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE: PaymentGatewayData | null = null;
-    @lazy static js_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE: bool = false;
     static get PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE) {
-            PaymentGatewayData.js_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE = true;
-            PaymentGatewayData.jv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE;
     }
     static set PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE = value;
     }
+    static jclinit_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE(): void {
+        PaymentGatewayData.jv_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE");
+    }
     @lazy static jv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE: PaymentGatewayData | null = null;
-    @lazy static js_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE: bool = false;
     static get PAYMENTPROCESSORINTERFACEFACTORYINTERFACE(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE) {
-            PaymentGatewayData.js_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE = true;
-            PaymentGatewayData.jv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE;
     }
     static set PAYMENTPROCESSORINTERFACEFACTORYINTERFACE(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE = value;
     }
+    static jclinit_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE(): void {
+        PaymentGatewayData.jv_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE = new PaymentGatewayData().jinit_PaymentGatewayData_1("PAYMENTGATEWAY_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE");
+    }
     @lazy static jv_MODE: PaymentGatewayData | null = null;
-    @lazy static js_MODE: bool = false;
     static get MODE(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_MODE) {
-            PaymentGatewayData.js_MODE = true;
-            PaymentGatewayData.jv_MODE = new PaymentGatewayData().jinit_PaymentGatewayData_1("MODE");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_MODE;
     }
     static set MODE(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_MODE = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_MODE = value;
     }
+    static jclinit_MODE(): void {
+        PaymentGatewayData.jv_MODE = new PaymentGatewayData().jinit_PaymentGatewayData_1("MODE");
+    }
     @lazy static jv_SERVERPROTOCOL: PaymentGatewayData | null = null;
-    @lazy static js_SERVERPROTOCOL: bool = false;
     static get SERVERPROTOCOL(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SERVERPROTOCOL) {
-            PaymentGatewayData.js_SERVERPROTOCOL = true;
-            PaymentGatewayData.jv_SERVERPROTOCOL = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPROTOCOL");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SERVERPROTOCOL;
     }
     static set SERVERPROTOCOL(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SERVERPROTOCOL = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SERVERPROTOCOL = value;
     }
+    static jclinit_SERVERPROTOCOL(): void {
+        PaymentGatewayData.jv_SERVERPROTOCOL = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPROTOCOL");
+    }
     @lazy static jv_SERVER: PaymentGatewayData | null = null;
-    @lazy static js_SERVER: bool = false;
     static get SERVER(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SERVER) {
-            PaymentGatewayData.js_SERVER = true;
-            PaymentGatewayData.jv_SERVER = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVER");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SERVER;
     }
     static set SERVER(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SERVER = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SERVER = value;
     }
+    static jclinit_SERVER(): void {
+        PaymentGatewayData.jv_SERVER = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVER");
+    }
     @lazy static jv_SERVERPORT: PaymentGatewayData | null = null;
-    @lazy static js_SERVERPORT: bool = false;
     static get SERVERPORT(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SERVERPORT) {
-            PaymentGatewayData.js_SERVERPORT = true;
-            PaymentGatewayData.jv_SERVERPORT = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPORT");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SERVERPORT;
     }
     static set SERVERPORT(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SERVERPORT = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SERVERPORT = value;
     }
+    static jclinit_SERVERPORT(): void {
+        PaymentGatewayData.jv_SERVERPORT = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPORT");
+    }
     @lazy static jv_SERVERPATH: PaymentGatewayData | null = null;
-    @lazy static js_SERVERPATH: bool = false;
     static get SERVERPATH(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SERVERPATH) {
-            PaymentGatewayData.js_SERVERPATH = true;
-            PaymentGatewayData.jv_SERVERPATH = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPATH");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SERVERPATH;
     }
     static set SERVERPATH(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SERVERPATH = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SERVERPATH = value;
     }
+    static jclinit_SERVERPATH(): void {
+        PaymentGatewayData.jv_SERVERPATH = new PaymentGatewayData().jinit_PaymentGatewayData_1("SERVERPATH");
+    }
     @lazy static jv_TESTPROTOCOL: PaymentGatewayData | null = null;
-    @lazy static js_TESTPROTOCOL: bool = false;
     static get TESTPROTOCOL(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_TESTPROTOCOL) {
-            PaymentGatewayData.js_TESTPROTOCOL = true;
-            PaymentGatewayData.jv_TESTPROTOCOL = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVERPROTOCOL");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_TESTPROTOCOL;
     }
     static set TESTPROTOCOL(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_TESTPROTOCOL = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_TESTPROTOCOL = value;
     }
+    static jclinit_TESTPROTOCOL(): void {
+        PaymentGatewayData.jv_TESTPROTOCOL = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVERPROTOCOL");
+    }
     @lazy static jv_TESTSERVER: PaymentGatewayData | null = null;
-    @lazy static js_TESTSERVER: bool = false;
     static get TESTSERVER(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_TESTSERVER) {
-            PaymentGatewayData.js_TESTSERVER = true;
-            PaymentGatewayData.jv_TESTSERVER = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVER");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_TESTSERVER;
     }
     static set TESTSERVER(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_TESTSERVER = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_TESTSERVER = value;
     }
+    static jclinit_TESTSERVER(): void {
+        PaymentGatewayData.jv_TESTSERVER = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVER");
+    }
     @lazy static jv_TESTPORT: PaymentGatewayData | null = null;
-    @lazy static js_TESTPORT: bool = false;
     static get TESTPORT(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_TESTPORT) {
-            PaymentGatewayData.js_TESTPORT = true;
-            PaymentGatewayData.jv_TESTPORT = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTPORT");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_TESTPORT;
     }
     static set TESTPORT(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_TESTPORT = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_TESTPORT = value;
     }
+    static jclinit_TESTPORT(): void {
+        PaymentGatewayData.jv_TESTPORT = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTPORT");
+    }
     @lazy static jv_TESTPATH: PaymentGatewayData | null = null;
-    @lazy static js_TESTPATH: bool = false;
     static get TESTPATH(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_TESTPATH) {
-            PaymentGatewayData.js_TESTPATH = true;
-            PaymentGatewayData.jv_TESTPATH = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVERPATH");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_TESTPATH;
     }
     static set TESTPATH(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_TESTPATH = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_TESTPATH = value;
     }
+    static jclinit_TESTPATH(): void {
+        PaymentGatewayData.jv_TESTPATH = new PaymentGatewayData().jinit_PaymentGatewayData_1("TESTSERVERPATH");
+    }
     @lazy static jv_TIMEOUT: PaymentGatewayData | null = null;
-    @lazy static js_TIMEOUT: bool = false;
     static get TIMEOUT(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_TIMEOUT) {
-            PaymentGatewayData.js_TIMEOUT = true;
-            PaymentGatewayData.jv_TIMEOUT = new PaymentGatewayData().jinit_PaymentGatewayData_1("TIMEOUT");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_TIMEOUT;
     }
     static set TIMEOUT(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_TIMEOUT = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_TIMEOUT = value;
     }
+    static jclinit_TIMEOUT(): void {
+        PaymentGatewayData.jv_TIMEOUT = new PaymentGatewayData().jinit_PaymentGatewayData_1("TIMEOUT");
+    }
     @lazy static jv_PROXYPROTOCOL: PaymentGatewayData | null = null;
-    @lazy static js_PROXYPROTOCOL: bool = false;
     static get PROXYPROTOCOL(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYPROTOCOL) {
-            PaymentGatewayData.js_PROXYPROTOCOL = true;
-            PaymentGatewayData.jv_PROXYPROTOCOL = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPROTOCOL");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYPROTOCOL;
     }
     static set PROXYPROTOCOL(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYPROTOCOL = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYPROTOCOL = value;
     }
+    static jclinit_PROXYPROTOCOL(): void {
+        PaymentGatewayData.jv_PROXYPROTOCOL = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPROTOCOL");
+    }
     @lazy static jv_PROXYSERVER: PaymentGatewayData | null = null;
-    @lazy static js_PROXYSERVER: bool = false;
     static get PROXYSERVER(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYSERVER) {
-            PaymentGatewayData.js_PROXYSERVER = true;
-            PaymentGatewayData.jv_PROXYSERVER = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYSERVER");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYSERVER;
     }
     static set PROXYSERVER(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYSERVER = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYSERVER = value;
     }
+    static jclinit_PROXYSERVER(): void {
+        PaymentGatewayData.jv_PROXYSERVER = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYSERVER");
+    }
     @lazy static jv_PROXYPATH: PaymentGatewayData | null = null;
-    @lazy static js_PROXYPATH: bool = false;
     static get PROXYPATH(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYPATH) {
-            PaymentGatewayData.js_PROXYPATH = true;
-            PaymentGatewayData.jv_PROXYPATH = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPATH");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYPATH;
     }
     static set PROXYPATH(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYPATH = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYPATH = value;
     }
+    static jclinit_PROXYPATH(): void {
+        PaymentGatewayData.jv_PROXYPATH = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPATH");
+    }
     @lazy static jv_PROXYUSERNAME: PaymentGatewayData | null = null;
-    @lazy static js_PROXYUSERNAME: bool = false;
     static get PROXYUSERNAME(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYUSERNAME) {
-            PaymentGatewayData.js_PROXYUSERNAME = true;
-            PaymentGatewayData.jv_PROXYUSERNAME = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYUSERNAME");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYUSERNAME;
     }
     static set PROXYUSERNAME(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYUSERNAME = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYUSERNAME = value;
     }
+    static jclinit_PROXYUSERNAME(): void {
+        PaymentGatewayData.jv_PROXYUSERNAME = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYUSERNAME");
+    }
     @lazy static jv_PROXYPASSWORD: PaymentGatewayData | null = null;
-    @lazy static js_PROXYPASSWORD: bool = false;
     static get PROXYPASSWORD(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYPASSWORD) {
-            PaymentGatewayData.js_PROXYPASSWORD = true;
-            PaymentGatewayData.jv_PROXYPASSWORD = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPASSWORD");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYPASSWORD;
     }
     static set PROXYPASSWORD(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYPASSWORD = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYPASSWORD = value;
     }
+    static jclinit_PROXYPASSWORD(): void {
+        PaymentGatewayData.jv_PROXYPASSWORD = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPASSWORD");
+    }
     @lazy static jv_PROXYPORT: PaymentGatewayData | null = null;
-    @lazy static js_PROXYPORT: bool = false;
     static get PROXYPORT(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYPORT) {
-            PaymentGatewayData.js_PROXYPORT = true;
-            PaymentGatewayData.jv_PROXYPORT = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPORT");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYPORT;
     }
     static set PROXYPORT(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYPORT = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYPORT = value;
     }
+    static jclinit_PROXYPORT(): void {
+        PaymentGatewayData.jv_PROXYPORT = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYPORT");
+    }
     @lazy static jv_PROXYTIMEOUT: PaymentGatewayData | null = null;
-    @lazy static js_PROXYTIMEOUT: bool = false;
     static get PROXYTIMEOUT(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_PROXYTIMEOUT) {
-            PaymentGatewayData.js_PROXYTIMEOUT = true;
-            PaymentGatewayData.jv_PROXYTIMEOUT = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYTIMEOUT");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_PROXYTIMEOUT;
     }
     static set PROXYTIMEOUT(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_PROXYTIMEOUT = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_PROXYTIMEOUT = value;
     }
+    static jclinit_PROXYTIMEOUT(): void {
+        PaymentGatewayData.jv_PROXYTIMEOUT = new PaymentGatewayData().jinit_PaymentGatewayData_1("PROXYTIMEOUT");
+    }
     @lazy static jv_SPECIAL1: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL1: bool = false;
     static get SPECIAL1(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL1) {
-            PaymentGatewayData.js_SPECIAL1 = true;
-            PaymentGatewayData.jv_SPECIAL1 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL1");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL1;
     }
     static set SPECIAL1(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL1 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL1 = value;
     }
+    static jclinit_SPECIAL1(): void {
+        PaymentGatewayData.jv_SPECIAL1 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL1");
+    }
     @lazy static jv_SPECIAL2: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL2: bool = false;
     static get SPECIAL2(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL2) {
-            PaymentGatewayData.js_SPECIAL2 = true;
-            PaymentGatewayData.jv_SPECIAL2 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL2");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL2;
     }
     static set SPECIAL2(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL2 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL2 = value;
     }
+    static jclinit_SPECIAL2(): void {
+        PaymentGatewayData.jv_SPECIAL2 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL2");
+    }
     @lazy static jv_SPECIAL3: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL3: bool = false;
     static get SPECIAL3(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL3) {
-            PaymentGatewayData.js_SPECIAL3 = true;
-            PaymentGatewayData.jv_SPECIAL3 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL3");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL3;
     }
     static set SPECIAL3(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL3 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL3 = value;
     }
+    static jclinit_SPECIAL3(): void {
+        PaymentGatewayData.jv_SPECIAL3 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL3");
+    }
     @lazy static jv_SPECIAL4: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL4: bool = false;
     static get SPECIAL4(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL4) {
-            PaymentGatewayData.js_SPECIAL4 = true;
-            PaymentGatewayData.jv_SPECIAL4 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL4");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL4;
     }
     static set SPECIAL4(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL4 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL4 = value;
     }
+    static jclinit_SPECIAL4(): void {
+        PaymentGatewayData.jv_SPECIAL4 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL4");
+    }
     @lazy static jv_SPECIAL5: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL5: bool = false;
     static get SPECIAL5(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL5) {
-            PaymentGatewayData.js_SPECIAL5 = true;
-            PaymentGatewayData.jv_SPECIAL5 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL5");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL5;
     }
     static set SPECIAL5(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL5 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL5 = value;
     }
+    static jclinit_SPECIAL5(): void {
+        PaymentGatewayData.jv_SPECIAL5 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL5");
+    }
     @lazy static jv_SPECIAL6: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL6: bool = false;
     static get SPECIAL6(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL6) {
-            PaymentGatewayData.js_SPECIAL6 = true;
-            PaymentGatewayData.jv_SPECIAL6 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL6");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL6;
     }
     static set SPECIAL6(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL6 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL6 = value;
     }
+    static jclinit_SPECIAL6(): void {
+        PaymentGatewayData.jv_SPECIAL6 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL6");
+    }
     @lazy static jv_SPECIAL7: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL7: bool = false;
     static get SPECIAL7(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL7) {
-            PaymentGatewayData.js_SPECIAL7 = true;
-            PaymentGatewayData.jv_SPECIAL7 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL7");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL7;
     }
     static set SPECIAL7(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL7 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL7 = value;
     }
+    static jclinit_SPECIAL7(): void {
+        PaymentGatewayData.jv_SPECIAL7 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL7");
+    }
     @lazy static jv_SPECIAL8: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL8: bool = false;
     static get SPECIAL8(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL8) {
-            PaymentGatewayData.js_SPECIAL8 = true;
-            PaymentGatewayData.jv_SPECIAL8 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL8");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL8;
     }
     static set SPECIAL8(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL8 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL8 = value;
     }
+    static jclinit_SPECIAL8(): void {
+        PaymentGatewayData.jv_SPECIAL8 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL8");
+    }
     @lazy static jv_SPECIAL9: PaymentGatewayData | null = null;
-    @lazy static js_SPECIAL9: bool = false;
     static get SPECIAL9(): PaymentGatewayData | null {
-        if (!PaymentGatewayData.js_SPECIAL9) {
-            PaymentGatewayData.js_SPECIAL9 = true;
-            PaymentGatewayData.jv_SPECIAL9 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL9");
-        }
+        PaymentGatewayData.jclinit();
         return PaymentGatewayData.jv_SPECIAL9;
     }
     static set SPECIAL9(value: PaymentGatewayData | null) {
-        PaymentGatewayData.js_SPECIAL9 = true;
+        PaymentGatewayData.jclinit();
         PaymentGatewayData.jv_SPECIAL9 = value;
+    }
+    static jclinit_SPECIAL9(): void {
+        PaymentGatewayData.jv_SPECIAL9 = new PaymentGatewayData().jinit_PaymentGatewayData_1("SPECIAL9");
     }
     key: string | null = null;
 

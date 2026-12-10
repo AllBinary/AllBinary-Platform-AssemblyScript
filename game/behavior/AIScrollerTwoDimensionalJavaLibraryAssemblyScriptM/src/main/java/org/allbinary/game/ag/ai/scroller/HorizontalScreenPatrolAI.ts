@@ -34,18 +34,25 @@
     jclassName(): string {
         return "org.allbinary.game.ag.ai.scroller.HorizontalScreenPatrolAI";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (HorizontalScreenPatrolAI.jclinitDone) return;
+        HorizontalScreenPatrolAI.jclinitDone = true;
+        HorizontalScreenPatrolAI.jclinit_SOUND(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SOUND: JInteger | null = null;
-    @lazy static js_SOUND: bool = false;
     static get SOUND(): JInteger | null {
-        if (!HorizontalScreenPatrolAI.js_SOUND) {
-            HorizontalScreenPatrolAI.js_SOUND = true;
-            HorizontalScreenPatrolAI.jv_SOUND = SmallIntegerSingletonFactory.getInstance()!.getAt(433);
-        }
+        HorizontalScreenPatrolAI.jclinit();
         return HorizontalScreenPatrolAI.jv_SOUND;
     }
     static set SOUND(value: JInteger | null) {
-        HorizontalScreenPatrolAI.js_SOUND = true;
+        HorizontalScreenPatrolAI.jclinit();
         HorizontalScreenPatrolAI.jv_SOUND = value;
+    }
+    static jclinit_SOUND(): void {
+        HorizontalScreenPatrolAI.jv_SOUND = SmallIntegerSingletonFactory.getInstance()!.getAt(433);
     }
     keyDirection: i32 = 0;
     displayInfoSingleton: DisplayInfoSingleton | null = null;

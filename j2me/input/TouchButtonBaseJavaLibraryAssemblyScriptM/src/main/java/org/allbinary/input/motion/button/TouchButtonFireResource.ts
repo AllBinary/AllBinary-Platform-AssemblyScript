@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.input.motion.button.TouchButtonFireResource";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TouchButtonFireResource.jclinitDone) return;
+        TouchButtonFireResource.jclinitDone = true;
+        TouchButtonFireResource.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TouchButtonResource | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TouchButtonResource | null {
-        if (!TouchButtonFireResource.js_instance) {
-            TouchButtonFireResource.js_instance = true;
-            TouchButtonFireResource.jv_instance = new TouchButtonFireResource().jinit_TouchButtonFireResource_0();
-        }
+        TouchButtonFireResource.jclinit();
         return TouchButtonFireResource.jv_instance;
     }
     static set instance(value: TouchButtonResource | null) {
-        TouchButtonFireResource.js_instance = true;
+        TouchButtonFireResource.jclinit();
         TouchButtonFireResource.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TouchButtonFireResource.jv_instance = new TouchButtonFireResource().jinit_TouchButtonFireResource_0();
     }
     
 

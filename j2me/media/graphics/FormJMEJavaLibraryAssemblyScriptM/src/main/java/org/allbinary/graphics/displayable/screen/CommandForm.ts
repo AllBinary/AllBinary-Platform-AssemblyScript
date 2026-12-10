@@ -35,18 +35,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.screen.CommandForm";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommandForm.jclinitDone) return;
+        CommandForm.jclinitDone = true;
+        CommandForm.jclinit_NULL_COMMAND_FORM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_COMMAND_FORM: Object | null = null;
-    @lazy static js_NULL_COMMAND_FORM: bool = false;
     static get NULL_COMMAND_FORM(): Object | null {
-        if (!CommandForm.js_NULL_COMMAND_FORM) {
-            CommandForm.js_NULL_COMMAND_FORM = true;
-            CommandForm.jv_NULL_COMMAND_FORM = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        CommandForm.jclinit();
         return CommandForm.jv_NULL_COMMAND_FORM;
     }
     static set NULL_COMMAND_FORM(value: Object | null) {
-        CommandForm.js_NULL_COMMAND_FORM = true;
+        CommandForm.jclinit();
         CommandForm.jv_NULL_COMMAND_FORM = value;
+    }
+    static jclinit_NULL_COMMAND_FORM(): void {
+        CommandForm.jv_NULL_COMMAND_FORM = NullUtil.getInstance()!.NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;

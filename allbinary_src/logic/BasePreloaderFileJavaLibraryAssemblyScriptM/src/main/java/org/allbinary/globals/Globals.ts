@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.globals.Globals";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Globals.jclinitDone) return;
+        Globals.jclinitDone = true;
+        Globals.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Globals | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Globals | null {
-        if (!Globals.js_instance) {
-            Globals.js_instance = true;
-            Globals.jv_instance = new Globals().jinit_Globals_0();
-        }
+        Globals.jclinit();
         return Globals.jv_instance;
     }
     static set instance(value: Globals | null) {
-        Globals.js_instance = true;
+        Globals.jclinit();
         Globals.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        Globals.jv_instance = new Globals().jinit_Globals_0();
     }
     logUtil: LogUtil | null = null;
 

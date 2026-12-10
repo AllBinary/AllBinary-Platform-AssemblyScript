@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.ScreenCaptureFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScreenCaptureFactory.jclinitDone) return;
+        ScreenCaptureFactory.jclinitDone = true;
+        ScreenCaptureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScreenCapture | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScreenCapture | null {
-        if (!ScreenCaptureFactory.js_instance) {
-            ScreenCaptureFactory.js_instance = true;
-            ScreenCaptureFactory.jv_instance = ScreenCaptureNoneFactory.getInstance();
-        }
+        ScreenCaptureFactory.jclinit();
         return ScreenCaptureFactory.jv_instance;
     }
     static set instance(value: ScreenCapture | null) {
-        ScreenCaptureFactory.js_instance = true;
+        ScreenCaptureFactory.jclinit();
         ScreenCaptureFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScreenCaptureFactory.jv_instance = ScreenCaptureNoneFactory.getInstance();
     }
 
     jinit_ScreenCaptureFactory_0(): ScreenCaptureFactory {

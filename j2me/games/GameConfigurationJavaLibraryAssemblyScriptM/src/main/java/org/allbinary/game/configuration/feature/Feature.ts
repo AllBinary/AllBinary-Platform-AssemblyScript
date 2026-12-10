@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.feature.Feature";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (Feature.jclinitDone) return;
+        Feature.jclinitDone = true;
+        Feature.jclinit_hashtable(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_hashtable: ABHashtable | null = null;
-    @lazy static js_hashtable: bool = false;
     static get hashtable(): ABHashtable | null {
-        if (!Feature.js_hashtable) {
-            Feature.js_hashtable = true;
-            Feature.jv_hashtable = StdUtil.getInstance()!.createHashtable();
-        }
+        Feature.jclinit();
         return Feature.jv_hashtable;
     }
     static set hashtable(value: ABHashtable | null) {
-        Feature.js_hashtable = true;
+        Feature.jclinit();
         Feature.jv_hashtable = value;
+    }
+    static jclinit_hashtable(): void {
+        Feature.jv_hashtable = StdUtil.getInstance()!.createHashtable();
     }
     name: string | null = null;
 

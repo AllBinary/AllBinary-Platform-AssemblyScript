@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TransformInfoTemplateData.jclinitDone) return;
+        TransformInfoTemplateData.jclinitDone = true;
+        TransformInfoTemplateData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TransformInfoTemplateData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TransformInfoTemplateData | null {
-        if (!TransformInfoTemplateData.js_instance) {
-            TransformInfoTemplateData.js_instance = true;
-            TransformInfoTemplateData.jv_instance = new TransformInfoTemplateData().jinit_TransformInfoTemplateData_0();
-        }
+        TransformInfoTemplateData.jclinit();
         return TransformInfoTemplateData.jv_instance;
     }
     static set instance(value: TransformInfoTemplateData | null) {
-        TransformInfoTemplateData.js_instance = true;
+        TransformInfoTemplateData.jclinit();
         TransformInfoTemplateData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TransformInfoTemplateData.jv_instance = new TransformInfoTemplateData().jinit_TransformInfoTemplateData_0();
     }
     UNCRYPTED_EXTENSION: string | null = null;
     ENCRYPTED_EXTENSION: string | null = null;

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.content.CommandUriAction";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CommandUriAction.jclinitDone) return;
+        CommandUriAction.jclinitDone = true;
+        CommandUriAction.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CommandUriAction | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CommandUriAction | null {
-        if (!CommandUriAction.js_instance) {
-            CommandUriAction.js_instance = true;
-            CommandUriAction.jv_instance = new CommandUriAction().jinit_CommandUriAction_0();
-        }
+        CommandUriAction.jclinit();
         return CommandUriAction.jv_instance;
     }
     static set instance(value: CommandUriAction | null) {
-        CommandUriAction.js_instance = true;
+        CommandUriAction.jclinit();
         CommandUriAction.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CommandUriAction.jv_instance = new CommandUriAction().jinit_CommandUriAction_0();
     }
     logUtil: LogUtil | null = null;
 

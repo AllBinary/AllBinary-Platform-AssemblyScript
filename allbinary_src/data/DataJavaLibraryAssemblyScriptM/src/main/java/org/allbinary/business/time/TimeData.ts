@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.business.time.TimeData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (TimeData.jclinitDone) return;
+        TimeData.jclinitDone = true;
+        TimeData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: TimeData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): TimeData | null {
-        if (!TimeData.js_instance) {
-            TimeData.js_instance = true;
-            TimeData.jv_instance = new TimeData().jinit_TimeData_0();
-        }
+        TimeData.jclinit();
         return TimeData.jv_instance;
     }
     static set instance(value: TimeData | null) {
-        TimeData.js_instance = true;
+        TimeData.jclinit();
         TimeData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        TimeData.jv_instance = new TimeData().jinit_TimeData_0();
     }
     NAME: string | null = null;
     START: string | null = null;

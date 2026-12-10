@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.NullOutputStream";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullOutputStream.jclinitDone) return;
+        NullOutputStream.jclinitDone = true;
+        NullOutputStream.jclinit_NULL_OUTPUT_STREAM(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_OUTPUT_STREAM: NullOutputStream | null = null;
-    @lazy static js_NULL_OUTPUT_STREAM: bool = false;
     static get NULL_OUTPUT_STREAM(): NullOutputStream | null {
-        if (!NullOutputStream.js_NULL_OUTPUT_STREAM) {
-            NullOutputStream.js_NULL_OUTPUT_STREAM = true;
-            NullOutputStream.jv_NULL_OUTPUT_STREAM = new NullOutputStream().jinit_NullOutputStream_0();
-        }
+        NullOutputStream.jclinit();
         return NullOutputStream.jv_NULL_OUTPUT_STREAM;
     }
     static set NULL_OUTPUT_STREAM(value: NullOutputStream | null) {
-        NullOutputStream.js_NULL_OUTPUT_STREAM = true;
+        NullOutputStream.jclinit();
         NullOutputStream.jv_NULL_OUTPUT_STREAM = value;
+    }
+    static jclinit_NULL_OUTPUT_STREAM(): void {
+        NullOutputStream.jv_NULL_OUTPUT_STREAM = new NullOutputStream().jinit_NullOutputStream_0();
     }
 
     jinit_NullOutputStream_0(): NullOutputStream {

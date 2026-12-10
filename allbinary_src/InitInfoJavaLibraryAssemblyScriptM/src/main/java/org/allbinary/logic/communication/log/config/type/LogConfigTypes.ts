@@ -31,25 +31,23 @@
     @lazy static jclinitDone: bool = false;
     @lazy static readonly JSP_ERROR_NO_FUNCTION: string | null = "in JSP Not In Function";
     @lazy static jv_LOGGING: BasicArrayList | null = null;
-    @lazy static js_LOGGING: bool = false;
     static get LOGGING(): BasicArrayList | null {
         LogConfigTypes.jclinit();
-        if (!LogConfigTypes.js_LOGGING) {
-            LogConfigTypes.js_LOGGING = true;
-            LogConfigTypes.jv_LOGGING = new BasicArrayListD().jinit_BasicArrayListD_0();
-        }
         return LogConfigTypes.jv_LOGGING;
     }
     static set LOGGING(value: BasicArrayList | null) {
         LogConfigTypes.jclinit();
-        LogConfigTypes.js_LOGGING = true;
         LogConfigTypes.jv_LOGGING = value;
+    }
+    static jclinit_LOGGING(): void {
+        LogConfigTypes.jv_LOGGING = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     
 
     static jclinit(): void {
         if (LogConfigTypes.jclinitDone) return;
         LogConfigTypes.jclinitDone = true;
+        LogConfigTypes.jclinit_LOGGING(); if (JThrowable.pending !== null) return;
         LogConfigTypes.init(); if (JThrowable.pending !== null) return;
     }
     

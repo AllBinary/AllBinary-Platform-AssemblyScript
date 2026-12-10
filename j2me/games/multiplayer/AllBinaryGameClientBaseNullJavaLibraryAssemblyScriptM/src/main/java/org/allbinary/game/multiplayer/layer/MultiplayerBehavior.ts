@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.multiplayer.layer.MultiplayerBehavior";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MultiplayerBehavior.jclinitDone) return;
+        MultiplayerBehavior.jclinitDone = true;
+        MultiplayerBehavior.jclinit_NULL_MULTIPLAYER_BEHAVIOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_MULTIPLAYER_BEHAVIOR: MultiplayerBehavior | null = null;
-    @lazy static js_NULL_MULTIPLAYER_BEHAVIOR: bool = false;
     static get NULL_MULTIPLAYER_BEHAVIOR(): MultiplayerBehavior | null {
-        if (!MultiplayerBehavior.js_NULL_MULTIPLAYER_BEHAVIOR) {
-            MultiplayerBehavior.js_NULL_MULTIPLAYER_BEHAVIOR = true;
-            MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR = new MultiplayerBehavior().jinit_MultiplayerBehavior_1(StringUtil.getInstance()!.EMPTY_STRING);
-        }
+        MultiplayerBehavior.jclinit();
         return MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR;
     }
     static set NULL_MULTIPLAYER_BEHAVIOR(value: MultiplayerBehavior | null) {
-        MultiplayerBehavior.js_NULL_MULTIPLAYER_BEHAVIOR = true;
+        MultiplayerBehavior.jclinit();
         MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR = value;
+    }
+    static jclinit_NULL_MULTIPLAYER_BEHAVIOR(): void {
+        MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR = new MultiplayerBehavior().jinit_MultiplayerBehavior_1(StringUtil.getInstance()!.EMPTY_STRING);
     }
     
 

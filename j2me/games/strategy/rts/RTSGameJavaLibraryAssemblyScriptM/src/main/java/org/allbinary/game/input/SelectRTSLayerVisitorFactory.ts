@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.input.SelectRTSLayerVisitorFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SelectRTSLayerVisitorFactory.jclinitDone) return;
+        SelectRTSLayerVisitorFactory.jclinitDone = true;
+        SelectRTSLayerVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SelectRTSLayerVisitorFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SelectRTSLayerVisitorFactory | null {
-        if (!SelectRTSLayerVisitorFactory.js_instance) {
-            SelectRTSLayerVisitorFactory.js_instance = true;
-            SelectRTSLayerVisitorFactory.jv_instance = new SelectRTSLayerVisitorFactory().jinit_SelectRTSLayerVisitorFactory_0();
-        }
+        SelectRTSLayerVisitorFactory.jclinit();
         return SelectRTSLayerVisitorFactory.jv_instance;
     }
     static set instance(value: SelectRTSLayerVisitorFactory | null) {
-        SelectRTSLayerVisitorFactory.js_instance = true;
+        SelectRTSLayerVisitorFactory.jclinit();
         SelectRTSLayerVisitorFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SelectRTSLayerVisitorFactory.jv_instance = new SelectRTSLayerVisitorFactory().jinit_SelectRTSLayerVisitorFactory_0();
     }
     
 

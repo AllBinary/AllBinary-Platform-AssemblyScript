@@ -26,18 +26,25 @@
     jclassName(): string {
         return "org.allbinary.game.configuration.GameConfiguration";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (GameConfiguration.jclinitDone) return;
+        GameConfiguration.jclinitDone = true;
+        GameConfiguration.jclinit_MIN_VALUE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_MIN_VALUE: JInteger | null = null;
-    @lazy static js_MIN_VALUE: bool = false;
     static get MIN_VALUE(): JInteger | null {
-        if (!GameConfiguration.js_MIN_VALUE) {
-            GameConfiguration.js_MIN_VALUE = true;
-            GameConfiguration.jv_MIN_VALUE = new JInteger().jinit_JInteger_1(JInteger.MIN_VALUE);
-        }
+        GameConfiguration.jclinit();
         return GameConfiguration.jv_MIN_VALUE;
     }
     static set MIN_VALUE(value: JInteger | null) {
-        GameConfiguration.js_MIN_VALUE = true;
+        GameConfiguration.jclinit();
         GameConfiguration.jv_MIN_VALUE = value;
+    }
+    static jclinit_MIN_VALUE(): void {
+        GameConfiguration.jv_MIN_VALUE = new JInteger().jinit_JInteger_1(JInteger.MIN_VALUE);
     }
     name: string | null = null;
     defaultValue: JInteger | null = null;

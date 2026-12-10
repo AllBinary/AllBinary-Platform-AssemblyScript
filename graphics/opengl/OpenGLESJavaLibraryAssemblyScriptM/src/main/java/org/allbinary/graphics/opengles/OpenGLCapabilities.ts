@@ -36,18 +36,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.opengles.OpenGLCapabilities";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLCapabilities.jclinitDone) return;
+        OpenGLCapabilities.jclinitDone = true;
+        OpenGLCapabilities.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLCapabilities | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLCapabilities | null {
-        if (!OpenGLCapabilities.js_instance) {
-            OpenGLCapabilities.js_instance = true;
-            OpenGLCapabilities.jv_instance = new OpenGLCapabilities().jinit_OpenGLCapabilities_0();
-        }
+        OpenGLCapabilities.jclinit();
         return OpenGLCapabilities.jv_instance;
     }
     static set instance(value: OpenGLCapabilities | null) {
-        OpenGLCapabilities.js_instance = true;
+        OpenGLCapabilities.jclinit();
         OpenGLCapabilities.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLCapabilities.jv_instance = new OpenGLCapabilities().jinit_OpenGLCapabilities_0();
     }
     logUtil: LogUtil | null = null;
     CUSTOM_GL_SURFACE_VIEW: bool = false;

@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.math.MathData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (MathData.jclinitDone) return;
+        MathData.jclinitDone = true;
+        MathData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: MathData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): MathData | null {
-        if (!MathData.js_instance) {
-            MathData.js_instance = true;
-            MathData.jv_instance = new MathData().jinit_MathData_0();
-        }
+        MathData.jclinit();
         return MathData.jv_instance;
     }
     static set instance(value: MathData | null) {
-        MathData.js_instance = true;
+        MathData.jclinit();
         MathData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        MathData.jv_instance = new MathData().jinit_MathData_0();
     }
     EQUALS: string | null = null;
     PLUS: string | null = null;

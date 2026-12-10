@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (PathFindingNodeCostInfoFactoryBase.jclinitDone) return;
+        PathFindingNodeCostInfoFactoryBase.jclinitDone = true;
+        PathFindingNodeCostInfoFactoryBase.jclinit_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE: PathFindingNodeCostInfoFactoryBase | null = null;
-    @lazy static js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE: bool = false;
     static get NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(): PathFindingNodeCostInfoFactoryBase | null {
-        if (!PathFindingNodeCostInfoFactoryBase.js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE) {
-            PathFindingNodeCostInfoFactoryBase.js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = true;
-            PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = new PathFindingNodeCostInfoFactoryBase().jinit_PathFindingNodeCostInfoFactoryBase_0();
-        }
+        PathFindingNodeCostInfoFactoryBase.jclinit();
         return PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE;
     }
     static set NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(value: PathFindingNodeCostInfoFactoryBase | null) {
-        PathFindingNodeCostInfoFactoryBase.js_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = true;
+        PathFindingNodeCostInfoFactoryBase.jclinit();
         PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = value;
+    }
+    static jclinit_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(): void {
+        PathFindingNodeCostInfoFactoryBase.jv_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE = new PathFindingNodeCostInfoFactoryBase().jinit_PathFindingNodeCostInfoFactoryBase_0();
     }
 
     jinit_PathFindingNodeCostInfoFactoryBase_0(): PathFindingNodeCostInfoFactoryBase {

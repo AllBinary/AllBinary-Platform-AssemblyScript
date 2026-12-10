@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.time.RendererInitializedStupidTimerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (RendererInitializedStupidTimerFactory.jclinitDone) return;
+        RendererInitializedStupidTimerFactory.jclinitDone = true;
+        RendererInitializedStupidTimerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StupidTimer | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StupidTimer | null {
-        if (!RendererInitializedStupidTimerFactory.js_instance) {
-            RendererInitializedStupidTimerFactory.js_instance = true;
-            RendererInitializedStupidTimerFactory.jv_instance = new StupidTimer().jinit_StupidTimer_0();
-        }
+        RendererInitializedStupidTimerFactory.jclinit();
         return RendererInitializedStupidTimerFactory.jv_instance;
     }
     static set instance(value: StupidTimer | null) {
-        RendererInitializedStupidTimerFactory.js_instance = true;
+        RendererInitializedStupidTimerFactory.jclinit();
         RendererInitializedStupidTimerFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        RendererInitializedStupidTimerFactory.jv_instance = new StupidTimer().jinit_StupidTimer_0();
     }
 
     jinit_RendererInitializedStupidTimerFactory_0(): RendererInitializedStupidTimerFactory {

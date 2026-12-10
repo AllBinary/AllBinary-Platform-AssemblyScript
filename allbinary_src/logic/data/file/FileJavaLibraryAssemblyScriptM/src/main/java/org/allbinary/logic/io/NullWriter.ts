@@ -22,18 +22,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.NullWriter";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullWriter.jclinitDone) return;
+        NullWriter.jclinitDone = true;
+        NullWriter.jclinit_NULL_WRITER(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_WRITER: NullWriter | null = null;
-    @lazy static js_NULL_WRITER: bool = false;
     static get NULL_WRITER(): NullWriter | null {
-        if (!NullWriter.js_NULL_WRITER) {
-            NullWriter.js_NULL_WRITER = true;
-            NullWriter.jv_NULL_WRITER = new NullWriter().jinit_NullWriter_0();
-        }
+        NullWriter.jclinit();
         return NullWriter.jv_NULL_WRITER;
     }
     static set NULL_WRITER(value: NullWriter | null) {
-        NullWriter.js_NULL_WRITER = true;
+        NullWriter.jclinit();
         NullWriter.jv_NULL_WRITER = value;
+    }
+    static jclinit_NULL_WRITER(): void {
+        NullWriter.jv_NULL_WRITER = new NullWriter().jinit_NullWriter_0();
     }
 
     jinit_NullWriter_0(): NullWriter {

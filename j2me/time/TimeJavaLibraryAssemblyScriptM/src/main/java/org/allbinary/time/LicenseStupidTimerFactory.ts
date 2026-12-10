@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.time.LicenseStupidTimerFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LicenseStupidTimerFactory.jclinitDone) return;
+        LicenseStupidTimerFactory.jclinitDone = true;
+        LicenseStupidTimerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: StupidTimer | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): StupidTimer | null {
-        if (!LicenseStupidTimerFactory.js_instance) {
-            LicenseStupidTimerFactory.js_instance = true;
-            LicenseStupidTimerFactory.jv_instance = new StupidTimer().jinit_StupidTimer_0();
-        }
+        LicenseStupidTimerFactory.jclinit();
         return LicenseStupidTimerFactory.jv_instance;
     }
     static set instance(value: StupidTimer | null) {
-        LicenseStupidTimerFactory.js_instance = true;
+        LicenseStupidTimerFactory.jclinit();
         LicenseStupidTimerFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LicenseStupidTimerFactory.jv_instance = new StupidTimer().jinit_StupidTimer_0();
     }
 
     jinit_LicenseStupidTimerFactory_0(): LicenseStupidTimerFactory {

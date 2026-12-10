@@ -38,18 +38,25 @@
     jclassName(): string {
         return "org.allbinary.game.init.BaseGameInitialization";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (BaseGameInitialization.jclinitDone) return;
+        BaseGameInitialization.jclinitDone = true;
+        BaseGameInitialization.jclinit_NULL_BASE_GAME_INITIALIZATION(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_BASE_GAME_INITIALIZATION: BaseGameInitialization | null = null;
-    @lazy static js_NULL_BASE_GAME_INITIALIZATION: bool = false;
     static get NULL_BASE_GAME_INITIALIZATION(): BaseGameInitialization | null {
-        if (!BaseGameInitialization.js_NULL_BASE_GAME_INITIALIZATION) {
-            BaseGameInitialization.js_NULL_BASE_GAME_INITIALIZATION = true;
-            BaseGameInitialization.jv_NULL_BASE_GAME_INITIALIZATION = new BaseGameInitialization().jinit_BaseGameInitialization_2(new StaticArray<ResourceInitialization | null>(0), 0);
-        }
+        BaseGameInitialization.jclinit();
         return BaseGameInitialization.jv_NULL_BASE_GAME_INITIALIZATION;
     }
     static set NULL_BASE_GAME_INITIALIZATION(value: BaseGameInitialization | null) {
-        BaseGameInitialization.js_NULL_BASE_GAME_INITIALIZATION = true;
+        BaseGameInitialization.jclinit();
         BaseGameInitialization.jv_NULL_BASE_GAME_INITIALIZATION = value;
+    }
+    static jclinit_NULL_BASE_GAME_INITIALIZATION(): void {
+        BaseGameInitialization.jv_NULL_BASE_GAME_INITIALIZATION = new BaseGameInitialization().jinit_BaseGameInitialization_2(new StaticArray<ResourceInitialization | null>(0), 0);
     }
     resourceInitializationArray: StaticArray<ResourceInitialization | null> | null = null;
     portion: i32 = 0;

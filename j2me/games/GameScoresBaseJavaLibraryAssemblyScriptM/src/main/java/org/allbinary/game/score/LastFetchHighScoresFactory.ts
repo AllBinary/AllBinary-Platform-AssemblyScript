@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.game.score.LastFetchHighScoresFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (LastFetchHighScoresFactory.jclinitDone) return;
+        LastFetchHighScoresFactory.jclinitDone = true;
+        LastFetchHighScoresFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: Object | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): Object | null {
-        if (!LastFetchHighScoresFactory.js_instance) {
-            LastFetchHighScoresFactory.js_instance = true;
-            LastFetchHighScoresFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
-        }
+        LastFetchHighScoresFactory.jclinit();
         return LastFetchHighScoresFactory.jv_instance;
     }
     static set instance(value: Object | null) {
-        LastFetchHighScoresFactory.js_instance = true;
+        LastFetchHighScoresFactory.jclinit();
         LastFetchHighScoresFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        LastFetchHighScoresFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
     }
     highScoresArray: StaticArray<HighScores | null> | null = null;
 

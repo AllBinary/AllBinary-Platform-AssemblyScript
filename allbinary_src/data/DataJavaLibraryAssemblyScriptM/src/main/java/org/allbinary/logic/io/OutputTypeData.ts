@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.io.OutputTypeData";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OutputTypeData.jclinitDone) return;
+        OutputTypeData.jclinitDone = true;
+        OutputTypeData.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OutputTypeData | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OutputTypeData | null {
-        if (!OutputTypeData.js_instance) {
-            OutputTypeData.js_instance = true;
-            OutputTypeData.jv_instance = new OutputTypeData().jinit_OutputTypeData_0();
-        }
+        OutputTypeData.jclinit();
         return OutputTypeData.jv_instance;
     }
     static set instance(value: OutputTypeData | null) {
-        OutputTypeData.js_instance = true;
+        OutputTypeData.jclinit();
         OutputTypeData.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OutputTypeData.jv_instance = new OutputTypeData().jinit_OutputTypeData_0();
     }
     NAME: string | null = null;
 

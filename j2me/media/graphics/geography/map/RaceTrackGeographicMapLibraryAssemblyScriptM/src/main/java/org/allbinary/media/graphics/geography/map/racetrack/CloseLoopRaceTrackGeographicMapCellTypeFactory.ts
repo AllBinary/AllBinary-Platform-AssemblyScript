@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.CloseLoopRaceTrackGeographicMapCellTypeFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CloseLoopRaceTrackGeographicMapCellTypeFactory.jclinitDone) return;
+        CloseLoopRaceTrackGeographicMapCellTypeFactory.jclinitDone = true;
+        CloseLoopRaceTrackGeographicMapCellTypeFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: CloseLoopRaceTrackGeographicMapCellTypeFactory | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): CloseLoopRaceTrackGeographicMapCellTypeFactory | null {
-        if (!CloseLoopRaceTrackGeographicMapCellTypeFactory.js_instanceC) {
-            CloseLoopRaceTrackGeographicMapCellTypeFactory.js_instanceC = true;
-            CloseLoopRaceTrackGeographicMapCellTypeFactory.jv_instanceC = new CloseLoopRaceTrackGeographicMapCellTypeFactory().jinit_CloseLoopRaceTrackGeographicMapCellTypeFactory_0();
-        }
+        CloseLoopRaceTrackGeographicMapCellTypeFactory.jclinit();
         return CloseLoopRaceTrackGeographicMapCellTypeFactory.jv_instanceC;
     }
     static set instanceC(value: CloseLoopRaceTrackGeographicMapCellTypeFactory | null) {
-        CloseLoopRaceTrackGeographicMapCellTypeFactory.js_instanceC = true;
+        CloseLoopRaceTrackGeographicMapCellTypeFactory.jclinit();
         CloseLoopRaceTrackGeographicMapCellTypeFactory.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        CloseLoopRaceTrackGeographicMapCellTypeFactory.jv_instanceC = new CloseLoopRaceTrackGeographicMapCellTypeFactory().jinit_CloseLoopRaceTrackGeographicMapCellTypeFactory_0();
     }
     
 

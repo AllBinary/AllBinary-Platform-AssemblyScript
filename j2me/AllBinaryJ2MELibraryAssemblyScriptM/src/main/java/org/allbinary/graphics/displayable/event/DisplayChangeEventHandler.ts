@@ -23,18 +23,25 @@
     jclassName(): string {
         return "org.allbinary.graphics.displayable.event.DisplayChangeEventHandler";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DisplayChangeEventHandler.jclinitDone) return;
+        DisplayChangeEventHandler.jclinitDone = true;
+        DisplayChangeEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_SINGLETON: DisplayChangeEventHandler | null = null;
-    @lazy static js_SINGLETON: bool = false;
     static get SINGLETON(): DisplayChangeEventHandler | null {
-        if (!DisplayChangeEventHandler.js_SINGLETON) {
-            DisplayChangeEventHandler.js_SINGLETON = true;
-            DisplayChangeEventHandler.jv_SINGLETON = new DisplayChangeEventHandler().jinit_DisplayChangeEventHandler_0();
-        }
+        DisplayChangeEventHandler.jclinit();
         return DisplayChangeEventHandler.jv_SINGLETON;
     }
     static set SINGLETON(value: DisplayChangeEventHandler | null) {
-        DisplayChangeEventHandler.js_SINGLETON = true;
+        DisplayChangeEventHandler.jclinit();
         DisplayChangeEventHandler.jv_SINGLETON = value;
+    }
+    static jclinit_SINGLETON(): void {
+        DisplayChangeEventHandler.jv_SINGLETON = new DisplayChangeEventHandler().jinit_DisplayChangeEventHandler_0();
     }
     
 

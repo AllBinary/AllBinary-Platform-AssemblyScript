@@ -23,8 +23,8 @@
     }
     
 
-    jinit_PasswordValidator_4(textFieldItem: ABTextFieldItem | null, min: i32, max: i32, allowOnEmpty: bool): PasswordValidator {
-        super.jinit_TextFieldItemValidator_4(textFieldItem, min, max, allowOnEmpty);
+    jinit_PasswordValidator_4(textFieldItem: ABTextFieldItem | null, min_: i32, max_: i32, allowOnEmpty: bool): PasswordValidator {
+        super.jinit_TextFieldItemValidator_4(textFieldItem, min_, max_, allowOnEmpty);
         return this;
     }
 }

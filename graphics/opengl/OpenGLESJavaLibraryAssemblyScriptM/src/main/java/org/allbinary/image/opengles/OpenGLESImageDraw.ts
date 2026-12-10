@@ -21,18 +21,25 @@
     jclassName(): string {
         return "org.allbinary.image.opengles.OpenGLESImageDraw";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (OpenGLESImageDraw.jclinitDone) return;
+        OpenGLESImageDraw.jclinitDone = true;
+        OpenGLESImageDraw.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: OpenGLESImageDraw | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): OpenGLESImageDraw | null {
-        if (!OpenGLESImageDraw.js_instance) {
-            OpenGLESImageDraw.js_instance = true;
-            OpenGLESImageDraw.jv_instance = new OpenGLESImageDraw().jinit_OpenGLESImageDraw_0();
-        }
+        OpenGLESImageDraw.jclinit();
         return OpenGLESImageDraw.jv_instance;
     }
     static set instance(value: OpenGLESImageDraw | null) {
-        OpenGLESImageDraw.js_instance = true;
+        OpenGLESImageDraw.jclinit();
         OpenGLESImageDraw.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        OpenGLESImageDraw.jv_instance = new OpenGLESImageDraw().jinit_OpenGLESImageDraw_0();
     }
 
     jinit_OpenGLESImageDraw_0(): OpenGLESImageDraw {

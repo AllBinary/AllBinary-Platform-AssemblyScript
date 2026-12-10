@@ -30,18 +30,25 @@
     jclassName(): string {
         return "org.allbinary.game.combat.destroy.DestroyedLayerProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DestroyedLayerProcessor.jclinitDone) return;
+        DestroyedLayerProcessor.jclinitDone = true;
+        DestroyedLayerProcessor.jclinit_DESTROYED_LAYER_PROCESSOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_DESTROYED_LAYER_PROCESSOR: BasicLayerProcessor | null = null;
-    @lazy static js_DESTROYED_LAYER_PROCESSOR: bool = false;
     static get DESTROYED_LAYER_PROCESSOR(): BasicLayerProcessor | null {
-        if (!DestroyedLayerProcessor.js_DESTROYED_LAYER_PROCESSOR) {
-            DestroyedLayerProcessor.js_DESTROYED_LAYER_PROCESSOR = true;
-            DestroyedLayerProcessor.jv_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
-        }
+        DestroyedLayerProcessor.jclinit();
         return DestroyedLayerProcessor.jv_DESTROYED_LAYER_PROCESSOR;
     }
     static set DESTROYED_LAYER_PROCESSOR(value: BasicLayerProcessor | null) {
-        DestroyedLayerProcessor.js_DESTROYED_LAYER_PROCESSOR = true;
+        DestroyedLayerProcessor.jclinit();
         DestroyedLayerProcessor.jv_DESTROYED_LAYER_PROCESSOR = value;
+    }
+    static jclinit_DESTROYED_LAYER_PROCESSOR(): void {
+        DestroyedLayerProcessor.jv_DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor.NULL_LAYER_PROCESSOR;
     }
     
 

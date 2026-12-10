@@ -24,18 +24,25 @@
     jclassName(): string {
         return "org.allbinary.input.gyro.AllBinaryOrientationSensor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AllBinaryOrientationSensor.jclinitDone) return;
+        AllBinaryOrientationSensor.jclinitDone = true;
+        AllBinaryOrientationSensor.jclinit_NULL_ALLBINARY_ORIENTATION_SENSOR(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_ALLBINARY_ORIENTATION_SENSOR: AllBinaryOrientationSensor | null = null;
-    @lazy static js_NULL_ALLBINARY_ORIENTATION_SENSOR: bool = false;
     static get NULL_ALLBINARY_ORIENTATION_SENSOR(): AllBinaryOrientationSensor | null {
-        if (!AllBinaryOrientationSensor.js_NULL_ALLBINARY_ORIENTATION_SENSOR) {
-            AllBinaryOrientationSensor.js_NULL_ALLBINARY_ORIENTATION_SENSOR = true;
-            AllBinaryOrientationSensor.jv_NULL_ALLBINARY_ORIENTATION_SENSOR = new AllBinaryOrientationSensor().jinit_AllBinaryOrientationSensor_0();
-        }
+        AllBinaryOrientationSensor.jclinit();
         return AllBinaryOrientationSensor.jv_NULL_ALLBINARY_ORIENTATION_SENSOR;
     }
     static set NULL_ALLBINARY_ORIENTATION_SENSOR(value: AllBinaryOrientationSensor | null) {
-        AllBinaryOrientationSensor.js_NULL_ALLBINARY_ORIENTATION_SENSOR = true;
+        AllBinaryOrientationSensor.jclinit();
         AllBinaryOrientationSensor.jv_NULL_ALLBINARY_ORIENTATION_SENSOR = value;
+    }
+    static jclinit_NULL_ALLBINARY_ORIENTATION_SENSOR(): void {
+        AllBinaryOrientationSensor.jv_NULL_ALLBINARY_ORIENTATION_SENSOR = new AllBinaryOrientationSensor().jinit_AllBinaryOrientationSensor_0();
     }
     listener: CompleteMotionGestureInputEventListenerInterface | null = null;
 

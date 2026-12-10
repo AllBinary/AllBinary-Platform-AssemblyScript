@@ -28,18 +28,25 @@
     jclassName(): string {
         return "org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (FeaturedResourceRelativeRelationshipFactory.jclinitDone) return;
+        FeaturedResourceRelativeRelationshipFactory.jclinitDone = true;
+        FeaturedResourceRelativeRelationshipFactory.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_INSTANCE: FeaturedResourceRelativeRelationshipFactory | null = null;
-    @lazy static js_INSTANCE: bool = false;
     static get INSTANCE(): FeaturedResourceRelativeRelationshipFactory | null {
-        if (!FeaturedResourceRelativeRelationshipFactory.js_INSTANCE) {
-            FeaturedResourceRelativeRelationshipFactory.js_INSTANCE = true;
-            FeaturedResourceRelativeRelationshipFactory.jv_INSTANCE = new FeaturedResourceRelativeRelationshipFactory().jinit_FeaturedResourceRelativeRelationshipFactory_0();
-        }
+        FeaturedResourceRelativeRelationshipFactory.jclinit();
         return FeaturedResourceRelativeRelationshipFactory.jv_INSTANCE;
     }
     static set INSTANCE(value: FeaturedResourceRelativeRelationshipFactory | null) {
-        FeaturedResourceRelativeRelationshipFactory.js_INSTANCE = true;
+        FeaturedResourceRelativeRelationshipFactory.jclinit();
         FeaturedResourceRelativeRelationshipFactory.jv_INSTANCE = value;
+    }
+    static jclinit_INSTANCE(): void {
+        FeaturedResourceRelativeRelationshipFactory.jv_INSTANCE = new FeaturedResourceRelativeRelationshipFactory().jinit_FeaturedResourceRelativeRelationshipFactory_0();
     }
     basicArrayListUtil: BasicArrayListUtil | null = null;
 

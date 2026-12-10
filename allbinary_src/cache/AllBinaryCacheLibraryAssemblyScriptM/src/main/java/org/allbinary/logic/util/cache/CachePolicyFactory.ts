@@ -20,18 +20,25 @@
     jclassName(): string {
         return "org.allbinary.logic.util.cache.CachePolicyFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (CachePolicyFactory.jclinitDone) return;
+        CachePolicyFactory.jclinitDone = true;
+        CachePolicyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: CachePolicyFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): CachePolicyFactory | null {
-        if (!CachePolicyFactory.js_instance) {
-            CachePolicyFactory.js_instance = true;
-            CachePolicyFactory.jv_instance = new CachePolicyFactory().jinit_CachePolicyFactory_0();
-        }
+        CachePolicyFactory.jclinit();
         return CachePolicyFactory.jv_instance;
     }
     static set instance(value: CachePolicyFactory | null) {
-        CachePolicyFactory.js_instance = true;
+        CachePolicyFactory.jclinit();
         CachePolicyFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        CachePolicyFactory.jv_instance = new CachePolicyFactory().jinit_CachePolicyFactory_0();
     }
     NAME: string | null = null;
     MAX_TIME_THOUSAND_MAX: CachePolicy | null = null;

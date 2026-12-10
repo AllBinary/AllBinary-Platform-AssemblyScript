@@ -27,18 +27,25 @@
     jclassName(): string {
         return "org.allbinary.media.graphics.geography.map.racetrack.NullRaceTrackGeographicMap";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullRaceTrackGeographicMap.jclinitDone) return;
+        NullRaceTrackGeographicMap.jclinitDone = true;
+        NullRaceTrackGeographicMap.jclinit_NULL_RACE_TRACK_GEOGRAPHIC_MAP(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP: NullRaceTrackGeographicMap | null = null;
-    @lazy static js_NULL_RACE_TRACK_GEOGRAPHIC_MAP: bool = false;
     static get NULL_RACE_TRACK_GEOGRAPHIC_MAP(): NullRaceTrackGeographicMap | null {
-        if (!NullRaceTrackGeographicMap.js_NULL_RACE_TRACK_GEOGRAPHIC_MAP) {
-            NullRaceTrackGeographicMap.js_NULL_RACE_TRACK_GEOGRAPHIC_MAP = true;
-            NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP = new NullRaceTrackGeographicMap().jinit_NullRaceTrackGeographicMap_0();
-        }
+        NullRaceTrackGeographicMap.jclinit();
         return NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP;
     }
     static set NULL_RACE_TRACK_GEOGRAPHIC_MAP(value: NullRaceTrackGeographicMap | null) {
-        NullRaceTrackGeographicMap.js_NULL_RACE_TRACK_GEOGRAPHIC_MAP = true;
+        NullRaceTrackGeographicMap.jclinit();
         NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP = value;
+    }
+    static jclinit_NULL_RACE_TRACK_GEOGRAPHIC_MAP(): void {
+        NullRaceTrackGeographicMap.jv_NULL_RACE_TRACK_GEOGRAPHIC_MAP = new NullRaceTrackGeographicMap().jinit_NullRaceTrackGeographicMap_0();
     }
 
     jinit_NullRaceTrackGeographicMap_0(): NullRaceTrackGeographicMap {
