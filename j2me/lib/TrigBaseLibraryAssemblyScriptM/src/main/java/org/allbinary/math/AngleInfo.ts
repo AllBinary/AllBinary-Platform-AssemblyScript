@@ -39,11 +39,13 @@
     
 
     static getInstance1(angleIncrement: i16): AngleInfo | null {
-        return new AngleInfo().jinit_AngleInfo_1(AngleIncrementInfoFactory.getInstance()!.getAt(angleIncrement));
+        if (JThrowable.pending !== null) return null;
+        return new AngleInfo().jinit_AngleInfo_1(jnp<AngleIncrementInfoFactory | null>(AngleIncrementInfoFactory.getInstance()).getAt(angleIncrement));
     }
     
 
     jinit_AngleInfo_1(angleIncrementInfo: AngleIncrementInfo | null): AngleInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AngleInfo();
         this.angleIncrementInfo = angleIncrementInfo;
@@ -52,7 +54,8 @@
     
 
     adjustAngle(frame: i32): void {
-        let newAngle: i32 = (<i32>(this.angleIncrementInfo!.getAngleIncrement())) * frame - 90; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let newAngle: i32 = (<i32>((<i32>(this.angleIncrementInfo!.getAngleIncrement())))) * frame - 90; if (JThrowable.pending !== null) return;
         this.setAngle((<i16>(this.frameUtil!.adjustAngleToFrameAngle(newAngle)))); if (JThrowable.pending !== null) return;
     }
     
@@ -63,6 +66,7 @@
     
 
     setAngle(angle: i16): void {
+        if (JThrowable.pending !== null) return;
         this.angle = angle;
     }
     
@@ -73,11 +77,12 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(AngleInfo.ANGLE); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendshort(this.angle); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(this.getAngleIncrementInfo())); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.getAngleIncrementInfo())); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
 }

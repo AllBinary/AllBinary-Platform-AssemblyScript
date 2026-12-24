@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (DamageableBaseBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); DamageableBaseBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DamageableBaseBehavior.jclinitDone = true;
         DamageableBaseBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,7 +56,8 @@
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 

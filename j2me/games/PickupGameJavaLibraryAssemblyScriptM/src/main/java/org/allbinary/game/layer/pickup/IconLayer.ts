@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (IconLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); IconLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         IconLayer.jclinitDone = true;
         IconLayer.jclinit_NULL_ICON_LAYER(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
         IconLayer.jv_NULL_ICON_LAYER = value;
     }
     static jclinit_NULL_ICON_LAYER(): void {
-        IconLayer.jv_NULL_ICON_LAYER = new IconLayer().jinit_IconLayer_3(NullAnimationFactory.getFactoryInstance()!.getInstance1(0), 0, 0);
+        IconLayer.jv_NULL_ICON_LAYER = new IconLayer().jinit_IconLayer_3(jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0), 0, 0);
     }
     animationInterface: Animation | null = null;
 
@@ -56,19 +59,22 @@
     
 
     jinit_IconLayer_3(animationInterface: Animation | null, width: i32, height: i32): IconLayer {
-        super.jinit_AllBinaryLayer_3(StringUtil.getInstance()!.EMPTY_STRING, new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, width, height), ViewPosition.getInstanceD());
-        this.jfields_IconLayer();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AllBinaryLayer_3(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, width, height), ViewPosition.getInstanceD());
+        this.jfields_IconLayer(); if (JThrowable.pending !== null) return this;
         this.animationInterface = animationInterface;
         return this;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintXY(graphics, this.x, this.y); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintThreedXYZ(graphics, this.x, this.y, this.z); if (JThrowable.pending !== null) return;
     }
     

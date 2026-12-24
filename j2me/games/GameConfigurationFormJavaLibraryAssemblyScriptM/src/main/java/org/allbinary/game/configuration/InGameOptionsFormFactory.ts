@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (InGameOptionsFormFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); InGameOptionsFormFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InGameOptionsFormFactory.jclinitDone = true;
         InGameOptionsFormFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
         InGameOptionsFormFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        InGameOptionsFormFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        InGameOptionsFormFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     SINGLETON: CommandForm | null = null;
@@ -63,20 +66,22 @@
     
 
     static getInstance(): InGameOptionsFormFactory | null {
-        if (InGameOptionsFormFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            InGameOptionsFormFactory.instance = new InGameOptionsFormFactory().jinit_InGameOptionsFormFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (InGameOptionsFormFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new InGameOptionsFormFactory().jinit_InGameOptionsFormFactory_0(); if (JThrowable.pending !== null) return null; InGameOptionsFormFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<InGameOptionsFormFactory | null>(InGameOptionsFormFactory.instance);
     }
     
 
     init(commandListener: CommandListener | null, initInterface: Init | null, title: string | null, backgrounBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            if (this.SINGLETON == CommandForm.getNullCommandForm()) {
-                initInterface!.init(); if (JThrowable.pending !== null) break;
-                this.SINGLETON = new InGameOptionsForm().jinit_InGameOptionsForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor); if (JThrowable.pending !== null) break;
+            if (this.SINGLETON == CommandForm.getNullCommandForm()) { if (JThrowable.pending !== null) break;
+                jnn(initInterface).init(); if (JThrowable.pending !== null) break;
+                { const jt = new InGameOptionsForm().jinit_InGameOptionsForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor); if (JThrowable.pending !== null) break; this.SINGLETON = jt; }; if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.INIT, e); if (JThrowable.pending !== null) return;

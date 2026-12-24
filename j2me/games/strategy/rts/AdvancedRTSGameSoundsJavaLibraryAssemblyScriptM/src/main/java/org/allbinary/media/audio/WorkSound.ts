@@ -24,6 +24,9 @@
 
     static jclinit(): void {
         if (WorkSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); WorkSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WorkSound.jclinitDone = true;
         WorkSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -42,6 +45,7 @@
     
 
     jinit_WorkSound_0(): WorkSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/work.wav");
         return this;
     }

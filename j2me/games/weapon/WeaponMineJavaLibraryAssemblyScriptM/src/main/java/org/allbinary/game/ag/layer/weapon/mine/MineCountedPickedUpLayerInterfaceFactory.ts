@@ -36,6 +36,9 @@
 
     static jclinit(): void {
         if (MineCountedPickedUpLayerInterfaceFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); MineCountedPickedUpLayerInterfaceFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MineCountedPickedUpLayerInterfaceFactory.jclinitDone = true;
         MineCountedPickedUpLayerInterfaceFactory.jclinit_pickedUpLayerInterfaceFactoryInterface(); if (JThrowable.pending !== null) return;
     }
@@ -63,13 +66,15 @@
     
 
     static init(): void {
-        MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface = new MineCountedPickedUpLayerInterfaceFactory().jinit_MineCountedPickedUpLayerInterfaceFactory_0(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = new MineCountedPickedUpLayerInterfaceFactory().jinit_MineCountedPickedUpLayerInterfaceFactory_0(); if (JThrowable.pending !== null) return; MineCountedPickedUpLayerInterfaceFactory.pickedUpLayerInterfaceFactoryInterface = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     jinit_MineCountedPickedUpLayerInterfaceFactory_0(): MineCountedPickedUpLayerInterfaceFactory {
-        super.jinit_CountedPickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance()!.MINE, IconLayerFactory.getInstance3(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(MineWeaponResources.getInstance()!.DROP_ICON_RESOURCE)!.getInstance1(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(MineWeaponResources.getInstance()!.DROP_RESOURCE)!.getInstance1(0));
-        this.jfields_MineCountedPickedUpLayerInterfaceFactory();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_CountedPickedUpLayerInterfaceFactory_3(jnp<PickedUpLayerTypeFactory | null>(PickedUpLayerTypeFactory.getInstance()).MINE, IconLayerFactory.getInstance3(jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(jnp<MineWeaponResources | null>(MineWeaponResources.getInstance()).DROP_ICON_RESOURCE)).getInstance1(0), 10, 10), jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(jnp<MineWeaponResources | null>(MineWeaponResources.getInstance()).DROP_RESOURCE)).getInstance1(0));
+        this.jfields_MineCountedPickedUpLayerInterfaceFactory(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -85,6 +90,7 @@
     
 
     getNextInstance(hashtable: ABHashtable | null, x: i32, y: i32, z: i32): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         let sourceLayerInterface: AllBinaryLayer | null = changetype<AllBinaryLayer | null>(hashtable!.get(changetype<Object | null>(this.smallIntegerSingletonFactory!.getAt(0)))); if (JThrowable.pending !== null) return null;
         let angle: JInteger | null = changetype<JInteger | null>(hashtable!.get(changetype<Object | null>(this.smallIntegerSingletonFactory!.getAt(1)))); if (JThrowable.pending !== null) return null;
         let scoreableInterface: ScoreableInterface | null = changetype<ScoreableInterface | null>(sourceLayerInterface);

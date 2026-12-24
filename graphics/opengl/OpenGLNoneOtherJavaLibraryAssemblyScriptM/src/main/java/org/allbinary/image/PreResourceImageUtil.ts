@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PreResourceImageUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); PreResourceImageUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PreResourceImageUtil.jclinitDone = true;
         PreResourceImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

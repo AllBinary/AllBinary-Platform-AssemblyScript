@@ -37,34 +37,38 @@
     
 
     jinit_GeologicalResourceInfoHudPaintable_0(): GeologicalResourceInfoHudPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_WaypointInfoHudPaintable_0();
         this.jfields_GeologicalResourceInfoHudPaintable();
-        this.keyvalueDrawString_GeologicalResourceInfoHudPaintable = new KeyValueDrawCharArray().jinit_KeyValueDrawCharArray_2(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX); if (JThrowable.pending !== null) return this;
+        { const jt = new KeyValueDrawCharArray().jinit_KeyValueDrawCharArray_2(GeologicalResourceInfoHudPaintable.RESOURCES, this.textX); if (JThrowable.pending !== null) return this; this.keyvalueDrawString_GeologicalResourceInfoHudPaintable = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = (2 * font!.getHeight()); if (JThrowable.pending !== null) return;
+        { const jt = (2 * font!.getHeight()); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     updateSelectionInfo(): void {
+        if (JThrowable.pending !== null) return;
         super.updateSelectionInfo(); if (JThrowable.pending !== null) return;
         let rtsLayer: RTSLayer | null = changetype<RTSLayer | null>(this.rtsLayerP);
         let list: BasicArrayList | null = rtsLayer!.geographicMapCellPositionAreaBase!.getOccupyingGeographicMapCellPositionList(); if (JThrowable.pending !== null) return;
         let total: i32 = 0;
-        for (let index: i32 = list!.size(); --index >= 0; ) {
+        for (let index: i32 = list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
             let geographicMapCellPosition: GeologicalGeographicMapCellPosition | null = changetype<GeologicalGeographicMapCellPosition | null>(list!.get(index)); if (JThrowable.pending !== null) return;
-            total += geographicMapCellPosition!.getGeologicalResource()!.getTotal(); if (JThrowable.pending !== null) return;
+            { const jt = jnp<GeologicalResource | null>(geographicMapCellPosition!.getGeologicalResource()).getTotal(); if (JThrowable.pending !== null) return; total += jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        this.keyvalueDrawString_GeologicalResourceInfoHudPaintable!.update(this.getPrimitiveLongUtil()!.getCharArray(total), this.getPrimitiveLongUtil()!.getCurrentTotalDigits()); if (JThrowable.pending !== null) return;
+        this.keyvalueDrawString_GeologicalResourceInfoHudPaintable!.update(jnp(this.getPrimitiveLongUtil()).getCharArray(total), jnp(this.getPrimitiveLongUtil()).getCurrentTotalDigits()); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
         this.keyvalueDrawString_GeologicalResourceInfoHudPaintable!.paint(graphics, (this.y + this.fontHeight)); if (JThrowable.pending !== null) return;
     }

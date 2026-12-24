@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (DropLayerProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); DropLayerProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DropLayerProcessor.jclinitDone = true;
         DropLayerProcessor.jclinit_LAYER_PROCESSOR(); if (JThrowable.pending !== null) return;
     }
@@ -47,6 +50,7 @@
     
 
     jinit_DropLayerProcessor_0(): DropLayerProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicLayerProcessor_0();
         return this;
     }
@@ -58,14 +62,15 @@
     
 
     process(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.getList(); if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         let layerInterface: AllBinaryLayer | null = null;
         let dropLayerInterface: DropLayerInterface | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            layerInterface = changetype<AllBinaryLayer | null>(list!.objectArray![index]);
+            layerInterface = changetype<AllBinaryLayer | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return;
             dropLayerInterface = changetype<DropLayerInterface | null>(layerInterface);
-            layerInterface = changetype<AllBinaryLayer | null>(dropLayerInterface!.getDroppedLayer()); if (JThrowable.pending !== null) return;
+            { const jt = changetype<AllBinaryLayer | null>(dropLayerInterface!.getDroppedLayer()); if (JThrowable.pending !== null) return; layerInterface = jt; }; if (JThrowable.pending !== null) return;
             allBinaryLayerManager!.append(layerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         list!.clear(); if (JThrowable.pending !== null) return;

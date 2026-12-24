@@ -36,11 +36,12 @@
     jfields_ArcedMultiBeamWeaponPart(): void {
     
     
-    this.TOTAL_ANGLE = (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE));
+    this.TOTAL_ANGLE = (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE));
     }
     
 
     jinit_ArcedMultiBeamWeaponPart_7(animationInterface: Animation | null, sourceLayerInterface: AllBinaryLayer | null, weaponLayerCircularStaticPool: WeaponLayerCircularPool | null, total: i32, weaponProperties: WeaponProperties | null, scoreableInterface: ScoreableInterface | null, relativeRelationship: RelativeRelationship | null): ArcedMultiBeamWeaponPart {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicWeaponPart_5(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
         this.jfields_ArcedMultiBeamWeaponPart();
         this.total = total;
@@ -50,12 +51,13 @@
     
 
     processScore(allbinaryLayerManager: AllBinaryLayerManager | null, angle: i16, otherAngle: i16, weaponProperties: WeaponProperties | null, scoreableInterface: ScoreableInterface | null): void {
-        let increment: i16 = (<i16>(((this.total - 1) / this.TOTAL_ANGLE)));
-        let minAngle: i16 = (<i16>(((<i32>(angle)) - (((<i32>(increment)) * this.total) >> 1))));
+        if (JThrowable.pending !== null) return;
+        let increment: i16 = (<i16>((jidiv(<i32>((this.total - 1)), <i32>(this.TOTAL_ANGLE))))); if (JThrowable.pending !== null) return;
+        let minAngle: i16 = (<i16>(((<i32>((<i32>(angle)))) - (((<i32>((<i32>(increment)))) * this.total) >> 1))));
         let next: i32 = 0;
         let weaponLayer: WeaponLayer | null = null;
         for (let index: i32 = 0; index < this.total; index++) {
-            weaponLayer = this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship!.getX(), this.relativeRelationship!.getY(), 0, (minAngle + increment), (<i32>(otherAngle)), weaponProperties, scoreableInterface); if (JThrowable.pending !== null) return;
+            { const jt = this.weaponLayerCircularStaticPool!.getInstanceWeaponLayer(this.getOwnerLayerInterface(), this.relativeRelationship!.getX(), this.relativeRelationship!.getY(), 0, ((<i32>(minAngle)) + increment), (<i32>(otherAngle)), weaponProperties, scoreableInterface); if (JThrowable.pending !== null) return; weaponLayer = jt; }; if (JThrowable.pending !== null) return;
             allbinaryLayerManager!.append(weaponLayer); if (JThrowable.pending !== null) return;
             next += (<i32>(increment));
         } if (JThrowable.pending !== null) return;

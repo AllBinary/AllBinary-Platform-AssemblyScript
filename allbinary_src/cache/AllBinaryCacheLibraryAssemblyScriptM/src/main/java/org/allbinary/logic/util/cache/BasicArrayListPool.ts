@@ -24,17 +24,20 @@
     
 
     jinit_BasicArrayListPool_1(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface | null): BasicArrayListPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AbstractArrayListPool_1(cacheableInterfaceFactoryInterface);
         return this;
     }
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.buffers!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     remove(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         let size: i32 = this.buffers!.size(); if (JThrowable.pending !== null) return null;
         if (size > 0) {
             return changetype<CacheableInterface | null>(this.buffers!.removeAt(size - 1));
@@ -46,8 +49,9 @@
     
 
     addAll(usedList: BasicArrayList | null): void {
-        for (let index: i32 = usedList!.size(); --index >= 0; ) {
-            let anyType: CacheableInterface | null = changetype<CacheableInterface | null>(usedList!.objectArray![index]);
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = usedList!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            let anyType: CacheableInterface | null = changetype<CacheableInterface | null>(JArrays.get(usedList!.objectArray, index)); if (JThrowable.pending !== null) return;
             this.add(anyType); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         usedList!.clear(); if (JThrowable.pending !== null) return;
@@ -55,9 +59,10 @@
     
 
     releaseUsedBackToPool(usedList: BasicArrayList | null): void {
-        for (let index: i32 = usedList!.size(); --index >= 0; ) {
-            let list: BasicArrayListCacheable | null = changetype<BasicArrayListCacheable | null>(usedList!.objectArray![index]);
-            if (list!.size() == 0) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = usedList!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            let list: BasicArrayListCacheable | null = changetype<BasicArrayListCacheable | null>(JArrays.get(usedList!.objectArray, index)); if (JThrowable.pending !== null) return;
+            if (list!.size() == 0) { if (JThrowable.pending !== null) return;
                 usedList!.removeAt(index); if (JThrowable.pending !== null) return;
                 this.add(list); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;

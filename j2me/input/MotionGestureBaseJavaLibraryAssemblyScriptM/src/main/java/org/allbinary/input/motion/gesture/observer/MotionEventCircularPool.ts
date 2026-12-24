@@ -28,17 +28,19 @@
     eventPool: AllBinaryEventCircularPool | null = null;
 
     jfields_MotionEventCircularPool(): void {
-    this.MIN = TouchMotionGestureFactory.getInstance()!.LAST_MOTION!.getId();
-    this.eventPool = new AllBinaryEventCircularPool().jinit_AllBinaryEventCircularPool_1((InputFactory.getInstance()!.MAX - 1) - this.MIN);
+    this.MIN = jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).LAST_MOTION!.getId();
+    this.eventPool = new AllBinaryEventCircularPool().jinit_AllBinaryEventCircularPool_1((jnp<InputFactory | null>(InputFactory.getInstance()).MAX - 1) - this.MIN);
     }
     
 
     static createPool(id: i32): MotionEventCircularPool | null {
+        if (JThrowable.pending !== null) return null;
         return new MotionEventCircularPool().jinit_MotionEventCircularPool_1(id);
     }
     
 
     jinit_MotionEventCircularPool_1(id: i32): MotionEventCircularPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MotionEventCircularPool();
         this.eventPool!.initAllBinaryEventCircularPool(new MotionEventFactory().jinit_MotionEventFactory_2(this.eventPool, id)); if (JThrowable.pending !== null) return this;
@@ -47,6 +49,7 @@
     
 
     getInstance1(motionGestureInput: MotionGestureInput | null): MotionGestureEvent | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<MotionGestureEvent | null>(this.eventPool!.getInstance1(motionGestureInput!.getId() - this.MIN));
     }
 }

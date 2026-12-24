@@ -47,6 +47,7 @@
     
 
     jinit_AllBinaryTiledLayer_5(dataId: JInteger | null, width: i32, height: i32, cellWidth: i32, cellHeight: i32): AllBinaryTiledLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Layer_2(0, 0);
         this.jfields_AllBinaryTiledLayer();
         this.dataId = dataId;
@@ -55,8 +56,8 @@
         super.setPosition(0, 0, 0); if (JThrowable.pending !== null) return this;
         this.cellWidth = cellWidth;
         this.cellHeight = cellHeight;
-        this.halfWidth = (this.getWidth() >> 1); if (JThrowable.pending !== null) return this;
-        this.halfHeight = (this.getHeight() >> 1); if (JThrowable.pending !== null) return this;
+        { const jt = (this.getWidth() >> 1); if (JThrowable.pending !== null) return this; this.halfWidth = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = (this.getHeight() >> 1); if (JThrowable.pending !== null) return this; this.halfHeight = jt; }; if (JThrowable.pending !== null) return this;
         this.halfCellWidth = (cellWidth >> 1);
         this.halfCellHeight = (cellHeight >> 1);
         return this;
@@ -64,11 +65,12 @@
     
 
     setCells(mapTwoDArray: StaticArray<StaticArray<i32> | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append("Start: r: "); if (JThrowable.pending !== null) return;
         stringBuffer!.appendint(mapTwoDArray!.length); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" c: "); if (JThrowable.pending !== null) return;
-        stringBuffer!.appendint(mapTwoDArray![0]!.length); if (JThrowable.pending !== null) return;
+        stringBuffer!.appendint(JArrays.lenp(JArrays.get(mapTwoDArray, 0))); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" rows: "); if (JThrowable.pending !== null) return;
         stringBuffer!.appendint(this.getRows()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" columns: "); if (JThrowable.pending !== null) return;
@@ -78,20 +80,21 @@
         let columns: i32 = this.getColumns(); if (JThrowable.pending !== null) return;
         for (let col: i32 = 0; col < columns; col++) {
             for (let row: i32 = 0; row < rows; row++) {
-                this.setCell(col, row, mapTwoDArray![row]![col]); if (JThrowable.pending !== null) return;
+                this.setCell(col, row, JArrays.get(JArrays.get(mapTwoDArray, row), col)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     updateCells(mapTwoDArray: StaticArray<StaticArray<i32> | null> | null, fromTileId: i32, toTileId: i32): void {
+        if (JThrowable.pending !== null) return;
         let rows: i32 = this.getRows(); if (JThrowable.pending !== null) return;
         let columns: i32 = this.getColumns(); if (JThrowable.pending !== null) return;
         for (let col: i32 = 0; col < columns; col++) {
             for (let row: i32 = 0; row < rows; row++) {
-                if (fromTileId == mapTwoDArray![row]![col]) {
-                    mapTwoDArray![row]![col] = toTileId;
-                    this.setCell(col, row, mapTwoDArray![row]![col]); if (JThrowable.pending !== null) return;
+                if (fromTileId == JArrays.get(JArrays.get(mapTwoDArray, row), col)) { if (JThrowable.pending !== null) return;
+                    JArrays.put(JArrays.get(mapTwoDArray, row), col, toTileId); if (JThrowable.pending !== null) return;
+                    this.setCell(col, row, JArrays.get(JArrays.get(mapTwoDArray, row), col)); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -99,7 +102,8 @@
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 
@@ -112,16 +116,19 @@
     
 
     getX2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.x + this.getWidth();
     }
     
 
     getY2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.y + this.getHeight();
     }
     
 
     getZ2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return (<i32>((this.z + this.getDepth())));
     }
     
@@ -137,16 +144,19 @@
     
 
     getCell(col: i32, row: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     getColumns(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     getRows(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
@@ -181,9 +191,10 @@
     
 
     isOnTileLayer(column: i32, row: i32): bool {
-        if (this.getColumns() > column && this.getRows() > row && row >= 0 && column >= 0) {
+        if (JThrowable.pending !== null) return false;
+        if (this.getColumns() > column && this.getRows() > row && row >= 0 && column >= 0) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

@@ -29,6 +29,7 @@
     
 
     getInstance1(diveBombAI: DiveAndDirectionalTrackingAI | null): Visitor | null {
+        if (JThrowable.pending !== null) return null;
         return Visitor.getInstance();
     }
 }

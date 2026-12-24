@@ -24,6 +24,7 @@
     
 
     jinit_NullJ2SEControl_1(type: Type | null): NullJ2SEControl {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SampledControl_1(type);
         return this;
     }

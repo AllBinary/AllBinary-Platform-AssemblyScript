@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (ResourceUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ResourceUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ResourceUtil.jclinitDone = true;
         ResourceUtil.jclinit_classLoader(); if (JThrowable.pending !== null) return;
         ResourceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
@@ -46,7 +49,7 @@
         ResourceUtil.jv_classLoader = value;
     }
     static jclinit_classLoader(): void {
-        ResourceUtil.jv_classLoader = NullUtil.getInstance()!.NULL_OBJECT;
+        ResourceUtil.jv_classLoader = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     @lazy static jv_instance: ResourceUtil | null = null;
     static get instance(): ResourceUtil | null {
@@ -73,6 +76,7 @@
     
 
     jinit_ResourceUtil_0(): ResourceUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ResourceUtil();
         return this;
@@ -80,22 +84,25 @@
     
 
     setLoadingPaths(path: string | null, ext: string | null): void {
-        this.logUtil!.putF(CommonStrings.getInstance()!.NOT_IMPLEMENTED, this, "setLoadingPaths"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED, this, "setLoadingPaths"); if (JThrowable.pending !== null) return;
     }
     
 
     setClassLoader(classLoader: JClassLoader | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Resource Loader: ")!.append(JObject.jclassOf(classLoader)!.getName())), this, "setClassLoader"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Resource Loader: ")).append(jnp(JObject.jclassOf(classLoader)).getName())), this, "setClassLoader"); if (JThrowable.pending !== null) return;
         ResourceUtil.classLoader = classLoader;
     }
     
 
     getResourceAsStream(resource: string | null): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let inputStream: JInputStream | null = this.getResourceAsStreamAtStart(resource, 2); if (JThrowable.pending !== null) return null;
         if (inputStream == null) {
-            inputStream = this.getResourceAsStreamAtStart(resource, 1); if (JThrowable.pending !== null) return null;
+            { const jt = this.getResourceAsStreamAtStart(resource, 1); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
             if (inputStream == null) {
-                { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Unable to obtain: ")!.append(resource)))); return null; }
+                { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Unable to obtain: ")).append(resource)))); return null; }
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return inputStream;
@@ -103,19 +110,20 @@
     
 
     getResourceAsStreamAtStart(resource: string | null, startIndex: i32): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let index: i32 = JString.indexOf1(resource, commonSeps!.COLON); if (JThrowable.pending !== null) return null;
         let resourcePath: string | null = JString.substring1(resource, index + startIndex); if (JThrowable.pending !== null) return null;
-        let inputStream: JInputStream | null = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+        let inputStream: JInputStream | null = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
         if (inputStream != null) {
             return inputStream;
         }
         let classLoader: JClassLoader | null = changetype<JClassLoader | null>(ResourceUtil.classLoader);
-        inputStream = classLoader!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+        { const jt = classLoader!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
         if (inputStream != null) {
             return inputStream;
         }
-        inputStream = JThread.currentThread()!.getContextClassLoader()!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+        { const jt = jnp(jnp(JThread.currentThread()).getContextClassLoader()).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
         if (inputStream != null) {
             return inputStream;
         }

@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (VisibleCellPositionsSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); VisibleCellPositionsSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         VisibleCellPositionsSingleton.jclinitDone = true;
         VisibleCellPositionsSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,9 +66,9 @@
     currentIndex: i32 = 0;
 
     jfields_VisibleCellPositionsSingleton(): void {
-    this.stationaryVisibleCellPositions = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
-    this.visibleCellPositions = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
-    this.currentlyVisibleCellPositions = NullUtil.getInstance()!.NULL_SHORT_ARRAY_ARRAY;
+    this.stationaryVisibleCellPositions = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_SHORT_ARRAY_ARRAY;
+    this.visibleCellPositions = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_SHORT_ARRAY_ARRAY;
+    this.currentlyVisibleCellPositions = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_SHORT_ARRAY_ARRAY;
     this.ALL_VISIBLE_TILEDLAYER = new SimpleTiledLayer().jinit_SimpleTiledLayer_4(0, 0, 0, 0);
     this.simpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
     this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
@@ -79,15 +82,17 @@
     
 
     jinit_VisibleCellPositionsSingleton_0(): VisibleCellPositionsSingleton {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_VisibleCellPositionsSingleton();
-        LocalPlayerBuildingEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
-        ScrollMapEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        jnp<LocalPlayerBuildingEventHandler | null>(LocalPlayerBuildingEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        jnp<ScrollMapEventHandler | null>(ScrollMapEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(simpleTiledLayer: SimpleTiledLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintSimpleTiledLayer = this.ALL_VISIBLE_TILEDLAYER;
         this.currentIndex = 0;
         let rows: i32 = simpleTiledLayer!.getRows(); if (JThrowable.pending !== null) return;
@@ -100,47 +105,53 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onBuildingEvent(event: RTSLayerEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintSimpleTiledLayer = this.simpleTiledLayer;
     }
     
 
     onMoveEvent(scrollMapEvent: ScrollMapEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.move(scrollMapEvent!.getDx(), scrollMapEvent!.getDy()); if (JThrowable.pending !== null) return;
     }
     
 
     addStationaryCellPositions(list: BasicArrayList | null): void {
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let cellPosition: CellPosition | null = changetype<CellPosition | null>(list!.get(index)); if (JThrowable.pending !== null) return;
-            this.stationaryVisibleCellPositions![cellPosition!.getRow()]![cellPosition!.getColumn()]++; if (JThrowable.pending !== null) return;
+            { const ja = JArrays.get(this.stationaryVisibleCellPositions, cellPosition!.getRow()); const ji = cellPosition!.getColumn(); JArrays.at(ja, ji)[JArrays.ci]++; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeStationaryCellPositions(list: BasicArrayList | null): void {
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let cellPosition: CellPosition | null = changetype<CellPosition | null>(list!.get(index)); if (JThrowable.pending !== null) return;
-            this.stationaryVisibleCellPositions![cellPosition!.getRow()]![cellPosition!.getColumn()]--; if (JThrowable.pending !== null) return;
+            { const ja = JArrays.get(this.stationaryVisibleCellPositions, cellPosition!.getRow()); const ji = cellPosition!.getColumn(); JArrays.at(ja, ji)[JArrays.ci]--; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         if (this.currentIndex == 0) {
             let temp: StaticArray<StaticArray<i16> | null> | null = this.currentlyVisibleCellPositions;
             this.currentlyVisibleCellPositions = this.visibleCellPositions;
             this.visibleCellPositions = temp;
             for (let index: i32 = this.visibleCellPositions!.length - 1; index >= 0; index--) {
-                for (let index2: i32 = this.visibleCellPositions![0]!.length - 1; index2 >= 0; index2--) {
-                    this.visibleCellPositions![index]![index2] = this.stationaryVisibleCellPositions![index]![index2];
-                }
-            }
-        }
+                for (let index2: i32 = JArrays.lenp(JArrays.get(this.visibleCellPositions, 0)) - 1; (index2 >= 0) && JThrowable.pending === null; index2--) {
+                    JArrays.put(JArrays.get(this.visibleCellPositions, index), index2, JArrays.get(JArrays.get(this.stationaryVisibleCellPositions, index), index2)); if (JThrowable.pending !== null) return;
+                } if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
         this.currentIndex++;
         if (this.currentIndex > 10) {
             this.currentIndex = 0;
@@ -159,17 +170,19 @@
     
 
     addCellPositions(list: BasicArrayList | null): void {
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let cellPosition: CellPosition | null = changetype<CellPosition | null>(list!.get(index)); if (JThrowable.pending !== null) return;
-            this.visibleCellPositions![cellPosition!.getRow()]![cellPosition!.getColumn()]++; if (JThrowable.pending !== null) return;
+            { const ja = JArrays.get(this.visibleCellPositions, cellPosition!.getRow()); const ji = cellPosition!.getColumn(); JArrays.at(ja, ji)[JArrays.ci]++; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isVisible(cellPosition: CellPosition | null): bool {
-        if (this.visibleCellPositions![cellPosition!.getRow()]![cellPosition!.getColumn()] > 0) {
+        if (JThrowable.pending !== null) return false;
+        if (JArrays.get(JArrays.get(this.visibleCellPositions, cellPosition!.getRow()), cellPosition!.getColumn()) > 0) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -177,16 +190,19 @@
     
 
     move(dx: i32, dy: i32): void {
-        this.getSimpleTiledLayer()!.moveDXY(dx, dy); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(this.getSimpleTiledLayer()).moveDXY(dx, dy); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintSimpleTiledLayer!.paint_2(graphics, this.currentlyVisibleCellPositions); if (JThrowable.pending !== null) return;
     }
     
 
     setSimpleTiledLayer(simpleTiledLayer: SimpleTiledLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.simpleTiledLayer = simpleTiledLayer;
     }
     

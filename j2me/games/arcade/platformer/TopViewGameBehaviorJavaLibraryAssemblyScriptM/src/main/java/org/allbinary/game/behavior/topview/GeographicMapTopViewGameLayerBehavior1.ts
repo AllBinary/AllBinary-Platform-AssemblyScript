@@ -48,6 +48,7 @@
     
 
     jinit_GeographicMapTopViewGameLayerBehavior1_3(maxGravityActionIndex: i32, autoStepBlocks: bool, offsetY: i32): GeographicMapTopViewGameLayerBehavior1 {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GeographicMapTopViewLayerBehavior_1(maxGravityActionIndex);
         this.jfields_GeographicMapTopViewGameLayerBehavior1();
         this.autoStepBlocks = autoStepBlocks;
@@ -57,6 +58,7 @@
     
 
     gravity_4(velocityProperties: VelocityProperties | null, geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, geographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition); if (JThrowable.pending !== null) return;
             let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); if (JThrowable.pending !== null) return;
@@ -71,36 +73,40 @@
     
 
     getPosition(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, layer: AllBinaryLayer | null, x: i32, y: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let xCellPosition: i32 = layer!.getXP() + -x + layer!.getWidth(); if (JThrowable.pending !== null) return null;
         let yCellPosition: i32 = layer!.getYP() + -y + layer!.getHeight(); if (JThrowable.pending !== null) return null;
-        return geographicMapInterfaceArray![0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+        return jnp(JArrays.get(geographicMapInterfaceArray, 0)).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
 
     getLeftPosition(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, layer: AllBinaryLayer | null): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let xCellPosition: i32 = layer!.getXP(); if (JThrowable.pending !== null) return null;
         let yCellPosition: i32 = layer!.getYP() + layer!.getHeight(); if (JThrowable.pending !== null) return null;
-        return geographicMapInterfaceArray![0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+        return jnp(JArrays.get(geographicMapInterfaceArray, 0)).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
 
     getRightPosition(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, layer: AllBinaryLayer | null): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let xCellPosition: i32 = layer!.getXP() + layer!.getWidth(); if (JThrowable.pending !== null) return null;
         let yCellPosition: i32 = layer!.getYP() + layer!.getHeight(); if (JThrowable.pending !== null) return null;
-        return geographicMapInterfaceArray![0]!.getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
+        return jnp(JArrays.get(geographicMapInterfaceArray, 0)).getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);
     }
     
 
     getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, velocityProperties: VelocityProperties | null, layer: AllBinaryLayer | null, x: i32, y: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let geographicMapCellPosition: GeographicMapCellPosition | null = this.getPosition(geographicMapInterfaceArray, layer, x, y); if (JThrowable.pending !== null) return null;
         if (this.previousGeographicMapCellPosition != geographicMapCellPosition && geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             let possibleStepGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapCellPosition;
-            let tiledLayer: AllBinaryTiledLayer | null = geographicMapInterfaceArray![0]!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return null;
-            if (possibleStepGeographicMapCellPosition!.getColumn() > 0 && possibleStepGeographicMapCellPosition!.getRow() > 0 && possibleStepGeographicMapCellPosition!.getColumn() < tiledLayer!.getColumns() && possibleStepGeographicMapCellPosition!.getRow() < tiledLayer!.getRows()) {
+            let tiledLayer: AllBinaryTiledLayer | null = jnp(JArrays.get(geographicMapInterfaceArray, 0)).getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return null;
+            if (possibleStepGeographicMapCellPosition!.getColumn() > 0 && possibleStepGeographicMapCellPosition!.getRow() > 0 && possibleStepGeographicMapCellPosition!.getColumn() < tiledLayer!.getColumns() && possibleStepGeographicMapCellPosition!.getRow() < tiledLayer!.getRows()) { if (JThrowable.pending !== null) return null;
                 this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
                 let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); if (JThrowable.pending !== null) return null;
                 if (hasSolidBlock) {
-                    velocityProperties!.getVelocityXBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return null;
+                    jnp(velocityProperties!.getVelocityXBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return null;
                     this.previousGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                     return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
                 } else {
@@ -115,6 +121,7 @@
     
 
     moveAndLand(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, geographicMapCellPosition: GeographicMapCellPosition | null, velocityProperties: VelocityProperties | null, layer: AllBinaryLayer | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
             let topViewCharacterInterface: TopViewCharacterInterface | null = (changetype<TopViewCharacterInterface | null>(layer));
             topViewCharacterInterface!.terrainMove(geographicMapInterfaceArray, geographicMapCellTypeArray, x, y); if (JThrowable.pending !== null) return;
@@ -124,6 +131,7 @@
     
 
     move(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, velocityProperties: VelocityProperties | null, layer: AllBinaryLayer | null, x: i32, y: i32): bool {
+        if (JThrowable.pending !== null) return false;
         let geographicMapCellPosition: GeographicMapCellPosition | null = this.getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y); if (JThrowable.pending !== null) return false;
         this.moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y); if (JThrowable.pending !== null) return false;
         if (geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
@@ -136,9 +144,10 @@
     
 
     left(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, velocityProperties: VelocityProperties | null, layer: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapCellPosition: GeographicMapCellPosition | null = this.getLeftPosition(geographicMapInterfaceArray, layer); if (JThrowable.pending !== null) return;
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterfaceArray![0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() - 1); if (JThrowable.pending !== null) return;
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition | null = jnp(jnp(JArrays.get(geographicMapInterfaceArray, 0)).getGeographicMapCellPositionFactory()).getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() - 1); if (JThrowable.pending !== null) return;
             this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition); if (JThrowable.pending !== null) return;
             let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); if (JThrowable.pending !== null) return;
             if (hasSolidBlock) {
@@ -146,7 +155,7 @@
                     let topViewCharacterInterface: TopViewCharacterInterface | null = (changetype<TopViewCharacterInterface | null>(layer));
                     topViewCharacterInterface!.leftp(); if (JThrowable.pending !== null) return;
                 } else {
-                    velocityProperties!.getVelocityXBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return;
+                    jnp(velocityProperties!.getVelocityXBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } else {
                 let topViewCharacterInterface: TopViewCharacterInterface | null = (changetype<TopViewCharacterInterface | null>(layer));
@@ -157,9 +166,10 @@
     
 
     right(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, velocityProperties: VelocityProperties | null, layer: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapCellPosition: GeographicMapCellPosition | null = this.getRightPosition(geographicMapInterfaceArray, layer); if (JThrowable.pending !== null) return;
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterfaceArray![0]!.getGeographicMapCellPositionFactory()!.getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() - 1); if (JThrowable.pending !== null) return;
+            let possibleStepGeographicMapCellPosition: GeographicMapCellPosition | null = jnp(jnp(JArrays.get(geographicMapInterfaceArray, 0)).getGeographicMapCellPositionFactory()).getAt(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow() - 1); if (JThrowable.pending !== null) return;
             this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition); if (JThrowable.pending !== null) return;
             let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); if (JThrowable.pending !== null) return;
             if (hasSolidBlock) {
@@ -167,7 +177,7 @@
                     let topViewCharacterInterface: TopViewCharacterInterface | null = (changetype<TopViewCharacterInterface | null>(layer));
                     topViewCharacterInterface!.rightp(); if (JThrowable.pending !== null) return;
                 } else {
-                    velocityProperties!.getVelocityXBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return;
+                    jnp(velocityProperties!.getVelocityXBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } else {
                 let topViewCharacterInterface: TopViewCharacterInterface | null = (changetype<TopViewCharacterInterface | null>(layer));

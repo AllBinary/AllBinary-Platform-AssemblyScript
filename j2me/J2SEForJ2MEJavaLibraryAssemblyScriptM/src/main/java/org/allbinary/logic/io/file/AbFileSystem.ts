@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (AbFileSystem.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbFileSystem.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbFileSystem.jclinitDone = true;
         AbFileSystem.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -69,61 +72,67 @@
     
 
     isDirectoryOrFile(path: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         let file: JFile | null = new JFile().jinit_JFile_1(path); if (JThrowable.pending !== null) return false;
         return file!.isDirectory() || file!.isFile();
     }
     
 
     isDirectory(path: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         return new JFile().jinit_JFile_1(path)!.isDirectory();
     }
     
 
     getFilesAsStringArrayForPath(currentDirPath: string | null): StaticArray<string | null> | null {
+        if (JThrowable.pending !== null) return null;
         let file: JFile | null = new JFile().jinit_JFile_1(currentDirPath); if (JThrowable.pending !== null) return null;
-        if (file!.exists()) {
+        if (file!.exists()) { if (JThrowable.pending !== null) return null;
             return file!.list();
-        } else {
-            return StringUtil.getInstance()!.getArrayInstance();
+        } else { if (JThrowable.pending !== null) return null;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance();
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     readAsString_1(fileName: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let bytes: StaticArray<i8> | null = new StaticArray<i8>(1000000);
         return this.readAsString_2(fileName, bytes);
     }
     
 
     readAsString_2(fileName: string | null, bytes: StaticArray<i8> | null): string | null {
-        let closeable: Object | null = NullUtil.getInstance()!.NULL_OBJECT; if (JThrowable.pending !== null) return null;
-        do {
+        if (JThrowable.pending !== null) return null;
+        let closeable: Object | null = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT; if (JThrowable.pending !== null) return null;
+        { let jrv_N68455: string | null = null;do {
             let idFile: JInputStream | null = new JFileInputStream().jinit_JFileInputStream_1(fileName); if (JThrowable.pending !== null) break;
             closeable = idFile;
-            let size: i32 = idFile!.read1(bytes); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(idFile).read1(bytes); if (JThrowable.pending !== null) break;
             if (size > 0) {
-                return JString.new3(bytes, 0, size);
+                { jrv_N68455 = JString.new3(bytes, 0, size); if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) { do {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "readAsString", e); if (JThrowable.pending !== null) return null;
+            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "readAsString", e); if (JThrowable.pending !== null) break; } while (false);
         }
-        {
-            this.close(closeable); if (JThrowable.pending !== null) return null;
-        } if (JThrowable.pending !== null) return null;
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        { const jfin_N68458 = JThrowable.take();
+            this.close(closeable); if (JThrowable.pending !== null) return null; if (JThrowable.pending === null) JThrowable.pending = jfin_N68458;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N68455; } if (JThrowable.pending !== null) return null; }
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     close(closeable: Object | null): bool {
+        if (JThrowable.pending !== null) return false;
         do {
             if (closeable != null) {
                 let inputStream: JInputStream | null = (changetype<JInputStream | null>(closeable));
-                inputStream!.close(); if (JThrowable.pending !== null) break;
+                jnn(inputStream).close(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return true;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CLOSE, e); if (JThrowable.pending !== null) return false;
             return false;
@@ -133,7 +142,8 @@
     
 
     static main(args: StaticArray<string | null> | null): void {
-        let isDirectory: bool = AbFileSystem.getInstance()!.isDirectory("c:"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let isDirectory: bool = jnp(AbFileSystem.getInstance()).isDirectory("c:"); if (JThrowable.pending !== null) return;
         JSystem.println(jstr(jstr("isDirectory: ") + jstr(isDirectory))); if (JThrowable.pending !== null) return;
     }
 }

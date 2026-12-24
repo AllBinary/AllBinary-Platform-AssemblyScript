@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (DiagonalUpLeftTouchInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); DiagonalUpLeftTouchInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DiagonalUpLeftTouchInputToGameKeyEventAction.jclinitDone = true;
         DiagonalUpLeftTouchInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         DiagonalUpLeftTouchInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        DiagonalUpLeftTouchInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        DiagonalUpLeftTouchInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (DiagonalUpLeftTouchInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            DiagonalUpLeftTouchInputToGameKeyEventAction.instance = new DiagonalUpLeftTouchInputToGameKeyEventAction().jinit_DiagonalUpLeftTouchInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (DiagonalUpLeftTouchInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new DiagonalUpLeftTouchInputToGameKeyEventAction().jinit_DiagonalUpLeftTouchInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; DiagonalUpLeftTouchInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(DiagonalUpLeftTouchInputToGameKeyEventAction.instance);
     }
     
 
     jinit_DiagonalUpLeftTouchInputToGameKeyEventAction_0(): DiagonalUpLeftTouchInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Diagonal Up Left Action", TouchMotionGestureFactory.getInstance()!.DIAGONAL_UP_LEFT, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Diagonal Up Left Action", jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).DIAGONAL_UP_LEFT, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

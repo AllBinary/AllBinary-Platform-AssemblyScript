@@ -28,6 +28,7 @@
     
 
     jinit_CollisionType_1(name: string | null): CollisionType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CollisionType();
         this.name = name;

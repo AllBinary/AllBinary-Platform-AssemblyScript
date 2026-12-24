@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GameKeyMappingFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameKeyMappingFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameKeyMappingFactory.jclinitDone = true;
         GameKeyMappingFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -39,24 +42,26 @@
         GameKeyMappingFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        GameKeyMappingFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        GameKeyMappingFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     intKeyToGameKey: StaticArray<GameKey | null> | null = null;
 
     jfields_GameKeyMappingFactory(): void {
-    this.intKeyToGameKey = new StaticArray<GameKey | null>(InputFactory.getInstance()!.MAX);
+    this.intKeyToGameKey = new StaticArray<GameKey | null>(jnp<InputFactory | null>(InputFactory.getInstance()).MAX);
     }
     
 
     static getInstance(): GameKeyMappingFactory | null {
-        if (GameKeyMappingFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            GameKeyMappingFactory.instance = new GameKeyMappingFactory().jinit_GameKeyMappingFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (GameKeyMappingFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new GameKeyMappingFactory().jinit_GameKeyMappingFactory_0(); if (JThrowable.pending !== null) return null; GameKeyMappingFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyMappingFactory | null>(GameKeyMappingFactory.instance);
     }
     
 
     jinit_GameKeyMappingFactory_0(): GameKeyMappingFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameKeyMappingFactory();
         let gameKeyFactory: GameKeyFactory | null = GameKeyFactory.getInstance(); if (JThrowable.pending !== null) return this;
@@ -89,12 +94,13 @@
     
 
     getGameKey(key: i32): GameKey | null {
-        return this.intKeyToGameKey![key];
+        return JArrays.get(this.intKeyToGameKey, key);
     }
     
 
     setGameKey(gameKey: GameKey | null): void {
-        this.intKeyToGameKey![gameKey!.getId()] = gameKey; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(this.intKeyToGameKey, gameKey!.getId(), gameKey); if (JThrowable.pending !== null) return;
     }
 }
 

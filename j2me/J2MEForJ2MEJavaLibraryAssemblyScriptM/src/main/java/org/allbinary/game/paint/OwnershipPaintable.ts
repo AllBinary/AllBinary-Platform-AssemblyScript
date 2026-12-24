@@ -47,7 +47,7 @@
     this.displayInfo = DisplayInfoSingleton.getInstance();
     this.myFontProcessor = new UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
     this.COPYRIGHT = "AllBinary Copyright (c) 2011";
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     this.color = this.basicColor!.intValue();
     this.anchor = Anchor.TOP_LEFT;
     this.COPYRIGHT_Y = 0;
@@ -56,11 +56,13 @@
     
 
     static getInstance(): OwnershipPaintable | null {
+        if (JThrowable.pending !== null) return null;
         return new OwnershipPaintable().jinit_OwnershipPaintable_0();
     }
     
 
     jinit_OwnershipPaintable_0(): OwnershipPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_OwnershipPaintable();
         return this;
@@ -68,16 +70,18 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.COPYRIGHT_Y = 2 * font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.beginWidth = (font!.stringWidth(this.COPYRIGHT) >> 1); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = 2 * font!.getHeight(); if (JThrowable.pending !== null) return; this.COPYRIGHT_Y = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (font!.stringWidth(this.COPYRIGHT) >> 1); if (JThrowable.pending !== null) return; this.beginWidth = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
-        this.color = basicColor!.intValue(); if (JThrowable.pending !== null) return;
+        { const jt = basicColor!.intValue(); if (JThrowable.pending !== null) return; this.color = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -87,6 +91,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         graphics!.setColor(this.color); if (JThrowable.pending !== null) return;
         let halfWidth: i32 = this.displayInfo!.getLastHalfWidth(); if (JThrowable.pending !== null) return;

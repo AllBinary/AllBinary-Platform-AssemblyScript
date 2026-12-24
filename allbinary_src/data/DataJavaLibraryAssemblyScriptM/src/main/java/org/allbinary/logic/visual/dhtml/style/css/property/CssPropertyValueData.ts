@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CssPropertyValueData.jclinitDone) return;
+        const jsaved = JThrowable.take(); CssPropertyValueData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CssPropertyValueData.jclinitDone = true;
         CssPropertyValueData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_CssPropertyValueData_0(): CssPropertyValueData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CssPropertyValueData();
         return this;

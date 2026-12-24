@@ -27,7 +27,8 @@
     
 
     jinit_ImageAnimationSingletonInterfaceFactory_3(animationInterface: Animation | null, width: i32, height: i32): ImageAnimationSingletonInterfaceFactory {
-        super.jinit_SingletonAnimationInterfaceFactory_1(new ImageAnimation().jinit_ImageAnimation_2(AnimationFrameToImageUtil.getInstance()!.getInstanceWH(width, height, animationInterface), AnimationBehavior.getInstance()));
+        if (JThrowable.pending !== null) return this;
+        super.jinit_SingletonAnimationInterfaceFactory_1(new ImageAnimation().jinit_ImageAnimation_2(jnp<AnimationFrameToImageUtil | null>(AnimationFrameToImageUtil.getInstance()).getInstanceWH(width, height, animationInterface), AnimationBehavior.getInstance())); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

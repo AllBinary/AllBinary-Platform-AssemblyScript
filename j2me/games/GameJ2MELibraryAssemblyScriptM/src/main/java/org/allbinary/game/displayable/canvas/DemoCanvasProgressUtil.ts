@@ -32,16 +32,18 @@
     
 
     static showProgress(demoCanvas: DemoCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         DemoCanvasProgressUtil.showProgressOptionallyInTheBackground(demoCanvas, false); if (JThrowable.pending !== null) return;
     }
     
 
     static showProgressOptionallyInTheBackground(demoCanvas: DemoCanvas | null, background: bool): void {
+        if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
         progressCanvas!.startBackground(background); if (JThrowable.pending !== null) return;
         let paintableArray: StaticArray<PaintableInterface | null> | null = new StaticArray<PaintableInterface | null>(2);
-        paintableArray![0] = progressCanvas;
-        paintableArray![1] = demoCanvas!.getDefaultPaintableInterface(); if (JThrowable.pending !== null) return;
+        JArrays.put(paintableArray, 0, progressCanvas); if (JThrowable.pending !== null) return;
+        JArrays.put(paintableArray, 1, demoCanvas!.getDefaultPaintableInterface()); if (JThrowable.pending !== null) return;
         demoCanvas!.setDefaultPaintableInterface(new PaintableComposite().jinit_PaintableComposite_1(paintableArray)); if (JThrowable.pending !== null) return;
         demoCanvas!.setPaintableInterface(demoCanvas!.getDefaultPaintableInterface()); if (JThrowable.pending !== null) return;
     }

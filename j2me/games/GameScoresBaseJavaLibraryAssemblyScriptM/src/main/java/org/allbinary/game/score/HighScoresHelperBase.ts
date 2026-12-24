@@ -28,7 +28,7 @@
 
     jfields_HighScoresHelperBase(): void {
     this.logUtil = LogUtil.getInstance();
-    this.highScoresArrayP = LastFetchHighScoresFactory.getInstance()!.highScoresArray;
+    this.highScoresArrayP = jnp<LastFetchHighScoresFactory | null>(LastFetchHighScoresFactory.getInstance()).highScoresArray;
     }
 
     jinit_HighScoresHelperBase_0(): HighScoresHelperBase {
@@ -39,9 +39,10 @@
     
 
     setHighScoresArray(highScoresArrayP: StaticArray<HighScores | null> | null): void {
+        if (JThrowable.pending !== null) return;
         if (highScoresArrayP != null) {
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(commonStrings!.START)!.appendint(highScoresArrayP!.length)), this, "setHighScoresArray"); if (JThrowable.pending !== null) return;
+            this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(commonStrings!.START)).appendint(highScoresArrayP!.length)), this, "setHighScoresArray"); if (JThrowable.pending !== null) return;
         } else {
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.putF(commonStrings!.START, this, "setHighScoresArray"); if (JThrowable.pending !== null) return;
@@ -51,11 +52,13 @@
     
 
     getNextHighScores(): HighScores | null {
+        if (JThrowable.pending !== null) return null;
         return NullHighScoresSingletonFactory.getInstance();
     }
     
 
     isAnyHighScores(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
@@ -66,6 +69,7 @@
     
 
     getSelectedHighScores(): HighScores | null {
+        if (JThrowable.pending !== null) return null;
         return NullHighScoresSingletonFactory.getInstance();
     }
     

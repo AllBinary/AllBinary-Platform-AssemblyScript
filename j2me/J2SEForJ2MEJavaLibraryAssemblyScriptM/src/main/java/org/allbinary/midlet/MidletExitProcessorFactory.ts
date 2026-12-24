@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (MidletExitProcessorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); MidletExitProcessorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MidletExitProcessorFactory.jclinitDone = true;
         MidletExitProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,9 +60,10 @@
     
 
     getExitInstance(midlet: MIDlet | null): Processor | null {
-        if (AppletUtil.isAppletLoader(midlet) || J2MEUtil.isJ2ME()) {
+        if (JThrowable.pending !== null) return null;
+        if (AppletUtil.isAppletLoader(midlet) || J2MEUtil.isJ2ME()) { if (JThrowable.pending !== null) return null;
             return Processor.getInstance();
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return new MidletExitProcessor().jinit_MidletExitProcessor_1(midlet);
         } if (JThrowable.pending !== null) return null;
         return null;

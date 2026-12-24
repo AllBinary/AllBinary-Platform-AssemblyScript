@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (MidletStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); MidletStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MidletStrings.jclinitDone = true;
         MidletStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

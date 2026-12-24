@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (BasicColorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicColorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicColorFactory.jclinitDone = true;
         BasicColorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -78,30 +81,30 @@
     this.NULL_COLOR = this.createInstanceARGB(255, 255, 255, 255, "null color");
     this.TAN = this.createInstance(0xE9D8B5);
     this.SKIN_PINK = this.createInstance(0xFDCECE);
-    this.RED = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0xFF0000, "red");
-    this.LIGHT_RED = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0xFFA0A0, "light red");
+    this.RED = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0xFF0000, "red");
+    this.LIGHT_RED = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0xFFA0A0, "light red");
     this.DARK_GREEN = this.createInstance(0x00FF00);
-    this.GREEN = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0x00DD00, "green");
+    this.GREEN = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0x00DD00, "green");
     this.LIGHT_GREEN = this.createInstance(0x007700);
-    this.PURPLE = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0x400040, "purple");
-    this.BLUE = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0x0000FF, "blue");
+    this.PURPLE = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0x400040, "purple");
+    this.BLUE = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0x0000FF, "blue");
     this.LIGHT_BLUE = this.createInstance(0x00aaff);
     this.VERY_LIGHT_BLUE = this.createInstance(0x000033);
     this.PUCE = this.createInstance(0xFF00AA);
     this.AQUA = this.createInstance(0x00FFFF);
-    this.YELLOW = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0xFFFF00, "yellow");
+    this.YELLOW = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0xFFFF00, "yellow");
     this.PINK = this.createInstance(0xFF00FF);
-    this.BLACK = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0x000000, "black");
-    this.GREY = this.createInstanceAN(BasicColorUtil.getInstance()!.ALPHA, 0xAAAAAA, "grey");
+    this.BLACK = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0x000000, "black");
+    this.GREY = this.createInstanceAN(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, 0xAAAAAA, "grey");
     this.LIGHT_GREY = this.createInstance(0xC0C0C0);
     this.DARK_GREY = this.createInstance(0x404040);
     this.ORANGE = this.createInstance(0xe07718);
     this.BROWN = this.createInstance(0x956B00);
     this.WHITE = this.createInstance(0xFFFFFF);
-    this.TRANSPARENT_COLOR = this.createInstanceAN(0x00000000, 0x000000, StringUtil.getInstance()!.EMPTY_STRING);
-    this.TRANSPARENT_GREY = this.createInstanceAN(0x52000000, 0xECECEC, StringUtil.getInstance()!.EMPTY_STRING);
-    this.TRANSPARENT_BLACK = this.createInstanceAN(0x52000000, 0x000000, StringUtil.getInstance()!.EMPTY_STRING);
-    this.TRANSPARENT_RED = this.createInstanceAN(0x52000000, 0xFF0000, StringUtil.getInstance()!.EMPTY_STRING);
+    this.TRANSPARENT_COLOR = this.createInstanceAN(0x00000000, 0x000000, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
+    this.TRANSPARENT_GREY = this.createInstanceAN(0x52000000, 0xECECEC, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
+    this.TRANSPARENT_BLACK = this.createInstanceAN(0x52000000, 0x000000, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
+    this.TRANSPARENT_RED = this.createInstanceAN(0x52000000, 0xFF0000, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     this.CLEAR_COLOR = this.BLACK;
     this.BORDER_COLOR = this.WHITE;
     }
@@ -119,23 +122,27 @@
     
 
     createInstance(value: i32): BasicColor | null {
-        return new BasicColor().jinit_BasicColor_3(BasicColorUtil.getInstance()!.ALPHA, value, StringUtil.getInstance()!.EMPTY_STRING);
+        if (JThrowable.pending !== null) return null;
+        return new BasicColor().jinit_BasicColor_3(jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ALPHA, value, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     }
     
 
     createInstanceA(alphaValue: i32, value: i32): BasicColor | null {
-        return new BasicColor().jinit_BasicColor_3(alphaValue, value, StringUtil.getInstance()!.EMPTY_STRING);
+        if (JThrowable.pending !== null) return null;
+        return new BasicColor().jinit_BasicColor_3(alphaValue, value, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     }
     
 
     createInstanceAN(alphaValue: i32, value: i32, name: string | null): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         return new BasicColor().jinit_BasicColor_3(alphaValue, value, name);
     }
     
 
     createInstanceARGB(alphaValue: i32, r: i32, g: i32, b: i32, name: string | null): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         let ALPHA_MASK: i32 = (<i32><u32>0xFF000000);
-        return new BasicColor().jinit_BasicColor_3(alphaValue, ((alphaValue << 24) & ALPHA_MASK) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF), StringUtil.getInstance()!.EMPTY_STRING);
+        return new BasicColor().jinit_BasicColor_3(alphaValue, ((alphaValue << 24) & ALPHA_MASK) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF), jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     }
 }
 

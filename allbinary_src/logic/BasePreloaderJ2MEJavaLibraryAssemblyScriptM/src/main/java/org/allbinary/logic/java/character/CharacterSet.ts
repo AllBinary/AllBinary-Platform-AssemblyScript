@@ -24,6 +24,7 @@
     
 
     jinit_CharacterSet_0(): CharacterSet {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

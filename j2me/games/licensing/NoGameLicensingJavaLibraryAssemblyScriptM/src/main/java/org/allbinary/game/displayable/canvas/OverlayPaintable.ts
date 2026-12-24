@@ -32,6 +32,7 @@
     
 
     jinit_OverlayPaintable_0(): OverlayPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitUpdatePaintable_0();
         this.jfields_OverlayPaintable();
         return this;
@@ -39,8 +40,9 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         do {
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.UPDATE, e); if (JThrowable.pending !== null) return;

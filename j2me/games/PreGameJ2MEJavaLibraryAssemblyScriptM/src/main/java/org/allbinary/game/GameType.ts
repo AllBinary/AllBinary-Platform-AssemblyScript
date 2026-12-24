@@ -28,6 +28,7 @@
     
 
     jinit_GameType_1(name: string | null): GameType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameType();
         this.name = name;

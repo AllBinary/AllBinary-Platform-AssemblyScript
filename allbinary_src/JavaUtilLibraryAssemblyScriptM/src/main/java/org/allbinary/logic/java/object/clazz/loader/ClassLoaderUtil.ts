@@ -23,15 +23,17 @@
     
 
     jinit_ClassLoaderUtil_0(): ClassLoaderUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getName(anyType: Object | null): string | null {
-        let classLoader: JClassLoader | null = JObject.jclassOf(anyType)!.getClassLoader(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let classLoader: JClassLoader | null = jnp(JObject.jclassOf(anyType)).getClassLoader(); if (JThrowable.pending !== null) return null;
         if (classLoader != null) {
-            return jstr("ClassLoader: ") + jstr(JObject.jclassOf(classLoader)!.getName());
+            return jstr("ClassLoader: ") + jstr(jnp(JObject.jclassOf(classLoader)).getName());
         } if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1("Unable to get ClassLoader")); return null; }
         return null;

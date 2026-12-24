@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (TimedFireAI.jclinitDone) return;
+        const jsaved = JThrowable.take(); TimedFireAI.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TimedFireAI.jclinitDone = true;
         TimedFireAI.jclinit_TIME(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
         TimedFireAI.jv_TIME = value;
     }
     static jclinit_TIME(): void {
-        TimedFireAI.jv_TIME = SmallIntegerSingletonFactory.getInstance()!.getAt(1);
+        TimedFireAI.jv_TIME = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(1);
     }
     maxFireDelayTimeHelper: TimeDelayHelper | null = null;
     delay: i32 = 0;
@@ -58,6 +61,7 @@
     
 
     jinit_TimedFireAI_3(delay: i32, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): TimedFireAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_TimedFireAI();
         this.delay = delay;
@@ -66,8 +70,9 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let timeFiredInterface: TimeFiredInterface | null = changetype<TimeFiredInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return;
-        if (this.maxFireDelayTimeHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime) && timeFiredInterface!.getLastFireTime() + this.maxFireDelayTimeHelper!.delay < this.maxFireDelayTimeHelper!.getStartTime()) {
+        if (this.maxFireDelayTimeHelper!.isTime(jnp<GameTickTimeDelayHelper | null>(GameTickTimeDelayHelperFactory.getInstance()).startTime) && timeFiredInterface!.getLastFireTime() + this.maxFireDelayTimeHelper!.delay < this.maxFireDelayTimeHelper!.getStartTime()) { if (JThrowable.pending !== null) return;
             super.processKeyAI(Canvas.KEY_NUM1); if (JThrowable.pending !== null) return;
             this.maxFireDelayTimeHelper!.delay = this.delay;
         } if (JThrowable.pending !== null) return;

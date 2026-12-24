@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (NoGameNotificationHudSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoGameNotificationHudSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoGameNotificationHudSingleton.jclinitDone = true;
         NoGameNotificationHudSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,12 +62,13 @@
     
 
     jinit_NoGameNotificationHudSingleton_0(): NoGameNotificationHudSingleton {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NoGameNotificationHudSingleton();
         do {
             let basicHudFactory: BasicHudFactory | null = BasicHudFactory.getInstance(); if (JThrowable.pending !== null) break;
-            this.gameNotificationHud = new NoGameGameNotificationHud().jinit_NoGameGameNotificationHud_0(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = new NoGameGameNotificationHud().jinit_NoGameGameNotificationHud_0(); if (JThrowable.pending !== null) break; this.gameNotificationHud = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return this;

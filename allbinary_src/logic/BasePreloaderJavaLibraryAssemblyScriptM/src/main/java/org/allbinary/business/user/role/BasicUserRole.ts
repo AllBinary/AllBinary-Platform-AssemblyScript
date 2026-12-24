@@ -37,12 +37,14 @@
     
 
     jinit_BasicUserRole_4(aRole: string | null, a_int_RoleId: i32, aSessionTimeout: i64, aSessionInactivityTimeout: i64): BasicUserRole {
+        if (JThrowable.pending !== null) return this;
         this.jinit_BasicUserRole_5(aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout);
         return this;
     }
     
 
     jinit_BasicUserRole_5(aRole: string | null, aDisplayValue: string | null, a_int_RoleId: i32, aSessionTimeout: i64, aSessionInactivityTimeout: i64): BasicUserRole {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicUserRole();
         this.m_int_RoleId = a_int_RoleId;
@@ -50,7 +52,7 @@
         this.displayValue = aDisplayValue;
         this.sessionTimeout = aSessionTimeout;
         this.sessionInactivityTimeout = aSessionInactivityTimeout;
-        BasicUserRoles.getInstance()!.roleVector!.add(this); if (JThrowable.pending !== null) return this;
+        jnp<BasicUserRoles | null>(BasicUserRoles.getInstance()).roleVector!.add(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -78,7 +80,7 @@
     equals(basicUserRole_object: Object | null): bool {
         if (basicUserRole_object !== null && !(basicUserRole_object instanceof BasicUserRole)) return false;
         let basicUserRole: BasicUserRole | null = changetype<BasicUserRole | null>(basicUserRole_object);
-        if (this.getRoleId() == basicUserRole!.getRoleId()) {
+        if (this.getRoleId() == basicUserRole!.getRoleId()) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -86,6 +88,7 @@
     
 
     toString0(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.getRole();
     }
 }

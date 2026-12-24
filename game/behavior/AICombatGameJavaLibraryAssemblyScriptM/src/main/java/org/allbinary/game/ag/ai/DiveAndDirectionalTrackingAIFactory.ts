@@ -36,9 +36,10 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         let visitorCanBeNull: Object | null = changetype<Object | null>(hashtable!.get(changetype<Object | null>(BasicAI.AI_VISITOR))); if (JThrowable.pending !== null) return null;
         if (visitorCanBeNull == null) {
-            visitorCanBeNull = ThrustAIVisitorFactory.getInstance(); if (JThrowable.pending !== null) return null;
+            { const jt = ThrustAIVisitorFactory.getInstance(); if (JThrowable.pending !== null) return null; visitorCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         let hashtable2: ABHashtable | null = new BasicProbabilityAIDataFactory().jinit_BasicProbabilityAIDataFactory_0()!.getInstance(); if (JThrowable.pending !== null) return null;
         hashtable2!.put(BasicAI.AI_VISITOR, LastKeyAIVisitorFactory.getInstance()); if (JThrowable.pending !== null) return null;

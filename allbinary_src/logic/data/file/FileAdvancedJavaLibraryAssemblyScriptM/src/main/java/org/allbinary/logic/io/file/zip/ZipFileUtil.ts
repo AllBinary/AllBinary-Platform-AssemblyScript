@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (ZipFileUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ZipFileUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ZipFileUtil.jclinitDone = true;
         ZipFileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -75,43 +78,44 @@
     
 
     create(outFilename: string | null, fileBasicArrayList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             let zipFile: AbFile | null = AbFile.createAbFile(outFilename); if (JThrowable.pending !== null) break;
-            if (zipFile!.exists()) {
-                zipFile!.delete_(); if (JThrowable.pending !== null) break;
+            if (jnn(zipFile).exists()) { if (JThrowable.pending !== null) break;
+                jnn(zipFile).delete_(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            zipFile!.createNewFile(); if (JThrowable.pending !== null) break;
+            jnn(zipFile).createNewFile(); if (JThrowable.pending !== null) break;
             let outputStream: ZipOutputStream | null = new ZipOutputStream().jinit_ZipOutputStream_1(AbFileOutputStream.createFromAbFile(zipFile)); if (JThrowable.pending !== null) break;
             let streamUtil: StreamUtil | null = StreamUtil.getInstance(); if (JThrowable.pending !== null) break;
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) break;
             let byteArray: StaticArray<i8> | null = new StaticArray<i8>(16384);
             let fileInputStream: AbFileInputStream | null = null;
-            let size: i32 = fileBasicArrayList!.size(); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(fileBasicArrayList).size(); if (JThrowable.pending !== null) break;
             let current: i32 = 0;
             for (let i: i32 = 0; i < size; i++) {
-                let file: AbFile | null = changetype<AbFile | null>(fileBasicArrayList!.get(i)); if (JThrowable.pending !== null) break;
-                if (file!.isDirectory()) {
-                } else if (file!.isFile()) {
-                    stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) break;
-                    stringBuffer!.appendint(current); if (JThrowable.pending !== null) break;
-                    stringBuffer!.append(" Creating Zip File Entry: "); if (JThrowable.pending !== null) break;
-                    stringBuffer!.append(file!.getPath()); if (JThrowable.pending !== null) break;
-                    this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "create()"); if (JThrowable.pending !== null) break;
+                let file: AbFile | null = changetype<AbFile | null>(jnn(fileBasicArrayList).get(i)); if (JThrowable.pending !== null) break;
+                if (jnn(file).isDirectory()) { if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break; if (jnn(file).isFile()) { if (JThrowable.pending !== null) break;
+                    { const jarg1 = jnn(stringBuffer).length(); if (JThrowable.pending !== null) break; jnn(stringBuffer).delete_(0, jarg1); } if (JThrowable.pending !== null) break;
+                    jnn(stringBuffer).appendint(current); if (JThrowable.pending !== null) break;
+                    jnn(stringBuffer).append(" Creating Zip File Entry: "); if (JThrowable.pending !== null) break;
+                    { const jarg1 = jnn(file).getPath(); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
+                    { const jarg1 = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, "create()"); } if (JThrowable.pending !== null) break;
                     do {
-                        fileInputStream = AbFileInputStream.createFromAbFile(file); if (JThrowable.pending !== null) break;
-                        outputStream!.putNextEntry(new ZipEntry().jinit_ZipEntry_1(file!.getPath())); if (JThrowable.pending !== null) break;
-                        streamUtil!.get(fileInputStream, outputStream, byteArray); if (JThrowable.pending !== null) break;
-                        outputStream!.closeEntry(); if (JThrowable.pending !== null) break;
-                        streamUtil!.close(fileInputStream); if (JThrowable.pending !== null) break;
-                    } while (false); if (JThrowable.pending != null) {
+                        { const jt = AbFileInputStream.createFromAbFile(file); if (JThrowable.pending !== null) break; fileInputStream = jt; }; if (JThrowable.pending !== null) break;
+                        { const jarg1 = new ZipEntry().jinit_ZipEntry_1(jnn(file).getPath()); if (JThrowable.pending !== null) break; jnn(outputStream).putNextEntry(jarg1); } if (JThrowable.pending !== null) break;
+                        jnn(streamUtil).get(fileInputStream, outputStream, byteArray); if (JThrowable.pending !== null) break;
+                        jnn(outputStream).closeEntry(); if (JThrowable.pending !== null) break;
+                        jnn(streamUtil).close(fileInputStream); if (JThrowable.pending !== null) break;
+                    } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                         let e: JException | null = changetype<JException | null>(JThrowable.take());
-                        this.logUtil!.putF(jstr("Skipping File (Probably Local): ") + jstr(file!.getPath()), this, "create()"); if (JThrowable.pending !== null) break;
+                        { const jarg1 = jstr("Skipping File (Probably Local): ") + jstr(jnn(file).getPath()); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, "create()"); } if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                } if (JThrowable.pending !== null) break;
+                } } if (JThrowable.pending !== null) break;
                 current++;
             } if (JThrowable.pending !== null) break;
-            streamUtil!.close(outputStream); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(streamUtil).close(outputStream); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "create", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -119,17 +123,18 @@
     
 
     unzip(path: string | null, zipFile: AbFile | null, fileName: string | null): void {
+        if (JThrowable.pending !== null) return;
         let buffer: StaticArray<i8> | null = new StaticArray<i8>(16384);
         let inputStream: ZipInputStream | null = null;
-        do {
-            inputStream = new ZipInputStream().jinit_ZipInputStream_1(AbFileInputStream.createFromAbFile(zipFile)); if (JThrowable.pending !== null) break;
+        { do {
+            { const jt = new ZipInputStream().jinit_ZipInputStream_1(AbFileInputStream.createFromAbFile(zipFile)); if (JThrowable.pending !== null) break; inputStream = jt; }; if (JThrowable.pending !== null) break;
             let zipEntry: ZipEntry | null = null;
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) break;
             let fileUtil: FileUtil | null = FileUtil.getInstance(); if (JThrowable.pending !== null) break;
-            while (((zipEntry = inputStream!.getNextEntry())) != null) {
+            while ((((zipEntry = inputStream!.getNextEntry())) != null) && JThrowable.pending === null) {
                 let entryName: string | null = zipEntry!.getName(); if (JThrowable.pending !== null) break;
-                if (zipEntry!.isDirectory()) {
-                } else {
+                if (zipEntry!.isDirectory()) { if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break;
                     let entryFile: AbFile | null = AbFile.createAbFile(jstr(path) + jstr(entryName)); if (JThrowable.pending !== null) break;
                     stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) break;
                     stringBuffer!.append("ZipEntry Name: "); if (JThrowable.pending !== null) break;
@@ -141,15 +146,15 @@
                     stringBuffer!.append(" getParent: "); if (JThrowable.pending !== null) break;
                     stringBuffer!.append(entryFile!.getParent()); if (JThrowable.pending !== null) break;
                     this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "unzip"); if (JThrowable.pending !== null) break;
-                    let dataOutputStream: AbDataOutputStream | null = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(entryFile); if (JThrowable.pending !== null) break;
+                    let dataOutputStream: AbDataOutputStream | null = jnp<DataOutputStreamFactory | null>(DataOutputStreamFactory.getInstance()).getInstanceForAbFile(entryFile); if (JThrowable.pending !== null) break;
                     fileUtil!.write_3(inputStream, dataOutputStream, buffer); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
                 inputStream!.closeEntry(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
         } while (false);
-        {
-            StreamUtil.getInstance()!.close(inputStream); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        { const jfin_N71294 = JThrowable.take();
+            jnp<StreamUtil | null>(StreamUtil.getInstance()).close(inputStream); if (JThrowable.pending !== null) return; if (JThrowable.pending === null) JThrowable.pending = jfin_N71294;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return; } if (JThrowable.pending !== null) return; }
     }
 }
 

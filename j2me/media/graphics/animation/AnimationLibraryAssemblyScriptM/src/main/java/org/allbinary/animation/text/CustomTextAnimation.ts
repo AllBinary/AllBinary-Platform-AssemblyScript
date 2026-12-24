@@ -36,22 +36,24 @@
     this.fontDebugFactory = FontDebugFactory.getInstance();
     
     
-    this.lastText = StringUtil.getInstance()!.INIT_STRING;
+    this.lastText = jnp<StringUtil | null>(StringUtil.getInstance()).INIT_STRING;
     this.hasChanged = true;
     this.textWidth = 0;
     }
     
 
     jinit_CustomTextAnimation_3(text: string | null, fontSize: i32, animationBehavior: AnimationBehavior | null): CustomTextAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TextAnimation_2(text, animationBehavior);
         this.jfields_CustomTextAnimation();
         this.fontSize = fontSize;
-        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, fontSize); if (JThrowable.pending !== null) return this;
+        { const jt = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, fontSize); if (JThrowable.pending !== null) return this; this.font = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         let existingFont: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         this.fontDebugFactory!.setFont(this.font, graphics); if (JThrowable.pending !== null) return;
@@ -61,20 +63,23 @@
     
 
     setScale(scaleX: f32, scaleY: f32): void {
+        if (JThrowable.pending !== null) return;
         if (scaleX != scaleY) {
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
         } if (JThrowable.pending !== null) return;
         this.hasChanged = true;
-        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.toInt(((<f32>(this.fontSize)) * scaleX))); if (JThrowable.pending !== null) return;
+        { const jt = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, JMath.toInt(((<f32>(this.fontSize)) * scaleX))); if (JThrowable.pending !== null) return; this.font = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setTextWithOnMeasure(text: string | null, textChangeListener: TextChangeListener | null): void {
+        if (JThrowable.pending !== null) return;
         super.setTextWithOnMeasure(text, textChangeListener); if (JThrowable.pending !== null) return;
     }
     
 
     setText(text: string | null): void {
+        if (JThrowable.pending !== null) return;
         if (this.lastText != text) {
             this.hasChanged = true;
             this.lastText = text;
@@ -89,8 +94,9 @@
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (this.hasChanged) {
-            this.textWidth = this.font!.stringWidth(this.textArrayP![0]); if (JThrowable.pending !== null) return 0;
+            { const jt = this.font!.stringWidth(JArrays.get(this.textArrayP, 0)); if (JThrowable.pending !== null) return 0; this.textWidth = jt; }; if (JThrowable.pending !== null) return 0;
             this.hasChanged = false;
         } if (JThrowable.pending !== null) return 0;
         return this.textWidth;
@@ -98,6 +104,7 @@
     
 
     getFontHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.font!.getHeight();
     }
 }

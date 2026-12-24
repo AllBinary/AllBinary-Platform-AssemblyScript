@@ -30,13 +30,14 @@
     
 
     static getInfo(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Memory: Free: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendlong(JRuntime.getRuntime()!.freeMemory()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendlong(jnp(JRuntime.getRuntime()).freeMemory()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Max: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendlong(JRuntime.getRuntime()!.maxMemory()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendlong(jnp(JRuntime.getRuntime()).maxMemory()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Total: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendlong(JRuntime.getRuntime()!.totalMemory()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendlong(jnp(JRuntime.getRuntime()).totalMemory()); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
 }

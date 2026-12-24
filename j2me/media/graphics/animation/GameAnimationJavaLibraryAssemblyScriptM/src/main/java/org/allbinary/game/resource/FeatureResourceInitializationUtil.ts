@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (FeatureResourceInitializationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); FeatureResourceInitializationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FeatureResourceInitializationUtil.jclinitDone = true;
         FeatureResourceInitializationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,11 +65,12 @@
     
 
     init(level: i32): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(commonStrings!.START, this, commonStrings!.INIT); if (JThrowable.pending !== null) return;
         let featuredResourceFactory: FeaturedResourceFactory | null = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance(); if (JThrowable.pending !== null) return;
         featuredResourceFactory!.init(level); if (JThrowable.pending !== null) return;
-        FeaturedResourceRelativeRelationshipFactory.getInstance()!.init(level); if (JThrowable.pending !== null) return;
+        jnp<FeaturedResourceRelativeRelationshipFactory | null>(FeaturedResourceRelativeRelationshipFactory.getInstance()).init(level); if (JThrowable.pending !== null) return;
     }
 }
 

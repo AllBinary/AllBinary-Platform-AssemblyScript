@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CachePolicyFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CachePolicyFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CachePolicyFactory.jclinitDone = true;
         CachePolicyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

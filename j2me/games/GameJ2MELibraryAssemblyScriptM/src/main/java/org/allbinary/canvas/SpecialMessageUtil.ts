@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (SpecialMessageUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); SpecialMessageUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SpecialMessageUtil.jclinitDone = true;
         SpecialMessageUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -58,16 +61,17 @@
     
 
     get(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(Memory.getInfo()); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(GameStatisticsFactory.getInstance())); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Option: "); if (JThrowable.pending !== null) return null;
-        if (Features.getInstance()!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL_AUTO_SELECT)) {
-            stringBuffer!.append(OpenGLFeatureFactory.getInstance()!.OPENGL_AUTO_SELECT!.getName()); if (JThrowable.pending !== null) return null;
-        } else {
-            stringBuffer!.append(OpenGLFeatureFactory.getInstance()!.OPENGL_MINIMUM!.getName()); if (JThrowable.pending !== null) return null;
+        if (jnp<Features | null>(Features.getInstance()).isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL_AUTO_SELECT)) { if (JThrowable.pending !== null) return null;
+            stringBuffer!.append(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL_AUTO_SELECT!.getName()); if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            stringBuffer!.append(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL_MINIMUM!.getName()); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }

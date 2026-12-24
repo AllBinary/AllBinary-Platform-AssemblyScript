@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (ThreadObjectUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreadObjectUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreadObjectUtil.jclinitDone = true;
         ThreadObjectUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -46,21 +49,25 @@
     
 
     notifyObject(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         JObject.jnotify(anyType); if (JThrowable.pending !== null) return;
     }
     
 
     waitObject(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         JObject.jwait(anyType); if (JThrowable.pending !== null) return;
     }
     
 
     waitObjectFor(anyType: Object | null, delay: i64): void {
-        TsUtil.getInstance()!.waitFor(anyType, delay); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<TsUtil | null>(TsUtil.getInstance()).waitFor(anyType, delay); if (JThrowable.pending !== null) return;
     }
     
 
     processThread(runnable: JRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         let thread: JThread | null = new JThread().jinit_JThread_1(runnable); if (JThrowable.pending !== null) return;
         thread!.start(); if (JThrowable.pending !== null) return;
     }

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullEmulatorView.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullEmulatorView.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullEmulatorView.jclinitDone = true;
         NullEmulatorView.jclinit_NULL_EMULATOR_VIEW(); if (JThrowable.pending !== null) return;
     }

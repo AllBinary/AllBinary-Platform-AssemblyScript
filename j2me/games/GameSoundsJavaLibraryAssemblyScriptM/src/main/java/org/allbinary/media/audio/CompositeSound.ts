@@ -23,12 +23,14 @@
     
 
     jinit_CompositeSound_1(resource: string | null): CompositeSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Sound_1(resource);
         return this;
     }
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.setPlayerP(new PlayerComposite().jinit_PlayerComposite_2(AllBinaryMediaManager.createPlayer(this.getResource()), 570)); if (JThrowable.pending !== null) return;
     }
 }

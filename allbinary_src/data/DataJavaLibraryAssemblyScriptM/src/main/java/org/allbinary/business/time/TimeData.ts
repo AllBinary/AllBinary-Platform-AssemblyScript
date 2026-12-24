@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TimeData.jclinitDone) return;
+        const jsaved = JThrowable.take(); TimeData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TimeData.jclinitDone = true;
         TimeData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_TimeData_0(): TimeData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TimeData();
         return this;

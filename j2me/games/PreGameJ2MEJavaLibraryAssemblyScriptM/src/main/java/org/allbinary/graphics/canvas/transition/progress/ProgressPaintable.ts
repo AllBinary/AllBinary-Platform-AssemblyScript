@@ -30,6 +30,7 @@
     
 
     jinit_ProgressPaintable_1(progressCanvas: ProgressCanvas | null): ProgressPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_ProgressPaintable();
         this.progressCanvas = progressCanvas;
@@ -38,6 +39,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.progressCanvas!.paint2(graphics); if (JThrowable.pending !== null) return;
     }
 }

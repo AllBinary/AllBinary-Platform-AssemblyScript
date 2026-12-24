@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (J2MEKeyFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); J2MEKeyFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         J2MEKeyFactory.jclinitDone = true;
         J2MEKeyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_J2MEKeyFactory_0(): J2MEKeyFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_J2MEKeyFactory();
         return this;
@@ -60,10 +64,11 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         let gameKeyArray: StaticArray<GameKey | null> | null = StaticArray.fromArray<GameKey | null>([this.gameKeyFactory!.DOWN, this.gameKeyFactory!.FIRE, this.gameKeyFactory!.GAME_A, this.gameKeyFactory!.GAME_B, this.gameKeyFactory!.GAME_C, this.gameKeyFactory!.GAME_D, this.gameKeyFactory!.KEY_NUM0, this.gameKeyFactory!.KEY_NUM1, this.gameKeyFactory!.KEY_NUM2, this.gameKeyFactory!.KEY_NUM3, this.gameKeyFactory!.KEY_NUM4, this.gameKeyFactory!.KEY_NUM5, this.gameKeyFactory!.KEY_NUM6, this.gameKeyFactory!.KEY_NUM7, this.gameKeyFactory!.KEY_NUM8, this.gameKeyFactory!.KEY_NUM9, this.gameKeyFactory!.KEY_POUND, this.gameKeyFactory!.KEY_STAR, this.gameKeyFactory!.LEFT, this.gameKeyFactory!.LEVEL_DOWN, this.gameKeyFactory!.LEVEL_UP, this.gameKeyFactory!.NONE, this.gameKeyFactory!.RIGHT, this.gameKeyFactory!.UP]);
         let inputFactory: InputFactory | null = InputFactory.getInstance(); if (JThrowable.pending !== null) return;
         for (let index: i32 = gameKeyArray!.length; --index >= 0; ) {
-            inputFactory!.add(gameKeyArray![index]!.getId(), gameKeyArray![index]); if (JThrowable.pending !== null) return;
+            inputFactory!.add(jnp(JArrays.get(gameKeyArray, index)).getId(), JArrays.get(gameKeyArray, index)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

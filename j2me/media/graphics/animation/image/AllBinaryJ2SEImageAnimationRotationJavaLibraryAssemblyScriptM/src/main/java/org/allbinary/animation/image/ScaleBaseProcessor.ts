@@ -21,18 +21,28 @@
     jclassName(): string {
         return "org.allbinary.animation.image.ScaleBaseProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScaleBaseProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScaleBaseProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ScaleBaseProcessor.jclinitDone = true;
+        ScaleBaseProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ScaleBaseProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ScaleBaseProcessor | null {
-        if (!ScaleBaseProcessor.js_instance) {
-            ScaleBaseProcessor.js_instance = true;
-            ScaleBaseProcessor.jv_instance = new ScaleBaseProcessor().jinit_ScaleBaseProcessor_0();
-        }
+        ScaleBaseProcessor.jclinit();
         return ScaleBaseProcessor.jv_instance;
     }
     static set instance(value: ScaleBaseProcessor | null) {
-        ScaleBaseProcessor.js_instance = true;
+        ScaleBaseProcessor.jclinit();
         ScaleBaseProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ScaleBaseProcessor.jv_instance = new ScaleBaseProcessor().jinit_ScaleBaseProcessor_0();
     }
 
     jinit_ScaleBaseProcessor_0(): ScaleBaseProcessor {

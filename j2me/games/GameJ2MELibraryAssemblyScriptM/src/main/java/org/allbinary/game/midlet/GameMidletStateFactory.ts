@@ -17,6 +17,9 @@
 
     static jclinit(): void {
         if (GameMidletStateFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameMidletStateFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameMidletStateFactory.jclinitDone = true;
         GameMidletStateFactory.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
     }
@@ -37,11 +40,12 @@
 
     jfields_GameMidletStateFactory(): void {
     this.logUtil = LogUtil.getInstance();
-    this.currentGameState = GameStateFactory.getInstance()!.NO_GAME_STATE;
+    this.currentGameState = jnp<GameStateFactory | null>(GameStateFactory.getInstance()).NO_GAME_STATE;
     }
     
 
     jinit_GameMidletStateFactory_0(): GameMidletStateFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameMidletStateFactory();
         return this;
@@ -59,7 +63,8 @@
     
 
     setCurrentGameState(currentGameState: GameState | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.CURRENT)!.append(" GameState: ")!.append(StringUtil.getInstance()!.toString1(currentGameState))), this, "setCurrentGameState"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).CURRENT)).append(" GameState: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(currentGameState))), this, "setCurrentGameState"); if (JThrowable.pending !== null) return;
         this.currentGameState = currentGameState;
     }
 }

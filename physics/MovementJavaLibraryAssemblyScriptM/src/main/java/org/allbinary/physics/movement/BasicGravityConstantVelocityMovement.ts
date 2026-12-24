@@ -32,13 +32,15 @@
     
 
     jinit_BasicGravityConstantVelocityMovement_1(speedBasicDecimal: BasicDecimal | null): BasicGravityConstantVelocityMovement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, new VelocityProperties().jinit_VelocityProperties_2((<i32>(speedBasicDecimal!.getUnscaled())), (<i32>(speedBasicDecimal!.getUnscaled()))));
-        this.jfields_BasicGravityConstantVelocityMovement();
+        this.jfields_BasicGravityConstantVelocityMovement(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     process(layer: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         super.process(layer); if (JThrowable.pending !== null) return;
         this.gravityUtil!.process(this.getVelocityProperties(), this.gravityUtil!.GAME_GRAVITY_VELOCITY); if (JThrowable.pending !== null) return;
     }

@@ -28,17 +28,20 @@
     
 
     static getInstance(): ImageCache | null {
+        if (JThrowable.pending !== null) return null;
         return ImageCacheFactory.getInstance();
     }
     
 
     static init(): void {
+        if (JThrowable.pending !== null) return;
         ImageCacheFactory.init(); if (JThrowable.pending !== null) return;
     }
     
 
     static releaseAll(): void {
-        ImageCacheFactory.getInstance()!.releaseAll(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(ImageCacheFactory.getInstance()).releaseAll(); if (JThrowable.pending !== null) return;
     }
 }
 

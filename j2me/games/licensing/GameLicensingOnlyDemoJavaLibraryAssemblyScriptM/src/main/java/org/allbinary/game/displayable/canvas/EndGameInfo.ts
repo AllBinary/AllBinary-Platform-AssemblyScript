@@ -33,7 +33,7 @@
     this.NORMAL_GAME_OVER_WIN = "You Won";
     this.TEASER_DEMO_GAME_END_LAST_LEVEL = "End of Demo.";
     this.TEASER_DEMO_GAME_END = "Demo Game Over.";
-    this.gameOverStr = StringUtil.getInstance()!.EMPTY_STRING;
+    this.gameOverStr = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.winStr = this.gameOverStr;
     }
 
@@ -45,10 +45,11 @@
     
 
     update(gameInfo: GameInfo | null, myCanvas: MyCanvas | null): void {
-        if (gameInfo!.isLastLevel()) {
+        if (JThrowable.pending !== null) return;
+        if (gameInfo!.isLastLevel()) { if (JThrowable.pending !== null) return;
             this.setWinStr(this.TEASER_DEMO_GAME_END_LAST_LEVEL); if (JThrowable.pending !== null) return;
             this.setGameOverStr(this.TEASER_DEMO_GAME_END_LAST_LEVEL); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.setWinStr(this.NORMAL_GAME_OVER_WIN); if (JThrowable.pending !== null) return;
             this.setGameOverStr(this.TEASER_DEMO_GAME_END); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -61,6 +62,7 @@
     
 
     setGameOverStr(gameOverStr: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameOverStr = gameOverStr;
     }
     
@@ -71,6 +73,7 @@
     
 
     setWinStr(winStr: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.winStr = winStr;
     }
 }

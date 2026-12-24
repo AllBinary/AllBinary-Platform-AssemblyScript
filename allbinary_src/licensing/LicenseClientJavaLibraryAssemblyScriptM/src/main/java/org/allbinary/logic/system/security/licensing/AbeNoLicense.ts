@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AbeNoLicense.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbeNoLicense.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbeNoLicense.jclinitDone = true;
         AbeNoLicense.jclinit_abeNoLicense(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_AbeNoLicense_0(): AbeNoLicense {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbeNoLicense();
         return this;
@@ -68,17 +72,20 @@
     
 
     getKey(keyName: string | null): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     getLicenseId(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     getSpecial(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -93,7 +100,8 @@
     
 
     getLicenseType(): LicenseType | null {
-        return LicenseTypeFactory.getInstance()!.UNKNOWN;
+        if (JThrowable.pending !== null) return null;
+        return jnp<LicenseTypeFactory | null>(LicenseTypeFactory.getInstance()).UNKNOWN;
     }
 }
 

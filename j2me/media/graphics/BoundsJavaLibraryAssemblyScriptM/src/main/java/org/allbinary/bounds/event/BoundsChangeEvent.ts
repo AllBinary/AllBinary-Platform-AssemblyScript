@@ -25,12 +25,14 @@
     
 
     jinit_BoundsChangeEvent_1(rectangle: Rectangle | null): BoundsChangeEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(rectangle);
         return this;
     }
     
 
     getRectangle(): Rectangle | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<Rectangle | null>(this.getSource());
     }
 }

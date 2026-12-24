@@ -38,15 +38,16 @@
     commonLabels: CommonLabels | null = null;
 
     jfields_MotionGestureEvent(): void {
-    this.motionGesture = TouchMotionGestureFactory.getInstance()!.NO_MOTION;
+    this.motionGesture = jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).NO_MOTION;
     
-    this.previousPoint = PointFactory.getInstance()!.ZERO_ZERO;
-    this.currentPoint = PointFactory.getInstance()!.ZERO_ZERO;
+    this.previousPoint = jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO;
+    this.currentPoint = jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO;
     this.commonLabels = CommonLabels.getInstance();
     }
     
 
     jinit_MotionGestureEvent_3(source: Object | null, id: i32, motionGesture: MotionGestureInput | null): MotionGestureEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(source);
         this.jfields_MotionGestureEvent();
         this.id = id;
@@ -61,6 +62,7 @@
     
 
     setMotionGesture(motionGesture: MotionGestureInput | null): void {
+        if (JThrowable.pending !== null) return;
         this.motionGesture = motionGesture;
     }
     
@@ -71,6 +73,7 @@
     
 
     setPreviousPoint(previousPoint: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.previousPoint = previousPoint;
     }
     
@@ -81,11 +84,13 @@
     
 
     setCurrentPoint(currentPoint: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.currentPoint = currentPoint;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(stringUtil!.toString1(this.motionGesture)); if (JThrowable.pending !== null) return null;
@@ -94,7 +99,7 @@
         stringBuffer!.append(MotionGestureEvent.PREVIOUS); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(stringUtil!.toString1(this.previousPoint)); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(MotionGestureEvent.HASHCODE); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(TsUtil.getInstance()!.hashCode1(this)); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(this)); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
     

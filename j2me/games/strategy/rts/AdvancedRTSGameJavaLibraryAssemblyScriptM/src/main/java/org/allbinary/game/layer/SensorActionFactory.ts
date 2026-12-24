@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (SensorActionFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SensorActionFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SensorActionFactory.jclinitDone = true;
         SensorActionFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_SensorActionFactory_0(): SensorActionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SensorActionFactory();
         return this;

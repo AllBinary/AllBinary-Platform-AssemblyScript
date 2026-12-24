@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (CaptionAnimationHelperBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); CaptionAnimationHelperBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CaptionAnimationHelperBase.jclinitDone = true;
         CaptionAnimationHelperBase.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
     }

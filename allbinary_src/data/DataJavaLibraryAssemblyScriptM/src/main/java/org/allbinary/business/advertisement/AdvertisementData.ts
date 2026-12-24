@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AdvertisementData.jclinitDone) return;
+        const jsaved = JThrowable.take(); AdvertisementData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AdvertisementData.jclinitDone = true;
         AdvertisementData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_AdvertisementData_0(): AdvertisementData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AdvertisementData();
         return this;

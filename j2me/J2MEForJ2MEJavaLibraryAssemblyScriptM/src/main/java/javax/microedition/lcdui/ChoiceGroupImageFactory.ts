@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ChoiceGroupImageFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ChoiceGroupImageFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ChoiceGroupImageFactory.jclinitDone = true;
         ChoiceGroupImageFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -91,14 +94,15 @@
     
 
     init(imageArray: StaticArray<Image | null> | null): void {
-        this.imgMultiOff = imageArray![0];
-        this.imageArray![0] = this.imgMultiOff;
-        this.imgMultiOn = imageArray![1];
-        this.imageArray![1] = this.imgMultiOn;
-        this.imgRadioOff = imageArray![2];
-        this.imageArray![2] = this.imgRadioOff;
-        this.imgRadioOn = imageArray![3];
-        this.imageArray![3] = this.imgRadioOn;
+        if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(imageArray, 0); if (JThrowable.pending !== null) return; this.imgMultiOff = jt; }; if (JThrowable.pending !== null) return;
+        JArrays.put(this.imageArray, 0, this.imgMultiOff); if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(imageArray, 1); if (JThrowable.pending !== null) return; this.imgMultiOn = jt; }; if (JThrowable.pending !== null) return;
+        JArrays.put(this.imageArray, 1, this.imgMultiOn); if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(imageArray, 2); if (JThrowable.pending !== null) return; this.imgRadioOff = jt; }; if (JThrowable.pending !== null) return;
+        JArrays.put(this.imageArray, 2, this.imgRadioOff); if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(imageArray, 3); if (JThrowable.pending !== null) return; this.imgRadioOn = jt; }; if (JThrowable.pending !== null) return;
+        JArrays.put(this.imageArray, 3, this.imgRadioOn); if (JThrowable.pending !== null) return;
     }
 }
 

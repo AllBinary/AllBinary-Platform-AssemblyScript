@@ -44,6 +44,7 @@
     
 
     jinit_RemoteHighScoresProcessor_0(): RemoteHighScoresProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RemoteHighScoresProcessor();
         return this;
@@ -51,15 +52,16 @@
     
 
     process(remoteHighScores: RemoteHighScores | null, abeClientInformation: AbeClientInformationInterface | null, gameInfo: GameInfo | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Begin Remote HighScores Retrieval", this, this.commonStrings!.PROCESS); if (JThrowable.pending !== null) return;
         let gameInfoData: GameInfoData | null = GameInfoData.getInstance(); if (JThrowable.pending !== null) return;
         let hashtable: ABHashtable | null = abeClientInformation!.toHashtable(); if (JThrowable.pending !== null) return;
-        HashtableUtil.getInstance()!.putAll(gameInfo!.toHashtable(), hashtable); if (JThrowable.pending !== null) return;
+        jnp<HashtableUtil | null>(HashtableUtil.getInstance()).putAll(gameInfo!.toHashtable(), hashtable); if (JThrowable.pending !== null) return;
         hashtable!.put(gameInfoData!.SOFTWARE_INFORMATION, JObject.jtoString(remoteHighScores!.getSoftwareInformation())); if (JThrowable.pending !== null) return;
         hashtable!.put(remoteHighScores!.ASCENDING, JObject.jtoString(remoteHighScores!.getAscending())); if (JThrowable.pending !== null) return;
         let displayInfoSingleton: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
-        hashtable!.put(displayInfoSingleton!.ORIENTATION, BooleanFactory.getInstance()!.toStringb(displayInfoSingleton!.isPortrait())); if (JThrowable.pending !== null) return;
-        hashtable!.put(RemoteHighScoresData.getInstance()!.GAME_CONFIGURATION, JObject.jtoString(GameConfigurationCentral.getInstance())); if (JThrowable.pending !== null) return;
+        hashtable!.put(displayInfoSingleton!.ORIENTATION, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).toStringb(displayInfoSingleton!.isPortrait())); if (JThrowable.pending !== null) return;
+        hashtable!.put(jnp<RemoteHighScoresData | null>(RemoteHighScoresData.getInstance()).GAME_CONFIGURATION, JObject.jtoString(GameConfigurationCentral.getInstance())); if (JThrowable.pending !== null) return;
         if (XmlRpcAbeClient.isOnline) {
             let resultHashtable: ABHashtable | null = changetype<ABHashtable | null>(new XmlRpcRemoteHighScoresClient().jinit_XmlRpcRemoteHighScoresClient_3(abeClientInformation, "highscoresservicessl.php", "HighScoresService.process")!.get_2(hashtable, this.noCrypt)); if (JThrowable.pending !== null) return;
             remoteHighScores!.update(resultHashtable); if (JThrowable.pending !== null) return;

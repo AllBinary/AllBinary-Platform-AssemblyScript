@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (NullRTSLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRTSLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRTSLayer.jclinitDone = true;
         NullRTSLayer.jclinit_NULL_RTS_LAYER(); if (JThrowable.pending !== null) return;
     }
@@ -58,88 +61,104 @@
     
 
     getName(): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     processInput(layerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     initInputProcessors(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getGameNotificationHud(): GameNotificationHud | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCurrentScrollSelectionForm(): ScrollSelectionForm | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     setCurrentScrollSelectionForm(currentScrollSelectionForm: ScrollSelectionForm | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getBuildingScrollSelectionForm(): ScrollSelectionForm | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getPlayerGameInput(): PlayerGameInput | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     onDestroyed(destroyedEvent: DestroyedEvent | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     processTick(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getCapital(): Capital | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getRTSFormInput(): RTSFormInput | null {
+        if (JThrowable.pending !== null) return null;
         return NullRTSFormInputFactory.getInstance();
     }
     
 
     add(sound: Sound | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getPlayerOwnedRTSLayers(): PlayerOwnedRTSLayers | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     implmentsArtificialIntelligenceCompositeInterface(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }

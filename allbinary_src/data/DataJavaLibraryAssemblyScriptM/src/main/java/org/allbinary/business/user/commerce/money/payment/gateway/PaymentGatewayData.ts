@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (PaymentGatewayData.jclinitDone) return;
+        const jsaved = JThrowable.take(); PaymentGatewayData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PaymentGatewayData.jclinitDone = true;
         PaymentGatewayData.jclinit_ID(); if (JThrowable.pending !== null) return;
         PaymentGatewayData.jclinit_NAME(); if (JThrowable.pending !== null) return;
@@ -439,6 +442,7 @@
     
 
     jinit_PaymentGatewayData_1(value: string | null): PaymentGatewayData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PaymentGatewayData();
         this.key = value;

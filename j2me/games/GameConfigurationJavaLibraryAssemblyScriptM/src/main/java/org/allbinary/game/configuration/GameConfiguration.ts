@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (GameConfiguration.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameConfiguration.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameConfiguration.jclinitDone = true;
         GameConfiguration.jclinit_MIN_VALUE(); if (JThrowable.pending !== null) return;
     }
@@ -54,33 +57,35 @@
     modifiable: JBoolean | null = null;
 
     jfields_GameConfiguration(): void {
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
-    this.defaultValue = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.defaultValue = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
     this.value = GameConfiguration.MIN_VALUE;
     this.minValue = this.defaultValue;
     this.maxValue = this.defaultValue;
-    this.modifiable = BooleanFactory.getInstance()!.TRUE;
+    this.modifiable = jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
     }
     
 
     jinit_GameConfiguration_4(name: string | null, defaultValue: JInteger | null, minValue: JInteger | null, maxValue: JInteger | null): GameConfiguration {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameConfiguration();
         this.setName(name); if (JThrowable.pending !== null) return this;
         this.setDefaultValue(defaultValue); if (JThrowable.pending !== null) return this;
-        this.value = this.getDefaultValue(); if (JThrowable.pending !== null) return this;
+        { const jt = this.getDefaultValue(); if (JThrowable.pending !== null) return this; this.value = jt; }; if (JThrowable.pending !== null) return this;
         this.setMinValue(minValue); if (JThrowable.pending !== null) return this;
         this.setMaxValue(maxValue); if (JThrowable.pending !== null) return this;
-        GameConfigurationSingleton.getInstance()!.getHashtable()!.put(this.getName(), this); if (JThrowable.pending !== null) return this;
+        jnp<ABHashtable | null>(jnp<GameConfigurationSingleton | null>(GameConfigurationSingleton.getInstance()).getHashtable()).put(this.getName(), this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setValue(value: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         if (this.value != value) {
             let oldValue: JInteger | null = this.value;
             this.value = value;
-            GameFeatureEventHandler.getInstance()!.fireEvent(new GameFeatureEvent().jinit_GameFeatureEvent_2(this, JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.name)!.append(" value: from: ")!.appendint((<i32>(oldValue!.intValue())))!.append(" to ")!.appendint((<i32>(this.value!.intValue())))))); if (JThrowable.pending !== null) return;
+            jnp<GameFeatureEventHandler | null>(GameFeatureEventHandler.getInstance()).fireEvent(new GameFeatureEvent().jinit_GameFeatureEvent_2(this, JObject.jtoString(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.name)).append(" value: from: ")).appendint((<i32>(oldValue!.intValue())))).append(" to ")).appendint((<i32>(this.value!.intValue())))))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -91,6 +96,7 @@
     
 
     setMaxValue(maxValue: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.maxValue = maxValue;
     }
     
@@ -101,6 +107,7 @@
     
 
     setMinValue(minValue: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.minValue = minValue;
     }
     
@@ -111,6 +118,7 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
     }
     
@@ -121,6 +129,7 @@
     
 
     setDefaultValue(defaultValue: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.defaultValue = defaultValue;
     }
     
@@ -131,29 +140,32 @@
     
 
     setDefault(): void {
+        if (JThrowable.pending !== null) return;
         this.setValue(this.getDefaultValue()); if (JThrowable.pending !== null) return;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Name: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.name); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Min: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint((<i32>(this.getMinValue()!.intValue()))); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint((<i32>(jnp(this.getMinValue()).intValue()))); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Max: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint((<i32>(this.getMaxValue()!.intValue()))); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint((<i32>(jnp(this.getMaxValue()).intValue()))); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Value: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint((<i32>(this.getValue()!.intValue()))); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint((<i32>(jnp(this.getValue()).intValue()))); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Default: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint((<i32>(this.getDefaultValue()!.intValue()))); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint((<i32>(jnp(this.getDefaultValue()).intValue()))); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Modifiable: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendboolean(this.isModifiable()!.booleanValue()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendboolean(jnp(this.isModifiable()).booleanValue()); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
     
 
     setModifiable(modifiable: JBoolean | null): void {
+        if (JThrowable.pending !== null) return;
         this.modifiable = modifiable;
     }
     

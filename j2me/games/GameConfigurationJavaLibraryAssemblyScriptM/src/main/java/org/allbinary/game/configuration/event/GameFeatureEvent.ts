@@ -29,6 +29,7 @@
     
 
     jinit_GameFeatureEvent_2(anyType: Object | null, whatChanged: string | null): GameFeatureEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_GameFeatureEvent();
         this.whatChanged = whatChanged;
@@ -42,6 +43,7 @@
     
 
     getGameOption(): Object | null {
+        if (JThrowable.pending !== null) return null;
         return this.getSource();
     }
 }

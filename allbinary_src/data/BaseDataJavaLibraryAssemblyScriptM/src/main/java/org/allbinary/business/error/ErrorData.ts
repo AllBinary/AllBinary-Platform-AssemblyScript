@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ErrorData.jclinitDone) return;
+        const jsaved = JThrowable.take(); ErrorData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ErrorData.jclinitDone = true;
         ErrorData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_ErrorData_0(): ErrorData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ErrorData();
         return this;

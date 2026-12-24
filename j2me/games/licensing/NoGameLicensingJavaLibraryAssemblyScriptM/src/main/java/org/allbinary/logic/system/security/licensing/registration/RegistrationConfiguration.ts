@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (RegistrationConfiguration.jclinitDone) return;
+        const jsaved = JThrowable.take(); RegistrationConfiguration.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RegistrationConfiguration.jclinitDone = true;
         RegistrationConfiguration.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_RegistrationConfiguration_0(): RegistrationConfiguration {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RegistrationConfiguration();
         return this;
@@ -71,11 +75,13 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Registration Code: ")!.append(this.getRegistrationCode()));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Registration Code: ")).append(this.getRegistrationCode()));
     }
     
 
     setRegistrationCode(registrationCode: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.registrationCode = registrationCode;
     }
     

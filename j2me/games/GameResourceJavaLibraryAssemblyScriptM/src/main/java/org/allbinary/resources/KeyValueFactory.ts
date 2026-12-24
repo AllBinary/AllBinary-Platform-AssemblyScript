@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (KeyValueFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); KeyValueFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         KeyValueFactory.jclinitDone = true;
         KeyValueFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
     MAP: ABHashtable | null = null;
 
     jfields_KeyValueFactory(): void {
-    this.MAP = StdUtil.getInstance()!.createHashtable();
+    this.MAP = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
 
     jinit_KeyValueFactory_0(): KeyValueFactory {
@@ -61,7 +64,8 @@
     
 
     get(key: string | null): string | null {
-        if (!this.MAP!.containsKey(changetype<Object | null>(key))) {
+        if (JThrowable.pending !== null) return null;
+        if (!this.MAP!.containsKey(changetype<Object | null>(key))) { if (JThrowable.pending !== null) return null;
             return key;
         } if (JThrowable.pending !== null) return null;
         return changetype<string | null>(this.MAP!.get(changetype<Object | null>(key)));

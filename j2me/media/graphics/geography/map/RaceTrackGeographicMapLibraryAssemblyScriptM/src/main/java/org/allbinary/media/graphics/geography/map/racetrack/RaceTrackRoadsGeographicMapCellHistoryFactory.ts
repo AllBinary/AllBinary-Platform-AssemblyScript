@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (RaceTrackRoadsGeographicMapCellHistoryFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); RaceTrackRoadsGeographicMapCellHistoryFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RaceTrackRoadsGeographicMapCellHistoryFactory.jclinitDone = true;
         RaceTrackRoadsGeographicMapCellHistoryFactory.jclinit_geographicMapCellHistory(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_RaceTrackRoadsGeographicMapCellHistoryFactory_0(): RaceTrackRoadsGeographicMapCellHistoryFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

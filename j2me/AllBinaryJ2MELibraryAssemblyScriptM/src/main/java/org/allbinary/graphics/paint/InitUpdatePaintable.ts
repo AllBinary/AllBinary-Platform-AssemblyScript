@@ -23,6 +23,7 @@
     
 
     jinit_InitUpdatePaintable_0(): InitUpdatePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         return this;
     }

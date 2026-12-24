@@ -24,21 +24,23 @@
     
 
     jinit_MultitouchReleaseHelper_1(touchButtonRecognizer: TouchButtonRecognizer | null): MultitouchReleaseHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ReleaseHelper_1(touchButtonRecognizer);
         return this;
     }
     
 
     release(touchButtonInput: TouchButtonInput | null, deviceId: i32): void {
-        let cancelTouchButtonInput: TouchButtonInput | null = CancelTouchButtonInputFactory.getInstance()!.getCancel(touchButtonInput); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let cancelTouchButtonInput: TouchButtonInput | null = jnp<CancelTouchButtonInputFactory | null>(CancelTouchButtonInputFactory.getInstance()).getCancel(touchButtonInput); if (JThrowable.pending !== null) return;
         let nextTouchButtonInput: TouchButtonInput | null = null;
         let gameKeyEvent: GameKeyEvent | null = null;
-        for (let index: i32 = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.size() - 1; index >= 0; index--) {
-            nextTouchButtonInput = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.get(index); if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            { const jt = this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.get(index); if (JThrowable.pending !== null) return; nextTouchButtonInput = jt; }; if (JThrowable.pending !== null) return;
             if (cancelTouchButtonInput == nextTouchButtonInput) {
-                gameKeyEvent = nextTouchButtonInput!.getGameKeyEvent(); if (JThrowable.pending !== null) return;
+                { const jt = nextTouchButtonInput!.getGameKeyEvent(); if (JThrowable.pending !== null) return; gameKeyEvent = jt; }; if (JThrowable.pending !== null) return;
                 this.touchButtonRecognizer!.upGameKeyEventHandler!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) return;
-                this.touchButtonRecognizer!.upGameKeyEventHandler!.getInstanceForDevice(deviceId)!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) return;
+                jnp(this.touchButtonRecognizer!.upGameKeyEventHandler!.getInstanceForDevice(deviceId)).fireEvent(gameKeyEvent); if (JThrowable.pending !== null) return;
                 this.touchButtonRecognizer!.currentlyPressedTouchButtonSingleton!.removeAt(index); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

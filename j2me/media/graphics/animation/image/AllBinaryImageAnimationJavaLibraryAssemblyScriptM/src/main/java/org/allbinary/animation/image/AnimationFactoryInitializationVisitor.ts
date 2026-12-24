@@ -52,11 +52,12 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let commonLabels: CommonLabels | null = CommonLabels.getInstance(); if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(PositionStrings.getInstance()!.DX_LABEL)!.appendfloat((<f32>(this.dx))); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(PositionStrings.getInstance()!.DY_LABEL)!.appendfloat((<f32>(this.dy))); if (JThrowable.pending !== null) return null;
+        jnp<StringMaker | null>(stringBuffer!.append(jnp<PositionStrings | null>(PositionStrings.getInstance()).DX_LABEL)).appendfloat((<f32>(this.dx))); if (JThrowable.pending !== null) return null;
+        jnp<StringMaker | null>(stringBuffer!.append(jnp<PositionStrings | null>(PositionStrings.getInstance()).DY_LABEL)).appendfloat((<f32>(this.dy))); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonLabels!.WIDTH_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.width); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonSeps!.SPACE); if (JThrowable.pending !== null) return null;

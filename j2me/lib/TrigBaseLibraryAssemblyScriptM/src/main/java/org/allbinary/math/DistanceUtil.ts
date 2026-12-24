@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DistanceUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); DistanceUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DistanceUtil.jclinitDone = true;
         DistanceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     getDistance(x1: i32, y1: i32, x2: i32, y2: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let dx: i32 = x1 - x2;
         let dy: i32 = y1 - y2;
         return this.mathUtil!.sqrt((dx * dx) + (dy * dy));

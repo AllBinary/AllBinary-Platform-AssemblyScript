@@ -30,6 +30,7 @@
     
 
     jinit_GameCanvasNonBotPaintable_1(gameCanvas: AllBinaryGameCanvas | null): GameCanvasNonBotPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_GameCanvasNonBotPaintable();
         this.gameCanvas = gameCanvas;
@@ -38,6 +39,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameCanvas!.nonBotPaint(graphics); if (JThrowable.pending !== null) return;
     }
 }

@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (ValidatorBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); ValidatorBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ValidatorBase.jclinitDone = true;
         ValidatorBase.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,28 +57,33 @@
     
 
     jinit_ValidatorBase_0(): ValidatorBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     isValid(): JBoolean | null {
-        return BooleanFactory.getInstance()!.TRUE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
     }
     
 
     validationInfo(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     toHashtable(): ABHashtable | null {
-        return StdUtil.getInstance()!.NULL_TABLE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
     
 
     toList(): BasicArrayList | null {
-        return BasicArrayListUtil.getInstance()!.getImmutableInstance();
+        if (JThrowable.pending !== null) return null;
+        return jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
     }
 }
 

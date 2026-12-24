@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OrientationMotionGestureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OrientationMotionGestureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OrientationMotionGestureFactory.jclinitDone = true;
         OrientationMotionGestureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -41,7 +44,7 @@
         OrientationMotionGestureFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        OrientationMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        OrientationMotionGestureFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     LEFT: MotionGestureInput | null = null;
     RIGHT: MotionGestureInput | null = null;
@@ -61,23 +64,25 @@
     
 
     static getInstance(): OrientationMotionGestureFactory | null {
-        if (OrientationMotionGestureFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            OrientationMotionGestureFactory.instance = new OrientationMotionGestureFactory().jinit_OrientationMotionGestureFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (OrientationMotionGestureFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new OrientationMotionGestureFactory().jinit_OrientationMotionGestureFactory_0(); if (JThrowable.pending !== null) return null; OrientationMotionGestureFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<OrientationMotionGestureFactory | null>(OrientationMotionGestureFactory.instance);
     }
     
 
     jinit_OrientationMotionGestureFactory_0(): OrientationMotionGestureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OrientationMotionGestureFactory();
-        let MAX: i32 = InputFactory.getInstance()!.MAX; if (JThrowable.pending !== null) return this;
-        this.LEFT = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 20, "Left Orient"); if (JThrowable.pending !== null) return this;
-        this.RIGHT = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 21, "Right Orient"); if (JThrowable.pending !== null) return this;
-        this.UP = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 22, "Up Orient"); if (JThrowable.pending !== null) return this;
-        this.DOWN = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 23, "Down Orient"); if (JThrowable.pending !== null) return this;
-        this.ROLL_LEFT = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 24, "Roll Left"); if (JThrowable.pending !== null) return this;
-        this.ROLL_RIGHT = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 25, "Roll Right"); if (JThrowable.pending !== null) return this;
+        let MAX: i32 = jnp<InputFactory | null>(InputFactory.getInstance()).MAX; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 20, "Left Orient"); if (JThrowable.pending !== null) return this; this.LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 21, "Right Orient"); if (JThrowable.pending !== null) return this; this.RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 22, "Up Orient"); if (JThrowable.pending !== null) return this; this.UP = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 23, "Down Orient"); if (JThrowable.pending !== null) return this; this.DOWN = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 24, "Roll Left"); if (JThrowable.pending !== null) return this; this.ROLL_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 25, "Roll Right"); if (JThrowable.pending !== null) return this; this.ROLL_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

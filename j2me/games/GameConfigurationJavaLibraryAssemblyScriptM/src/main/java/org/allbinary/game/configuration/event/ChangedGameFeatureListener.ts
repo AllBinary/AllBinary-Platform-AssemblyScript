@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ChangedGameFeatureListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); ChangedGameFeatureListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ChangedGameFeatureListener.jclinitDone = true;
         ChangedGameFeatureListener.jclinit_gameFeatureListener(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     isChangedGameConfiguration(gameConfiguration: GameConfiguration | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.list!.contains(gameConfiguration);
     }
 }

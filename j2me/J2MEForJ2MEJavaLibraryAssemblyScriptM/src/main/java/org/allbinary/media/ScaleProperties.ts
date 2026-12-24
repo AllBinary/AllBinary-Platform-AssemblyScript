@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ScaleProperties.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScaleProperties.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScaleProperties.jclinitDone = true;
         ScaleProperties.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,7 +67,8 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.COLON_SEP)!.appendboolean(this.shouldScale)!.append("scaleX: ")!.appendfloat(this.scaleX)!.append("scaleY: ")!.appendfloat(this.scaleY)!.append("scaleWidth: ")!.appendint(this.scaleWidth)!.append("scaleHeight: ")!.appendint(this.scaleHeight));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(jnp(jnp(jnp(jnp(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP)).appendboolean(this.shouldScale)).append("scaleX: ")).appendfloat(this.scaleX)).append("scaleY: ")).appendfloat(this.scaleY)).append("scaleWidth: ")).appendint(this.scaleWidth)).append("scaleHeight: ")).appendint(this.scaleHeight));
     }
 }
 

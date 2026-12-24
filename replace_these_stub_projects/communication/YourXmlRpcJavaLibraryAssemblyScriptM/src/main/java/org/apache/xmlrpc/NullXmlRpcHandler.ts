@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (NullXmlRpcHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullXmlRpcHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullXmlRpcHandler.jclinitDone = true;
         NullXmlRpcHandler.jclinit_NULL_XML_RPC_HANDLER(); if (JThrowable.pending !== null) return;
     }
@@ -51,7 +54,8 @@
     
 
     execute(method: string | null, params: BasicArrayList | null): Object | null {
-        return NullUtil.getInstance()!.NULL_OBJECT;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
 }
 

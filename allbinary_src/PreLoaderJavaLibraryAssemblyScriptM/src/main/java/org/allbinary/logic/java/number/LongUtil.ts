@@ -25,14 +25,16 @@
     
 
     jinit_LongUtil_0(): LongUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static fillIn(end: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let frameStringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        if (frameStringBuffer!.length() < LongData.MAX_LONG_LENGTH) {
+        if (frameStringBuffer!.length() < LongData.MAX_LONG_LENGTH) { if (JThrowable.pending !== null) return null;
             let commonPhoneStrings: CommonPhoneStrings | null = CommonPhoneStrings.getInstance(); if (JThrowable.pending !== null) return null;
             let size: i32 = LongData.MAX_LONG_LENGTH - frameStringBuffer!.length(); if (JThrowable.pending !== null) return null;
             for (let index: i32 = 0; index < size; index++) {

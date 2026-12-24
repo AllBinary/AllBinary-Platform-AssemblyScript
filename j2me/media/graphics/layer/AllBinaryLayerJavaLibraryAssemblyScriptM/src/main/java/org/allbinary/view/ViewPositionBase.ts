@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ViewPositionBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); ViewPositionBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ViewPositionBase.jclinitDone = true;
         ViewPositionBase.jclinit_NULL_VIEW_POSITION(); if (JThrowable.pending !== null) return;
     }
@@ -44,22 +47,26 @@
     
 
     jinit_ViewPositionBase_3(x: i32, y: i32, z: i32): ViewPositionBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GPoint_3(x, y, z);
         return this;
     }
     
 
     getX2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getX();
     }
     
 
     getY2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getY();
     }
     
 
     getZ2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getZ();
     }
     

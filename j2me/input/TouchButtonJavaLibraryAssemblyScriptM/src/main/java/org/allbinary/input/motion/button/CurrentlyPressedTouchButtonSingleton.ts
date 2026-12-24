@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (CurrentlyPressedTouchButtonSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); CurrentlyPressedTouchButtonSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CurrentlyPressedTouchButtonSingleton.jclinitDone = true;
         CurrentlyPressedTouchButtonSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_CurrentlyPressedTouchButtonSingleton_0(): CurrentlyPressedTouchButtonSingleton {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CurrentlyPressedTouchButtonSingleton();
         return this;
@@ -62,31 +66,36 @@
     
 
     size(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.list!.size();
     }
     
 
     removeAt(index: i32): TouchButtonInput | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<TouchButtonInput | null>(this.list!.removeAt(index));
     }
     
 
     remove(touchButtonInput: TouchButtonInput | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.list!.remove(touchButtonInput);
     }
     
 
     get(index: i32): TouchButtonInput | null {
-        return changetype<TouchButtonInput | null>(this.list!.objectArray![index]);
+        return changetype<TouchButtonInput | null>(JArrays.get(this.list!.objectArray, index));
     }
     
 
     contains(touchButtonInput: TouchButtonInput | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.list!.contains(touchButtonInput);
     }
     
 
     add(touchButtonInput: TouchButtonInput | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(touchButtonInput); if (JThrowable.pending !== null) return;
     }
 }

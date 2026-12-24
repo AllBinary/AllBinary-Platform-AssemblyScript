@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (OpenGLResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLResources.jclinitDone = true;
         OpenGLResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -44,36 +47,42 @@
     
 
     isExcluded(name: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     getIdentifier(name: string | null, defType: string | null, defPackage: string | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     openRawResource(id: i32): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     openRawResourceFromName(resourceName: string | null): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getResourceAsStream(resourceName: string | null): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getPackageName(): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

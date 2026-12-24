@@ -29,9 +29,10 @@
     
 
     static toString1(floats: StaticArray<f32> | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < floats!.length; index++) {
-            stringBuffer!.appendfloat(floats![index]); if (JThrowable.pending !== null) return null;
+            stringBuffer!.appendfloat(JArrays.get(floats, index)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }

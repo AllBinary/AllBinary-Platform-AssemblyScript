@@ -27,21 +27,24 @@
     
 
     jinit_OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_0(): OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer {
-        super.jinit_LayerProcessor_1(new OptimizedArtificialIntelligenceLayerManager().jinit_OptimizedArtificialIntelligenceLayerManager_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerProcessor_1(new OptimizedArtificialIntelligenceLayerManager().jinit_OptimizedArtificialIntelligenceLayerManager_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAt(allBinaryLayerManager: AllBinaryLayerManager | null, layerInterface: AllBinaryLayer | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let artificialIntelligenceCompositeInterface: CollidableCompositeLayer | null = changetype<CollidableCompositeLayer | null>(layerInterface);
-        artificialIntelligenceCompositeInterface!.getArtificialIntelligenceInterface()!.processAI(allBinaryLayerManager); if (JThrowable.pending !== null) return;
+        jnp<ArtificialIntelligenceInterface | null>(artificialIntelligenceCompositeInterface!.getArtificialIntelligenceInterface()).processAI(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     isProcessorLayer(layerInterface: AllBinaryLayer | null): bool {
-        if (layerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
+        if (JThrowable.pending !== null) return false;
+        if (layerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

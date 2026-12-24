@@ -43,11 +43,13 @@
     
 
     left(): void {
+        if (JThrowable.pending !== null) return;
         this.testValue++;
     }
     
 
     right(): void {
+        if (JThrowable.pending !== null) return;
         this.testValue--;
     }
     

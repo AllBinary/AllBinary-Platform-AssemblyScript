@@ -25,12 +25,14 @@
     
 
     jinit_TrackingEventFactory_0(): TrackingEventFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getInstance(): AllBinaryEventObject | null {
+        if (JThrowable.pending !== null) return null;
         return new TrackingEvent().jinit_TrackingEvent_1(TrackingEventHandler.getInstance());
     }
 }

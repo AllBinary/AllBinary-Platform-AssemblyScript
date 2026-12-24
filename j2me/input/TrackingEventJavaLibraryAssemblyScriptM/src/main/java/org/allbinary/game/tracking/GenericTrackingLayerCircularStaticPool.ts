@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GenericTrackingLayerCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); GenericTrackingLayerCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GenericTrackingLayerCircularStaticPool.jclinitDone = true;
         GenericTrackingLayerCircularStaticPool.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_GenericTrackingLayerCircularStaticPool_0(): GenericTrackingLayerCircularStaticPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryLayerCircularPool_0();
         return this;
     }

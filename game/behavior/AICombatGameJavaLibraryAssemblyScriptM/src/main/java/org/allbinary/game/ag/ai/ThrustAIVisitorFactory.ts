@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ThrustAIVisitorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThrustAIVisitorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThrustAIVisitorFactory.jclinitDone = true;
         ThrustAIVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GameGlobalsFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameGlobalsFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameGlobalsFactory.jclinitDone = true;
         GameGlobalsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,7 +52,7 @@
     jfields_GameGlobalsFactory(): void {
     this.newCanvas = true;
     this.newDisplaybleTime = (<i64>(JInteger.MIN_VALUE));
-    this.point = PointFactory.getInstance()!.ZERO_ZERO;
+    this.point = jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO;
     }
 
     jinit_GameGlobalsFactory_0(): GameGlobalsFactory {

@@ -37,6 +37,7 @@
     
 
     static createCache(size: i32): IndexedBasicArrayListCache | null {
+        if (JThrowable.pending !== null) return null;
         let indexedBasicArrayListCache: IndexedBasicArrayListCache | null = new IndexedBasicArrayListCache().jinit_IndexedBasicArrayListCache_0(); if (JThrowable.pending !== null) return null;
         indexedBasicArrayListCache!.init(size); if (JThrowable.pending !== null) return null;
         return indexedBasicArrayListCache;
@@ -44,6 +45,7 @@
     
 
     jinit_IndexedBasicArrayListCache_0(): IndexedBasicArrayListCache {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseBasicArrayListCache_0();
         this.jfields_IndexedBasicArrayListCache();
         return this;
@@ -51,6 +53,7 @@
     
 
     init(size: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.size < size) {
             this.list!.ensureCapacity(size); if (JThrowable.pending !== null) return;
             for (let index: i32 = size - 1; index >= this.size; index--) {
@@ -62,7 +65,7 @@
     
 
     getAt(index: i32): Object | null {
-        return this.list!.objectArray![index];
+        return JArrays.get(this.list!.objectArray, index);
     }
     
 
@@ -71,21 +74,25 @@
     
 
     addObject(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(anyType); if (JThrowable.pending !== null) return;
     }
     
 
     add(cacheableInterface: CacheableInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(cacheableInterface); if (JThrowable.pending !== null) return;
     }
     
 
     addArray(cacheableInterfaces: StaticArray<CacheableInterface | null> | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1("No Imple")); return; }
     }
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.index = 0;
     }
 }

@@ -37,8 +37,9 @@
     
 
     jinit_OscillateVelocityMovement_3(speedBasicDecimal: BasicDecimal | null, oscillateMin: i32, oscillateMax: i32): OscillateVelocityMovement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, new VelocityProperties().jinit_VelocityProperties_2((<i32>(speedBasicDecimal!.getUnscaled())), (<i32>(speedBasicDecimal!.getUnscaled()))));
-        this.jfields_OscillateVelocityMovement();
+        this.jfields_OscillateVelocityMovement(); if (JThrowable.pending !== null) return this;
         this.oscillateMin = oscillateMin;
         this.oscillateMax = oscillateMax;
         return this;
@@ -46,6 +47,7 @@
     
 
     process(layer: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         super.process(layer); if (JThrowable.pending !== null) return;
         if (this.oscillate < this.oscillateMin) {
             this.oscillatePositive = true;
@@ -54,10 +56,10 @@
         }
         if (this.oscillatePositive) {
             this.oscillate++;
-            this.getVelocityProperties()!.getVelocityXBasicDecimalP()!.addint(2000); if (JThrowable.pending !== null) return;
+            jnp(jnp(this.getVelocityProperties()).getVelocityXBasicDecimalP()).addint(2000); if (JThrowable.pending !== null) return;
         } else {
             this.oscillate--;
-            this.getVelocityProperties()!.getVelocityXBasicDecimalP()!.subtractint(2000); if (JThrowable.pending !== null) return;
+            jnp(jnp(this.getVelocityProperties()).getVelocityXBasicDecimalP()).subtractint(2000); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

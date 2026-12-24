@@ -45,20 +45,22 @@
     
 
     jinit_AngleIncrementInfo_1(angleIncrement: i16): AngleIncrementInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AngleIncrementInfo();
         this.angleIncrement = angleIncrement;
         let angleFactory: AngleFactory | null = AngleFactory.getInstance(); if (JThrowable.pending !== null) return this;
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return this;
-        this.DOWN_FRAME = smallIntegerSingletonFactory!.getAt(angleFactory!.DOWN!.getValue() / this.angleIncrement); if (JThrowable.pending !== null) return this;
-        this.UP_FRAME = smallIntegerSingletonFactory!.getAt((<i32>(angleFactory!.UP!.getValue()))); if (JThrowable.pending !== null) return this;
-        this.LEFT_FRAME = smallIntegerSingletonFactory!.getAt(angleFactory!.LEFT!.getValue() / this.angleIncrement); if (JThrowable.pending !== null) return this;
-        this.RIGHT_FRAME = smallIntegerSingletonFactory!.getAt(angleFactory!.RIGHT!.getValue() / this.angleIncrement); if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(jidiv(<i32>(angleFactory!.DOWN!.getValue()), <i32>(this.angleIncrement))); if (JThrowable.pending !== null) return this; this.DOWN_FRAME = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt((<i32>(angleFactory!.UP!.getValue()))); if (JThrowable.pending !== null) return this; this.UP_FRAME = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(jidiv(<i32>(angleFactory!.LEFT!.getValue()), <i32>(this.angleIncrement))); if (JThrowable.pending !== null) return this; this.LEFT_FRAME = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(jidiv(<i32>(angleFactory!.RIGHT!.getValue()), <i32>(this.angleIncrement))); if (JThrowable.pending !== null) return this; this.RIGHT_FRAME = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getFrameAngle(frame: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.frameUtil!.getFrameAngle(frame, (<i32>(this.angleIncrement)));
     }
     
@@ -69,22 +71,24 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(AngleIncrementInfo.INCREMENT)!.appendshort(this.angleIncrement));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(AngleIncrementInfo.INCREMENT)).appendshort(this.angleIncrement));
     }
     
 
     getClosestGeneralDirection(angle: i16): i32 {
-        let closestDirection: JInteger | null = SmallIntegerSingletonFactory.getInstance()!.getAt(360); if (JThrowable.pending !== null) return 0;
-        if (this.UP_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) {
+        if (JThrowable.pending !== null) return 0;
+        let closestDirection: JInteger | null = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(360); if (JThrowable.pending !== null) return 0;
+        if (this.UP_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) { if (JThrowable.pending !== null) return 0;
             closestDirection = this.UP_FRAME;
         } if (JThrowable.pending !== null) return 0;
-        if (this.DOWN_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) {
+        if (this.DOWN_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) { if (JThrowable.pending !== null) return 0;
             closestDirection = this.DOWN_FRAME;
         } if (JThrowable.pending !== null) return 0;
-        if (this.LEFT_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) {
+        if (this.LEFT_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) { if (JThrowable.pending !== null) return 0;
             closestDirection = this.LEFT_FRAME;
         } if (JThrowable.pending !== null) return 0;
-        if (this.RIGHT_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) {
+        if (this.RIGHT_FRAME!.intValue() - angle < closestDirection!.intValue() - angle) { if (JThrowable.pending !== null) return 0;
             closestDirection = this.RIGHT_FRAME;
         } if (JThrowable.pending !== null) return 0;
         return closestDirection!.intValue();

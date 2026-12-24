@@ -74,7 +74,7 @@
     this.hudGraphicsPosition = HudGraphicsPosition.NULL_HUD_GRAPHICS_POSITION;
     this.x = 0;
     this.y = 0;
-    this.basicColor = BasicColorFactory.getInstance()!.BLACK;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK;
     
     this.updateMaxWidth = 0;
     this.updateMaxHeight = 0;
@@ -83,29 +83,31 @@
     
 
     jinit_BasicHud_4(location: i32, direction: i32, bufferZone: i32, basicColor: BasicColor | null): BasicHud {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicHud();
         this.setLocation(location); if (JThrowable.pending !== null) return this;
         this.setDirection(direction); if (JThrowable.pending !== null) return this;
         this.setBufferZone(bufferZone); if (JThrowable.pending !== null) return this;
-        this.onDisplayChangeEvent(DisplayInfoSingleton.getInstance()!.displayChangeEvent); if (JThrowable.pending !== null) return this;
+        this.onDisplayChangeEvent(jnp<DisplayInfoSingleton | null>(DisplayInfoSingleton.getInstance()).displayChangeEvent); if (JThrowable.pending !== null) return this;
         this.setBasicColorP(basicColor); if (JThrowable.pending !== null) return this;
-        this.color = basicColor!.intValue(); if (JThrowable.pending !== null) return this;
+        { const jt = basicColor!.intValue(); if (JThrowable.pending !== null) return this; this.color = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.hudGraphicsPosition = this.getHudGraphicsPositionWH(this.displayInfo!.getLastWidth(), this.displayInfo!.getLastHeight(), this.updateMaxWidth, this.updateMaxHeight); if (JThrowable.pending !== null) break;
-            this.x = this.hudGraphicsPosition!.getPoint()!.getX(); if (JThrowable.pending !== null) break;
-            this.setY(this.hudGraphicsPosition!.getPoint()!.getY()); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = this.getHudGraphicsPositionWH(jnn(this.displayInfo).getLastWidth(), jnn(this.displayInfo).getLastHeight(), this.updateMaxWidth, this.updateMaxHeight); if (JThrowable.pending !== null) break; this.hudGraphicsPosition = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(jnn(this.hudGraphicsPosition).getPoint()).getX(); if (JThrowable.pending !== null) break; this.x = jt; }; if (JThrowable.pending !== null) break;
+            this.setY(jnn(jnn(this.hudGraphicsPosition).getPoint()).getY()); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, this.canvasStrings!.ON_DISPLAY_CHANGE_EVENT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -120,55 +122,59 @@
     
 
     getHudGraphicsPositionWH(width: i32, height: i32, maxWidth: i32, maxHeight: i32): HudGraphicsPosition | null {
+        if (JThrowable.pending !== null) return null;
         let x: i32 = 0;
         let y: i32 = 0;
         let anchor: i32 = 0;
         let basicHudFactory: BasicHudFactory | null = BasicHudFactory.getInstance(); if (JThrowable.pending !== null) return null;
-        if (basicHudFactory!.BOTTOMLEFT == this.getLocation()) {
+        if (basicHudFactory!.BOTTOMLEFT == this.getLocation()) { if (JThrowable.pending !== null) return null;
             x = this.bufferZone + 2;
             y = height - maxHeight - this.bufferZone;
             anchor = Graphics.BOTTOM & Graphics.LEFT;
-        } else if (basicHudFactory!.BOTTOMRIGHT == this.getLocation()) {
+        } else { if (JThrowable.pending !== null) return null; if (basicHudFactory!.BOTTOMRIGHT == this.getLocation()) { if (JThrowable.pending !== null) return null;
             x = width - maxWidth;
             y = height - maxHeight - this.bufferZone;
             anchor = Graphics.BOTTOM & Graphics.RIGHT;
-        } else if (basicHudFactory!.TOPLEFT == this.getLocation()) {
+        } else { if (JThrowable.pending !== null) return null; if (basicHudFactory!.TOPLEFT == this.getLocation()) { if (JThrowable.pending !== null) return null;
             x = this.bufferZone + 2;
             y = this.bufferZoneY;
             anchor = Anchor.TOP_LEFT;
-        } else if (basicHudFactory!.TOPRIGHT == this.getLocation()) {
+        } else { if (JThrowable.pending !== null) return null; if (basicHudFactory!.TOPRIGHT == this.getLocation()) { if (JThrowable.pending !== null) return null;
             x = width - maxWidth;
             y = this.bufferZoneY;
             anchor = Graphics.TOP & Graphics.RIGHT;
-        } else if (basicHudFactory!.TOPCENTER == this.getLocation()) {
-            x = ((width - maxWidth) / 2);
+        } else { if (JThrowable.pending !== null) return null; if (basicHudFactory!.TOPCENTER == this.getLocation()) { if (JThrowable.pending !== null) return null;
+            x = ((width - maxWidth) / 2); if (JThrowable.pending !== null) return null;
             y = this.bufferZoneY;
             anchor = Graphics.TOP & Graphics.HCENTER;
-        } else if (basicHudFactory!.BOTTOMCENTER == this.getLocation()) {
-            x = ((width - maxWidth) / 2);
+        } else { if (JThrowable.pending !== null) return null; if (basicHudFactory!.BOTTOMCENTER == this.getLocation()) { if (JThrowable.pending !== null) return null;
+            x = ((width - maxWidth) / 2); if (JThrowable.pending !== null) return null;
             y = height - maxHeight - this.bufferZone;
             anchor = Graphics.BOTTOM & Graphics.HCENTER;
-        } else if (basicHudFactory!.ABSOLUTE == this.getLocation()) {
+        } else { if (JThrowable.pending !== null) return null; if (basicHudFactory!.ABSOLUTE == this.getLocation()) { if (JThrowable.pending !== null) return null;
             x = maxHeight;
             y = maxWidth;
             anchor = 0;
-        } if (JThrowable.pending !== null) return null;
+        } } } } } } } if (JThrowable.pending !== null) return null;
         return new HudGraphicsPosition().jinit_HudGraphicsPosition_2(this.getPoint(x, y), anchor);
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
     getPoint(x: i32, y: i32): GPoint | null {
-        return PointFactory.getInstance()!.createXY(x, y);
+        if (JThrowable.pending !== null) return null;
+        return jnp<PointFactory | null>(PointFactory.getInstance()).createXY(x, y);
     }
     
 
@@ -178,21 +184,24 @@
     
 
     setBufferZone(bufferZone: i32): void {
+        if (JThrowable.pending !== null) return;
         this.bufferZone = bufferZone;
-        if (J2MEUtil.isHTML()) {
+        if (J2MEUtil.isHTML()) { if (JThrowable.pending !== null) return;
             this.bufferZoneY = this.bufferZone;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.bufferZoneY = this.bufferZone + 5;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setLocation(location: i32): void {
+        if (JThrowable.pending !== null) return;
         this.location = location;
     }
     
 
     setDirection(direction: i32): void {
+        if (JThrowable.pending !== null) return;
         this.direction = direction;
     }
     
@@ -213,11 +222,13 @@
     
 
     setX(x: i32): void {
+        if (JThrowable.pending !== null) return;
         this.x = x;
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
     
@@ -228,6 +239,7 @@
     
 
     setY(y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.y = y;
     }
     
@@ -238,6 +250,7 @@
     
 
     paintSSO(graphics: Graphics | null, string: string | null, string2: string | null, offset: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP()); if (JThrowable.pending !== null) return;
         graphics!.drawString(string, this.x, this.getY(), this.hudGraphicsPosition!.getAnchor()); if (JThrowable.pending !== null) return;
@@ -246,6 +259,7 @@
     
 
     paintSSOO(graphics: Graphics | null, string: string | null, string2: string | null, offset: i32, offset2: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         graphics!.setColor(this.getColor()); if (JThrowable.pending !== null) return;
         graphics!.drawString(string, this.x + offset, this.getY(), this.hudGraphicsPosition!.getAnchor()); if (JThrowable.pending !== null) return;
@@ -254,6 +268,7 @@
     
 
     paintDXY(graphics: Graphics | null, charArray: StaticArray<u16> | null, offset: i32, len: i32, charArray2: StaticArray<u16> | null, offset2: i32, len2: i32, xOffset: i32, xOffset2: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP()); if (JThrowable.pending !== null) return;
         let y: i32 = this.getY(); if (JThrowable.pending !== null) return;
@@ -263,6 +278,7 @@
     
 
     paintDX(graphics: Graphics | null, charArray: StaticArray<u16> | null, offset: i32, len: i32, charArray2: StaticArray<u16> | null, offset2: i32, len2: i32, xOffset: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP()); if (JThrowable.pending !== null) return;
         let y: i32 = this.getY(); if (JThrowable.pending !== null) return;
@@ -272,6 +288,7 @@
     
 
     paintOffsetAndLength(graphics: Graphics | null, charArray: StaticArray<u16> | null, offset: i32, len: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP()); if (JThrowable.pending !== null) return;
         let y: i32 = this.getY(); if (JThrowable.pending !== null) return;
@@ -280,6 +297,7 @@
     
 
     paintString(graphics: Graphics | null, string: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP(graphics, this.getBasicColorP()); if (JThrowable.pending !== null) return;
         let y: i32 = this.getY() + this.offsetY; if (JThrowable.pending !== null) return;

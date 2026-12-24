@@ -30,13 +30,14 @@
     
 
     static wrapFiles(files: StaticArray<Object | null> | null): StaticArray<AbFile | null> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let abFileArray: StaticArray<AbFile | null> | null = new StaticArray<AbFile | null>(files!.length);
-            for (let index: i32 = files!.length - 1; index >= 0; index--) {
-                abFileArray![index] = new AbFile().jinit_AbFile_1(changetype<JFile | null>(files![index])); if (JThrowable.pending !== null) break;
+            let abFileArray: StaticArray<AbFile | null> | null = new StaticArray<AbFile | null>(JArrays.len(files)); if (JThrowable.pending !== null) break;
+            for (let index: i32 = JArrays.len(files) - 1; (index >= 0) && JThrowable.pending === null; index--) {
+                JArrays.putn(abFileArray, index, new AbFile().jinit_AbFile_1(changetype<JFile | null>(JArrays.getn(files, index)))); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return abFileArray;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", e); if (JThrowable.pending !== null) return null;
             return changetype<StaticArray<AbFile | null> | null>(new StaticArray<AbFile | null>(0));
@@ -46,9 +47,10 @@
     
 
     static wrapFile(file: JFile | null): AbFile | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return new AbFile().jinit_AbFile_1(file);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = new AbFile().jinit_AbFile_1(file); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", e); if (JThrowable.pending !== null) return null;
             return AbFile.NULL_FILE;

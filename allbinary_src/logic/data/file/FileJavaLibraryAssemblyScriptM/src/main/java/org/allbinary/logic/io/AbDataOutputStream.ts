@@ -25,6 +25,7 @@
     
 
     jinit_AbDataOutputStream_1(out: JOutputStream | null): AbDataOutputStream {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JDataOutputStream_1(out);
         return this;
     }

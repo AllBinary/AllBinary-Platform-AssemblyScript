@@ -34,21 +34,24 @@
     
 
     jinit_BasicColorArrayIndexer_1(basicColorArray: StaticArray<BasicColor | null> | null): BasicColorArrayIndexer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicColorArrayIndexer();
         this.basicColorArray = basicColorArray;
-        this.circularIndexUtil = CircularIndexUtil.createInstance(this.basicColorArray!.length); if (JThrowable.pending !== null) return this;
+        { const jt = CircularIndexUtil.createInstance(this.basicColorArray!.length); if (JThrowable.pending !== null) return this; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     next(): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
     }
     
 
     get(): BasicColor | null {
-        return this.basicColorArray![this.circularIndexUtil!.getIndex()];
+        if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.basicColorArray, this.circularIndexUtil!.getIndex());
     }
     
 

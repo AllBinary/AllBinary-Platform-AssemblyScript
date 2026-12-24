@@ -29,6 +29,7 @@
     
 
     jinit_DemoGameMidletEvent_2(anyType: Object | null, demoGameMidletState: DemoGameMidletState | null): DemoGameMidletEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_DemoGameMidletEvent();
         this.demoGameMidletState = demoGameMidletState;
@@ -37,11 +38,13 @@
     
 
     init(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.setSource(anyType); if (JThrowable.pending !== null) return;
     }
     
 
     setDemoGameMidletState(demoGameMidletState: DemoGameMidletState | null): void {
+        if (JThrowable.pending !== null) return;
         this.demoGameMidletState = demoGameMidletState;
     }
     

@@ -30,6 +30,7 @@
     
 
     jinit_LogConfigType_2(name: string | null, description: string | null): LogConfigType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogConfigType();
         this.name = name;
@@ -49,11 +50,13 @@
     
 
     setName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = value;
     }
     
 
     setDescription(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.description = value;
     }
 }

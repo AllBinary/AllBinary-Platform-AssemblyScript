@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (SolarisOperatingSystemFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SolarisOperatingSystemFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SolarisOperatingSystemFactory.jclinitDone = true;
         SolarisOperatingSystemFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_SolarisOperatingSystemFactory_0(): SolarisOperatingSystemFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SolarisOperatingSystemFactory();
         return this;
@@ -68,23 +72,24 @@
     
 
     getOperatingSystemInstance(): GenericOperatingSystem | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let operatingSystems: OperatingSystems | null = OperatingSystems.getInstance(); if (JThrowable.pending !== null) break;
-            let osName: string | null = SystemProperties.getInstance()!.getName(); if (JThrowable.pending !== null) break;
+            let osName: string | null = jnn(SystemProperties.getInstance()).getName(); if (JThrowable.pending !== null) break;
             let operatingSystemInterface: GenericOperatingSystem | null = null;
-            if (JString.compareTo1(osName, operatingSystems!.SOLARIS) == 0) {
-                operatingSystemInterface = new SolarisOS().jinit_SolarisOS_0(); if (JThrowable.pending !== null) break;
-            } else {
-                if (operatingSystems!.isUnknownSpecificOSAllowed()) {
-                    operatingSystemInterface = new SolarisOS().jinit_SolarisOS_0(); if (JThrowable.pending !== null) break;
-                } else {
+            if (JString.compareTo1(jsnn(osName), jnn(operatingSystems).SOLARIS) == 0) { if (JThrowable.pending !== null) break;
+                { const jt = new SolarisOS().jinit_SolarisOS_0(); if (JThrowable.pending !== null) break; operatingSystemInterface = jt; }; if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                if (jnn(operatingSystems).isUnknownSpecificOSAllowed()) { if (JThrowable.pending !== null) break;
+                    { const jt = new SolarisOS().jinit_SolarisOS_0(); if (JThrowable.pending !== null) break; operatingSystemInterface = jt; }; if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break;
                     { JThrowable.raise(new JException().jinit_JException_1(jstr("Specific Solaris OS Not Supported: ") + jstr(osName))); break; }
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return operatingSystemInterface;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) return null;
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;

@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (RightTrackballInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); RightTrackballInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RightTrackballInputToGameKeyEventAction.jclinitDone = true;
         RightTrackballInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         RightTrackballInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        RightTrackballInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        RightTrackballInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (RightTrackballInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            RightTrackballInputToGameKeyEventAction.instance = new RightTrackballInputToGameKeyEventAction().jinit_RightTrackballInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (RightTrackballInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new RightTrackballInputToGameKeyEventAction().jinit_RightTrackballInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; RightTrackballInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(RightTrackballInputToGameKeyEventAction.instance);
     }
     
 
     jinit_RightTrackballInputToGameKeyEventAction_0(): RightTrackballInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", TrackballMotionGestureFactory.getInstance()!.RIGHT, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", jnp<TrackballMotionGestureFactory | null>(TrackballMotionGestureFactory.getInstance()).RIGHT, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

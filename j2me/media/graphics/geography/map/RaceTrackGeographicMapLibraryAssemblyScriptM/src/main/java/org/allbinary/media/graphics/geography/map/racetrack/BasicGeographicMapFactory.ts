@@ -34,7 +34,8 @@
     
 
     getInstance5(raceTrackInfo: RaceTrackInfo | null, raceTrackData: RaceTrackData | null, tiledLayerFactoryInterface: AllBinaryTiledLayerFactoryInterface | null, geographicMapCellPositionFactoryInterface: GeographicMapCellPositionFactoryInterface | null, geographicMapCellTypeFactory: GeographicMapCellTypeFactory | null): BasicGeographicMap | null {
-        return new BasicGeographicMap().jinit_BasicGeographicMap_9(SmallIntegerSingletonFactory.getInstance()!.getAt(raceTrackInfo!.getId()!.intValue() + 100 + 1), raceTrackInfo!.getName(), raceTrackData!.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface!.getMiniInstance(raceTrackData), BasicColorFactory.getInstance()!.CLEAR_COLOR, BasicColorFactory.getInstance()!.CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory().jinit_GeographicMapCellPositionBaseFactory_0(), geographicMapCellTypeFactory);
+        if (JThrowable.pending !== null) return null;
+        return new BasicGeographicMap().jinit_BasicGeographicMap_9(jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(jnp(raceTrackInfo!.getId()).intValue() + 100 + 1), raceTrackInfo!.getName(), raceTrackData!.getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface!.getMiniInstance(raceTrackData), jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).CLEAR_COLOR, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory().jinit_GeographicMapCellPositionBaseFactory_0(), geographicMapCellTypeFactory);
     }
 }
 

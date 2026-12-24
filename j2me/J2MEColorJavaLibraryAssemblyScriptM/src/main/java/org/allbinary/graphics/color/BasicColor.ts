@@ -51,6 +51,7 @@
     
 
     jinit_BasicColor_3(alphaValue: i32, value: i32, name: string | null): BasicColor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicColor();
         this.name = name;
@@ -67,16 +68,16 @@
         }
         let alphaInt: i32 = ((tempValue >> 24) & 255);
         this.alpha = (<i16>(alphaInt));
-        this.alphaComponent = ((<f32>(alphaInt))) / (<f32>255.0);
+        this.alphaComponent = ((<f32>(alphaInt))) / (<f32>255.0); if (JThrowable.pending !== null) return this;
         let redInt: i32 = ((tempValue >> 16) & 255);
         this.red = (<i16>(redInt));
-        this.redComponent = ((<f32>(redInt))) / (<f32>255.0);
+        this.redComponent = ((<f32>(redInt))) / (<f32>255.0); if (JThrowable.pending !== null) return this;
         let greenInt: i32 = ((tempValue >> 8) & 255);
         this.green = (<i16>(greenInt));
-        this.greenComponent = ((<f32>(greenInt))) / (<f32>255.0);
+        this.greenComponent = ((<f32>(greenInt))) / (<f32>255.0); if (JThrowable.pending !== null) return this;
         let blueInt: i32 = ((tempValue) & 255);
         this.blue = (<i16>(blueInt));
-        this.blueComponent = ((<f32>(blueInt))) / (<f32>255.0);
+        this.blueComponent = ((<f32>(blueInt))) / (<f32>255.0); if (JThrowable.pending !== null) return this;
         this.value = tempValue;
         return this;
     }
@@ -93,6 +94,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("BasicColor: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Alpha: "); if (JThrowable.pending !== null) return null;

@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (PickupLayerCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); PickupLayerCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PickupLayerCircularStaticPool.jclinitDone = true;
         PickupLayerCircularStaticPool.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_PickupLayerCircularStaticPool_0(): PickupLayerCircularStaticPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryLayerCircularPool_0();
         return this;
     }
@@ -55,6 +59,7 @@
     
 
     getInstanceXYZ(pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface | null, x: i32, y: i32, z: i32): PickedUpLayerInterface | null {
+        if (JThrowable.pending !== null) return null;
         let pickupLayer: PickupLayer | null = changetype<PickupLayer | null>(this.getNextInstance()); if (JThrowable.pending !== null) return null;
         pickupLayer!.initXYZ(x, y, z); if (JThrowable.pending !== null) return null;
         pickupLayer!.init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterfaceFactoryInterface!.getAnimationInterface()); if (JThrowable.pending !== null) return null;

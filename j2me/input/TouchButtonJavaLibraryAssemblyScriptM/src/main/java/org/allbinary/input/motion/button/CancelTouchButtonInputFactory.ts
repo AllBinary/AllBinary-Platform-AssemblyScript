@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (CancelTouchButtonInputFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CancelTouchButtonInputFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CancelTouchButtonInputFactory.jclinitDone = true;
         CancelTouchButtonInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -40,40 +43,43 @@
         CancelTouchButtonInputFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        CancelTouchButtonInputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        CancelTouchButtonInputFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     cancelInputArray: StaticArray<TouchButtonInput | null> | null = null;
 
     jfields_CancelTouchButtonInputFactory(): void {
-    this.cancelInputArray = new StaticArray<TouchButtonInput | null>(InputFactory.getInstance()!.MAX);
+    this.cancelInputArray = new StaticArray<TouchButtonInput | null>(jnp<InputFactory | null>(InputFactory.getInstance()).MAX);
     }
     
 
     static getInstance(): CancelTouchButtonInputFactory | null {
-        if (CancelTouchButtonInputFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            CancelTouchButtonInputFactory.instance = new CancelTouchButtonInputFactory().jinit_CancelTouchButtonInputFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (CancelTouchButtonInputFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new CancelTouchButtonInputFactory().jinit_CancelTouchButtonInputFactory_0(); if (JThrowable.pending !== null) return null; CancelTouchButtonInputFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<CancelTouchButtonInputFactory | null>(CancelTouchButtonInputFactory.instance);
     }
     
 
     jinit_CancelTouchButtonInputFactory_0(): CancelTouchButtonInputFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CancelTouchButtonInputFactory();
         let basicTouchInputFactory: BasicTouchInputFactory | null = BasicTouchInputFactory.getInstance(); if (JThrowable.pending !== null) return this;
         for (let index: i32 = this.cancelInputArray!.length - 1; index >= 0; index--) {
-            this.cancelInputArray![index] = basicTouchInputFactory!.NONE;
-        }
-        this.cancelInputArray![basicTouchInputFactory!.UP!.getSourceId()] = basicTouchInputFactory!.DOWN; if (JThrowable.pending !== null) return this;
-        this.cancelInputArray![basicTouchInputFactory!.DOWN!.getSourceId()] = basicTouchInputFactory!.UP; if (JThrowable.pending !== null) return this;
-        this.cancelInputArray![basicTouchInputFactory!.LEFT!.getSourceId()] = basicTouchInputFactory!.RIGHT; if (JThrowable.pending !== null) return this;
-        this.cancelInputArray![basicTouchInputFactory!.RIGHT!.getSourceId()] = basicTouchInputFactory!.LEFT; if (JThrowable.pending !== null) return this;
+            JArrays.put(this.cancelInputArray, index, basicTouchInputFactory!.NONE); if (JThrowable.pending !== null) return this;
+        } if (JThrowable.pending !== null) return this;
+        JArrays.put(this.cancelInputArray, basicTouchInputFactory!.UP!.getSourceId(), basicTouchInputFactory!.DOWN); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.cancelInputArray, basicTouchInputFactory!.DOWN!.getSourceId(), basicTouchInputFactory!.UP); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.cancelInputArray, basicTouchInputFactory!.LEFT!.getSourceId(), basicTouchInputFactory!.RIGHT); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.cancelInputArray, basicTouchInputFactory!.RIGHT!.getSourceId(), basicTouchInputFactory!.LEFT); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getCancel(touchButtonInput: TouchButtonInput | null): TouchButtonInput | null {
-        return this.cancelInputArray![touchButtonInput!.getSourceId()];
+        if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.cancelInputArray, touchButtonInput!.getSourceId());
     }
 }
 

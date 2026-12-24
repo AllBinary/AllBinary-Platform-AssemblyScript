@@ -34,11 +34,12 @@
     
 
     jinit_AdConfiguration_1(advertIdArray: StaticArray<Object | null> | null): AdConfiguration {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AdConfiguration();
-        this.INNERACTIVE = changetype<string | null>(advertIdArray![0]);
-        this.ADMOB = changetype<string | null>(advertIdArray![1]);
-        this.LEADBOLT = changetype<string | null>(advertIdArray![2]);
+        { const jt = changetype<string | null>(JArrays.get(advertIdArray, 0)); if (JThrowable.pending !== null) return this; this.INNERACTIVE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(JArrays.get(advertIdArray, 1)); if (JThrowable.pending !== null) return this; this.ADMOB = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(JArrays.get(advertIdArray, 2)); if (JThrowable.pending !== null) return this; this.LEADBOLT = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     

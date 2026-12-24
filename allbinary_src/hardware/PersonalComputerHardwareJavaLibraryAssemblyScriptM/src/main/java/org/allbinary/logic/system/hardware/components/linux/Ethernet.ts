@@ -30,6 +30,7 @@
     
 
     jinit_Ethernet_1(data: string | null): Ethernet {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Ethernet();
         this.data = data;

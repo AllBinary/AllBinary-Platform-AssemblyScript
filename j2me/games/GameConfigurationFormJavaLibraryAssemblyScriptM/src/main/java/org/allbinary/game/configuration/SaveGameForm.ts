@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (SaveGameForm.jclinitDone) return;
+        const jsaved = JThrowable.take(); SaveGameForm.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SaveGameForm.jclinitDone = true;
         SaveGameForm.jclinit_FORM(); if (JThrowable.pending !== null) return;
     }
@@ -55,7 +58,8 @@
     
 
     static createForm(commandListener: CommandListener | null, title: string | null, backgrounBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): CommandForm | null {
-        SaveGameForm.FORM = new SaveGameForm().jinit_SaveGameForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        { const jt = new SaveGameForm().jinit_SaveGameForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor); if (JThrowable.pending !== null) return null; SaveGameForm.FORM = jt; }; if (JThrowable.pending !== null) return null;
         return SaveGameForm.FORM;
     }
     
@@ -66,10 +70,11 @@
     
 
     jinit_SaveGameForm_4(commandListener: CommandListener | null, title: string | null, backgrounBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): SaveGameForm {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CommandForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor);
         this.jfields_SaveGameForm();
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
-        let timeString: string | null = JLong.toString1(ABSystemWrapper.getInstance()!.currentTimeMillis()); if (JThrowable.pending !== null) return this;
+        let timeString: string | null = JLong.toString1(jnp<ABSystemWrapper | null>(ABSystemWrapper.getInstance()).currentTimeMillis()); if (JThrowable.pending !== null) return this;
         this.meUtil!.appendItem(this, new TextField().jinit_TextField_4("Name: ", timeString, 30, TextField.ANY)); if (JThrowable.pending !== null) return this;
         this.initCommands(commandListener); if (JThrowable.pending !== null) return this;
         return this;
@@ -77,6 +82,7 @@
     
 
     initCommands(cmdListener: CommandListener | null): void {
+        if (JThrowable.pending !== null) return;
         let gameCommandsFactory: GameCommandsFactory | null = GameCommandsFactory.getInstance(); if (JThrowable.pending !== null) return;
         this.removeAllCommands(); if (JThrowable.pending !== null) return;
         this.addCommand(gameCommandsFactory!.SAVE); if (JThrowable.pending !== null) return;

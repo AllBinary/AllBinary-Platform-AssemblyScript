@@ -36,6 +36,7 @@
     
 
     jinit_LayerInterfaceFactoryImageItem_7(label: string | null, img: Image | null, layout: i32, altText: string | null, basicColor: BasicColor | null, animationArray: StaticArray<Animation | null> | null, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null): LayerInterfaceFactoryImageItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABCustomImageItem_6(label, img, layout, altText, basicColor, 0);
         this.jfields_LayerInterfaceFactoryImageItem();
         this.animationArray = animationArray;
@@ -50,9 +51,10 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationArray!.length; --index >= 0; ) {
-            this.animationArray![index]!.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationArray, index)).paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (WaypointRunnableLogHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointRunnableLogHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointRunnableLogHelper.jclinitDone = true;
         WaypointRunnableLogHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

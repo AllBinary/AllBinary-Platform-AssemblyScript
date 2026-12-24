@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (CanvasDrawLineString.jclinitDone) return;
+        const jsaved = JThrowable.take(); CanvasDrawLineString.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CanvasDrawLineString.jclinitDone = true;
         CanvasDrawLineString.jclinit_NULL_CANVAS_DRAW_LINE_STRING(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_CanvasDrawLineString_2(x: i32, y: i32): CanvasDrawLineString {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CanvasDrawLineString();
         this.x = x;
@@ -70,13 +74,15 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null, string: string | null, line: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         this.drawStringUtil!.drawCenterString(graphics, string, 0, JString.length0(string), this.x, this.y + (line * this.fontHeight)); if (JThrowable.pending !== null) return;
     }

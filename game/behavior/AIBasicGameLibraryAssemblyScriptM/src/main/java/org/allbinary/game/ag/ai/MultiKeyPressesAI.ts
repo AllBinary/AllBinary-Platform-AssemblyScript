@@ -37,6 +37,7 @@
     
 
     jinit_MultiKeyPressesAI_3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): MultiKeyPressesAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_KeyPressesAI_3(hashtable, ownerLayerInterface, gameInput);
         this.jfields_MultiKeyPressesAI();
         this.update(); if (JThrowable.pending !== null) return this;
@@ -49,19 +50,20 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         let gameInput: GameInput | null = this.getGameInput(); if (JThrowable.pending !== null) return;
         let keys: StaticArray<JInteger | null> | null = this.keys;
         let size: i32 = keys!.length;
-        if (this.isOn()) {
+        if (this.isOn()) { if (JThrowable.pending !== null) return;
             for (let index: i32 = 0; index < size; index++) {
-                let key: i32 = keys![index]!.intValue(); if (JThrowable.pending !== null) return;
+                let key: i32 = jnp(JArrays.get(keys, index)).intValue(); if (JThrowable.pending !== null) return;
                 if (key != -1) {
                     gameInput!.add(this.gameKeyEventFactory!.getInstanceForKey(this, key)); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             for (let index: i32 = 0; index < size; index++) {
-                let key: i32 = keys![index]!.intValue(); if (JThrowable.pending !== null) return;
+                let key: i32 = jnp(JArrays.get(keys, index)).intValue(); if (JThrowable.pending !== null) return;
                 if (key != -1) {
                     gameInput!.addForRemoval(this.gameKeyEventFactory!.getInstanceForKey(this, key)); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
@@ -71,7 +73,8 @@
     
 
     toggle(): void {
-        if (this.toggleTimeHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) {
+        if (JThrowable.pending !== null) return;
+        if (this.toggleTimeHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) { if (JThrowable.pending !== null) return;
             super.toggle(); if (JThrowable.pending !== null) return;
             this.update(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -79,7 +82,8 @@
     
 
     disable(): void {
-        if (this.toggleTimeHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) {
+        if (JThrowable.pending !== null) return;
+        if (this.toggleTimeHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) { if (JThrowable.pending !== null) return;
             super.disable(); if (JThrowable.pending !== null) return;
             this.update(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -87,7 +91,8 @@
     
 
     enable(): void {
-        if (this.toggleTimeHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) {
+        if (JThrowable.pending !== null) return;
+        if (this.toggleTimeHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) { if (JThrowable.pending !== null) return;
             super.enable(); if (JThrowable.pending !== null) return;
             this.update(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

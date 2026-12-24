@@ -91,6 +91,7 @@
     
 
     jinit_BasicStoreFront_0(): BasicStoreFront {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicStoreFront();
         return this;
@@ -98,85 +99,91 @@
     
 
     jinit_BasicStoreFront_1(storeHashMap: JHashMap | null): BasicStoreFront {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicStoreFront();
         let storeFrontData: StoreFrontData | null = StoreFrontData.getInstance(); if (JThrowable.pending !== null) return this;
-        this.name = changetype<string | null>(storeHashMap!.get(storeFrontData!.NAME)); if (JThrowable.pending !== null) return this;
-        this.userName = changetype<string | null>(storeHashMap!.get(UserData.USERNAME)); if (JThrowable.pending !== null) return this;
-        this.basketName = changetype<string | null>(storeHashMap!.get(storeFrontData!.NAME)); if (JThrowable.pending !== null) return this;
-        this.homeHostName = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOMEHOSTNAME)); if (JThrowable.pending !== null) return this;
-        this.homeHostNamePath = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOMEHOSTNAMEPATH)); if (JThrowable.pending !== null) return this;
-        this.hostName = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOSTNAME)); if (JThrowable.pending !== null) return this;
-        this.hostNamePath = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOSTNAMEPATH)); if (JThrowable.pending !== null) return this;
-        this.testHomeHostName = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOMEHOSTNAME)); if (JThrowable.pending !== null) return this;
-        this.testHomeHostNamePath = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOMEHOSTNAMEPATH)); if (JThrowable.pending !== null) return this;
-        this.testHostName = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOSTNAME)); if (JThrowable.pending !== null) return this;
-        this.testHostNamePath = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOSTNAMEPATH)); if (JThrowable.pending !== null) return this;
-        this.imagePath = changetype<string | null>(storeHashMap!.get(storeFrontData!.IMAGEPATH)); if (JThrowable.pending !== null) return this;
-        this.staticPath = changetype<string | null>(storeHashMap!.get(storeFrontData!.STATICPATH)); if (JThrowable.pending !== null) return this;
-        this.categoryPath = changetype<string | null>(storeHashMap!.get(storeFrontData!.CATEGORYPATH)); if (JThrowable.pending !== null) return this;
-        this.inventoryControl = changetype<string | null>(storeHashMap!.get(storeFrontData!.INVENTORYCONTROL)); if (JThrowable.pending !== null) return this;
-        this.subStores = changetype<string | null>(storeHashMap!.get(storeFrontData!.SUBSTORES)); if (JThrowable.pending !== null) return this;
-        this.tagLocation = changetype<string | null>(storeHashMap!.get(storeFrontData!.TAGLOCATION)); if (JThrowable.pending !== null) return this;
-        this.packageLocation = changetype<string | null>(storeHashMap!.get(storeFrontData!.PACKAGELOCATION)); if (JThrowable.pending !== null) return this;
-        this.ftp = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTP)); if (JThrowable.pending !== null) return this;
-        this.ftpPath = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTPPATH)); if (JThrowable.pending !== null) return this;
-        this.ftpUserName = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTPUSERNAME)); if (JThrowable.pending !== null) return this;
-        this.ftpPassword = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTPPASSWORD)); if (JThrowable.pending !== null) return this;
-        this.testFtp = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTP)); if (JThrowable.pending !== null) return this;
-        this.testFtpPath = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTPPATH)); if (JThrowable.pending !== null) return this;
-        this.testFtpUserName = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTPUSERNAME)); if (JThrowable.pending !== null) return this;
-        this.testFtpPassword = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTPPASSWORD)); if (JThrowable.pending !== null) return this;
-        this.timeCreated = changetype<string | null>(storeHashMap!.get(EntryData.getInstance()!.TIMECREATED)); if (JThrowable.pending !== null) return this;
-        this.lastModified = changetype<string | null>(storeHashMap!.get(EntryData.getInstance()!.LASTMODIFIED)); if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.NAME)); if (JThrowable.pending !== null) return this; this.name = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(UserData.USERNAME)); if (JThrowable.pending !== null) return this; this.userName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.NAME)); if (JThrowable.pending !== null) return this; this.basketName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOMEHOSTNAME)); if (JThrowable.pending !== null) return this; this.homeHostName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOMEHOSTNAMEPATH)); if (JThrowable.pending !== null) return this; this.homeHostNamePath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOSTNAME)); if (JThrowable.pending !== null) return this; this.hostName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.HOSTNAMEPATH)); if (JThrowable.pending !== null) return this; this.hostNamePath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOMEHOSTNAME)); if (JThrowable.pending !== null) return this; this.testHomeHostName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOMEHOSTNAMEPATH)); if (JThrowable.pending !== null) return this; this.testHomeHostNamePath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOSTNAME)); if (JThrowable.pending !== null) return this; this.testHostName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTHOSTNAMEPATH)); if (JThrowable.pending !== null) return this; this.testHostNamePath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.IMAGEPATH)); if (JThrowable.pending !== null) return this; this.imagePath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.STATICPATH)); if (JThrowable.pending !== null) return this; this.staticPath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.CATEGORYPATH)); if (JThrowable.pending !== null) return this; this.categoryPath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.INVENTORYCONTROL)); if (JThrowable.pending !== null) return this; this.inventoryControl = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.SUBSTORES)); if (JThrowable.pending !== null) return this; this.subStores = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TAGLOCATION)); if (JThrowable.pending !== null) return this; this.tagLocation = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.PACKAGELOCATION)); if (JThrowable.pending !== null) return this; this.packageLocation = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTP)); if (JThrowable.pending !== null) return this; this.ftp = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTPPATH)); if (JThrowable.pending !== null) return this; this.ftpPath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTPUSERNAME)); if (JThrowable.pending !== null) return this; this.ftpUserName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.FTPPASSWORD)); if (JThrowable.pending !== null) return this; this.ftpPassword = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTP)); if (JThrowable.pending !== null) return this; this.testFtp = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTPPATH)); if (JThrowable.pending !== null) return this; this.testFtpPath = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTPUSERNAME)); if (JThrowable.pending !== null) return this; this.testFtpUserName = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(storeFrontData!.TESTFTPPASSWORD)); if (JThrowable.pending !== null) return this; this.testFtpPassword = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(jnp<EntryData | null>(EntryData.getInstance()).TIMECREATED)); if (JThrowable.pending !== null) return this; this.timeCreated = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<string | null>(storeHashMap!.get(jnp<EntryData | null>(EntryData.getInstance()).LASTMODIFIED)); if (JThrowable.pending !== null) return this; this.lastModified = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getTestHtmlPath(): string | null {
+        if (JThrowable.pending !== null) return null;
         return jstr(URLGLOBALS.getTestHtmlPath()) + jstr(this.getCurrentHostNamePath());
     }
     
 
     getCurrentHostName(): string | null {
+        if (JThrowable.pending !== null) return null;
         let location: string | null = null;
-        if (URLGLOBALS.isTestingMode()) {
-            location = this.getTestHostName(); if (JThrowable.pending !== null) return null;
-        } else {
-            location = this.getHostName(); if (JThrowable.pending !== null) return null;
+        if (URLGLOBALS.isTestingMode()) { if (JThrowable.pending !== null) return null;
+            { const jt = this.getTestHostName(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            { const jt = this.getHostName(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return location;
     }
     
 
     getCurrentHostNamePath(): string | null {
+        if (JThrowable.pending !== null) return null;
         let location: string | null = null;
-        if (URLGLOBALS.isTestingMode()) {
-            location = this.getTestHostNamePath(); if (JThrowable.pending !== null) return null;
-        } else {
-            location = this.getHostNamePath(); if (JThrowable.pending !== null) return null;
+        if (URLGLOBALS.isTestingMode()) { if (JThrowable.pending !== null) return null;
+            { const jt = this.getTestHostNamePath(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            { const jt = this.getHostNamePath(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return location;
     }
     
 
     getCurrentHomeHostName(): string | null {
+        if (JThrowable.pending !== null) return null;
         let location: string | null = null;
-        if (URLGLOBALS.isTestingMode()) {
-            location = this.getTestHomeHostName(); if (JThrowable.pending !== null) return null;
-        } else {
-            location = this.getHomeHostName(); if (JThrowable.pending !== null) return null;
+        if (URLGLOBALS.isTestingMode()) { if (JThrowable.pending !== null) return null;
+            { const jt = this.getTestHomeHostName(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            { const jt = this.getHomeHostName(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return location;
     }
     
 
     getCurrentHomeHostNamePath(): string | null {
+        if (JThrowable.pending !== null) return null;
         let location: string | null = null;
-        if (URLGLOBALS.isTestingMode()) {
-            location = this.getTestHomeHostNamePath(); if (JThrowable.pending !== null) return null;
-        } else {
-            location = this.getHomeHostNamePath(); if (JThrowable.pending !== null) return null;
+        if (URLGLOBALS.isTestingMode()) { if (JThrowable.pending !== null) return null;
+            { const jt = this.getTestHomeHostNamePath(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            { const jt = this.getHomeHostNamePath(); if (JThrowable.pending !== null) return null; location = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return location;
     }
@@ -253,11 +260,12 @@
     
 
     getSubStores(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let tokenizer: Tokenizer | null = new Tokenizer().jinit_Tokenizer_1(CommonSeps.getInstance()!.SEMICOLON); if (JThrowable.pending !== null) break;
-            let subStoreVector: BasicArrayList | null = tokenizer!.getTokensFromString(this.subStores, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) break;
+            let tokenizer: Tokenizer | null = new Tokenizer().jinit_Tokenizer_1(jnn(CommonSeps.getInstance()).SEMICOLON); if (JThrowable.pending !== null) break;
+            let subStoreVector: BasicArrayList | null = jnn(tokenizer).getTokensFromString(this.subStores, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) break;
             return subStoreVector;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
         } if (JThrowable.pending !== null) return null;

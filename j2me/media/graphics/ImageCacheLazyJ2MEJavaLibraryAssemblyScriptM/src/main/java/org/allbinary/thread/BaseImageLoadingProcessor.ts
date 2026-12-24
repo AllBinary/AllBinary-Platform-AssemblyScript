@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BaseImageLoadingProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); BaseImageLoadingProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BaseImageLoadingProcessor.jclinitDone = true;
         BaseImageLoadingProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -34,12 +34,14 @@
     
 
     static createFactory(): RotationAnimationFactory | null {
-        let totalAngle: i16 = AngleFactory.getInstance()!.TOTAL_ANGLE; if (JThrowable.pending !== null) return null;
-        return new RotationAnimationFactory().jinit_RotationAnimationFactory_2(totalAngle, (<i16>(((<i32>(totalAngle)) / GameConfigurationCentral.getInstance()!.getGameControlFidelity()))));
+        if (JThrowable.pending !== null) return null;
+        let totalAngle: i16 = jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE; if (JThrowable.pending !== null) return null;
+        return new RotationAnimationFactory().jinit_RotationAnimationFactory_2(totalAngle, (<i16>((jidiv(<i32>((<i32>(totalAngle))), <i32>(jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).getGameControlFidelity()))))));
     }
     
 
     jinit_RotationAnimationFactory_2(totalAngle: i16, angleIncrement: i16): RotationAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RotationAnimationFactory();
         this.totalAngle = totalAngle;
@@ -49,11 +51,13 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return NullRotationAnimation.createTotalAngle(AngleInfo.getInstance1(this.angleIncrement), this.totalAngle, AnimationBehavior.getInstance());
     }
     
 
     getInstanceAnimation(animationInterface: Animation | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return NullRotationAnimation.createTotalAngle(AngleInfo.getInstance1(this.angleIncrement), this.totalAngle, AnimationBehavior.getInstance());
     }
     

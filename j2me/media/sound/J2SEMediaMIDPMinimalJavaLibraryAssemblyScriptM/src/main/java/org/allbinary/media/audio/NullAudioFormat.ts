@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullAudioFormat.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullAudioFormat.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullAudioFormat.jclinitDone = true;
         NullAudioFormat.jclinit_NULL_AUDIO_FORMAT(); if (JThrowable.pending !== null) return;
     }

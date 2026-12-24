@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ScreenListenerHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScreenListenerHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScreenListenerHandler.jclinitDone = true;
         ScreenListenerHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,16 +62,19 @@
     
 
     setListener(screenListenerInterface: ScreenListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.screenListenerInterface = screenListenerInterface;
     }
     
 
     fireWithState(isFullScreen: bool): void {
+        if (JThrowable.pending !== null) return;
         this.screenListenerInterface!.onFullScreen(isFullScreen); if (JThrowable.pending !== null) return;
     }
     
 
     fire(): void {
+        if (JThrowable.pending !== null) return;
         this.screenListenerInterface!.onFullScreenDisplay(); if (JThrowable.pending !== null) return;
     }
 }

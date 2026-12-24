@@ -24,6 +24,7 @@
     
 
     jinit_UniformLightPositionOpenGLProcessor_2(shaderComposite: ShaderComposite | null, handleIndex: i32): UniformLightPositionOpenGLProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_OpenGLObject3dProcessor_0();
         return this;
     }

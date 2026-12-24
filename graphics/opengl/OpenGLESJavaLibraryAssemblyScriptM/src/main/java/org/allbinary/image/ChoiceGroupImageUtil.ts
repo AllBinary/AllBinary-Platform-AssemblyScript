@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (ChoiceGroupImageUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ChoiceGroupImageUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ChoiceGroupImageUtil.jclinitDone = true;
         ChoiceGroupImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,14 +62,15 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         let choiceGroupFactory: ChoiceGroupImageFactory | null = ChoiceGroupImageFactory.getInstance(); if (JThrowable.pending !== null) return;
         let imageArray: StaticArray<Image | null> | null = choiceGroupFactory!.getImageArray(); if (JThrowable.pending !== null) return;
-        if (features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
+        if (features!.isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return;
             let preResourceImageUtil: PreResourceImageUtil | null = PreResourceImageUtil.getInstance(); if (JThrowable.pending !== null) return;
             let size: i32 = imageArray!.length;
             for (let index: i32 = 0; index < size; index++) {
-                imageArray![index] = preResourceImageUtil!.encapsulate(imageArray![index]); if (JThrowable.pending !== null) return;
+                JArrays.put(imageArray, index, preResourceImageUtil!.encapsulate(JArrays.get(imageArray, index))); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             choiceGroupFactory!.init(imageArray); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -74,14 +78,15 @@
     
 
     update_1_GL(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         let choiceGroupFactory: ChoiceGroupImageFactory | null = ChoiceGroupImageFactory.getInstance(); if (JThrowable.pending !== null) return;
         let imageArray: StaticArray<Image | null> | null = choiceGroupFactory!.getImageArray(); if (JThrowable.pending !== null) return;
-        if (features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
+        if (features!.isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return;
             let preResourceImageUtil: PreResourceImageUtil | null = PreResourceImageUtil.getInstance(); if (JThrowable.pending !== null) return;
             let size: i32 = imageArray!.length;
             for (let index: i32 = 0; index < size; index++) {
-                preResourceImageUtil!.updateGL(gl, imageArray![index]); if (JThrowable.pending !== null) return;
+                preResourceImageUtil!.updateGL(gl, JArrays.get(imageArray, index)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         choiceGroupFactory!.init(imageArray); if (JThrowable.pending !== null) return;
@@ -89,14 +94,15 @@
     
 
     update_1_Graphics(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         let choiceGroupFactory: ChoiceGroupImageFactory | null = ChoiceGroupImageFactory.getInstance(); if (JThrowable.pending !== null) return;
         let imageArray: StaticArray<Image | null> | null = choiceGroupFactory!.getImageArray(); if (JThrowable.pending !== null) return;
-        if (features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
+        if (features!.isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return;
             let preResourceImageUtil: PreResourceImageUtil | null = PreResourceImageUtil.getInstance(); if (JThrowable.pending !== null) return;
             let size: i32 = imageArray!.length;
             for (let index: i32 = 0; index < size; index++) {
-                preResourceImageUtil!.update(graphics, imageArray![index]); if (JThrowable.pending !== null) return;
+                preResourceImageUtil!.update(graphics, JArrays.get(imageArray, index)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         choiceGroupFactory!.init(imageArray); if (JThrowable.pending !== null) return;

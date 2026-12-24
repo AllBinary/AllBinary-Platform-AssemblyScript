@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (UnitTechnologySingletonFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); UnitTechnologySingletonFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UnitTechnologySingletonFactory.jclinitDone = true;
         UnitTechnologySingletonFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_UnitTechnologySingletonFactory_0(): UnitTechnologySingletonFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_UnitTechnologySingletonFactory();
         return this;
@@ -68,6 +72,7 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.setDamage(0); if (JThrowable.pending !== null) return;
         this.setHealth(0); if (JThrowable.pending !== null) return;
         this.setReload(0); if (JThrowable.pending !== null) return;
@@ -82,6 +87,7 @@
     
 
     setDamage(damage: i32): void {
+        if (JThrowable.pending !== null) return;
         this.damage = damage;
     }
     
@@ -92,6 +98,7 @@
     
 
     setHealth(health: i32): void {
+        if (JThrowable.pending !== null) return;
         this.health = health;
     }
     
@@ -102,6 +109,7 @@
     
 
     setReload(reload: i32): void {
+        if (JThrowable.pending !== null) return;
         this.reload = reload;
     }
     
@@ -112,6 +120,7 @@
     
 
     setRepair(repair: i32): void {
+        if (JThrowable.pending !== null) return;
         this.repair = repair;
     }
     
@@ -122,6 +131,7 @@
     
 
     setSpeed(speed: i32): void {
+        if (JThrowable.pending !== null) return;
         this.speed = speed;
     }
 }

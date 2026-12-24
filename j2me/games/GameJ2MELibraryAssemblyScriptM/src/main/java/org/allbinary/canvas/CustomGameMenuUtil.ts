@@ -32,12 +32,13 @@
     
 
     static add(canvas: MyCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         let gameCommandsFactory: GameCommandsFactory | null = GameCommandsFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (AppletUtil.isAppletLoader(canvas)) {
-        } else if (J2MEUtil.isHTML()) {
-        } else {
+        if (AppletUtil.isAppletLoader(canvas)) { if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return; if (J2MEUtil.isHTML()) { if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
             canvas!.addCommand(gameCommandsFactory!.EXIT_COMMAND); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
 }
 

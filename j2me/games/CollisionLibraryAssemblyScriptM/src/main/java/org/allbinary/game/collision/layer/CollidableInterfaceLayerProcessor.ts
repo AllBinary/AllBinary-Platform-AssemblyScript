@@ -28,23 +28,26 @@
     
 
     jinit_CollidableInterfaceLayerProcessor_0(): CollidableInterfaceLayerProcessor {
-        super.jinit_LayerProcessor_1(new CollidableInterfaceLayerManager().jinit_CollidableInterfaceLayerManager_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerProcessor_1(new CollidableInterfaceLayerManager().jinit_CollidableInterfaceLayerManager_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAt(allBinaryLayerManager: AllBinaryLayerManager | null, layerInterface: AllBinaryLayer | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null = changetype<CollidableInterfaceCompositeInterface | null>(layerInterface);
-        if (collidableInterfaceCompositeInterface!.getCollidableInferface()!.isCollidable(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface))) {
-            AllBinaryCollisionManager.getInstance()!.process(this.getLayerManager(), collidableInterfaceCompositeInterface, index); if (JThrowable.pending !== null) return;
+        if (jnp<CollidableBaseBehavior | null>(collidableInterfaceCompositeInterface!.getCollidableInferface()).isCollidable(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface))) { if (JThrowable.pending !== null) return;
+            jnp<AllBinaryCollisionManager | null>(AllBinaryCollisionManager.getInstance()).process(this.getLayerManager(), collidableInterfaceCompositeInterface, index); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isProcessorLayer(layerInterface: AllBinaryLayer | null): bool {
-        if (layerInterface!.implmentsCollidableInterface()) {
+        if (JThrowable.pending !== null) return false;
+        if (layerInterface!.implmentsCollidableInterface()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

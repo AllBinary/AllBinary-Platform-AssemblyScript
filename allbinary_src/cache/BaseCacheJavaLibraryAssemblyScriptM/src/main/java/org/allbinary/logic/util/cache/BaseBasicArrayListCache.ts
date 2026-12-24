@@ -40,6 +40,7 @@
     
 
     log(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("S: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.list!.size()); if (JThrowable.pending !== null) return null;

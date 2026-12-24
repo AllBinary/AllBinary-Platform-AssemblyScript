@@ -31,10 +31,11 @@
     
 
     jinit_Portion_1(hashMap: JHashMap | null): Portion {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Portion();
-        this.current = changetype<JInteger | null>(hashMap!.get("current")); if (JThrowable.pending !== null) return this;
-        this.total = changetype<JInteger | null>(hashMap!.get("total")); if (JThrowable.pending !== null) return this;
+        { const jt = changetype<JInteger | null>(hashMap!.get("current")); if (JThrowable.pending !== null) return this; this.current = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<JInteger | null>(hashMap!.get("total")); if (JThrowable.pending !== null) return this; this.total = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     

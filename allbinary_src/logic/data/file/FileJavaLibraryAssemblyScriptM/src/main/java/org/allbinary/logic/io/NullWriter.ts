@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullWriter.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullWriter.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullWriter.jclinitDone = true;
         NullWriter.jclinit_NULL_WRITER(); if (JThrowable.pending !== null) return;
     }

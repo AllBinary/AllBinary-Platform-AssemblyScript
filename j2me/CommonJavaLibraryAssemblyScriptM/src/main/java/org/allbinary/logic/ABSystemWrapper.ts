@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ABSystemWrapper.jclinitDone) return;
+        const jsaved = JThrowable.take(); ABSystemWrapper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ABSystemWrapper.jclinitDone = true;
         ABSystemWrapper.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,11 +57,13 @@
     
 
     arraycopy(src: Object | null, srcPos: i32, dest: Object | null, destPos: i32, length: i32): void {
+        if (JThrowable.pending !== null) return;
         JSystem.arraycopy(src, srcPos, dest, destPos, length); if (JThrowable.pending !== null) return;
     }
     
 
     currentTimeMillis(): i64 {
+        if (JThrowable.pending !== null) return 0;
         return JSystem.currentTimeMillis();
     }
 }

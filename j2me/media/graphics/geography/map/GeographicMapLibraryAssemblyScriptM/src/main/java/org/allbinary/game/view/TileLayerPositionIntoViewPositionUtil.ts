@@ -33,8 +33,9 @@
     
 
     static init(gameCanvasInterface: AllBinaryGameCanvas | null, viewPosition: TileLayerPositionIntoViewPosition | null): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(gameCanvasInterface!.getLayerManager()); if (JThrowable.pending !== null) return;
-        let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return;
+        let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return;
         let tiledLayer: AllBinaryTiledLayer | null = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return;
         viewPosition!.setTiledLayer(tiledLayer); if (JThrowable.pending !== null) return;
     }

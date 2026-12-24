@@ -24,10 +24,11 @@
     
 
     jinit_AbFilePath_1(aPath: string | null): AbFilePath {
-        super.jinit_AbPath_2(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AbPath_2(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING); if (JThrowable.pending !== null) return this;
         let pathData: AbPathData | null = AbPathData.getInstance(); if (JThrowable.pending !== null) return this;
         let abPathUtil: PathUtil | null = PathUtil.getInstance(); if (JThrowable.pending !== null) return this;
-        this.schema = this.getSchema(aPath); if (JThrowable.pending !== null) return this;
+        { const jt = this.getSchema(aPath); if (JThrowable.pending !== null) return this; this.schema = jt; }; if (JThrowable.pending !== null) return this;
         this.setName(pathData!.getNameFromPath(aPath)); if (JThrowable.pending !== null) return this;
         this.setPath(abPathUtil!.adjust(this.getPathFromPath(JObject.jtoString(abPathUtil!.removeNameFromPath(aPath))))); if (JThrowable.pending !== null) return this;
         return this;

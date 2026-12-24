@@ -33,7 +33,8 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 

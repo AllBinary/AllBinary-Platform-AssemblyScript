@@ -68,9 +68,9 @@
     
     this.START_SERVER = "Start With Server #";
     this.TRYING = "Trying Server #";
-    this.SEP = CommonLabels.getInstance()!.COLON_SEP;
+    this.SEP = jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP;
     this.CLIENT_INFO = "Client Info: \n";
-    this.RESULT = jstr(CommonLabels.getInstance()!.RESULT_) + jstr(CommonSeps.getInstance()!.NEW_LINE);
+    this.RESULT = jstr(jnp<CommonLabels | null>(CommonLabels.getInstance()).RESULT_) + jstr(jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE);
     this.INVALID = "License data is Invalid Trying Other Servers";
     this.EXCEPTION_IN_CLIENT = "Exception in client";
     this.SERVER_REPORTED_ERROR = "Server reported error";
@@ -83,17 +83,18 @@
     
 
     jinit_XmlRpcAbeClient_2(clientInfo: AbeClientInformationInterface | null, remoteMethod: string | null): XmlRpcAbeClient {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_XmlRpcAbeClient();
         this.remoteMethod = remoteMethod;
         this.clientInfo = clientInfo;
-        if (clientInfo!.getNumberOfLicenseServers() > 1) {
-            this.maxServers = clientInfo!.getNumberOfLicenseServers() - 2; if (JThrowable.pending !== null) return this;
-            this.start = this.myRandomFactory!.getAbsoluteNextInt(this.maxServers) + 1; if (JThrowable.pending !== null) return this;
-        } else if (clientInfo!.getNumberOfLicenseServers() == 1) {
+        if (clientInfo!.getNumberOfLicenseServers() > 1) { if (JThrowable.pending !== null) return this;
+            { const jt = clientInfo!.getNumberOfLicenseServers() - 2; if (JThrowable.pending !== null) return this; this.maxServers = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = this.myRandomFactory!.getAbsoluteNextInt(this.maxServers) + 1; if (JThrowable.pending !== null) return this; this.start = jt; }; if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this; if (clientInfo!.getNumberOfLicenseServers() == 1) { if (JThrowable.pending !== null) return this;
             this.maxServers = 0;
             this.start = 0;
-        } if (JThrowable.pending !== null) return this;
+        } } if (JThrowable.pending !== null) return this;
         this.isDone = false;
         this.server = this.start;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return this;
@@ -107,20 +108,22 @@
     
 
     get(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return null;
-        return NullUtil.getInstance()!.NULL_OBJECT;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     tryAnother(anyType: Object | null): Object | null {
-        if (this.getServer() < this.getMaxServers()) {
+        if (JThrowable.pending !== null) return null;
+        if (this.getServer() < this.getMaxServers()) { if (JThrowable.pending !== null) return null;
             this.setServer(this.getServer() + 1); if (JThrowable.pending !== null) return null;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             this.setServer(0); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (this.getServer() != this.getStart() && !this.isIsDone()) {
+        if (this.getServer() != this.getStart() && !this.isIsDone()) { if (JThrowable.pending !== null) return null;
             return this.get(anyType);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             this.setIsDone(true); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1("Tried All Servers But Still Failed")); return null; }
@@ -139,6 +142,7 @@
     
 
     setClient(client: XmlRpcClient | null): void {
+        if (JThrowable.pending !== null) return;
         this.client = client;
     }
     
@@ -149,6 +153,7 @@
     
 
     setServer(server: i32): void {
+        if (JThrowable.pending !== null) return;
         this.server = server;
     }
     
@@ -159,6 +164,7 @@
     
 
     setStart(start: i32): void {
+        if (JThrowable.pending !== null) return;
         this.start = start;
     }
     
@@ -169,6 +175,7 @@
     
 
     setMaxServers(maxServers: i32): void {
+        if (JThrowable.pending !== null) return;
         this.maxServers = maxServers;
     }
     
@@ -179,6 +186,7 @@
     
 
     setIsDone(isDone: bool): void {
+        if (JThrowable.pending !== null) return;
         this.isDone = isDone;
     }
     

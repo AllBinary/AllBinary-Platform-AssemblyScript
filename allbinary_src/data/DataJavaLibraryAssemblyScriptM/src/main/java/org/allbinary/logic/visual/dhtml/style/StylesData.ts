@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (StylesData.jclinitDone) return;
+        const jsaved = JThrowable.take(); StylesData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StylesData.jclinitDone = true;
         StylesData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_StylesData_0(): StylesData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StylesData();
         return this;

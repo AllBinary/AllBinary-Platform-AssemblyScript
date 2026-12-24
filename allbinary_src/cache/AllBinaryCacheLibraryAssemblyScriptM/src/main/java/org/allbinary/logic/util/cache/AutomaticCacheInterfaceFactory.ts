@@ -23,12 +23,14 @@
     
 
     jinit_AutomaticCacheInterfaceFactory_0(): AutomaticCacheInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getInstance3(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface | null, cacheType: CacheType | null, cachePolicy: CachePolicy | null): AutomaticCacheInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(jstr("No such ") + jstr(JObject.jtoString(cacheType)))); return null; }
         return null;
     }

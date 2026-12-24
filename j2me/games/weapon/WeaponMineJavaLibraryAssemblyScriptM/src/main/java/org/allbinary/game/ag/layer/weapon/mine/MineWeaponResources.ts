@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (MineWeaponResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); MineWeaponResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MineWeaponResources.jclinitDone = true;
         MineWeaponResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -40,7 +43,7 @@
         MineWeaponResources.jv_instance = value;
     }
     static jclinit_instance(): void {
-        MineWeaponResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        MineWeaponResources.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     DROP_TEXT_RESOURCE: string | null = null;
     DROP_RESOURCE: string | null = null;
@@ -54,14 +57,16 @@
     
 
     static getInstance(): MineWeaponResources | null {
-        if (MineWeaponResources.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            MineWeaponResources.instance = new MineWeaponResources().jinit_MineWeaponResources_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (MineWeaponResources.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new MineWeaponResources().jinit_MineWeaponResources_0(); if (JThrowable.pending !== null) return null; MineWeaponResources.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<MineWeaponResources | null>(MineWeaponResources.instance);
     }
     
 
     jinit_MineWeaponResources_0(): MineWeaponResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicGameResources_0();
         this.jfields_MineWeaponResources();
         let ROOT: string | null = "/mine";

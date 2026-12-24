@@ -48,7 +48,7 @@
     jfields_MotionGestureRecognizer(): void {
     this.logUtil = LogUtil.getInstance();
     this.j2seMath = J2SEMath.getInstance();
-    this.origin = PointFactory.getInstance()!.ZERO_ZERO;
+    this.origin = jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO;
     this.previous = this.origin;
     this.intermediate = this.origin;
     this.line = new Line().jinit_Line_2(this.origin, this.origin);
@@ -60,17 +60,18 @@
     
 
     jinit_MotionGestureRecognizer_1(id: i32): MotionGestureRecognizer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MotionGestureRecognizer();
-        this.motionEventCircularPool = MotionEventCircularPool.createPool(id); if (JThrowable.pending !== null) return this;
+        { const jt = MotionEventCircularPool.createPool(id); if (JThrowable.pending !== null) return this; this.motionEventCircularPool = jt; }; if (JThrowable.pending !== null) return this;
         let motionGesturesHandler: BasicEventHandler | null = new BasicEventHandler().jinit_BasicEventHandler_0(); if (JThrowable.pending !== null) return this;
         let movedMotionGesturesHandler: BasicEventHandler | null = motionGesturesHandler;
         let scrolledMotionGesturesHandler: BasicEventHandler | null = motionGesturesHandler;
         do {
-            motionGesturesHandler = BasicMotionGesturesHandler.getInstance(); if (JThrowable.pending !== null) break;
-            movedMotionGesturesHandler = MovedMotionGesturesHandler.getInstance(); if (JThrowable.pending !== null) break;
-            scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler.getInstance(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = BasicMotionGesturesHandler.getInstance(); if (JThrowable.pending !== null) break; motionGesturesHandler = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = MovedMotionGesturesHandler.getInstance(); if (JThrowable.pending !== null) break; movedMotionGesturesHandler = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = ScrolledMotionGesturesHandler.getInstance(); if (JThrowable.pending !== null) break; scrolledMotionGesturesHandler = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return this;
@@ -83,9 +84,10 @@
     
 
     processPressedMotionEvent(current: GPoint | null, deviceId: i32, button: i32): bool {
+        if (JThrowable.pending !== null) return false;
         this.intermediate = this.origin;
         this.previous = this.origin;
-        let event: MotionGestureEvent | null = this.motionEventCircularPool!.getInstance1(TouchMotionGestureFactory.getInstance()!.PRESSED); if (JThrowable.pending !== null) return false;
+        let event: MotionGestureEvent | null = this.motionEventCircularPool!.getInstance1(jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).PRESSED); if (JThrowable.pending !== null) return false;
         event!.setPreviousPoint(this.previous); if (JThrowable.pending !== null) return false;
         event!.setCurrentPoint(current); if (JThrowable.pending !== null) return false;
         this.motionGesturesHandler!.fireEvent(event); if (JThrowable.pending !== null) return false;
@@ -94,7 +96,8 @@
     
 
     processReleasedMotionEvent(current: GPoint | null, deviceId: i32, button: i32): bool {
-        let event: MotionGestureEvent | null = this.motionEventCircularPool!.getInstance1(TouchMotionGestureFactory.getInstance()!.RELEASED); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let event: MotionGestureEvent | null = this.motionEventCircularPool!.getInstance1(jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).RELEASED); if (JThrowable.pending !== null) return false;
         event!.setPreviousPoint(this.previous); if (JThrowable.pending !== null) return false;
         event!.setCurrentPoint(current); if (JThrowable.pending !== null) return false;
         this.motionGesturesHandler!.fireEvent(event); if (JThrowable.pending !== null) return false;
@@ -103,6 +106,7 @@
     
 
     processDraggedMotionEvent(current: GPoint | null, deviceId: i32, buttonMask: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.previous == this.origin || this.intermediate == this.origin) {
             this.previous = current;
             this.intermediate = current;
@@ -110,8 +114,8 @@
         }
         this.line!.setP1(this.previous); if (JThrowable.pending !== null) return;
         this.line!.setP2(current); if (JThrowable.pending !== null) return;
-        let minimumMotionGesture: i32 = MotionGestureConfigurationFactory.getInstance()!.getMinimumMotionGesture(); if (JThrowable.pending !== null) return;
-        if (this.j2seMath!.abs((<f32>(this.line!.getDeltaX()))) < (<f32>(minimumMotionGesture)) && this.j2seMath!.abs((<f32>(this.line!.getDeltaY()))) < (<f32>(minimumMotionGesture))) {
+        let minimumMotionGesture: i32 = jnp<MotionGestureConfiguration | null>(MotionGestureConfigurationFactory.getInstance()).getMinimumMotionGesture(); if (JThrowable.pending !== null) return;
+        if (this.j2seMath!.abs((<f32>(this.line!.getDeltaX()))) < (<f32>(minimumMotionGesture)) && this.j2seMath!.abs((<f32>(this.line!.getDeltaY()))) < (<f32>(minimumMotionGesture))) { if (JThrowable.pending !== null) return;
             this.intermediate = current;
             return;
         } if (JThrowable.pending !== null) return;
@@ -122,34 +126,34 @@
         let newMotionGesture: MotionGestureInput | null = touchMotionGestureFactory!.NO_MOTION;
         let diagonalToleranceHigher: f64 = 12.0;
         let diagonalToleranceLower: f64 = 12.0;
-        if (conf!.isDiagonalMotionGestureAllowed()) {
-            diagonalToleranceHigher = (<f64>((90 - conf!.getDiagonalTolerance()))); if (JThrowable.pending !== null) return;
-            diagonalToleranceLower = (<f64>(conf!.getDiagonalTolerance())); if (JThrowable.pending !== null) return;
+        if (conf!.isDiagonalMotionGestureAllowed()) { if (JThrowable.pending !== null) return;
+            { const jt = (<f64>((90 - conf!.getDiagonalTolerance()))); if (JThrowable.pending !== null) return; diagonalToleranceHigher = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = (<f64>(conf!.getDiagonalTolerance())); if (JThrowable.pending !== null) return; diagonalToleranceLower = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (absGradient > JMath.tan(JMath.toRadians(diagonalToleranceHigher))) {
-            if (this.line!.getDeltaY() > 0.0) {
+        if (absGradient > JMath.tan(JMath.toRadians(diagonalToleranceHigher))) { if (JThrowable.pending !== null) return;
+            if (this.line!.getDeltaY() > 0.0) { if (JThrowable.pending !== null) return;
                 newMotionGesture = touchMotionGestureFactory!.UP;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 newMotionGesture = touchMotionGestureFactory!.DOWN;
             } if (JThrowable.pending !== null) return;
-        } else {
-            if (absGradient < JMath.tan(JMath.toRadians(diagonalToleranceLower))) {
-                if (this.line!.getDeltaX() > 0.0) {
+        } else { if (JThrowable.pending !== null) return;
+            if (absGradient < JMath.tan(JMath.toRadians(diagonalToleranceLower))) { if (JThrowable.pending !== null) return;
+                if (this.line!.getDeltaX() > 0.0) { if (JThrowable.pending !== null) return;
                     newMotionGesture = touchMotionGestureFactory!.LEFT;
-                } else {
+                } else { if (JThrowable.pending !== null) return;
                     newMotionGesture = touchMotionGestureFactory!.RIGHT;
                 } if (JThrowable.pending !== null) return;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 if (gradient > 0.0) {
-                    if (this.line!.getDeltaX() > 0.0) {
+                    if (this.line!.getDeltaX() > 0.0) { if (JThrowable.pending !== null) return;
                         newMotionGesture = touchMotionGestureFactory!.DIAGONAL_UP_LEFT;
-                    } else {
+                    } else { if (JThrowable.pending !== null) return;
                         newMotionGesture = touchMotionGestureFactory!.DIAGONAL_DOWN_RIGHT;
                     } if (JThrowable.pending !== null) return;
                 } else {
-                    if (this.line!.getDeltaX() > 0.0) {
+                    if (this.line!.getDeltaX() > 0.0) { if (JThrowable.pending !== null) return;
                         newMotionGesture = touchMotionGestureFactory!.DIAGONAL_DOWN_LEFT;
-                    } else {
+                    } else { if (JThrowable.pending !== null) return;
                         newMotionGesture = touchMotionGestureFactory!.DIAGONAL_UP_RIGHT;
                     } if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
@@ -166,7 +170,8 @@
     
 
     processMovedMotionEvent(current: GPoint | null, deviceId: i32, button: i32): bool {
-        let event: MotionGestureEvent | null = this.motionEventCircularPool!.getInstance1(TouchMotionGestureFactory.getInstance()!.NO_MOTION); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let event: MotionGestureEvent | null = this.motionEventCircularPool!.getInstance1(jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).NO_MOTION); if (JThrowable.pending !== null) return false;
         event!.setPreviousPoint(this.previous); if (JThrowable.pending !== null) return false;
         event!.setCurrentPoint(current); if (JThrowable.pending !== null) return false;
         this.movedMotionGesturesHandler!.fireEvent(event); if (JThrowable.pending !== null) return false;
@@ -175,6 +180,7 @@
     
 
     processScrolledMotionEvent(current: GPoint | null, deviceId: i32, button: i32): bool {
+        if (JThrowable.pending !== null) return false;
         let touchMotionGestureFactory: TouchMotionGestureFactory | null = TouchMotionGestureFactory.getInstance(); if (JThrowable.pending !== null) return false;
         let newMotionGesture: MotionGestureInput | null = touchMotionGestureFactory!.NO_MOTION;
         if (button > 0) {

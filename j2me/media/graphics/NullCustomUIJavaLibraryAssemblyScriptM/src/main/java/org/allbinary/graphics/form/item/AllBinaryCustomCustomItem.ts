@@ -21,6 +21,7 @@
     
 
     jinit_AllBinaryCustomCustomItem_3(label: string | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): AllBinaryCustomCustomItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABCustomItem_3(label, backgroundBasicColor, foregroundBasicColor);
         this.jfields_AllBinaryCustomCustomItem();
         return this;

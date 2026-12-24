@@ -28,6 +28,7 @@
     
 
     jinit_ShapeType_1(name: string | null): ShapeType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ShapeType();
         this.name = name;

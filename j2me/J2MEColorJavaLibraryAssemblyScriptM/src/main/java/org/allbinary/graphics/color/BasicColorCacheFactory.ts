@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (BasicColorCacheFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicColorCacheFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicColorCacheFactory.jclinitDone = true;
         BasicColorCacheFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
     hashtable: ABHashtable | null = null;
 
     jfields_BasicColorCacheFactory(): void {
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
     
 
@@ -55,6 +58,7 @@
     
 
     jinit_BasicColorCacheFactory_0(): BasicColorCacheFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicColorCacheFactory();
         return this;
@@ -62,14 +66,16 @@
     
 
     add(basicDefaultColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.put(new JInteger().jinit_JInteger_1(basicDefaultColor!.intValue()), basicDefaultColor); if (JThrowable.pending !== null) return;
     }
     
 
     getAndOrCreate(integer: JInteger | null): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         let basicColor: BasicColor | null = changetype<BasicColor | null>(this.hashtable!.get(integer)); if (JThrowable.pending !== null) return null;
         if (basicColor == null) {
-            basicColor = BasicColorFactory.getInstance()!.createInstance(integer!.intValue()); if (JThrowable.pending !== null) return null;
+            { const jt = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).createInstance(integer!.intValue()); if (JThrowable.pending !== null) return null; basicColor = jt; }; if (JThrowable.pending !== null) return null;
             this.hashtable!.put(integer, basicColor); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return basicColor;

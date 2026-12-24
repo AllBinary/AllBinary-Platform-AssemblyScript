@@ -37,6 +37,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("All: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.rtsLayerList!.size()); if (JThrowable.pending !== null) return null;

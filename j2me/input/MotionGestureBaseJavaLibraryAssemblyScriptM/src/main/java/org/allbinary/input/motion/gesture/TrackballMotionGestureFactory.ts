@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (TrackballMotionGestureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TrackballMotionGestureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TrackballMotionGestureFactory.jclinitDone = true;
         TrackballMotionGestureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -40,7 +43,7 @@
         TrackballMotionGestureFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        TrackballMotionGestureFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        TrackballMotionGestureFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     LEFT: MotionGestureInput | null = null;
     RIGHT: MotionGestureInput | null = null;
@@ -56,21 +59,23 @@
     
 
     static getInstance(): TrackballMotionGestureFactory | null {
-        if (TrackballMotionGestureFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            TrackballMotionGestureFactory.instance = new TrackballMotionGestureFactory().jinit_TrackballMotionGestureFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (TrackballMotionGestureFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new TrackballMotionGestureFactory().jinit_TrackballMotionGestureFactory_0(); if (JThrowable.pending !== null) return null; TrackballMotionGestureFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<TrackballMotionGestureFactory | null>(TrackballMotionGestureFactory.instance);
     }
     
 
     jinit_TrackballMotionGestureFactory_0(): TrackballMotionGestureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TrackballMotionGestureFactory();
-        let MAX: i32 = InputFactory.getInstance()!.MAX; if (JThrowable.pending !== null) return this;
-        this.LEFT = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 26, "L Trackball"); if (JThrowable.pending !== null) return this;
-        this.RIGHT = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 27, "R Trackball"); if (JThrowable.pending !== null) return this;
-        this.UP = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 28, "Up Trackball"); if (JThrowable.pending !== null) return this;
-        this.DOWN = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 29, "D Trackball"); if (JThrowable.pending !== null) return this;
+        let MAX: i32 = jnp<InputFactory | null>(InputFactory.getInstance()).MAX; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 26, "L Trackball"); if (JThrowable.pending !== null) return this; this.LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 27, "R Trackball"); if (JThrowable.pending !== null) return this; this.RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 28, "Up Trackball"); if (JThrowable.pending !== null) return this; this.UP = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureInput().jinit_MotionGestureInput_2(MAX - 29, "D Trackball"); if (JThrowable.pending !== null) return this; this.DOWN = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

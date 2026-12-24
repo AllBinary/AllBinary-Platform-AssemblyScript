@@ -28,6 +28,7 @@
     
 
     jinit_GLHolder_0(): GLHolder {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GLHolder();
         return this;

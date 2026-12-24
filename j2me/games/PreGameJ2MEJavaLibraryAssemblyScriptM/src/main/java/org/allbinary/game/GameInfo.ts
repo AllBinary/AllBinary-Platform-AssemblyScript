@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (GameInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameInfo.jclinitDone = true;
         GameInfo.jclinit_NONE(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
         GameInfo.jv_NONE = value;
     }
     static jclinit_NONE(): void {
-        GameInfo.jv_NONE = new GameInfo().jinit_GameInfo_5(GameTypeFactory.getInstance()!.NONE, GameMode.NONE, PlayerTypesFactory.getInstance()!.PLAYER_TYPE_ONE, -1, -1);
+        GameInfo.jv_NONE = new GameInfo().jinit_GameInfo_5(jnp<GameTypeFactory | null>(GameTypeFactory.getInstance()).NONE, GameMode.NONE, jnp<PlayerTypesFactory | null>(PlayerTypesFactory.getInstance()).PLAYER_TYPE_ONE, -1, -1);
     }
     @lazy static readonly LEVEL_NAME: string | null = "LEVEL";
     logUtil: LogUtil | null = null;
@@ -74,6 +77,7 @@
     
 
     jinit_GameInfo_5(gameType: GameType | null, gameMode: GameMode | null, playerType: PlayerType | null, highestLevel: i32, currentLevel: i32): GameInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameInfo();
         this.gameType = gameType;
@@ -106,6 +110,7 @@
     
 
     setHighestLevel(highestLevel: i32): void {
+        if (JThrowable.pending !== null) return;
         this.highestLevel = highestLevel;
     }
     
@@ -116,30 +121,34 @@
     
 
     setCurrentLevel(currentLevel: i32): void {
+        if (JThrowable.pending !== null) return;
         this.currentLevel = currentLevel;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.NEW_LEVEL)!.appendint(this.getCurrentLevel())), this, this.SET_CURRENT_LEVEL); if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.NEW_LEVEL)).appendint(this.getCurrentLevel())), this, this.SET_CURRENT_LEVEL); if (JThrowable.pending !== null) return;
     }
     
 
     nextGameLevel(): void {
-        if (this.getCurrentLevel() < this.getHighestLevel()) {
+        if (JThrowable.pending !== null) return;
+        if (this.getCurrentLevel() < this.getHighestLevel()) { if (JThrowable.pending !== null) return;
             this.currentLevel++;
         } if (JThrowable.pending !== null) return;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.NEXT)!.append(CommonSeps.getInstance()!.SPACE)!.append(this.NEW_LEVEL)!.appendint(this.getCurrentLevel())), this, this.NEXT_GAME_LEVEL); if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).NEXT)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.NEW_LEVEL)).appendint(this.getCurrentLevel())), this, this.NEXT_GAME_LEVEL); if (JThrowable.pending !== null) return;
     }
     
 
     previousGameLevel(): void {
-        if (this.getCurrentLevel() > 1) {
+        if (JThrowable.pending !== null) return;
+        if (this.getCurrentLevel() > 1) { if (JThrowable.pending !== null) return;
             this.currentLevel--;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isLastLevel(): bool {
-        if (this.getCurrentLevel() >= this.getHighestLevel()) {
+        if (JThrowable.pending !== null) return false;
+        if (this.getCurrentLevel() >= this.getHighestLevel()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -147,7 +156,8 @@
     
 
     toHashtable(): ABHashtable | null {
-        let hashtable: ABHashtable | null = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let hashtable: ABHashtable | null = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(); if (JThrowable.pending !== null) return null;
         hashtable!.put(this.gameInfoData!.GAME_TYPE, JObject.jtoString(this.getGameType())); if (JThrowable.pending !== null) return null;
         hashtable!.put(this.gameInfoData!.GAME_MODE, JObject.jtoString(this.gameMode)); if (JThrowable.pending !== null) return null;
         hashtable!.put(this.gameInfoData!.PLAYER_TYPE, JObject.jtoString(this.playerType)); if (JThrowable.pending !== null) return null;
@@ -158,6 +168,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.gameInfoData!.GAME_TYPE); if (JThrowable.pending !== null) return null;
@@ -170,7 +181,7 @@
         stringBuffer!.append(commonSeps!.COMMA_SEP); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.gameInfoData!.PLAYER_TYPE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonSeps!.EQUALS); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(this.playerType)); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.playerType)); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonSeps!.COMMA_SEP); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.gameInfoData!.HIGHEST_LEVEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonSeps!.EQUALS); if (JThrowable.pending !== null) return null;

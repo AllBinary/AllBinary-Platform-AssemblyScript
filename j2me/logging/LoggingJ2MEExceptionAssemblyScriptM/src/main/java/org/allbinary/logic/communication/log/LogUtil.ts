@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (LogUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogUtil.jclinitDone = true;
         LogUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_LogUtil_0(): LogUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogUtil();
         return this;
@@ -64,6 +68,7 @@
     
 
     putL(log: Log | null): void {
+        if (JThrowable.pending !== null) return;
         if (log == LogFactory.LOG) {
             return;
         }
@@ -87,9 +92,10 @@
     
 
     put(specialMessage: string | null, anyType: Object | null, functionName: string | null, exception: Object | null): void {
-        let className: string | null = CommonStrings.getInstance()!.EMPTY; if (JThrowable.pending !== null) return;
-        if (JObject.jclassOf(anyType)!.getName() != null) {
-            className = JString.new1(JObject.jclassOf(anyType)!.getName()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let className: string | null = jnp<CommonStrings | null>(CommonStrings.getInstance()).EMPTY; if (JThrowable.pending !== null) return;
+        if (jnp(JObject.jclassOf(anyType)).getName() != null) { if (JThrowable.pending !== null) return;
+            { const jt = JString.new1(jnp(JObject.jclassOf(anyType)).getName()); if (JThrowable.pending !== null) return; className = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let message: string | null = this.logFormatUtil!.get(className, functionName, specialMessage, exception); if (JThrowable.pending !== null) return;
         JSystem.print(jstr(this.LOG_SUCCESS)); if (JThrowable.pending !== null) return;

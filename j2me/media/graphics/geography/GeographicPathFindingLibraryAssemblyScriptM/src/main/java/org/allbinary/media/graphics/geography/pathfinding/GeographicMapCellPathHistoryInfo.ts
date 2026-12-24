@@ -49,6 +49,7 @@
     
 
     setPreviousGeographicMapCellPosition(previousGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.previousGeographicMapCellPosition = previousGeographicMapCellPosition;
     }
     
@@ -59,6 +60,7 @@
     
 
     setPreviousOnPathGeographicMapCellPosition(previousOnPathGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.previousOnPathGeographicMapCellPosition = previousOnPathGeographicMapCellPosition;
     }
     
@@ -69,6 +71,7 @@
     
 
     setNextUnvisitedOnPathGeographicMapCellPosition(nextUnvisitedOnPathGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.nextUnvisitedOnPathGeographicMapCellPosition = nextUnvisitedOnPathGeographicMapCellPosition;
     }
     
@@ -79,6 +82,7 @@
     
 
     setNextOnPathGeographicMapCellPosition(nextOnPathGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.nextOnPathGeographicMapCellPosition = nextOnPathGeographicMapCellPosition;
     }
     
@@ -89,6 +93,7 @@
     
 
     setNextChosenOnPathGeographicMapCellPosition(nextChosenOnPathGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.nextChosenOnPathGeographicMapCellPosition = nextChosenOnPathGeographicMapCellPosition;
     }
 }

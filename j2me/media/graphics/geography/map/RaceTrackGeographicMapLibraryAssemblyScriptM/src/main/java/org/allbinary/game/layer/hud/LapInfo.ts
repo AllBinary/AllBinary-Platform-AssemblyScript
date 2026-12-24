@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LapInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); LapInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LapInfo.jclinitDone = true;
         LapInfo.jclinit_NULL_LAP_INFO(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_LapInfo_1(totalLaps: i32): LapInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LapInfo();
         this.totalLaps = totalLaps;
@@ -60,6 +64,7 @@
     
 
     add(): void {
+        if (JThrowable.pending !== null) return;
         this.numberOfLaps++;
     }
     
@@ -83,6 +88,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("isDone: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendboolean(this.isDone()); if (JThrowable.pending !== null) return null;

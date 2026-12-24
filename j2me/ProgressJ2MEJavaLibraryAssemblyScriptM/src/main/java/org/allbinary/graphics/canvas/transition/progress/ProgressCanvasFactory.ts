@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (ProgressCanvasFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ProgressCanvasFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ProgressCanvasFactory.jclinitDone = true;
         ProgressCanvasFactory.jclinit_PROGRESS_FORM_SCREEN(); if (JThrowable.pending !== null) return;
     }
@@ -43,7 +46,7 @@
         ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN = value;
     }
     static jclinit_PROGRESS_FORM_SCREEN(): void {
-        ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN = NullUtil.getInstance()!.NULL_OBJECT;
+        ProgressCanvasFactory.jv_PROGRESS_FORM_SCREEN = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
 
     jinit_ProgressCanvasFactory_0(): ProgressCanvasFactory {
@@ -53,14 +56,16 @@
     
 
     static getInstance(): ProgressCanvas | null {
-        if (ProgressCanvasFactory.PROGRESS_FORM_SCREEN == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            ProgressCanvasFactory.PROGRESS_FORM_SCREEN = new ProgressCanvas().jinit_ProgressCanvas_3(StringUtil.getInstance()!.EMPTY_STRING, BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (ProgressCanvasFactory.PROGRESS_FORM_SCREEN == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new ProgressCanvas().jinit_ProgressCanvas_3(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE); if (JThrowable.pending !== null) return null; ProgressCanvasFactory.PROGRESS_FORM_SCREEN = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<ProgressCanvas | null>(ProgressCanvasFactory.PROGRESS_FORM_SCREEN);
     }
     
 
     static getLazyInstance(): PaintableInterface | null {
+        if (JThrowable.pending !== null) return null;
         return NullPaintable.getInstance();
     }
 }

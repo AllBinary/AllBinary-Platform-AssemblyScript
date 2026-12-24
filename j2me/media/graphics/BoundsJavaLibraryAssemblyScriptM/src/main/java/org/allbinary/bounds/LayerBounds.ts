@@ -37,6 +37,7 @@
     
 
     jinit_LayerBounds_1(rectangle: Rectangle | null): LayerBounds {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LayerBounds();
         this.rectangle = rectangle;
@@ -54,12 +55,14 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onBoundsChangeEvent(boundsChangeEvent: BoundsChangeEvent | null): void {
-        this.rectangle = boundsChangeEvent!.getRectangle(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = boundsChangeEvent!.getRectangle(); if (JThrowable.pending !== null) return; this.rectangle = jt; }; if (JThrowable.pending !== null) return;
     }
 }
 

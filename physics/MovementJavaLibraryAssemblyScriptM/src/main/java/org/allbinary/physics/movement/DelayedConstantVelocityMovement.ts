@@ -33,6 +33,7 @@
     
 
     jinit_DelayedConstantVelocityMovement_2(basicDecimal: BasicDecimal | null, velocityProperties: BasicVelocityProperties | null): DelayedConstantVelocityMovement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicConstantVelocityMovement_2(basicDecimal, velocityProperties);
         this.jfields_DelayedConstantVelocityMovement();
         return this;
@@ -44,7 +45,8 @@
     
 
     process(layer: AllBinaryGameLayer | null): void {
-        if (this.timeDelayHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime)) {
+        if (JThrowable.pending !== null) return;
+        if (this.timeDelayHelper!.isTime(jnp<GameTickTimeDelayHelper | null>(GameTickTimeDelayHelperFactory.getInstance()).startTime)) { if (JThrowable.pending !== null) return;
             super.process(layer); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

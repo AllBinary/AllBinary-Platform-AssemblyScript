@@ -33,6 +33,7 @@
     
 
     jinit_AdjustedRightToLeftImageAnimation_4(image: Image | null, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustedRightToLeftImageAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RightToLeftImageAnimation_2(image, animationBehavior);
         this.jfields_AdjustedRightToLeftImageAnimation();
         this.init(dx, dy); if (JThrowable.pending !== null) return this;
@@ -41,12 +42,14 @@
     
 
     init(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
         this.dy = dy;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
 }

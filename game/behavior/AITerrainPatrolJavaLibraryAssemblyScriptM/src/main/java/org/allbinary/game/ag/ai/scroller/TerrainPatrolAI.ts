@@ -37,27 +37,30 @@
 
     jfields_TerrainPatrolAI(): void {
     this.terrainEventListener = new TerrainEventListener().jinit_TerrainEventListener_0();
-    this.DOWN = AngleFactory.getInstance()!.DOWN;
+    this.DOWN = jnp<AngleFactory | null>(AngleFactory.getInstance()).DOWN;
     this.CLIFF = new BasicTerrainInfo().jinit_BasicTerrainInfo_1(this.DOWN);
     }
     
 
     jinit_TerrainPatrolAI_3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): TerrainPatrolAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PacePatrolAI_3(hashtable, ownerLayerInterface, gameInput);
         this.jfields_TerrainPatrolAI();
-        TerrainEventHandler.getInstance1(ownerLayerInterface)!.addListener(this.terrainEventListener); if (JThrowable.pending !== null) return this;
-        this.terrainEventListener!.onTerrainEvent(TerrainEventCircularStaticPool.getInstance()!.getNext(this.CLIFF)); if (JThrowable.pending !== null) return this;
+        jnp<TerrainEventHandler | null>(TerrainEventHandler.getInstance1(ownerLayerInterface)).addListener(this.terrainEventListener); if (JThrowable.pending !== null) return this;
+        this.terrainEventListener!.onTerrainEvent(jnp<TerrainEventCircularStaticPool | null>(TerrainEventCircularStaticPool.getInstance()).getNext(this.CLIFF)); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         super.update(); if (JThrowable.pending !== null) return;
         this.changeDirectionIfCliffReached(); if (JThrowable.pending !== null) return;
     }
     
 
     changeDirectionIfCliffReached(): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.terrainEventListener!.getList(); if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {

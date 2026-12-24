@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ProgressEndListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); ProgressEndListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ProgressEndListener.jclinitDone = true;
         ProgressEndListener.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

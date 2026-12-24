@@ -27,7 +27,8 @@
     
 
     jinit_NullRotationAnimation2_0(): NullRotationAnimation2 {
-        super.jinit_NullRotationAnimation_3(AngleInfo.getInstance1(AngleFactory.getInstance()!.QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+        if (JThrowable.pending !== null) return this;
+        super.jinit_NullRotationAnimation_3(AngleInfo.getInstance1(jnp<AngleFactory | null>(AngleFactory.getInstance()).QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250)); if (JThrowable.pending !== null) return this;
         return this;
     }
     

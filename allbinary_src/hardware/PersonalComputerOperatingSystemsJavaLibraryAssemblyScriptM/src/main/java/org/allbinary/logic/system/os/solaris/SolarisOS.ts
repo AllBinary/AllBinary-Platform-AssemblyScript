@@ -24,6 +24,7 @@
     
 
     jinit_SolarisOS_0(): SolarisOS {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GenericOperatingSystem_0();
         this.scalable = true;
         return this;

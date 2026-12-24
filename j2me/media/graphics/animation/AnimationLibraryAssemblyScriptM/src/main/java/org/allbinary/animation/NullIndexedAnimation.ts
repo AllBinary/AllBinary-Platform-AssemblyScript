@@ -9,6 +9,7 @@
     
 
     jinit_NullIndexedAnimation_1(animationBehavior: AnimationBehavior | null): NullIndexedAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IndexedAnimation_1(animationBehavior);
         return this;
     }

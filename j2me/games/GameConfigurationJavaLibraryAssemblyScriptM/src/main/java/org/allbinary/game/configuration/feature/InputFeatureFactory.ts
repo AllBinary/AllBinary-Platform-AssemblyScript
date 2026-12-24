@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (InputFeatureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); InputFeatureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InputFeatureFactory.jclinitDone = true;
         InputFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_InputFeatureFactory_0(): InputFeatureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InputFeatureFactory();
         return this;
@@ -68,10 +72,11 @@
     
 
     isSingleKeyProcessing(): bool {
+        if (JThrowable.pending !== null) return false;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return false;
-        if (features!.isFeature(this.SINGLE_KEY_REPEAT_PRESS) || features!.isFeature(this.SINGLE_KEY_PRESS)) {
+        if (features!.isFeature(this.SINGLE_KEY_REPEAT_PRESS) || features!.isFeature(this.SINGLE_KEY_PRESS)) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

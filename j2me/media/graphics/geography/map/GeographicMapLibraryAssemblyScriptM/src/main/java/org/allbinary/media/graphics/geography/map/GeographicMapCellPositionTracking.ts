@@ -36,6 +36,7 @@
     
 
     jinit_GeographicMapCellPositionTracking_0(): GeographicMapCellPositionTracking {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeographicMapCellPositionTracking();
         return this;
@@ -43,19 +44,21 @@
     
 
     getCurrentOverCellType(geographicMap: BasicGeographicMap | null): GeographicMapCellType | null {
+        if (JThrowable.pending !== null) return null;
         let geographicMapCellPosition: GeographicMapCellPosition | null = this.currentGeographicMapCellPosition;
         if (geographicMapCellPosition != this.previousGeographicMapCellPosition) {
-            this.currentCellType = geographicMap!.getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
+            { const jt = geographicMap!.getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return null; this.currentCellType = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return this.currentCellType;
     }
     
 
     updateStart(gameCanvasInterface: AllBinaryGameCanvasInterface | null, layer: AllBinaryLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
         if (changetype<Object | null>(gameCanvasInterface) != changetype<Object | null>(SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(gameCanvasInterface!.getLayerManager()); if (JThrowable.pending !== null) return false;
-            let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return false;
-            this.newGeographicMapCellPosition = geographicMapInterface!.getCellPositionAtXY(layer!.getXP() + layer!.getHalfWidth(), layer!.getYP() + layer!.getHalfHeight()); if (JThrowable.pending !== null) return false;
+            let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return false;
+            { const jt = geographicMapInterface!.getCellPositionAtXY(layer!.getXP() + layer!.getHalfWidth(), layer!.getYP() + layer!.getHalfHeight()); if (JThrowable.pending !== null) return false; this.newGeographicMapCellPosition = jt; }; if (JThrowable.pending !== null) return false;
             if (this.newGeographicMapCellPosition != this.currentGeographicMapCellPosition) {
                 this.currentGeographicMapCellPosition = this.newGeographicMapCellPosition;
                 return true;
@@ -66,6 +69,7 @@
     
 
     updateEnd(): bool {
+        if (JThrowable.pending !== null) return false;
         if (this.currentGeographicMapCellPosition != this.previousGeographicMapCellPosition) {
             this.previousGeographicMapCellPosition = this.currentGeographicMapCellPosition;
             return true;

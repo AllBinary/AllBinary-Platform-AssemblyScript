@@ -76,25 +76,26 @@
     
 
     jinit_WindowsHardware_0(): WindowsHardware {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_WindowsHardware();
         do {
-            this.componentInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.videoInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.hardDriveControllerInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.cpuInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.usbInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.ethernetInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.multimediaInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.fireWireInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.bridgeInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.hardDriveInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.macInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            this.monitorInterfaceVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            if (this.componentInterfaceVector!.size() < this.MINHARDWARE) {
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.componentInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.videoInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.hardDriveControllerInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.cpuInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.usbInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.ethernetInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.multimediaInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.fireWireInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.bridgeInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.hardDriveInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.macInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; this.monitorInterfaceVector = jt; }; if (JThrowable.pending !== null) break;
+            if (jnn(this.componentInterfaceVector).size() < this.MINHARDWARE) { if (JThrowable.pending !== null) break;
                 { JThrowable.raise(new JException().jinit_JException_1("Not Enough Data For A Valid License On Windows")); break; }
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return this; }
         } if (JThrowable.pending !== null) return this;
@@ -103,94 +104,108 @@
     
 
     getComponentType(component: string | null): string | null {
-        if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.ETHERNET)) >= 0) {
+        if (JThrowable.pending !== null) return null;
+        if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.ETHERNET)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.ETHERNET);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.BRIDGE)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.BRIDGE)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.BRIDGE);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.IDE)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.IDE)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.IDE);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.MULTIMEDIA)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.MULTIMEDIA)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.MULTIMEDIA);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.SCSI)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.SCSI)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.SCSI);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.USB)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.USB)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.USB);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.VGA)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.VGA)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.VGA);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return null;
-        } if (JThrowable.pending !== null) return null;
+        } } } } } } } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     getMultimedia(index: i32): MediaInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<MediaInterface | null>(this.multimediaInterfaceVector!.get(index));
     }
     
 
     getBridge(index: i32): BridgeInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<BridgeInterface | null>(this.bridgeInterfaceVector!.get(index));
     }
     
 
     getCpu(index: i32): CpuInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<CpuInterface | null>(this.cpuInterfaceVector!.get(index));
     }
     
 
     getEthernet(index: i32): EthernetInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<EthernetInterface | null>(this.ethernetInterfaceVector!.get(index));
     }
     
 
     getFireWire(index: i32): FireWireInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<FireWireInterface | null>(this.fireWireInterfaceVector!.get(index));
     }
     
 
     getHardDriveController(index: i32): HardDriveControllerInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<HardDriveControllerInterface | null>(this.hardDriveControllerInterfaceVector!.get(index));
     }
     
 
     getHardDrive(index: i32): HardDriveInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<HardDriveInterface | null>(this.hardDriveInterfaceVector!.get(index));
     }
     
 
     getMachineAccessControlAddress(index: i32): MachineAccessControlAddressInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<MachineAccessControlAddressInterface | null>(this.macInterfaceVector!.get(index));
     }
     
 
     getMonitor(index: i32): MonitorInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<MonitorInterface | null>(this.monitorInterfaceVector!.get(index));
     }
     
 
     getUsb(index: i32): UsbInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<UsbInterface | null>(this.usbInterfaceVector!.get(index));
     }
     
 
     getVideo(index: i32): VideoInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<VideoInterface | null>(this.videoInterfaceVector!.get(index));
     }
     
 
     getComponent(index: i32): HardwareComponentInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<HardwareComponentInterface | null>(this.componentInterfaceVector!.get(index));
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let hardwareBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let size: i32 = this.componentInterfaceVector!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
             let componentInterface: HardwareComponentInterface | null = changetype<HardwareComponentInterface | null>(this.componentInterfaceVector!.get(index)); if (JThrowable.pending !== null) return null;
             hardwareBuffer!.append(JObject.jtoString(componentInterface)); if (JThrowable.pending !== null) return null;
-            hardwareBuffer!.append(CommonSeps.getInstance()!.NEW_LINE); if (JThrowable.pending !== null) return null;
+            hardwareBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(hardwareBuffer);
     }
@@ -202,7 +217,8 @@
     
 
     difference(hardwareInterface: HardwareInterface | null): ABHashtable | null {
-        return StdUtil.getInstance()!.NULL_TABLE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
 }
 

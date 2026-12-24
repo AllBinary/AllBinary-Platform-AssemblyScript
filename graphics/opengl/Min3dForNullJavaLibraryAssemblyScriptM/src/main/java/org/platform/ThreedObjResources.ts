@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ThreedObjResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreedObjResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreedObjResources.jclinitDone = true;
         ThreedObjResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
     hashtable: ABHashtable | null = null;
 
     jfields_ThreedObjResources(): void {
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
 
     jinit_ThreedObjResources_0(): ThreedObjResources {
@@ -61,6 +64,7 @@
     
 
     get(resourceName: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let resourceName2: string | null = changetype<string | null>(this.hashtable!.get(resourceName)); if (JThrowable.pending !== null) return null;
         if (resourceName2 != null) {
             return resourceName2;

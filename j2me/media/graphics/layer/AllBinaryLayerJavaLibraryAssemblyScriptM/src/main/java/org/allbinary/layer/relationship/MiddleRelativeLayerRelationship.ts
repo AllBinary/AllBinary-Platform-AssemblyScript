@@ -26,7 +26,8 @@
     
 
     jinit_MiddleRelativeLayerRelationship_1(layer: AllBinaryLayer | null): MiddleRelativeLayerRelationship {
-        super.jinit_RelativeLayerRelationship_3(layer, PointFactory.getInstance()!.createXY(layer!.getHalfWidth(), layer!.getHalfHeight()), BasicArrayListUtil.getInstance()!.getImmutableInstance());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_RelativeLayerRelationship_3(layer, jnp<PointFactory | null>(PointFactory.getInstance()).createXY(layer!.getHalfWidth(), layer!.getHalfHeight()), jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

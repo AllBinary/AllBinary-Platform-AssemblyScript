@@ -41,6 +41,7 @@
     
 
     jinit_ImageArrayAnimationFactory_4(imageArray: StaticArray<Image | null> | null, dx: i32, dy: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): ImageArrayAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageArrayAnimationFactory();
         this.imageArray = imageArray;
@@ -52,6 +53,7 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         if (this.dx != 0 || this.dy != 0) {
             return new AdjustedImageArrayAnimation().jinit_AdjustedImageArrayAnimation_4(this.imageArray, this.dx, this.dy, this.animationBehaviorFactory!.getOrCreateInstance());
         } else {

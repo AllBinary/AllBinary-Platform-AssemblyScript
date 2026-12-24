@@ -25,6 +25,7 @@
     
 
     jinit_J2MEGameKey_2(key: i32, keyName: string | null): J2MEGameKey {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Input_2(key, keyName);
         let id: i32 = this.getId(); if (JThrowable.pending !== null) return this;
         if (id >= 0) {
@@ -36,16 +37,18 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("J2MEGameKey: ")!.append(super.toString()));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("J2MEGameKey: ")).append(super.toString()));
     }
     
 
     static getString(keyCode: i32): string | null {
-        let input: Input | null = InputFactory.getInstance()!.getInstanceById(keyCode); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let input: Input | null = jnp<InputFactory | null>(InputFactory.getInstance()).getInstanceById(keyCode); if (JThrowable.pending !== null) return null;
         if (input != null) {
             return input!.getName();
         } else {
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

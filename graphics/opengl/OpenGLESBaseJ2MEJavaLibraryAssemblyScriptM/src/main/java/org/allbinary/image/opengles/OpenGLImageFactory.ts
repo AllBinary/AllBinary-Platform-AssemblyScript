@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OpenGLImageFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLImageFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLImageFactory.jclinitDone = true;
         OpenGLImageFactory.jclinit_NULL_OPENGL_IMAGE_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     getInstance3(image: Image | null, bitmapFactory: PlatformBitmapBaseFactory | null, textureFactory: PlatformTextureBaseFactory | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

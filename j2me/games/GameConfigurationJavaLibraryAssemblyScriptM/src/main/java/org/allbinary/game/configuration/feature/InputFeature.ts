@@ -23,6 +23,7 @@
     
 
     jinit_InputFeature_1(name: string | null): InputFeature {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Feature_1(name);
         return this;
     }

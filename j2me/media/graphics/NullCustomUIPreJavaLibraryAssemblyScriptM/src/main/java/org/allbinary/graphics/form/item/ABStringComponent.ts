@@ -13,6 +13,9 @@
 
     static jclinit(): void {
         if (ABStringComponent.jclinitDone) return;
+        const jsaved = JThrowable.take(); ABStringComponent.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ABStringComponent.jclinitDone = true;
         ABStringComponent.jclinit_NULL_STRING_COMPONENT(); if (JThrowable.pending !== null) return;
     }
@@ -26,23 +29,26 @@
         ABStringComponent.jv_NULL_STRING_COMPONENT = value;
     }
     static jclinit_NULL_STRING_COMPONENT(): void {
-        ABStringComponent.jv_NULL_STRING_COMPONENT = new ABStringComponent().jinit_ABStringComponent_2(BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE);
+        ABStringComponent.jv_NULL_STRING_COMPONENT = new ABStringComponent().jinit_ABStringComponent_2(jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE);
     }
     
 
     getBackgroundBasicColor(): BasicColor | null {
-        return BasicColorFactory.getInstance()!.WHITE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     }
     
 
     jinit_ABStringComponent_2(backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABStringComponent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getForegroundBasicColor(): BasicColor | null {
-        return BasicColorFactory.getInstance()!.WHITE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     }
     
 

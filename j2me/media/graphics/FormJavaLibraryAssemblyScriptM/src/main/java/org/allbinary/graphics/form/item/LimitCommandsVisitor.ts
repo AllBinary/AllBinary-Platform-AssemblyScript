@@ -34,20 +34,22 @@
     
 
     jinit_LimitCommandsVisitor_0(): LimitCommandsVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         this.jfields_LimitCommandsVisitor();
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return this;
-        this.isNotSmallDisplay = (displayInfo!.isPortrait() && displayInfo!.getLastHeight() > ScreenInfo.getInstance()!.SMALL_WIDTH) || (!displayInfo!.isPortrait() && displayInfo!.getLastHeight() > ScreenInfo.getInstance()!.SMALL_HEIGHT); if (JThrowable.pending !== null) return this;
+        { const jt = (displayInfo!.isPortrait() && displayInfo!.getLastHeight() > jnp<ScreenInfo | null>(ScreenInfo.getInstance()).SMALL_WIDTH) || (!displayInfo!.isPortrait() && displayInfo!.getLastHeight() > jnp<ScreenInfo | null>(ScreenInfo.getInstance()).SMALL_HEIGHT); if (JThrowable.pending !== null) return this; this.isNotSmallDisplay = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         let command: Command | null = changetype<Command | null>(anyType);
         let booleanFactory: BooleanFactory | null = BooleanFactory.getInstance(); if (JThrowable.pending !== null) return null;
-        if (this.isNotSmallDisplay || command!.getPriority() == 1 || command == GameCommandsFactory.getInstance()!.EXIT_COMMAND || command == GameCommandsFactory.getInstance()!.EXIT_WITHOUT_PROGRESS_COMMAND) {
+        if (this.isNotSmallDisplay || command!.getPriority() == 1 || command == jnp<GameCommandsFactory | null>(GameCommandsFactory.getInstance()).EXIT_COMMAND || command == jnp<GameCommandsFactory | null>(GameCommandsFactory.getInstance()).EXIT_WITHOUT_PROGRESS_COMMAND) { if (JThrowable.pending !== null) return null;
             return booleanFactory!.TRUE;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return booleanFactory!.FALSE;
         } if (JThrowable.pending !== null) return null;
         return null;

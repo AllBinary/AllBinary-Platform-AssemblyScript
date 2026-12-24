@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (BasicArrayListUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicArrayListUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicArrayListUtil.jclinitDone = true;
         BasicArrayListUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,24 +73,27 @@
     
 
     getRandom(list: BasicArrayList | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         let i_random: i32 = this.getRandomIndex(list); if (JThrowable.pending !== null) return null;
-        return list!.objectArray![i_random];
+        return JArrays.get(list!.objectArray, i_random);
     }
     
 
     getRandomIndex(list: BasicArrayList | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.myRandomFactory!.getAbsoluteNextInt(list!.size());
     }
     
 
     reverse(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let lastMinusOneIndex: i32 = list!.size() - 2; if (JThrowable.pending !== null) return;
         let temp: Object | null = null;
-        let size: i32 = lastMinusOneIndex / 2;
+        let size: i32 = lastMinusOneIndex / 2; if (JThrowable.pending !== null) return;
         let secondSwapIndex: i32 = 0;
         for (let index: i32 = 0; index <= size; index++) {
             secondSwapIndex = lastMinusOneIndex - index;
-            temp = list!.removeAt(index); if (JThrowable.pending !== null) return;
+            { const jt = list!.removeAt(index); if (JThrowable.pending !== null) return; temp = jt; }; if (JThrowable.pending !== null) return;
             list!.addAt(index, list!.removeAt(secondSwapIndex)); if (JThrowable.pending !== null) return;
             list!.addAt(secondSwapIndex + 1, temp); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -95,13 +101,14 @@
     
 
     log(list: BasicArrayList | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let S_LABEL: string | null = " s: ";
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.TOTAL_LABEL); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).TOTAL_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(size); if (JThrowable.pending !== null) return null;
         for (let index: i32 = size - 1; index >= 0; index--) {
-            let usedList: BasicArrayList | null = changetype<BasicArrayList | null>(list!.objectArray![index]);
+            let usedList: BasicArrayList | null = changetype<BasicArrayList | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return null;
             stringBuffer!.append(S_LABEL); if (JThrowable.pending !== null) return null;
             stringBuffer!.appendint(usedList!.size()); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -115,6 +122,7 @@
     
 
     static main(args: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let commonPhoneStrings: CommonPhoneStrings | null = CommonPhoneStrings.getInstance(); if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
         list!.add(commonPhoneStrings!.ONE); if (JThrowable.pending !== null) return;
@@ -126,7 +134,7 @@
         list!.add(commonPhoneStrings!.SEVEN); if (JThrowable.pending !== null) return;
         list!.add(commonPhoneStrings!.EIGHT); if (JThrowable.pending !== null) return;
         list!.add(commonPhoneStrings!.NINE); if (JThrowable.pending !== null) return;
-        BasicArrayListUtil.getInstance()!.reverse(list); if (JThrowable.pending !== null) return;
+        jnp(BasicArrayListUtil.getInstance()).reverse(list); if (JThrowable.pending !== null) return;
         JSystem.println(jstr(JObject.jtoString(list))); if (JThrowable.pending !== null) return;
     }
 }

@@ -25,6 +25,7 @@
     
 
     jinit_NoAccelerometerSensor_0(): NoAccelerometerSensor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryOrientationSensor_0();
         return this;
     }

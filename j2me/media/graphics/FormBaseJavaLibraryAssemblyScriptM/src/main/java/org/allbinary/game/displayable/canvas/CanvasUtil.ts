@@ -25,12 +25,14 @@
     
 
     jinit_CanvasUtil_0(): CanvasUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getKeyName(key: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonPhoneStrings: CommonPhoneStrings | null = CommonPhoneStrings.getInstance(); if (JThrowable.pending !== null) return null;
         if (key == Canvas.UP) {
             return commonPhoneStrings!.UP;

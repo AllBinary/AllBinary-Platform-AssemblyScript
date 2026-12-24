@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (DownKeyEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); DownKeyEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DownKeyEventHandler.jclinitDone = true;
         DownKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
         DownKeyEventHandler.jclinit_instanceArray(); if (JThrowable.pending !== null) return;
@@ -68,17 +71,19 @@
     
 
     getInstanceForDevice(deviceId: i32): DownKeyEventHandlerBase | null {
+        if (JThrowable.pending !== null) return null;
         let playerInputId: i32 = this.playerInputIdFactory!.getPlayerForDevice(deviceId); if (JThrowable.pending !== null) return null;
-        return DownKeyEventHandler.instanceArray![playerInputId];
+        return JArrays.get(DownKeyEventHandler.instanceArray, playerInputId);
     }
     
 
     getInstanceForPlayer(playerInputId: i32): DownKeyEventHandlerBase | null {
-        return DownKeyEventHandler.instanceArray![playerInputId];
+        return JArrays.get(DownKeyEventHandler.instanceArray, playerInputId);
     }
     
 
     jinit_DownKeyEventHandler_0(): DownKeyEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DownKeyEventHandlerBase_0();
         this.jfields_DownKeyEventHandler();
         return this;
@@ -86,25 +91,28 @@
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
         for (let index: i32 = DownKeyEventHandler.instanceArray!.length - 1; index >= 0; index--) {
-            DownKeyEventHandler.instanceArray![index]!.removeAllListeners(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(DownKeyEventHandler.instanceArray, index)).removeAllListeners(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeListenerSingleThreaded(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         super.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
         for (let index: i32 = DownKeyEventHandler.instanceArray!.length - 1; index >= 0; index--) {
-            DownKeyEventHandler.instanceArray![index]!.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(DownKeyEventHandler.instanceArray, index)).removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
         for (let index: i32 = DownKeyEventHandler.instanceArray!.length - 1; index >= 0; index--) {
-            DownKeyEventHandler.instanceArray![index]!.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(DownKeyEventHandler.instanceArray, index)).removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

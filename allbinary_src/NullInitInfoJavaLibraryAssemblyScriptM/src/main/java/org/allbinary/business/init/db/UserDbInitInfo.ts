@@ -23,12 +23,14 @@
     
 
     jinit_UserDbInitInfo_0(): UserDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(null, false);
         return this;
     }
     
 
     jinit_UserDbInitInfo_1(read: bool): UserDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(null, false);
         return this;
     }

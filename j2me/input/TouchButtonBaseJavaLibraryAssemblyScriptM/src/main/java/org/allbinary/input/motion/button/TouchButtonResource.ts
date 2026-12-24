@@ -22,6 +22,7 @@
     
 
     jinit_TouchButtonResource_2(resource: string | null, hint: string | null): TouchButtonResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchButtonResource();
         this.RESOURCE = resource;

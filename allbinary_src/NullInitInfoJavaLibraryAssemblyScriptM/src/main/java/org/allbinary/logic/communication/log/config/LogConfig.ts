@@ -43,6 +43,7 @@
     
 
     jinit_LogConfig_4(aName: string | null, aDescription: string | null, aPath: string | null, aFileName: string | null): LogConfig {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogConfig();
         this.isEnabled_f = false;
@@ -55,18 +56,19 @@
     
 
     jinit_LogConfig_1(node: Node | null): LogConfig {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogConfig();
-        let enabledValueNode: Node | null = DomSearchHelper.getNode(EntryData.getInstance()!.ENABLE, node!.getChildNodes()); if (JThrowable.pending !== null) return this;
+        let enabledValueNode: Node | null = DomSearchHelper.getNode(jnp<EntryData | null>(EntryData.getInstance()).ENABLE, node!.getChildNodes()); if (JThrowable.pending !== null) return this;
         let isEnabledString: string | null = DomNodeHelper.getTextNodeValue_1(enabledValueNode); if (JThrowable.pending !== null) return this;
-        this.isEnabled_f = BooleanUtil.getInstance()!.getFromString(isEnabledString); if (JThrowable.pending !== null) return this;
+        { const jt = jnp<BooleanUtil | null>(BooleanUtil.getInstance()).getFromString(isEnabledString); if (JThrowable.pending !== null) return this; this.isEnabled_f = jt; }; if (JThrowable.pending !== null) return this;
         let logConfigData: LogConfigData | null = LogConfigData.getInstance(); if (JThrowable.pending !== null) return this;
         let nameValueNode: Node | null = DomSearchHelper.getNode(logConfigData!.NAME, node!.getChildNodes()); if (JThrowable.pending !== null) return this;
-        this.name = DomNodeHelper.getTextNodeValue_1(nameValueNode); if (JThrowable.pending !== null) return this;
+        { const jt = DomNodeHelper.getTextNodeValue_1(nameValueNode); if (JThrowable.pending !== null) return this; this.name = jt; }; if (JThrowable.pending !== null) return this;
         let descriptionValueNode: Node | null = DomSearchHelper.getNode(logConfigData!.DESCRIPTION, node!.getChildNodes()); if (JThrowable.pending !== null) return this;
-        this.description = DomNodeHelper.getTextNodeValue_1(descriptionValueNode); if (JThrowable.pending !== null) return this;
+        { const jt = DomNodeHelper.getTextNodeValue_1(descriptionValueNode); if (JThrowable.pending !== null) return this; this.description = jt; }; if (JThrowable.pending !== null) return this;
         let fileValueNode: Node | null = DomSearchHelper.getNode(logConfigData!.FILE, node!.getChildNodes()); if (JThrowable.pending !== null) return this;
-        this.fileName = DomNodeHelper.getTextNodeValue_1(fileValueNode); if (JThrowable.pending !== null) return this;
+        { const jt = DomNodeHelper.getTextNodeValue_1(fileValueNode); if (JThrowable.pending !== null) return this; this.fileName = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -82,11 +84,13 @@
     
 
     enable(): void {
+        if (JThrowable.pending !== null) return;
         this.isEnabled_f = true;
     }
     
 
     disable(): void {
+        if (JThrowable.pending !== null) return;
         this.isEnabled_f = false;
     }
     
@@ -102,26 +106,31 @@
     
 
     setName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = value;
     }
     
 
     setDescription(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.description = value;
     }
     
 
     setPath(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.path = value;
     }
     
 
     setFileName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.fileName = value;
     }
     
 
     getTypeVector(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let logKeyVector: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         return logKeyVector;
     }

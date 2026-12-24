@@ -23,6 +23,7 @@
     
 
     jinit_OpenGLESGraphics_0(): OpenGLESGraphics {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Graphics_0();
         this.jfields_OpenGLESGraphics();
         return this;
@@ -59,6 +60,7 @@
     
 
     setFontDebug(font: Font | null, fontDebug: FontDebugBase | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

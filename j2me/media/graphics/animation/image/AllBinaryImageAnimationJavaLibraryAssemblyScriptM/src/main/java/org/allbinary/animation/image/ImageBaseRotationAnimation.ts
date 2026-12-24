@@ -39,14 +39,16 @@
     
 
     jinit_ImageBaseRotationAnimation_4(image: Image | null, angleInfo: AngleInfo | null, totalAngle: i16, animationBehavior: AnimationBehavior | null): ImageBaseRotationAnimation {
-        super.jinit_RotationAnimation_3(angleInfo, CircularIndexUtil.createInstance(totalAngle / angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()), animationBehavior);
-        this.jfields_ImageBaseRotationAnimation();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_RotationAnimation_3(angleInfo, CircularIndexUtil.createInstance(jidiv(<i32>(totalAngle), <i32>(jnp<AngleIncrementInfo | null>(angleInfo!.getAngleIncrementInfo()).getAngleIncrement()))), animationBehavior);
+        this.jfields_ImageBaseRotationAnimation(); if (JThrowable.pending !== null) return this;
         this.image = image;
         return this;
     }
     
 
     getAnimationSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getSize();
     }
     
@@ -56,11 +58,13 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawImage(this.image, x, y, this.anchor); if (JThrowable.pending !== null) return;
     }
     
@@ -71,22 +75,26 @@
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.image!.getWidth();
     }
     
 
     getHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.image!.getHeight();
     }
     
 
     close(): void {
-        DisposalUtil.getInstance()!.disposeImage(this.image); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<DisposalUtil | null>(DisposalUtil.getInstance()).disposeImage(this.image); if (JThrowable.pending !== null) return;
     }
     
 
     finalize(): void {
-        DisposalUtil.getInstance()!.disposeImage(this.image); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<DisposalUtil | null>(DisposalUtil.getInstance()).disposeImage(this.image); if (JThrowable.pending !== null) return;
     }
 }
 

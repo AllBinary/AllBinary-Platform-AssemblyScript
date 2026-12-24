@@ -27,8 +27,9 @@
     
 
     jinit_CustomTextBox2_8(cmdListener: CommandListener | null, label: string | null, text: string | null, maxSize: i32, constraints: i32, font: Font | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): CustomTextBox2 {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CustomTextBox_8(cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor);
-        this.getTextFieldItem()!.setFocus(true); if (JThrowable.pending !== null) return this;
+        jnp(this.getTextFieldItem()).setFocus(true); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

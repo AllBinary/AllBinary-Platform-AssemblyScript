@@ -41,6 +41,7 @@
     
 
     jinit_RTSLayerTextAnimation_2(text: string | null, image: Image | null): RTSLayerTextAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_RTSLayerTextAnimation();
         this.text = text;
@@ -50,13 +51,15 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         let adjustedCostY: i32 = this.image!.getHeight() - this.fontHeight; if (JThrowable.pending !== null) return;

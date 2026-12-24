@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GameSpeed.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameSpeed.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameSpeed.jclinitDone = true;
         GameSpeed.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,14 +51,16 @@
     
 
     getSpeed(): i32 {
-        let speedGameConfiguration: GameConfiguration | null = GameConfigurationCentral.getInstance()!.SPEED; if (JThrowable.pending !== null) return 0;
-        return (speedGameConfiguration!.getMaxValue()!.intValue() - speedGameConfiguration!.getValue()!.intValue() + 1);
+        if (JThrowable.pending !== null) return 0;
+        let speedGameConfiguration: GameConfiguration | null = jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).SPEED; if (JThrowable.pending !== null) return 0;
+        return (jnp(speedGameConfiguration!.getMaxValue()).intValue() - jnp(speedGameConfiguration!.getValue()).intValue() + 1);
     }
     
 
     getDelay(): i32 {
-        let speedGameConfiguration: GameConfiguration | null = GameConfigurationCentral.getInstance()!.SPEED; if (JThrowable.pending !== null) return 0;
-        return 19 * (speedGameConfiguration!.getMaxValue()!.intValue() - speedGameConfiguration!.getValue()!.intValue());
+        if (JThrowable.pending !== null) return 0;
+        let speedGameConfiguration: GameConfiguration | null = jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).SPEED; if (JThrowable.pending !== null) return 0;
+        return 19 * (jnp(speedGameConfiguration!.getMaxValue()).intValue() - jnp(speedGameConfiguration!.getValue()).intValue());
     }
     
 

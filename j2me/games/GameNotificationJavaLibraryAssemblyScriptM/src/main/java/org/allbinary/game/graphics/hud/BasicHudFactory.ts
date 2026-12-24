@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BasicHudFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicHudFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicHudFactory.jclinitDone = true;
         BasicHudFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -71,6 +74,7 @@
     
 
     jinit_BasicHudFactory_0(): BasicHudFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicHudFactory();
         return this;

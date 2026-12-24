@@ -43,6 +43,7 @@
     
 
     setInitialized(initialized: bool): void {
+        if (JThrowable.pending !== null) return;
         this.initialized = initialized;
     }
     

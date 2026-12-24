@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (Visitor.jclinitDone) return;
+        const jsaved = JThrowable.take(); Visitor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Visitor.jclinitDone = true;
         Visitor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

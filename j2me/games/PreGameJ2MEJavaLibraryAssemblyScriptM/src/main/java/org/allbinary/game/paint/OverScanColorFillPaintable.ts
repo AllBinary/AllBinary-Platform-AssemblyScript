@@ -25,12 +25,14 @@
     
 
     jinit_OverScanColorFillPaintable_1(basicColor: BasicColor | null): OverScanColorFillPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ColorFillPaintable_1(basicColor);
         return this;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         graphics!.setColor(this.colorP); if (JThrowable.pending !== null) return;
         graphics!.fillRect(-graphics!.getClipX(), -graphics!.getClipY(), this.displayInfoSingleton!.getLastWidth() + (graphics!.getClipX() * 2), this.displayInfoSingleton!.getLastHeight() + (graphics!.getClipY() * 2)); if (JThrowable.pending !== null) return;
     }

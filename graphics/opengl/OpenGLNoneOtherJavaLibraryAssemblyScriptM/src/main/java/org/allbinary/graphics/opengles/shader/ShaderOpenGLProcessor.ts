@@ -11,6 +11,7 @@
     
 
     jinit_ShaderOpenGLProcessor_0(): ShaderOpenGLProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_OpenGLProcessor_0();
         return this;
     }

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (DisposalUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); DisposalUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DisposalUtil.jclinitDone = true;
         DisposalUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,7 +62,8 @@
     
 
     disposeResource(resource: Resource | null): void {
-        if (!resource!.isDisposed()) {
+        if (JThrowable.pending !== null) return;
+        if (!resource!.isDisposed()) { if (JThrowable.pending !== null) return;
             resource!.dispose(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

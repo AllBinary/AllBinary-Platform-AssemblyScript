@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullCloseable.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullCloseable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullCloseable.jclinitDone = true;
         NullCloseable.jclinit_NULL_CLOSEABLE(); if (JThrowable.pending !== null) return;
     }

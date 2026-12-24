@@ -35,16 +35,18 @@
     
 
     jinit_ConcurrentImageLoadingProcessor_1(imageCache: ImageCache | null): ConcurrentImageLoadingProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseImageLoadingProcessor_0();
         this.jfields_ConcurrentImageLoadingProcessor();
-        this.runnable = new ImageCacheRunnable().jwithOuter_ImageCacheRunnable(this).jinit_ImageCacheRunnable_1(imageCache); if (JThrowable.pending !== null) return this;
+        { const jt = new ImageCacheRunnable().jwithOuter_ImageCacheRunnable(this).jinit_ImageCacheRunnable_1(imageCache); if (JThrowable.pending !== null) return this; this.runnable = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     runTask(): void {
-        if (!this.runnable!.isRunning()) {
-            ImageThreadPool.getInstance()!.runTask(this.runnable); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (!this.runnable!.isRunning()) { if (JThrowable.pending !== null) return;
+            jnp<ThreadPool | null>(ImageThreadPool.getInstance()).runTask(this.runnable); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }
@@ -67,6 +69,7 @@
         
 
         jinit_ImageCacheRunnable_1(imageCache: ImageCache | null): ImageCacheRunnable {
+            if (JThrowable.pending !== null) return this;
             super.jinit_ABRunnable_0();
             this.jfields_ImageCacheRunnable();
             this.imageCache = imageCache;
@@ -75,18 +78,19 @@
         
 
         run(): void {
+            if (JThrowable.pending !== null) return;
             let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
             do {
                 this.setRunning(true); if (JThrowable.pending !== null) break;
-                this.imageCache!.waitForLoadNow(); if (JThrowable.pending !== null) break;
-                this.imageCache!.loadImages(); if (JThrowable.pending !== null) break;
-                this.imageCache!.loadRemainingAnimations(); if (JThrowable.pending !== null) break;
+                jnn(this.imageCache).waitForLoadNow(); if (JThrowable.pending !== null) break;
+                jnn(this.imageCache).loadImages(); if (JThrowable.pending !== null) break;
+                jnn(this.imageCache).loadRemainingAnimations(); if (JThrowable.pending !== null) break;
                 this.setRunning(false); if (JThrowable.pending !== null) break;
                 let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) break;
-                if (!progressCanvas!.inProgress) {
-                    progressCanvas!.endFromInitialLazyLoadingComplete(); if (JThrowable.pending !== null) break;
+                if (!jnn(progressCanvas).inProgress) { if (JThrowable.pending !== null) break;
+                    jnn(progressCanvas).endFromInitialLazyLoadingComplete(); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 this.setRunning(false); if (JThrowable.pending !== null) return;
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;

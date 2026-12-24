@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (Scoreable.jclinitDone) return;
+        const jsaved = JThrowable.take(); Scoreable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Scoreable.jclinitDone = true;
         Scoreable.jclinit_ID(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         Scoreable.jv_ID = value;
     }
     static jclinit_ID(): void {
-        Scoreable.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(3);
+        Scoreable.jv_ID = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(3);
     }
     points: i32 = 0;
 
@@ -49,6 +52,7 @@
     
 
     jinit_Scoreable_1(points: i32): Scoreable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Scoreable();
         this.points = points;
@@ -57,16 +61,19 @@
     
 
     addPoints(points: i32): void {
+        if (JThrowable.pending !== null) return;
         this.points += points;
     }
     
 
     removePoints(points: i32): void {
+        if (JThrowable.pending !== null) return;
         this.points -= points;
     }
     
 
     setPoints(points: i32): void {
+        if (JThrowable.pending !== null) return;
         this.points = points;
     }
     

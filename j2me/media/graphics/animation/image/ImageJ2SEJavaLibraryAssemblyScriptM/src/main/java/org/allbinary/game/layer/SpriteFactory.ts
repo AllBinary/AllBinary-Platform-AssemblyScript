@@ -23,18 +23,28 @@
     jclassName(): string {
         return "org.allbinary.game.layer.SpriteFactory";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SpriteFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SpriteFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        SpriteFactory.jclinitDone = true;
+        SpriteFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SpriteFactory | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SpriteFactory | null {
-        if (!SpriteFactory.js_instance) {
-            SpriteFactory.js_instance = true;
-            SpriteFactory.jv_instance = new SpriteFactory().jinit_SpriteFactory_0();
-        }
+        SpriteFactory.jclinit();
         return SpriteFactory.jv_instance;
     }
     static set instance(value: SpriteFactory | null) {
-        SpriteFactory.js_instance = true;
+        SpriteFactory.jclinit();
         SpriteFactory.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SpriteFactory.jv_instance = new SpriteFactory().jinit_SpriteFactory_0();
     }
     logUtil: LogUtil | null = null;
 
@@ -55,6 +65,7 @@
     
 
     createSprite(image: Image | null, frameWidth: i32, frameHeight: i32): Sprite | null {
+        if (JThrowable.pending !== null) return null;
         return new Sprite().jinit_Sprite_3(image, frameWidth, frameHeight);
     }
 }

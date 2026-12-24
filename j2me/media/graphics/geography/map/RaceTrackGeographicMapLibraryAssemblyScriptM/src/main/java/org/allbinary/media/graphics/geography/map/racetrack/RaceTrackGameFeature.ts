@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (RaceTrackGameFeature.jclinitDone) return;
+        const jsaved = JThrowable.take(); RaceTrackGameFeature.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RaceTrackGameFeature.jclinitDone = true;
         RaceTrackGameFeature.jclinit_MINI_MAP(); if (JThrowable.pending !== null) return;
         RaceTrackGameFeature.jclinit_AUTO_FINISH_AI(); if (JThrowable.pending !== null) return;
@@ -57,6 +60,7 @@
     
 
     jinit_RaceTrackGameFeature_1(name: string | null): RaceTrackGameFeature {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameFeature_1(name);
         return this;
     }

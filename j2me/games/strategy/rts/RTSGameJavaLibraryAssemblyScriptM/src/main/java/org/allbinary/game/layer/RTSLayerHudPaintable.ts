@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (RTSLayerHudPaintable.jclinitDone) return;
+        const jsaved = JThrowable.take(); RTSLayerHudPaintable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RTSLayerHudPaintable.jclinitDone = true;
         RTSLayerHudPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,7 +57,7 @@
     fontHeight: i32 = 0;
 
     jfields_RTSLayerHudPaintable(): void {
-    this.weaponProperties = StringUtil.getInstance()!.getArrayInstance();
+    this.weaponProperties = jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance();
     this.rtsLayer = CollidableDestroyableDamageableLayer.getNullInstance();
     this.costY = 0;
     this.costY1 = 0;
@@ -68,6 +71,7 @@
     
 
     jinit_RTSLayerHudPaintable_0(): RTSLayerHudPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SelectionHudPaintable_0();
         this.jfields_RTSLayerHudPaintable();
         return this;
@@ -75,36 +79,40 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
         this.costY1 = (this.y + ((this.weaponProperties!.length + 1) * this.fontHeight));
-        if (!AndroidUtil.isAndroid()) {
+        if (!AndroidUtil.isAndroid()) { if (JThrowable.pending !== null) return;
             this.costY = this.costY1;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.costY = (this.y + ((this.weaponProperties!.length + 2) * this.fontHeight));
         } if (JThrowable.pending !== null) return;
     }
     
 
     updateSelectionInfo(): void {
-        this.setName(this.getRtsLayer()!.getName()); if (JThrowable.pending !== null) return;
-        let partInterface: BasicWeaponPart | null = changetype<BasicWeaponPart | null>(this.getRtsLayer()!.getPartInterfaceArray()![0]); if (JThrowable.pending !== null) return;
-        this.weaponProperties = partInterface!.getWeaponProperties()!.toStringArray(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.setName(jnp(this.getRtsLayer()).getName()); if (JThrowable.pending !== null) return;
+        let partInterface: BasicWeaponPart | null = changetype<BasicWeaponPart | null>(JArrays.get(jnp(this.getRtsLayer()).getPartInterfaceArray(), 0)); if (JThrowable.pending !== null) return;
+        { const jt = jnp<WeaponProperties | null>(partInterface!.getWeaponProperties()).toStringArray(); if (JThrowable.pending !== null) return; this.weaponProperties = jt; }; if (JThrowable.pending !== null) return;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
         let size: i32 = this.weaponProperties!.length;
         for (let index: i32 = 0; index < size; index++) {
-            graphics!.drawString(this.weaponProperties![index], this.textX, this.y + ((index + 1) * this.fontHeight), 0); if (JThrowable.pending !== null) return;
+            graphics!.drawString(JArrays.get(this.weaponProperties, index), this.textX, this.y + ((index + 1) * this.fontHeight), 0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setRtsLayer(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.rtsLayer = rtsLayer;
     }
     

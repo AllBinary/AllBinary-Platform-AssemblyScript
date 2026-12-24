@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (BasicWeaponPartCircularPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicWeaponPartCircularPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicWeaponPartCircularPool.jclinitDone = true;
         BasicWeaponPartCircularPool.jclinit_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(); if (JThrowable.pending !== null) return;
     }
@@ -58,11 +61,13 @@
     
 
     init(basicWeaponPartFactoryInterface: BasicWeaponPartFactoryInterface | null): void {
-        this.basicWeaponPart = basicWeaponPartFactoryInterface!.getInstance(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = basicWeaponPartFactoryInterface!.getInstance(); if (JThrowable.pending !== null) return; this.basicWeaponPart = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     getInstance4(sourceLayerInterface: AllBinaryLayer | null, weaponProperties: WeaponProperties | null, scoreableInterface: ScoreableInterface | null, relativeRelationship: RelativeRelationship | null): BasicWeaponPart | null {
+        if (JThrowable.pending !== null) return null;
         this.basicWeaponPart!.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship); if (JThrowable.pending !== null) return null;
         return this.basicWeaponPart;
     }

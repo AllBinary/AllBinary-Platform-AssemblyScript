@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GameYouWinSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameYouWinSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameYouWinSound.jclinitDone = true;
         GameYouWinSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_GameYouWinSound_0(): GameYouWinSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/youwin.wav");
         return this;
     }

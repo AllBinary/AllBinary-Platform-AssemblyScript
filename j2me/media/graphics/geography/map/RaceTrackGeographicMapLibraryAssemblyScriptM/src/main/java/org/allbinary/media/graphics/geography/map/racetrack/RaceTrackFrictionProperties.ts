@@ -31,10 +31,11 @@
     
 
     jinit_RaceTrackFrictionProperties_2(roadFriction: i32, groundFriction: i32): RaceTrackFrictionProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RaceTrackFrictionProperties();
-        this.ROAD_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - roadFriction; if (JThrowable.pending !== null) return this;
-        this.GROUND_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - groundFriction; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - roadFriction; if (JThrowable.pending !== null) return this; this.ROAD_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - groundFriction; if (JThrowable.pending !== null) return this; this.GROUND_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     

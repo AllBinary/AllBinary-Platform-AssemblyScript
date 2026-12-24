@@ -48,6 +48,9 @@
 
     static jclinit(): void {
         if (CurrentDisplayableFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CurrentDisplayableFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CurrentDisplayableFactory.jclinitDone = true;
         CurrentDisplayableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -102,6 +105,7 @@
     
 
     jinit_CurrentDisplayableFactory_0(): CurrentDisplayableFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CurrentDisplayableFactory();
         this.DEFAULT_CHILD_NAME_LIST!.add(this.canvasStrings!.ABOUT); if (JThrowable.pending !== null) return this;
@@ -114,9 +118,10 @@
     
 
     setMyCanvas(displayable: MyCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         if ((this.displayable instanceof MyCanvas)) {
-            if (displayable!.hasChild(changetype<MyCanvas | null>(this.displayable))) {
-                PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Child Displayable is already set for: ")!.append(this.stringUtil!.toString1(displayable))), this, this.SET_DISPLAYABLE); if (JThrowable.pending !== null) return;
+            if (displayable!.hasChild(changetype<MyCanvas | null>(this.displayable))) { if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Child Displayable is already set for: ")).append(this.stringUtil!.toString1(displayable))), this, this.SET_DISPLAYABLE); if (JThrowable.pending !== null) return;
                 return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -125,12 +130,14 @@
     
 
     setDisplayable(displayable: Displayable | null): void {
+        if (JThrowable.pending !== null) return;
         this.displayable = displayable;
         this.setOpenGlReadydisplayable(displayable); if (JThrowable.pending !== null) return;
     }
     
 
     setOpenGlReadydisplayable(openGlReadydisplayable: Displayable | null): void {
+        if (JThrowable.pending !== null) return;
         this.openGlReadydisplayable = openGlReadydisplayable;
         this.update(); if (JThrowable.pending !== null) return;
     }
@@ -142,41 +149,44 @@
     
 
     setRunnable(runnable: GameRunnable | null): void {
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(runnable))), this, this.SET_RUNNABLE); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE)).append(this.stringUtil!.toString1(runnable))), this, this.SET_RUNNABLE); if (JThrowable.pending !== null) return;
         this.runnable = runnable;
         if (this.usedRunnable != this.runnable) {
             this.update(); if (JThrowable.pending !== null) return;
         } else {
-            PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE_WAS_ALREADY_IN_USE)!.append(this.stringUtil!.toString1(runnable))), this, this.SET_RUNNABLE); if (JThrowable.pending !== null) return;
+            PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE_WAS_ALREADY_IN_USE)).append(this.stringUtil!.toString1(runnable))), this, this.SET_RUNNABLE); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     clearRunnable(): void {
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(NullRunnable.getInstance()))), this, this.CLEAR_RUNNABLE); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE)).append(this.stringUtil!.toString1(NullRunnable.getInstance()))), this, this.CLEAR_RUNNABLE); if (JThrowable.pending !== null) return;
         this.setUsedRunnable(NullWaitGameRunnable.getInstance()); if (JThrowable.pending !== null) return;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         {
             let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return;
             let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
             let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
             stringMaker!.append(this.stringUtil!.toString1(this.openGlReadydisplayable)); if (JThrowable.pending !== null) return;
-            if (SWTUtil.isSWT && !features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
-                PreLogUtil.put(JObject.jtoString(stringMaker!.append(commonSeps!.SPACE)!.append(SWTUtil.SWT)!.append(commonSeps!.SPACE)!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(NullRunnable.getInstance()))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
+            if (SWTUtil.isSWT && !features!.isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(commonSeps!.SPACE)).append(SWTUtil.SWT)).append(commonSeps!.SPACE)).append(this.RUNNABLE)).append(this.stringUtil!.toString1(NullRunnable.getInstance()))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance()); if (JThrowable.pending !== null) return;
-            } else if (J2MEUtil.isHTML()) {
-                PreLogUtil.put(JObject.jtoString(stringMaker!.append(commonSeps!.SPACE)!.append(GraphicsStrings.getInstance()!.HTML)!.append(commonSeps!.SPACE)!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(this.runnable))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return; if (J2MEUtil.isHTML()) { if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(commonSeps!.SPACE)).append(jnp<GraphicsStrings | null>(GraphicsStrings.getInstance()).HTML)).append(commonSeps!.SPACE)).append(this.RUNNABLE)).append(this.stringUtil!.toString1(this.runnable))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
                 this.setUsedRunnable(this.runnable); if (JThrowable.pending !== null) return;
-            } else if ((this.openGlReadydisplayable instanceof DemoCanvas) || (this.openGlReadydisplayable instanceof AllBinaryGameCanvas) || features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
-                PreLogUtil.put(JObject.jtoString(stringMaker!.append(commonSeps!.SPACE)!.append(JObject.jtoString(OpenGLFeatureFactory.getInstance()!.OPENGL))!.append(commonSeps!.SPACE)!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(this.runnable))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return; if ((this.openGlReadydisplayable instanceof DemoCanvas) || (this.openGlReadydisplayable instanceof AllBinaryGameCanvas) || features!.isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(commonSeps!.SPACE)).append(JObject.jtoString(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL))).append(commonSeps!.SPACE)).append(this.RUNNABLE)).append(this.stringUtil!.toString1(this.runnable))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
                 this.setUsedRunnable(this.runnable); if (JThrowable.pending !== null) return;
-            } else {
-                PreLogUtil.put(JObject.jtoString(stringMaker!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(NullRunnable.getInstance()))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(jnp<StringMaker | null>(stringMaker!.append(this.RUNNABLE)).append(this.stringUtil!.toString1(NullRunnable.getInstance()))), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
                 this.setUsedRunnable(NullWaitGameRunnable.getInstance()); if (JThrowable.pending !== null) return;
-            } if (JThrowable.pending !== null) return;
+            } } } if (JThrowable.pending !== null) return;
         }
     }
     
@@ -192,7 +202,8 @@
     
 
     setUsedRunnable(usedRunnable: GameRunnable | null): void {
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE)!.append(this.stringUtil!.toString1(this.runnable))!.append(CommonSeps.getInstance()!.COLON_SEP)!.append(this.stringUtil!.toString1(usedRunnable))), this, this.SET_USED_RUNNABLE); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.RUNNABLE)).append(this.stringUtil!.toString1(this.runnable))).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON_SEP)).append(this.stringUtil!.toString1(usedRunnable))), this, this.SET_USED_RUNNABLE); if (JThrowable.pending !== null) return;
         this.usedRunnable = usedRunnable;
     }
 }

@@ -33,6 +33,7 @@
     
 
     jinit_RectangleFilledAdjustedAnimation_5(width: i32, height: i32, offsetX: i32, offsetY: i32, basicColor: BasicColor | null): RectangleFilledAdjustedAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RectangleFilledAnimation_3(width, height, basicColor);
         this.jfields_RectangleFilledAdjustedAnimation();
         this.offsetX = offsetX;
@@ -47,27 +48,32 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor()); if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.offsetX, y + this.offsetY); if (JThrowable.pending !== null) return;
     }
     
 
     setOffsetX(offsetX: i32): void {
+        if (JThrowable.pending !== null) return;
         this.offsetX = offsetX;
     }
     
 
     setOffsetY(offsetY: i32): void {
+        if (JThrowable.pending !== null) return;
         this.offsetY = offsetY;
     }
     
 
     getBasicColorP(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         return super.getBasicColorP();
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         super.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
 }

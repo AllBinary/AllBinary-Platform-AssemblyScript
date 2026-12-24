@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (WaypointEventHandlerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointEventHandlerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointEventHandlerFactory.jclinitDone = true;
         WaypointEventHandlerFactory.jclinit_eventHandlerArray(); if (JThrowable.pending !== null) return;
     }
@@ -49,14 +52,16 @@
     
 
     static getInstance1(groupInterface: Group | null): WaypointEventHandler | null {
+        if (JThrowable.pending !== null) return null;
         let groupId: i32 = (<i32>(groupInterface!.getGroupId())); if (JThrowable.pending !== null) return null;
-        return WaypointEventHandlerFactory.eventHandlerArray![groupId];
+        return JArrays.get(WaypointEventHandlerFactory.eventHandlerArray, groupId);
     }
     
 
     static removeAll(): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = WaypointEventHandlerFactory.eventHandlerArray!.length - 1; index >= 0; index--) {
-            WaypointEventHandlerFactory.eventHandlerArray![index]!.removeAllListeners(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(WaypointEventHandlerFactory.eventHandlerArray, index)).removeAllListeners(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

@@ -36,16 +36,17 @@
 
     jfields_CaptionAnimationHelper(): void {
     this.timeHelper = new TimeDelayHelper().jinit_TimeDelayHelper_1(620);
-    this.textAnimation = new TextAnimation().jinit_TextAnimation_2(StringUtil.getInstance()!.EMPTY_STRING, AnimationBehavior.getInstance());
+    this.textAnimation = new TextAnimation().jinit_TextAnimation_2(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, AnimationBehavior.getInstance());
     
-    this.animation = NullAnimationFactory.getFactoryInstance()!.getInstance1(0);
+    this.animation = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0);
     }
     
 
     jinit_CaptionAnimationHelper_5(captionAnimation: Animation | null, captionDx: i32, captionDy: i32, dx: i32, dy: i32): CaptionAnimationHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CaptionAnimationHelperBase_0();
         this.jfields_CaptionAnimationHelper();
-        this.captionAnimation = new CaptionAnimation().jinit_CaptionAnimation_6(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy); if (JThrowable.pending !== null) return this;
+        { const jt = new CaptionAnimation().jinit_CaptionAnimation_6(captionAnimation, this.textAnimation, captionDx, captionDy, dx, dy); if (JThrowable.pending !== null) return this; this.captionAnimation = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -61,13 +62,15 @@
     
 
     tick(): void {
-        if (this.timeHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime)) {
-            this.animation = NullAnimationFactory.getFactoryInstance()!.getInstance1(0); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (this.timeHelper!.isTime(jnp<GameTickTimeDelayHelper | null>(GameTickTimeDelayHelperFactory.getInstance()).startTime)) { if (JThrowable.pending !== null) return;
+            { const jt = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0); if (JThrowable.pending !== null) return; this.animation = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     update(message: string | null, basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.textAnimation!.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
         this.textAnimation!.setText(message); if (JThrowable.pending !== null) return;
         this.animation = this.captionAnimation;
@@ -76,6 +79,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.animation!.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
     }
 }

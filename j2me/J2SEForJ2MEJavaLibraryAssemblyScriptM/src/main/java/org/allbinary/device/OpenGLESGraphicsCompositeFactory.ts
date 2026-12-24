@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (OpenGLESGraphicsCompositeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLESGraphicsCompositeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLESGraphicsCompositeFactory.jclinitDone = true;
         OpenGLESGraphicsCompositeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     set(openGLESGraphicsFactory: OpenGLESGraphicsFactory | null): void {
+        if (JThrowable.pending !== null) return;
         this.openGLESGraphicsFactory = openGLESGraphicsFactory;
     }
     

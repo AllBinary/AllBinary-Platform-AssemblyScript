@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ImageCompleteUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageCompleteUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageCompleteUtil.jclinitDone = true;
         ImageCompleteUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

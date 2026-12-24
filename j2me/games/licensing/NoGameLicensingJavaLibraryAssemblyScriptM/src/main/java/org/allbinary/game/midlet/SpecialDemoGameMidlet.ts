@@ -25,6 +25,7 @@
     
 
     jinit_SpecialDemoGameMidlet_4(clientInformationFactory: ClientInformationFactory | null, licenseLoadingType: LicenseLoadingType | null, demoSetupFactory: LicensedDemoSetupFactory | null, licenseCheckRunnableFactory: LicenseCheckRunnableFactory | null): SpecialDemoGameMidlet {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DemoGameMidlet_1(clientInformationFactory);
         return this;
     }
@@ -35,6 +36,7 @@
     
 
     preInit(): void {
+        if (JThrowable.pending !== null) return;
         new LicenseServerInitFileUtil().jinit_LicenseServerInitFileUtil_0()!.init(); if (JThrowable.pending !== null) return;
     }
 }

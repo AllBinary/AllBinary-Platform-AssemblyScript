@@ -29,6 +29,7 @@
     
 
     jinit_StoreAppClientInformation_5(name: string | null, version: string | null, specialName: string | null, shortName: string | null, longArrayIdentifier: StaticArray<i64> | null): StoreAppClientInformation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AbeClientInformation_4(name, version, specialName, shortName);
         this.jfields_StoreAppClientInformation();
         this.longArrayIdentifier = longArrayIdentifier;

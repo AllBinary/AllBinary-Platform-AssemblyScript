@@ -23,12 +23,14 @@
     
 
     jinit_NoCacheableFactory_0(): NoCacheableFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getInstance1(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1("This Factory Does Not")); return null; }
         return null;
     }

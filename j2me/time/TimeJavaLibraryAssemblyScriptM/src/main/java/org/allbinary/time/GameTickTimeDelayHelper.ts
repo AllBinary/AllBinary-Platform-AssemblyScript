@@ -32,6 +32,7 @@
     
 
     jinit_GameTickTimeDelayHelper_1(startTime: i64): GameTickTimeDelayHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameTickTimeDelayHelper();
         this.startTime = startTime;
@@ -41,16 +42,18 @@
     
 
     setStartTime(): i64 {
-        this.startTime = JSystem.currentTimeMillis(); if (JThrowable.pending !== null) return 0;
+        if (JThrowable.pending !== null) return 0;
+        { const jt = JSystem.currentTimeMillis(); if (JThrowable.pending !== null) return 0; this.startTime = jt; }; if (JThrowable.pending !== null) return 0;
         return this.startTime;
     }
     
 
     loop(): void {
+        if (JThrowable.pending !== null) return;
         if (this.lastStartTime == JLong.MIN_VALUE) {
             this.timeDelta = (<i64>0);
         } else {
-            this.timeDelta = JSystem.currentTimeMillis() - this.lastStartTime; if (JThrowable.pending !== null) return;
+            { const jt = JSystem.currentTimeMillis() - this.lastStartTime; if (JThrowable.pending !== null) return; this.timeDelta = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

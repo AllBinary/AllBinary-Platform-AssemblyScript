@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (HardwareFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); HardwareFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HardwareFactory.jclinitDone = true;
         HardwareFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -52,21 +55,23 @@
     
 
     jinit_HardwareFactory_0(): HardwareFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getInstance1(os: GenericOperatingSystem | null): HardwareInterface | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let operatingSystems: OperatingSystems | null = OperatingSystems.getInstance(); if (JThrowable.pending !== null) break;
-            if (JString.compareTo1(os!.getName(), operatingSystems!.LINUX) == 0) {
-                return changetype<HardwareInterface | null>(new LinuxHardware().jinit_LinuxHardware_0());
-            } else if (JString.indexOf1(os!.getName(), operatingSystems!.WINDOWS) >= 0) {
-                return changetype<HardwareInterface | null>(new WindowsHardware().jinit_WindowsHardware_0());
-            } if (JThrowable.pending !== null) break;
-            { JThrowable.raise(new JException().jinit_JException_1(jstr("No Hardware Imp for: ") + jstr(os!.getName()))); break; }
-        } while (false); if (JThrowable.pending != null) {
+            if (JString.compareTo1(jsnn(jnn(os).getName()), jnn(operatingSystems).LINUX) == 0) { if (JThrowable.pending !== null) break;
+                { const jrv = changetype<HardwareInterface | null>(new LinuxHardware().jinit_LinuxHardware_0()); if (JThrowable.pending !== null) break; return jrv; }
+            } else { if (JThrowable.pending !== null) break; if (JString.indexOf1(jsnn(jnn(os).getName()), jnn(operatingSystems).WINDOWS) >= 0) { if (JThrowable.pending !== null) break;
+                { const jrv = changetype<HardwareInterface | null>(new WindowsHardware().jinit_WindowsHardware_0()); if (JThrowable.pending !== null) break; return jrv; }
+            } } if (JThrowable.pending !== null) break;
+            { JThrowable.raise(new JException().jinit_JException_1(jstr("No Hardware Imp for: ") + jstr(jnn(os).getName()))); break; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
         } if (JThrowable.pending !== null) return null;

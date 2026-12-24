@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (PlayerTypesFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlayerTypesFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlayerTypesFactory.jclinitDone = true;
         PlayerTypesFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

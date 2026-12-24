@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (PreLoadPlatformImage.jclinitDone) return;
+        const jsaved = JThrowable.take(); PreLoadPlatformImage.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PreLoadPlatformImage.jclinitDone = true;
         PreLoadPlatformImage.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

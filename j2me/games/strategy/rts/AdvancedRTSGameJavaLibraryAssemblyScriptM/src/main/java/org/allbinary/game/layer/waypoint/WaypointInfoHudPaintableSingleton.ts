@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (WaypointInfoHudPaintableSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointInfoHudPaintableSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointInfoHudPaintableSingleton.jclinitDone = true;
         WaypointInfoHudPaintableSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

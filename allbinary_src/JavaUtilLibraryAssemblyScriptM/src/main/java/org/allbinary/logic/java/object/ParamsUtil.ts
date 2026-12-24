@@ -24,17 +24,19 @@
     
 
     jinit_ParamsUtil_0(): ParamsUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static viewParams(params: StaticArray<JClass | null> | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (params != null) {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
             for (let index: i32 = 0; index < params!.length; index++) {
                 stringBuffer!.append(" "); if (JThrowable.pending !== null) return null;
-                stringBuffer!.append(params![index]!.getName()); if (JThrowable.pending !== null) return null;
+                stringBuffer!.append(jnp(JArrays.get(params, index)).getName()); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return JObject.jtoString(stringBuffer);
         } else {

@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (GLUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GLUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GLUtil.jclinitDone = true;
         GLUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,7 +52,7 @@
 
     jfields_GLUtil(): void {
     this.BYTES_PER_FLOAT = 4;
-    this.NULL_FLOAT_BUFFER = JByteBuffer.allocateDirect(0)!.asFloatBuffer();
+    this.NULL_FLOAT_BUFFER = jnp(JByteBuffer.allocateDirect(0)).asFloatBuffer();
     }
 
     jinit_GLUtil_0(): GLUtil {
@@ -65,6 +68,7 @@
     
 
     makeFloatBuffer3(p_a: f32, p_b: f32, p_c: f32): JFloatBuffer | null {
+        if (JThrowable.pending !== null) return null;
         let b: JByteBuffer | null = JByteBuffer.allocateDirect(3 * this.BYTES_PER_FLOAT); if (JThrowable.pending !== null) return null;
         b!.order(JByteOrder.nativeOrder()); if (JThrowable.pending !== null) return null;
         let buffer: JFloatBuffer | null = b!.asFloatBuffer(); if (JThrowable.pending !== null) return null;
@@ -77,6 +81,7 @@
     
 
     makeFloatBuffer4(p_a: f32, p_b: f32, p_c: f32, p_d: f32): JFloatBuffer | null {
+        if (JThrowable.pending !== null) return null;
         let b: JByteBuffer | null = JByteBuffer.allocateDirect(4 * this.BYTES_PER_FLOAT); if (JThrowable.pending !== null) return null;
         b!.order(JByteOrder.nativeOrder()); if (JThrowable.pending !== null) return null;
         let buffer: JFloatBuffer | null = b!.asFloatBuffer(); if (JThrowable.pending !== null) return null;
@@ -90,14 +95,15 @@
     
 
     makeFloatBuffer(byteBuffer: JByteBuffer | null): JFloatBuffer | null {
+        if (JThrowable.pending !== null) return null;
         let b: JByteBuffer | null = JByteBuffer.allocateDirect(byteBuffer!.limit() * this.BYTES_PER_FLOAT); if (JThrowable.pending !== null) return null;
         b!.order(JByteOrder.nativeOrder()); if (JThrowable.pending !== null) return null;
         let buffer: JFloatBuffer | null = b!.asFloatBuffer(); if (JThrowable.pending !== null) return null;
         let unsigned: i32 = 0;
         let v: f32 = 0.0;
-        while (byteBuffer!.hasRemaining()) {
-            unsigned = ((<i32>(byteBuffer!.get0()))) & 0xFF; if (JThrowable.pending !== null) return null;
-            v = ((<f32>(unsigned))) / (<f32>255.0);
+        while ((byteBuffer!.hasRemaining()) && JThrowable.pending === null) {
+            { const jt = ((<i32>(byteBuffer!.get0()))) & 0xFF; if (JThrowable.pending !== null) return null; unsigned = jt; }; if (JThrowable.pending !== null) return null;
+            v = ((<f32>(unsigned))) / (<f32>255.0); if (JThrowable.pending !== null) return null;
             buffer!.put1(v); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         this.position(buffer, 0); if (JThrowable.pending !== null) return null;
@@ -106,24 +112,26 @@
     
 
     position(buffer: JBuffer | null, newPosition: i32): JBuffer | null {
+        if (JThrowable.pending !== null) return null;
         return buffer!.position1(newPosition);
     }
     
 
     rotateUVs(uvs: StaticArray<f32> | null, angleDegrees: f32, pivotU: f32, pivotV: f32): void {
+        if (JThrowable.pending !== null) return;
         let angleRad: f64 = JMath.toRadians((<f64>(angleDegrees))); if (JThrowable.pending !== null) return;
         let cosA: f64 = JMath.cos(angleRad); if (JThrowable.pending !== null) return;
         let sinA: f64 = JMath.sin(angleRad); if (JThrowable.pending !== null) return;
         for (let i: i32 = 0; i < uvs!.length; i += 2) {
-            let u: f32 = uvs![i];
-            let v: f32 = uvs![i + 1];
+            let u: f32 = JArrays.get(uvs, i); if (JThrowable.pending !== null) return;
+            let v: f32 = JArrays.get(uvs, i + 1); if (JThrowable.pending !== null) return;
             let du: f32 = u - pivotU;
             let dv: f32 = v - pivotV;
             let ru: f32 = (<f32>(((<f64>(du)) * cosA - (<f64>(dv)) * sinA))) + pivotU;
             let rv: f32 = (<f32>(((<f64>(du)) * sinA + (<f64>(dv)) * cosA))) + pivotV;
-            uvs![i] = ru;
-            uvs![i + 1] = rv;
-        }
+            JArrays.put(uvs, i, ru); if (JThrowable.pending !== null) return;
+            JArrays.put(uvs, i + 1, rv); if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
     }
 }
 

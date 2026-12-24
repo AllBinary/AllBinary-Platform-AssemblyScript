@@ -32,6 +32,7 @@
     
 
     jinit_LineAnimationFactory_1(basicColor: BasicColor | null): LineAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LineAnimationFactory();
         this.basicColor = basicColor;
@@ -40,6 +41,7 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return new LineAnimation().jinit_LineAnimation_1(this.basicColor);
     }
     

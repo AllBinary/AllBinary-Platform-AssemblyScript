@@ -24,12 +24,14 @@
     
 
     jinit_LicensingException_0(): LicensingException {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JException_0();
         return this;
     }
     
 
     jinit_LicensingException_1(msg: string | null): LicensingException {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JException_1(msg);
         return this;
     }

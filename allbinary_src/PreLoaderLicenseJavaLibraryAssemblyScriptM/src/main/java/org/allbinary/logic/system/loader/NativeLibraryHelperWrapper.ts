@@ -35,6 +35,7 @@
     
 
     jinit_NativeLibraryHelperWrapper_1(libraryName: string | null): NativeLibraryHelperWrapper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NativeLibraryHelperWrapper();
         this.setLibraryName(libraryName); if (JThrowable.pending !== null) return this;
@@ -43,21 +44,23 @@
     
 
     load(): void {
+        if (JThrowable.pending !== null) return;
         let params: StaticArray<Object | null> | null = new StaticArray<Object | null>(1);
-        params![0] = this.getLibraryName(); if (JThrowable.pending !== null) return;
+        JArrays.put(params, 0, this.getLibraryName()); if (JThrowable.pending !== null) return;
         let classes: StaticArray<JClass | null> | null = new StaticArray<JClass | null>(1);
-        classes![0] = JObject.jclassOf(this.getLibraryName()); if (JThrowable.pending !== null) return;
-        this.loader = new NativeLibraryClassLoader().jinit_NativeLibraryClassLoader_1(JObject.jclassOf(this)!.getClassLoader()); if (JThrowable.pending !== null) return;
+        JArrays.put(classes, 0, JObject.jclassOf(this.getLibraryName())); if (JThrowable.pending !== null) return;
+        { const jt = new NativeLibraryClassLoader().jinit_NativeLibraryClassLoader_1(jnp(JObject.jclassOf(this)).getClassLoader()); if (JThrowable.pending !== null) return; this.loader = jt; }; if (JThrowable.pending !== null) return;
         let myClass: JClass | null = this.loader!.loadClass("dynamic.NativeLibraryHelper"); if (JThrowable.pending !== null) return;
         let constructor_: JConstructor | null = myClass!.getConstructor(classes); if (JThrowable.pending !== null) return;
-        this.anyType = constructor_!.newInstance(params); if (JThrowable.pending !== null) return;
+        { const jt = constructor_!.newInstance(params); if (JThrowable.pending !== null) return; this.anyType = jt; }; if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-        let method: JMethod | null = JObject.jclassOf(this.anyType)!.getMethod(commonStrings!.LOAD, null); if (JThrowable.pending !== null) return;
+        let method: JMethod | null = jnp(JObject.jclassOf(this.anyType)).getMethod(commonStrings!.LOAD, null); if (JThrowable.pending !== null) return;
         method!.invoke(this.anyType, null); if (JThrowable.pending !== null) return;
     }
     
 
     unload(): void {
+        if (JThrowable.pending !== null) return;
         this.anyType = null;
         this.loader = null;
         JSystem.gc(); if (JThrowable.pending !== null) return;
@@ -66,6 +69,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return jstr("Library: ") + jstr(this.getLibraryName());
     }
     
@@ -76,6 +80,7 @@
     
 
     setLibraryName(libraryName: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.libraryName = libraryName;
     }
 }

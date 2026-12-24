@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinitDone = true;
         EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -50,10 +53,11 @@
     
 
     jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory_0(): EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RaceTrackGeographicMapCellTypeFactory_0();
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
-        this.EMPTY_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4(commonStrings!.EMPTY, 0, PathFindingNodeCostInfoData.getInstance()!.MAX_NODE_COST, 1); if (JThrowable.pending !== null) return this;
-        this.EASY_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Easy", 19, 1, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4(commonStrings!.EMPTY, 0, jnp<PathFindingNodeCostInfoData | null>(PathFindingNodeCostInfoData.getInstance()).MAX_NODE_COST, 1); if (JThrowable.pending !== null) return this; this.EMPTY_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Easy", 19, 1, 0); if (JThrowable.pending !== null) return this; this.EASY_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
         this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
         return this;
     }

@@ -20,7 +20,8 @@
     
 
     static getShortName(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
 }
 

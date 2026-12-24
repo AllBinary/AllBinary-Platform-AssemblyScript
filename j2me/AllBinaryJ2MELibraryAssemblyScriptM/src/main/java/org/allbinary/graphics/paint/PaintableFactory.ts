@@ -28,6 +28,7 @@
     
 
     getInstance(): Paintable | null {
+        if (JThrowable.pending !== null) return null;
         return NullPaintable.getInstance();
     }
 }

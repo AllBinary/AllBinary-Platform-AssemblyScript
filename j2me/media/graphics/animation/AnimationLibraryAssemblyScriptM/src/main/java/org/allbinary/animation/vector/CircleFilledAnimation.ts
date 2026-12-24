@@ -34,6 +34,7 @@
     
 
     jinit_CircleFilledAnimation_3(width: i32, height: i32, basicColor: BasicColor | null): CircleFilledAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_CircleFilledAnimation();
         this.width = width;
@@ -48,17 +49,20 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor()); if (JThrowable.pending !== null) return;
         graphics!.fillRect(x, y, this.width, this.height); if (JThrowable.pending !== null) return;
     }
     
 
     getBasicColorP(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         return super.getBasicColorP();
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         super.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
 }

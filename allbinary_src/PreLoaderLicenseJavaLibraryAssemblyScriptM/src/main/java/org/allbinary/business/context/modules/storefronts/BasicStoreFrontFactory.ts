@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (BasicStoreFrontFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicStoreFrontFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicStoreFrontFactory.jclinitDone = true;
         BasicStoreFrontFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_BasicStoreFrontFactory_0(): BasicStoreFrontFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicStoreFrontFactory();
         return this;
@@ -64,12 +68,13 @@
     
 
     getInstance1(storeName: string | null): BasicStoreFrontInterface | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let storeFronts: BasicStoreFrontsEntity | null = new BasicStoreFrontsEntity().jinit_BasicStoreFrontsEntity_0(); if (JThrowable.pending !== null) break;
-            return storeFronts!.getStoreFrontInterface(storeName);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = jnn(storeFronts).getStoreFrontInterface(storeName); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) return null;
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;

@@ -44,25 +44,28 @@
     
 
     jinit_VectorToImageArrayRotationAnimationFactory_3(vectorInfo: VectorInfo | null, basicColor: BasicColor | null, animationBehaviorFactory: AnimationBehaviorFactory | null): VectorToImageArrayRotationAnimationFactory {
-        super.jinit_BaseImageAnimationFactory_7(AnimationFrameToImageUtil.getInstance()!.getInstanceTranslate(vectorInfo!.getWidth(), vectorInfo!.getHeight(), VectorAnimation.createVectorAnimation(vectorInfo!.getPoints(), basicColor, animationBehaviorFactory!.getOrCreateInstance())), PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
-        this.jfields_VectorToImageArrayRotationAnimationFactory();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BaseImageAnimationFactory_7(jnp<AnimationFrameToImageUtil | null>(AnimationFrameToImageUtil.getInstance()).getInstanceTranslate(vectorInfo!.getWidth(), vectorInfo!.getHeight(), VectorAnimation.createVectorAnimation(vectorInfo!.getPoints(), basicColor, animationBehaviorFactory!.getOrCreateInstance())), PrimitiveIntUtil.getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory);
+        this.jfields_VectorToImageArrayRotationAnimationFactory(); if (JThrowable.pending !== null) return this;
         this.init(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         let angleFactory: AngleFactory | null = AngleFactory.getInstance(); if (JThrowable.pending !== null) return;
-        this.angleIncrement = (<i32>(angleFactory!.TOTAL_ANGLE)) / GameConfigurationCentral.getInstance()!.getGameControlFidelity(); if (JThrowable.pending !== null) return;
-        this.imageArray = ImageToRotationImageArrayUtil.getInstance()!.generate(this.getImage(), this.getAngleIncrement(), (<i32>(angleFactory!.TOTAL_ANGLE))); if (JThrowable.pending !== null) return;
+        { const jt = jidiv(<i32>((<i32>(angleFactory!.TOTAL_ANGLE))), <i32>(jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).getGameControlFidelity())); if (JThrowable.pending !== null) return; this.angleIncrement = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = jnp<ImageToRotationImageArrayUtil | null>(ImageToRotationImageArrayUtil.getInstance()).generate(this.getImage(), this.getAngleIncrement(), (<i32>(angleFactory!.TOTAL_ANGLE))); if (JThrowable.pending !== null) return; this.imageArray = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         if (this.animationFactoryInitializationVisitor!.dx != 0 || this.animationFactoryInitializationVisitor!.dy != 0) {
-            return new AdjustedImageArrayRotationAnimation().jinit_AdjustedImageArrayRotationAnimation_6(this.imageArray, AngleInfo.getInstance1((<i16>(this.getAngleIncrement()))), (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE)), this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());
+            return new AdjustedImageArrayRotationAnimation().jinit_AdjustedImageArrayRotationAnimation_6(this.imageArray, AngleInfo.getInstance1((<i16>(this.getAngleIncrement()))), (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE)), this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());
         } else {
-            return AdjustedImageArrayRotationAnimation.createAnimation_4(this.imageArray, AngleInfo.getInstance1((<i16>(this.angleIncrement))), (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE)), this.animationBehaviorFactory!.getOrCreateInstance());
+            return AdjustedImageArrayRotationAnimation.createAnimation_4(this.imageArray, AngleInfo.getInstance1((<i16>(this.angleIncrement))), (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE)), this.animationBehaviorFactory!.getOrCreateInstance());
         } if (JThrowable.pending !== null) return null;
         return null;
     }

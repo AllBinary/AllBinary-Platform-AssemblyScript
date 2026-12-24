@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchButtonFireResource.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonFireResource.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonFireResource.jclinitDone = true;
         TouchButtonFireResource.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_TouchButtonFireResource_0(): TouchButtonFireResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButtonResource_2("/touch_button_fire_64_by_64.png", "/touch_button_fire_hint_64_by_64.png");
         return this;
     }

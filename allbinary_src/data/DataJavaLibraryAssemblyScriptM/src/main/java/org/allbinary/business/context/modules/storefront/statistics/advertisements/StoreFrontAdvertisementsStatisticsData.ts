@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (StoreFrontAdvertisementsStatisticsData.jclinitDone) return;
+        const jsaved = JThrowable.take(); StoreFrontAdvertisementsStatisticsData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StoreFrontAdvertisementsStatisticsData.jclinitDone = true;
         StoreFrontAdvertisementsStatisticsData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_StoreFrontAdvertisementsStatisticsData_0(): StoreFrontAdvertisementsStatisticsData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StoreFrontAdvertisementsStatisticsData();
         return this;

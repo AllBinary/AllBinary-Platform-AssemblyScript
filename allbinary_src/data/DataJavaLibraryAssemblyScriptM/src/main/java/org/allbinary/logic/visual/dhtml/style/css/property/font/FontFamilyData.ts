@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FontFamilyData.jclinitDone) return;
+        const jsaved = JThrowable.take(); FontFamilyData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FontFamilyData.jclinitDone = true;
         FontFamilyData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_FontFamilyData_0(): FontFamilyData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FontFamilyData();
         return this;

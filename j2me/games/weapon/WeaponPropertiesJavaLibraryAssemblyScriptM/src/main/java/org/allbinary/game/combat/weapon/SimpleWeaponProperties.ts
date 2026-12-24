@@ -38,6 +38,7 @@
     
 
     set(simpleWeaponProperties: SimpleWeaponProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.setDamage(simpleWeaponProperties!.getDamage()); if (JThrowable.pending !== null) return;
         this.setDissipation(simpleWeaponProperties!.getDissipation()); if (JThrowable.pending !== null) return;
         this.setRange(simpleWeaponProperties!.getRange()); if (JThrowable.pending !== null) return;
@@ -45,6 +46,7 @@
     
 
     setDamage(damage: i32): void {
+        if (JThrowable.pending !== null) return;
         this.damage = damage;
     }
     
@@ -55,6 +57,7 @@
     
 
     setDissipation(dissipation: i16): void {
+        if (JThrowable.pending !== null) return;
         this.dissipation = dissipation;
     }
     
@@ -70,6 +73,7 @@
     
 
     setRange(range: i32): void {
+        if (JThrowable.pending !== null) return;
         this.range = range;
     }
 }

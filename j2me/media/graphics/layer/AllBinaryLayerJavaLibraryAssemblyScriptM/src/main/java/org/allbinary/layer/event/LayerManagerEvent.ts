@@ -34,6 +34,7 @@
     
 
     jinit_LayerManagerEvent_2(layerManager: LayerManager | null, crud: string | null): LayerManagerEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(layerManager);
         this.jfields_LayerManagerEvent();
         this.crud = crud;
@@ -47,11 +48,13 @@
     
 
     setLayerInterface(layerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.layerInterface = layerInterface;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("LayerManagerEvent: \n"); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("LayerInterface: "); if (JThrowable.pending !== null) return null;

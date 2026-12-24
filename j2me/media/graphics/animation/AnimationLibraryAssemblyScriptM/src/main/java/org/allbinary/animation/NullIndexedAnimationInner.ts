@@ -24,7 +24,8 @@
     
 
     jinit_NullIndexedAnimationInner_0(): NullIndexedAnimationInner {
-        super.jinit_NullIndexedAnimation_1(new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
+        if (JThrowable.pending !== null) return this;
+        super.jinit_NullIndexedAnimation_1(new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250)); if (JThrowable.pending !== null) return this;
         return this;
     }
     

@@ -28,6 +28,7 @@
     
 
     jinit_DamageWeaponLayer_11(name: string | null, remoteInfo: RemoteInfo | null, movement: Movement | null, animationInterface: Animation | null, destroyedAnimationInterface: Animation | null, rectangle: Rectangle | null, viewPosition: ViewPositionBase | null, username: string | null, actorSessionId: i32, id: i32, multiPlayerType: i32): DamageWeaponLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_WeaponLayer_8(name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
         this.setCollidableInferface(new CollidableDamageWeaponBehavior().jinit_CollidableDamageWeaponBehavior_1(true)); if (JThrowable.pending !== null) return this;
         return this;

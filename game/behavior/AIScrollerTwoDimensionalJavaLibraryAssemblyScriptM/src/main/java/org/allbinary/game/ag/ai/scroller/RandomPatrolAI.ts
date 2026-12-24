@@ -34,6 +34,7 @@
     
 
     jinit_RandomPatrolAI_3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): RandomPatrolAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasePatrolAI_3(hashtable, ownerLayerInterface, gameInput);
         this.jfields_RandomPatrolAI();
         this.updateRandomDistance(); if (JThrowable.pending !== null) return this;
@@ -42,11 +43,13 @@
     
 
     updateRandomDistance(): void {
-        this.currentDistance = MyRandomFactory.getInstance()!.getAbsoluteNextInt(this.maxDistance!.intValue()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = jnp<MyRandomFactory | null>(MyRandomFactory.getInstance()).getAbsoluteNextInt(this.maxDistance!.intValue()); if (JThrowable.pending !== null) return; this.currentDistance = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         super.update(); if (JThrowable.pending !== null) return;
         super.processKeyAI(this.keyDirection); if (JThrowable.pending !== null) return;
         if (this.changedDirection) {
@@ -58,6 +61,7 @@
     
 
     nextDirection(): void {
+        if (JThrowable.pending !== null) return;
         super.nextDirection(); if (JThrowable.pending !== null) return;
         this.changedDirection = true;
     }

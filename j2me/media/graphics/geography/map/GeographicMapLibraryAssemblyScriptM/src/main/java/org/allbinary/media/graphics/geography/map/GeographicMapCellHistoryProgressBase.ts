@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GeographicMapCellHistoryProgressBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapCellHistoryProgressBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapCellHistoryProgressBase.jclinitDone = true;
         GeographicMapCellHistoryProgressBase.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,17 +51,20 @@
     
 
     jinit_GeographicMapCellHistoryProgressBase_0(): GeographicMapCellHistoryProgressBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     isAnyProgress(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }

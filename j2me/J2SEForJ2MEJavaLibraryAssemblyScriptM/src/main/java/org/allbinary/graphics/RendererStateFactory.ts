@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (RendererStateFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); RendererStateFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RendererStateFactory.jclinitDone = true;
         RendererStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     setLoaded(loaded: bool): void {
+        if (JThrowable.pending !== null) return;
         this.loaded = loaded;
     }
     
@@ -71,6 +75,7 @@
     
 
     setSurfaceChanged(initialized: bool): void {
+        if (JThrowable.pending !== null) return;
         this.surfaceChanged = initialized;
     }
     

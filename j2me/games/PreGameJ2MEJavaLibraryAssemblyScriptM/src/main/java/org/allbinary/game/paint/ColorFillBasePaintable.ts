@@ -29,12 +29,13 @@
     colorP: i32 = 0;
 
     jfields_ColorFillBasePaintable(): void {
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     this.colorP = 0;
     }
     
 
     jinit_ColorFillBasePaintable_1(basicColor: BasicColor | null): ColorFillBasePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_ColorFillBasePaintable();
         this.setBasicColorP(basicColor); if (JThrowable.pending !== null) return this;
@@ -43,8 +44,9 @@
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
-        this.setColor(this.getBasicColorP()!.intValue()); if (JThrowable.pending !== null) return;
+        this.setColor(jnp(this.getBasicColorP()).intValue()); if (JThrowable.pending !== null) return;
     }
     
 
@@ -59,6 +61,7 @@
     
 
     setColor(color: i32): void {
+        if (JThrowable.pending !== null) return;
         this.colorP = color;
     }
     

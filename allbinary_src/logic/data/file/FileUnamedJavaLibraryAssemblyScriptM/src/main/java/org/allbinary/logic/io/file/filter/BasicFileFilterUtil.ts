@@ -27,12 +27,14 @@
     
 
     jinit_BasicFileFilterUtil_0(): BasicFileFilterUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getInstance1(extension: string | null): FileFilter | null {
+        if (JThrowable.pending !== null) return null;
         let vector: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         vector!.add(extension); if (JThrowable.pending !== null) return null;
         let includeFileExtensionsBooleanFileVisitor: IncludeFileExtensionsBooleanFileVisitor | null = new IncludeFileExtensionsBooleanFileVisitor().jinit_IncludeFileExtensionsBooleanFileVisitor_1(vector); if (JThrowable.pending !== null) return null;

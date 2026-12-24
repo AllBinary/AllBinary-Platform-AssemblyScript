@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LicenseUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LicenseUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LicenseUtil.jclinitDone = true;
         LicenseUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,6 +70,7 @@
     
 
     shouldWait(commandListener: CommandListener | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.isRunning();
     }
 }

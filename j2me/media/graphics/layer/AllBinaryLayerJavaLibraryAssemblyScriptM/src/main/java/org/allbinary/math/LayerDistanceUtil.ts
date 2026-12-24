@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (LayerDistanceUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerDistanceUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerDistanceUtil.jclinitDone = true;
         LayerDistanceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,6 +65,7 @@
     
 
     getDistance(layerInterface: AllBinaryLayer | null, layerInterface2: AllBinaryLayer | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let dx: i32 = (layerInterface!.getXP() + layerInterface!.getHalfWidth()) - (layerInterface2!.getXP() + layerInterface2!.getHalfWidth()); if (JThrowable.pending !== null) return 0;
         let dy: i32 = (layerInterface!.getYP() + layerInterface!.getHalfHeight()) - (layerInterface2!.getYP() + layerInterface2!.getHalfHeight()); if (JThrowable.pending !== null) return 0;
         return this.mathUtil!.sqrt((dx * dx) + (dy * dy));
@@ -69,6 +73,7 @@
     
 
     getDistance3D(layerInterface: AllBinaryLayer | null, layerInterface2: AllBinaryLayer | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let dx: i32 = (layerInterface!.getXP() + layerInterface!.getHalfWidth()) - (layerInterface2!.getXP() + layerInterface2!.getHalfWidth()); if (JThrowable.pending !== null) return 0;
         let dy: i32 = (layerInterface!.getYP() + layerInterface!.getHalfHeight()) - (layerInterface2!.getYP() + layerInterface2!.getHalfHeight()); if (JThrowable.pending !== null) return 0;
         let dz: i32 = (layerInterface!.getZP() + layerInterface!.getHalfDepth()) - (layerInterface2!.getZP() + layerInterface2!.getHalfDepth()); if (JThrowable.pending !== null) return 0;
@@ -77,6 +82,7 @@
     
 
     getDistanceAt(layerInterface: AllBinaryLayer | null, point: GPoint | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let dx: i32 = layerInterface!.getXP() - point!.getX(); if (JThrowable.pending !== null) return 0;
         let dy: i32 = layerInterface!.getYP() - point!.getY(); if (JThrowable.pending !== null) return 0;
         return this.mathUtil!.sqrt((dx * dx) + (dy * dy));

@@ -25,11 +25,12 @@
     
 
     jinit_GPointCircularPool_1(size: i32): GPointCircularPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseCircularPool_0();
-        this.circularIndexUtil = CircularIndexUtil.createInstance(size); if (JThrowable.pending !== null) return this;
+        { const jt = CircularIndexUtil.createInstance(size); if (JThrowable.pending !== null) return this; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.OBJECT_ARRAY = new StaticArray<Object | null>(size);
         for (let index: i32 = size - 1; index >= 0; index--) {
-            this.OBJECT_ARRAY![index] = CustomGPoint.getInstance3(0, 0); if (JThrowable.pending !== null) return this;
+            JArrays.put(this.OBJECT_ARRAY, index, CustomGPoint.getInstance3(0, 0)); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
     }

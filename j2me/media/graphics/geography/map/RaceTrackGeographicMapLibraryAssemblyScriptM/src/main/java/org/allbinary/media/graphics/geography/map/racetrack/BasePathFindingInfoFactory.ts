@@ -45,22 +45,26 @@
     
 
     init(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, mapArray: StaticArray<StaticArray<i32> | null> | null): void {
+        if (JThrowable.pending !== null) return;
         /* Java local class RaceTrackGeographicMapCellPositionFactoryInitVisitor: hoisted after its class */
-        geographicMapInterface!.getGeographicMapCellPositionFactory()!.visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor().jwithOuter_RaceTrackGeographicMapCellPositionFactoryInitVisitor(this).jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray)); if (JThrowable.pending !== null) return;
+        jnp<BasicGeographicMapCellPositionFactory | null>(geographicMapInterface!.getGeographicMapCellPositionFactory()).visit(new RaceTrackGeographicMapCellPositionFactoryInitVisitor().jwithOuter_RaceTrackGeographicMapCellPositionFactoryInitVisitor(this).jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(this, geographicMapInterface, pathFindingInfo, mapArray)); if (JThrowable.pending !== null) return;
     }
     
 
     addStartPathFindingNode(pathFindingInfo: PathFindingInfo | null, startGeographicMapCellPosition: GeographicMapCellPosition | null): void {
-        pathFindingInfo!.addStartPathFindingNode(new PathFindingNode().jinit_PathFindingNode_2(NullUtil.getInstance()!.NULL_OBJECT, startGeographicMapCellPosition)); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        pathFindingInfo!.addStartPathFindingNode(new PathFindingNode().jinit_PathFindingNode_2(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT, startGeographicMapCellPosition)); if (JThrowable.pending !== null) return;
     }
     
 
     addEndPathFindingNode(pathFindingInfo: PathFindingInfo | null, endGeographicMapCellPosition: GeographicMapCellPosition | null): void {
-        pathFindingInfo!.addEndPathFindingNode(new PathFindingNode().jinit_PathFindingNode_2(NullUtil.getInstance()!.NULL_OBJECT, endGeographicMapCellPosition)); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        pathFindingInfo!.addEndPathFindingNode(new PathFindingNode().jinit_PathFindingNode_2(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT, endGeographicMapCellPosition)); if (JThrowable.pending !== null) return;
     }
     
 
     getInstancePathFindingInfo(geographicMapInterface: BasicGeographicMap | null, graphArray: StaticArray<StaticArray<i32> | null> | null): PathFindingInfo | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
@@ -94,6 +98,7 @@
             
 
             jinit_RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(pathFindingInfoFactory: BasePathFindingInfoFactory | null, geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, mapArray: StaticArray<StaticArray<i32> | null> | null): RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+                if (JThrowable.pending !== null) return this;
                 super.jinit_JObject_0();
                 this.jfields_RaceTrackGeographicMapCellPositionFactoryInitVisitor();
                 this.pathFindingInfoFactory = pathFindingInfoFactory;
@@ -101,38 +106,39 @@
                 this.pathFindingInfo = pathFindingInfo;
                 this.mapArray = mapArray;
                 let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory | null = geographicMapInterface!.getGeographicMapCellTypeFactory(); if (JThrowable.pending !== null) return this;
-                this.startLineId = raceTrackGeographicMapCellTypeFactory!.getStartType(); if (JThrowable.pending !== null) return this;
-                this.finishLineId = raceTrackGeographicMapCellTypeFactory!.getEndType(); if (JThrowable.pending !== null) return this;
+                { const jt = raceTrackGeographicMapCellTypeFactory!.getStartType(); if (JThrowable.pending !== null) return this; this.startLineId = jt; }; if (JThrowable.pending !== null) return this;
+                { const jt = raceTrackGeographicMapCellTypeFactory!.getEndType(); if (JThrowable.pending !== null) return this; this.finishLineId = jt; }; if (JThrowable.pending !== null) return this;
                 return this;
             }
             
 
             visit(tiledLayer: AllBinaryTiledLayer | null, cellPosition: GeographicMapCellPosition | null): void {
+                if (JThrowable.pending !== null) return;
                 let row: i32 = cellPosition!.getRow(); if (JThrowable.pending !== null) return;
                 let column: i32 = cellPosition!.getColumn(); if (JThrowable.pending !== null) return;
                 do {
-                    let cellTypeId: i32 = this.mapArray![row]![column];
-                    let geographicCellType: i32 = this.geographicMapInterface!.getCellTypeFromMapCellTypeInt(cellTypeId); if (JThrowable.pending !== null) break;
+                    let cellTypeId: i32 = JArrays.getn(JArrays.getn(this.mapArray, row), column); if (JThrowable.pending !== null) break;
+                    let geographicCellType: i32 = jnn(this.geographicMapInterface).getCellTypeFromMapCellTypeInt(cellTypeId); if (JThrowable.pending !== null) break;
                     if (geographicCellType == this.startLineId) {
-                        this.pathFindingInfoFactory!.addStartPathFindingNode(this.pathFindingInfo, cellPosition); if (JThrowable.pending !== null) break;
+                        jnn(this.pathFindingInfoFactory).addStartPathFindingNode(this.pathFindingInfo, cellPosition); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
                     if (geographicCellType == this.finishLineId) {
                         if (geographicCellType == this.startLineId) {
-                            this.pathFindingInfoFactory!.addEndPathFindingNode(this.pathFindingInfo, this.geographicMapInterface!.getGeographicMapCellPositionFactoryInterface()!.getInstance7(this.geographicMapInterface, cellPosition!.getColumn(), cellPosition!.getRow(), tiledLayer!.getColumns(), tiledLayer!.getRows(), tiledLayer!.getCellWidth(), tiledLayer!.getCellHeight())); if (JThrowable.pending !== null) break;
+                            { const jarg1 = this.pathFindingInfo; const jarg2 = jnn(jnn(this.geographicMapInterface).getGeographicMapCellPositionFactoryInterface()).getInstance7(this.geographicMapInterface, jnn(cellPosition).getColumn(), jnn(cellPosition).getRow(), jnn(tiledLayer).getColumns(), jnn(tiledLayer).getRows(), jnn(tiledLayer).getCellWidth(), jnn(tiledLayer).getCellHeight()); if (JThrowable.pending !== null) break; jnn(this.pathFindingInfoFactory).addEndPathFindingNode(jarg1, jarg2); } if (JThrowable.pending !== null) break;
                         } else {
-                            this.pathFindingInfoFactory!.addEndPathFindingNode(this.pathFindingInfo, cellPosition); if (JThrowable.pending !== null) break;
+                            jnn(this.pathFindingInfoFactory).addEndPathFindingNode(this.pathFindingInfo, cellPosition); if (JThrowable.pending !== null) break;
                         } if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                    let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory | null = this.geographicMapInterface!.getGeographicMapCellTypeFactory(); if (JThrowable.pending !== null) break;
+                    let raceTrackGeographicMapCellTypeFactory: GeographicMapCellTypeFactory | null = jnn(this.geographicMapInterface).getGeographicMapCellTypeFactory(); if (JThrowable.pending !== null) break;
                     let geographicMapCellTypeFactory: GeographicMapCellTypeFactory | null = GeographicMapCellTypeFactory.getInstance(); if (JThrowable.pending !== null) break;
-                    if (raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellTypeFactory!.get(geographicCellType))) {
-                        RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()!.track(cellPosition); if (JThrowable.pending !== null) break;
-                    } else {
+                    if (jnn(raceTrackGeographicMapCellTypeFactory).isPath(jnn(geographicMapCellTypeFactory).get(geographicCellType))) { if (JThrowable.pending !== null) break;
+                        jnn(RaceTrackRoadsGeographicMapCellHistoryFactory.getInstance()).track(cellPosition); if (JThrowable.pending !== null) break;
+                    } else { if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                } while (false); if (JThrowable.pending != null) {
+                } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                     let e: JException | null = changetype<JException | null>(JThrowable.take());
                     let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return;
-                    this.pathFindingInfoFactory!.logUtil!.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(commonSeps!.BRACKET_OPEN)!.appendint(row)!.append(commonSeps!.BRACKET_CLOSE)!.append(commonSeps!.BRACKET_OPEN)!.appendint(column)!.append("] in [")!.appendint(this.mapArray!.length)!.append(commonSeps!.BRACKET_CLOSE)!.append(commonSeps!.BRACKET_OPEN)!.appendint(this.mapArray![0]!.length)!.append(commonSeps!.BRACKET_CLOSE)), this, "visit", e); if (JThrowable.pending !== null) return;
+                    this.pathFindingInfoFactory!.logUtil!.put(JObject.jtoString(jnp(jnp(jnp(jnp(jnp(jnp(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(commonSeps!.BRACKET_OPEN)).appendint(row)).append(commonSeps!.BRACKET_CLOSE)).append(commonSeps!.BRACKET_OPEN)).appendint(column)).append("] in [")).appendint(this.mapArray!.length)).append(commonSeps!.BRACKET_CLOSE)).append(commonSeps!.BRACKET_OPEN)).appendint(JArrays.lenp(JArrays.get(this.mapArray, 0)))).append(commonSeps!.BRACKET_CLOSE)), this, "visit", e); if (JThrowable.pending !== null) return;
                     { JThrowable.raise(e); return; }
                 } if (JThrowable.pending !== null) return;
             }

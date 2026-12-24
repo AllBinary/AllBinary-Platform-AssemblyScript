@@ -32,20 +32,23 @@
     
 
     jinit_GeographicMapCellPositionEventUtil_1(anyType: Object | null): GeographicMapCellPositionEventUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeographicMapCellPositionEventUtil();
-        this.geographicMapCellPositionEvent = new GeographicMapCellPositionEvent().jinit_GeographicMapCellPositionEvent_2(anyType, CellPositionFactory.getInstance()!.NONE); if (JThrowable.pending !== null) return this;
+        { const jt = new GeographicMapCellPositionEvent().jinit_GeographicMapCellPositionEvent_2(anyType, jnp<CellPositionFactory | null>(CellPositionFactory.getInstance()).NONE); if (JThrowable.pending !== null) return this; this.geographicMapCellPositionEvent = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     update(geographicMapCellPositionTracking: GeographicMapCellPositionTracking | null): void {
+        if (JThrowable.pending !== null) return;
         this.geographicMapCellPositionEvent!.setGeographicMapCellPosition(geographicMapCellPositionTracking!.getCurrentGeographicMapCellPosition()); if (JThrowable.pending !== null) return;
         this.geographicMapCellPositionEventHandler!.fireEvent(this.geographicMapCellPositionEvent); if (JThrowable.pending !== null) return;
     }
     
 
     remove(geographicMapCellPositionTracking: GeographicMapCellPositionTracking | null): void {
+        if (JThrowable.pending !== null) return;
         this.geographicMapCellPositionEvent!.setGeographicMapCellPosition(geographicMapCellPositionTracking!.getCurrentGeographicMapCellPosition()); if (JThrowable.pending !== null) return;
         this.geographicMapCellPositionEventHandler!.fireRemoveEvent(this.geographicMapCellPositionEvent); if (JThrowable.pending !== null) return;
     }

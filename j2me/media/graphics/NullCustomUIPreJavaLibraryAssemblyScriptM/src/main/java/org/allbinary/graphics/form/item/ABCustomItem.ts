@@ -17,6 +17,9 @@
 
     static jclinit(): void {
         if (ABCustomItem.jclinitDone) return;
+        const jsaved = JThrowable.take(); ABCustomItem.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ABCustomItem.jclinitDone = true;
         ABCustomItem.jclinit_NULL_CUSTOM_ITEM(); if (JThrowable.pending !== null) return;
     }
@@ -30,19 +33,21 @@
         ABCustomItem.jv_NULL_CUSTOM_ITEM = value;
     }
     static jclinit_NULL_CUSTOM_ITEM(): void {
-        ABCustomItem.jv_NULL_CUSTOM_ITEM = NullUtil.getInstance()!.NULL_OBJECT;
+        ABCustomItem.jv_NULL_CUSTOM_ITEM = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getNullInstance(): ABCustomItem | null {
-        if (ABCustomItem.NULL_CUSTOM_ITEM == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            ABCustomItem.NULL_CUSTOM_ITEM = new ABCustomItem().jinit_ABCustomItem_3(StringUtil.getInstance()!.EMPTY_STRING, BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (ABCustomItem.NULL_CUSTOM_ITEM == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new ABCustomItem().jinit_ABCustomItem_3(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE); if (JThrowable.pending !== null) return null; ABCustomItem.NULL_CUSTOM_ITEM = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<ABCustomItem | null>(ABCustomItem.NULL_CUSTOM_ITEM);
     }
     
 
     jinit_ABCustomItem_3(label: string | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABCustomItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -66,7 +71,8 @@
     
 
     getLabel(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 

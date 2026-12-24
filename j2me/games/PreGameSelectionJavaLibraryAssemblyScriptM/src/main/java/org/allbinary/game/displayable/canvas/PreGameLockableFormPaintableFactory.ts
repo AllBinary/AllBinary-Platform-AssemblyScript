@@ -32,6 +32,7 @@
     
 
     jinit_PreGameLockableFormPaintableFactory_1(lockedIndex: i32): PreGameLockableFormPaintableFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ItemPaintableFactory_0();
         this.jfields_PreGameLockableFormPaintableFactory();
         this.lockedIndex = lockedIndex;
@@ -40,6 +41,7 @@
     
 
     getInstanceItemPaintable(paintableForm: PaintableForm | null): ItemPaintable | null {
+        if (JThrowable.pending !== null) return null;
         return new PreGameLockablePaintable().jinit_PreGameLockablePaintable_2(changetype<ScrollCurrentSelectionForm | null>(paintableForm), this.lockedIndex);
     }
 }

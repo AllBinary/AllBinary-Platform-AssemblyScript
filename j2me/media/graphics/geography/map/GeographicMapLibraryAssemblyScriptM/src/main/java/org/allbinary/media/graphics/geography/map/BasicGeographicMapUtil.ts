@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (BasicGeographicMapUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicGeographicMapUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicGeographicMapUtil.jclinitDone = true;
         BasicGeographicMapUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     getBorderingRow(direction: i32, oldGeographicMapCellPosition: GeographicMapCellPosition | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let LOCATION_CHANGE: i32 = 1;
         switch (direction) {
             case 0:
@@ -79,6 +83,7 @@
     
 
     getBorderingColumn(direction: i32, oldGeographicMapCellPosition: GeographicMapCellPosition | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let LOCATION_CHANGE: i32 = 1;
         switch (direction) {
             case 0:
@@ -97,6 +102,7 @@
     
 
     isSameCellPosition(fromGeographicMapCellPosition: GeographicMapCellPosition | null, toGeographicMapCellPosition: GeographicMapCellPosition | null): bool {
+        if (JThrowable.pending !== null) return false;
         let fromColumn: i32 = fromGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return false;
         let fromRow: i32 = fromGeographicMapCellPosition!.getRow(); if (JThrowable.pending !== null) return false;
         let goColumn: i32 = toGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return false;
@@ -111,39 +117,43 @@
     
 
     createAllBinaryTiledLayerArray(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null): StaticArray<Layer | null> | null {
+        if (JThrowable.pending !== null) return null;
         let tiledLayerArray: StaticArray<Layer | null> | null = new StaticArray<Layer | null>(geographicMapInterfaceArray!.length);
         return this.getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0);
     }
     
 
     getAllBinaryTiledLayerArray(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, tiledLayerArray: StaticArray<Layer | null> | null, startIndex: i32): StaticArray<Layer | null> | null {
+        if (JThrowable.pending !== null) return null;
         let geographicMapInterface: BasicGeographicMap | null = null;
         let size: i32 = geographicMapInterfaceArray!.length;
         let count: i32 = 0;
         for (let index: i32 = size + startIndex; --index >= startIndex; ) {
-            geographicMapInterface = geographicMapInterfaceArray![index];
-            tiledLayerArray![count++] = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return null;
+            geographicMapInterface = JArrays.get(geographicMapInterfaceArray, index); if (JThrowable.pending !== null) return null;
+            JArrays.put(tiledLayerArray, count++, geographicMapInterface!.getAllBinaryTiledLayer()); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return tiledLayerArray;
     }
     
 
     move(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapInterface: BasicGeographicMap | null = null;
         let size: i32 = geographicMapInterfaceArray!.length;
         for (let index: i32 = size; --index >= 0; ) {
-            geographicMapInterface = geographicMapInterfaceArray![index];
-            geographicMapInterface!.getAllBinaryTiledLayer()!.moveDXY(dx, dy); if (JThrowable.pending !== null) return;
+            geographicMapInterface = JArrays.get(geographicMapInterfaceArray, index); if (JThrowable.pending !== null) return;
+            jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).moveDXY(dx, dy); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setPosition(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapInterface: BasicGeographicMap | null = null;
         let size: i32 = geographicMapInterfaceArray!.length;
         for (let index: i32 = size; --index >= 0; ) {
-            geographicMapInterface = geographicMapInterfaceArray![index];
-            geographicMapInterface!.getAllBinaryTiledLayer()!.setPosition(x, y, geographicMapInterface!.getAllBinaryTiledLayer()!.getZP()); if (JThrowable.pending !== null) return;
+            geographicMapInterface = JArrays.get(geographicMapInterfaceArray, index); if (JThrowable.pending !== null) return;
+            jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).setPosition(x, y, jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getZP()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

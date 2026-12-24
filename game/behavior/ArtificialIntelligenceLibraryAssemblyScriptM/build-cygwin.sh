@@ -101,10 +101,39 @@ build_jar_index() {
     # Check strength (12-09): after the AllBinary jars also the microemu 2.0.4 for-polyglot jars (lcdui Canvas, Gauge,
     # CommandListener, media Player of a dependency's optional microemu dependency; the root and the integration
     # consumers use 2.0.4)
-    { for repository in $build_repository "$local_repository"; do
-        find "$repository/org/allbinary" -name '*AssemblyScript-*.jar' ! -name '*-sources.jar' -printf '%p\t%T@\t%s\n' 2>/dev/null
-        find "$repository/org/microemu" -name '*-for-polyglotAssemblyScript-2.0.4.jar' -printf '%p\t%T@\t%s\n' 2>/dev/null
-      done ; } | while IFS=$'\t' read -r jar modified size; do
+    # Check strength 3 (12-23): the jars of AS_LOCAL_REPOSITORY are listed in the find order of the local repository (a
+    # fresh repository is enumerated in another order than an old one, and the first jar with a class wins: TouchJ2ME took
+    # TouchButton of NoTouchButton before TouchButtonRecognizer of TouchButton); its jars the local repository lacks follow.
+    # Each AS_LOCAL_REPOSITORY jar takes the place of the same jar in that order, so a local jar it does not have keeps its
+    # place (PolyglotOnly's TsUtil, which has equalsNotstring and gc, stays before TempBase's); the replaced local jars come last
+    list_jars() {
+        find "$1/org/allbinary" -name '*AssemblyScript-*.jar' ! -name '*-sources.jar' -printf 'org/allbinary/%P\t%p\t%T@\t%s\n' 2>/dev/null
+        find "$1/org/microemu" -name '*-for-polyglotAssemblyScript-2.0.4.jar' -printf 'org/microemu/%P\t%p\t%T@\t%s\n' 2>/dev/null
+    }
+    local_jars="$object_dir/assemblyscript-local-jars.txt"
+    build_jars="$object_dir/assemblyscript-build-jars.txt"
+    list_jars "$local_repository" > "$local_jars"
+    { if [ -n "$build_repository" ]; then
+        list_jars "$build_repository" > "$build_jars"
+        declare -A built_jars=()
+        while IFS=$'\t' read -r relative rest; do built_jars["$relative"]="$rest"; done < "$build_jars"
+        declare -A replaced_jars=()
+        while IFS=$'\t' read -r relative rest; do
+            if [ -n "${built_jars[$relative]+x}" ]; then
+                printf '%s\n' "${built_jars[$relative]}"; unset "built_jars[$relative]"; replaced_jars["$relative"]=1
+            else
+                printf '%s\n' "$rest"
+            fi
+        done < "$local_jars"
+        while IFS=$'\t' read -r relative rest; do
+            [ -n "${built_jars[$relative]+x}" ] && printf '%s\n' "$rest"
+        done < "$build_jars"
+        while IFS=$'\t' read -r relative rest; do
+            [ -n "${replaced_jars[$relative]+x}" ] && printf '%s\n' "$rest"
+        done < "$local_jars"
+      else
+        while IFS=$'\t' read -r relative rest; do printf '%s\n' "$rest"; done < "$local_jars"
+      fi ; } | while IFS=$'\t' read -r jar modified size; do
         # Check strength 2 (12-09): the key is the path inside the local repository (the whole path made names over 255
         # characters, "File name too long", and that jar's classes were missing from the index); a still long key is
         # replaced by its md5

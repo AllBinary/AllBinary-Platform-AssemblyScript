@@ -1,5 +1,9 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
+// import java.nio.Buffer
+// import java.nio.FloatBuffer
+// import java.nio.IntBuffer
+// import java.nio.ShortBuffer
 
 @global export interface GL11Ext extends GL {
     
@@ -16,7 +20,7 @@
     glDrawTexfvOES_2(coords: StaticArray<f32> | null, offset: i32): void;
     
 
-    glDrawTexfvOES_1(coords: FloatBuffer | null): void;
+    glDrawTexfvOES_1(coords: JFloatBuffer | null): void;
     
 
     glDrawTexiOES(x: i32, y: i32, z: i32, width: i32, height: i32): void;
@@ -25,7 +29,7 @@
     glDrawTexivOES_2(coords: StaticArray<i32> | null, offset: i32): void;
     
 
-    glDrawTexivOES_1(coords: IntBuffer | null): void;
+    glDrawTexivOES_1(coords: JIntBuffer | null): void;
     
 
     glDrawTexsOES(x: i16, y: i16, z: i16, width: i16, height: i16): void;
@@ -34,7 +38,7 @@
     glDrawTexsvOES_2(coords: StaticArray<i16> | null, offset: i32): void;
     
 
-    glDrawTexsvOES_1(coords: ShortBuffer | null): void;
+    glDrawTexsvOES_1(coords: JShortBuffer | null): void;
     
 
     glDrawTexxOES(x: i32, y: i32, z: i32, width: i32, height: i32): void;
@@ -43,7 +47,7 @@
     glDrawTexxvOES_2(coords: StaticArray<i32> | null, offset: i32): void;
     
 
-    glDrawTexxvOES_1(coords: IntBuffer | null): void;
+    glDrawTexxvOES_1(coords: JIntBuffer | null): void;
     
 
     glEnable(cap: i32): void;
@@ -55,13 +59,13 @@
     glLoadPaletteFromModelViewMatrixOES(): void;
     
 
-    glMatrixIndexPointerOES_4_intintintBuffer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void;
+    glMatrixIndexPointerOES_4_intintintBuffer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void;
     
 
     glMatrixIndexPointerOES_4_intintintint(size: i32, type: i32, stride: i32, offset: i32): void;
     
 
-    glWeightPointerOES_4_intintintBuffer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void;
+    glWeightPointerOES_4_intintintBuffer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void;
     
 
     glWeightPointerOES_4_intintintint(size: i32, type: i32, stride: i32, offset: i32): void;

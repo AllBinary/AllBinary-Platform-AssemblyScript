@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (AdvancedRTSGameLayerPositionFinder.jclinitDone) return;
+        const jsaved = JThrowable.take(); AdvancedRTSGameLayerPositionFinder.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AdvancedRTSGameLayerPositionFinder.jclinitDone = true;
         AdvancedRTSGameLayerPositionFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,15 +56,17 @@
     
 
     jinit_AdvancedRTSGameLayerPositionFinder_0(): AdvancedRTSGameLayerPositionFinder {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getLayerInterface(geographicMapCellPosition: GeographicMapCellPosition | null): AllBinaryLayer | null {
-        let layerInterface: AllBinaryLayer | null = DropCellPositionHistory.getInstance()!.getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let layerInterface: AllBinaryLayer | null = jnp<DropCellPositionHistory | null>(DropCellPositionHistory.getInstance()).getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
         if (layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER) {
-            layerInterface = WaypointCellPositionHistory.getInstance()!.getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
+            { const jt = jnp<WaypointCellPositionHistory | null>(WaypointCellPositionHistory.getInstance()).getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null; layerInterface = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return layerInterface;
     }

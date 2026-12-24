@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (SpecialAnimation.jclinitDone) return;
+        const jsaved = JThrowable.take(); SpecialAnimation.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SpecialAnimation.jclinitDone = true;
         SpecialAnimation.jclinit_NULL_SPECIAL_ANIMATION(); if (JThrowable.pending !== null) return;
     }
@@ -51,12 +54,14 @@
     
 
     jinit_SpecialAnimation_1(animationBehavior: AnimationBehavior | null): SpecialAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IndexedAnimation_1(animationBehavior);
         return this;
     }
     
 
     nextFrame(): void {
+        if (JThrowable.pending !== null) return;
         let indexedAnimationBehavior: IndexedAnimationBehavior | null = (changetype<IndexedAnimationBehavior | null>(this.animationBehaviorP));
         indexedAnimationBehavior!.loopIndex++;
     }

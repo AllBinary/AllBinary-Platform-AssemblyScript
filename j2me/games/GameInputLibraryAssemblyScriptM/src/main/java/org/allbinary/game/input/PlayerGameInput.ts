@@ -39,6 +39,7 @@
     
 
     jinit_PlayerGameInput_3(gameKeyEventList: BasicArrayList | null, removalGameKeyEventList: BasicArrayList | null, playerInputId: i32): PlayerGameInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameInput_2(gameKeyEventList, removalGameKeyEventList);
         this.jfields_PlayerGameInput();
         this.playerInputId = playerInputId;
@@ -47,28 +48,33 @@
     
 
     onPressGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.add(gameKeyEvent); if (JThrowable.pending !== null) return;
         this.addForRemoval(gameKeyEvent); if (JThrowable.pending !== null) return;
     }
     
 
     onDownGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.add(gameKeyEvent); if (JThrowable.pending !== null) return;
     }
     
 
     onDownKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.add(gameKeyEvent); if (JThrowable.pending !== null) return;
         this.addForRemoval(gameKeyEvent); if (JThrowable.pending !== null) return;
     }
     
 
     onDownKey(gameKeyEvent: JInteger | null): void {
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.append(JObject.jtoString(gameKeyEvent))), this, this.gameInputStrings!.ON_DOWN_GAME_KEY); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).append(JObject.jtoString(gameKeyEvent))), this, this.gameInputStrings!.ON_DOWN_GAME_KEY); if (JThrowable.pending !== null) return;
     }
     
 
     onUpGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.addForRemoval(gameKeyEvent); if (JThrowable.pending !== null) return;
     }
     
@@ -78,7 +84,8 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 

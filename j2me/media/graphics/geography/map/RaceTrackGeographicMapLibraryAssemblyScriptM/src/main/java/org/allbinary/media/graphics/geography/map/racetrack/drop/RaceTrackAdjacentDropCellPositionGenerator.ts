@@ -49,6 +49,9 @@
 
     static jclinit(): void {
         if (RaceTrackAdjacentDropCellPositionGenerator.jclinitDone) return;
+        const jsaved = JThrowable.take(); RaceTrackAdjacentDropCellPositionGenerator.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RaceTrackAdjacentDropCellPositionGenerator.jclinitDone = true;
         RaceTrackAdjacentDropCellPositionGenerator.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -74,7 +77,7 @@
     this.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance();
     this.groupCommonFactory = GroupCommonFactory.getInstance();
     this.surroundingCellPositions = new StaticArray<GeographicMapCellPosition | null>(4);
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     this.geographicMapDirectionUtil = GeographicMapDirectionUtil.getInstance();
     }
     
@@ -85,6 +88,7 @@
     
 
     jinit_RaceTrackAdjacentDropCellPositionGenerator_0(): RaceTrackAdjacentDropCellPositionGenerator {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RaceTrackDropCellPositionGenerator_0();
         this.jfields_RaceTrackAdjacentDropCellPositionGenerator();
         return this;
@@ -92,20 +96,21 @@
     
 
     getFirstNonRoadAdjacentCellPosition(column: i32, row: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let nonRoadGeographicMapCellPosition: GeographicMapCellPosition | null = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
         let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = this.raceTrackGeographicMap!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return null;
-        this.surroundingCellPositions![0] = geographicMapCellPositionFactory!.getAt(column, row - 1); if (JThrowable.pending !== null) return null;
-        this.surroundingCellPositions![1] = geographicMapCellPositionFactory!.getAt(column, row + 1); if (JThrowable.pending !== null) return null;
-        this.surroundingCellPositions![2] = geographicMapCellPositionFactory!.getAt(column - 1, row); if (JThrowable.pending !== null) return null;
-        this.surroundingCellPositions![3] = geographicMapCellPositionFactory!.getAt(column + 1, row); if (JThrowable.pending !== null) return null;
+        JArrays.put(this.surroundingCellPositions, 0, geographicMapCellPositionFactory!.getAt(column, row - 1)); if (JThrowable.pending !== null) return null;
+        JArrays.put(this.surroundingCellPositions, 1, geographicMapCellPositionFactory!.getAt(column, row + 1)); if (JThrowable.pending !== null) return null;
+        JArrays.put(this.surroundingCellPositions, 2, geographicMapCellPositionFactory!.getAt(column - 1, row)); if (JThrowable.pending !== null) return null;
+        JArrays.put(this.surroundingCellPositions, 3, geographicMapCellPositionFactory!.getAt(column + 1, row)); if (JThrowable.pending !== null) return null;
         let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap | null = changetype<BaseRaceTrackGeographicMap | null>(this.raceTrackGeographicMap);
         let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory | null = changetype<RaceTrackGeographicMapCellTypeFactory | null>(baseRaceTrackGeographicMap!.getGeographicMapCellTypeFactory()); if (JThrowable.pending !== null) return null;
         let geographicMapCellPosition: GeographicMapCellPosition | null = null;
         let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType | null = null;
         for (let index: i32 = this.surroundingCellPositions!.length; --index >= 0; ) {
-            geographicMapCellPosition = this.surroundingCellPositions![index];
-            raceTrackGeographicMapCellType = changetype<RaceTrackGeographicMapCellType | null>(this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition)); if (JThrowable.pending !== null) return null;
-            if (!raceTrackGeographicMapCellTypeFactory!.isPath(raceTrackGeographicMapCellType)) {
+            geographicMapCellPosition = JArrays.get(this.surroundingCellPositions, index); if (JThrowable.pending !== null) return null;
+            { const jt = changetype<RaceTrackGeographicMapCellType | null>(this.raceTrackGeographicMap!.getCellTypeAt(geographicMapCellPosition)); if (JThrowable.pending !== null) return null; raceTrackGeographicMapCellType = jt; }; if (JThrowable.pending !== null) return null;
+            if (!raceTrackGeographicMapCellTypeFactory!.isPath(raceTrackGeographicMapCellType)) { if (JThrowable.pending !== null) return null;
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition;
                 break;
             } if (JThrowable.pending !== null) return null;
@@ -115,40 +120,42 @@
     
 
     update(allBinaryGameLayerManager: AllBinaryGameLayerManager | null, geographicMapInterface: BasicGeographicMap | null): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.put(AllBinaryGameLayerManager.ID, allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
         super.update(allBinaryGameLayerManager, geographicMapInterface); if (JThrowable.pending !== null) return;
     }
     
 
     drop(allBinaryLayerManager: AllBinaryLayerManager | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapCellPosition: GeographicMapCellPosition | null = changetype<GeographicMapCellPosition | null>(this.list!.get(index)); if (JThrowable.pending !== null) return;
         let randomGeographicMapCellPosition: GeographicMapCellPosition | null = this.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition!.getColumn(), geographicMapCellPosition!.getRow()); if (JThrowable.pending !== null) return;
         if (randomGeographicMapCellPosition == null) {
             return;
         }
         let dropCellPositionHistory: DropCellPositionHistory | null = DropCellPositionHistory.getInstance(); if (JThrowable.pending !== null) return;
-        if (!dropCellPositionHistory!.isCellPositionWithDrop(geographicMapCellPosition)) {
+        if (!dropCellPositionHistory!.isCellPositionWithDrop(geographicMapCellPosition)) { if (JThrowable.pending !== null) return;
             let direction: Direction | null = this.geographicMapDirectionUtil!.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition); if (JThrowable.pending !== null) return;
             let objectCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(this.groupCommonFactory!.ID)); if (JThrowable.pending !== null) return;
             if (objectCanBeNull != null) {
             } else {
-                this.hashtable!.put(this.groupCommonFactory!.ID, BasicGroupFactory.getInstance()!.NONE_ARRAY); if (JThrowable.pending !== null) return;
+                this.hashtable!.put(this.groupCommonFactory!.ID, jnp<BasicGroupFactory | null>(BasicGroupFactory.getInstance()).NONE_ARRAY); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.hashtable!.put(DirectionFactory.getInstance()!.NAME, direction); if (JThrowable.pending !== null) return;
+            this.hashtable!.put(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).NAME, direction); if (JThrowable.pending !== null) return;
             let point: GPoint | null = randomGeographicMapCellPosition!.getPoint(); if (JThrowable.pending !== null) return;
             let x: i32 = point!.getX(); if (JThrowable.pending !== null) return;
             let y: i32 = point!.getY(); if (JThrowable.pending !== null) return;
             let z: i32 = point!.getZ(); if (JThrowable.pending !== null) return;
-            let layerInterface: AllBinaryLayer | null = RaceTrackAdjacentDropLayerFactory.getInstance()!.getRandomInstance()!.getNextInstance(this.hashtable, x, y, z); if (JThrowable.pending !== null) return;
+            let layerInterface: AllBinaryLayer | null = jnp<LayerInterfaceFactoryInterface | null>(jnp<RaceTrackAdjacentDropLayerFactory | null>(RaceTrackAdjacentDropLayerFactory.getInstance()).getRandomInstance()).getNextInstance(this.hashtable, x, y, z); if (JThrowable.pending !== null) return;
             let baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap | null = changetype<BaseRaceTrackGeographicMap | null>(this.raceTrackGeographicMap);
             let list: BasicArrayList | null = this.layerCoveringCellPositionsUtil!.getAll(baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) return;
-            if (dropCellPositionHistory!.anyCellPositionWithDrop(list)) {
+            if (dropCellPositionHistory!.anyCellPositionWithDrop(list)) { if (JThrowable.pending !== null) return;
                 return;
             } if (JThrowable.pending !== null) return;
             let geographicMapCellType: GeographicMapCellType | null = null;
-            for (let index2: i32 = list!.size(); --index2 >= 0; ) {
-                geographicMapCellType = this.raceTrackGeographicMap!.getCellTypeAt(changetype<GeographicMapCellPosition | null>(list!.get(index2))); if (JThrowable.pending !== null) return;
-                if (this.raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {
+            for (let index2: i32 = list!.size(); (--index2 >= 0) && JThrowable.pending === null; ) {
+                { const jt = this.raceTrackGeographicMap!.getCellTypeAt(changetype<GeographicMapCellPosition | null>(list!.get(index2))); if (JThrowable.pending !== null) return; geographicMapCellType = jt; }; if (JThrowable.pending !== null) return;
+                if (this.raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) { if (JThrowable.pending !== null) return;
                     return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;

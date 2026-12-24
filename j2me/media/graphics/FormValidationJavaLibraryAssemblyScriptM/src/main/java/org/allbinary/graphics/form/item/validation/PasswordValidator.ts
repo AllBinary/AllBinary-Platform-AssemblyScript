@@ -24,6 +24,7 @@
     
 
     jinit_PasswordValidator_4(textFieldItem: ABTextFieldItem | null, min_: i32, max_: i32, allowOnEmpty: bool): PasswordValidator {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TextFieldItemValidator_4(textFieldItem, min_, max_, allowOnEmpty);
         return this;
     }

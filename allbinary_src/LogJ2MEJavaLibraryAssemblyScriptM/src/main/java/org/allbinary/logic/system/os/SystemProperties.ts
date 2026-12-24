@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (SystemProperties.jclinitDone) return;
+        const jsaved = JThrowable.take(); SystemProperties.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SystemProperties.jclinitDone = true;
         SystemProperties.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     jinit_SystemProperties_0(): SystemProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SystemProperties();
         return this;
@@ -67,21 +71,25 @@
     
 
     getName(): string | null {
+        if (JThrowable.pending !== null) return null;
         return JSystem.getProperty(this.OS_NAME);
     }
     
 
     getArch(): string | null {
+        if (JThrowable.pending !== null) return null;
         return JSystem.getProperty(this.OS_ARCH);
     }
     
 
     getVersion(): string | null {
+        if (JThrowable.pending !== null) return null;
         return JSystem.getProperty(this.OS_VERSION);
     }
     
 
     getUserHomePath(): string | null {
+        if (JThrowable.pending !== null) return null;
         return JSystem.getProperty(this.USER_HOME);
     }
 }

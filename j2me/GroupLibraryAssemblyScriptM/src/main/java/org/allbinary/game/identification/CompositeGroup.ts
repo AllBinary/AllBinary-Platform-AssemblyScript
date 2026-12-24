@@ -38,6 +38,7 @@
     
 
     jinit_CompositeGroup_1(groupInterface: Group | null): CompositeGroup {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CompositeGroup();
         this.groupInterface = groupInterface;
@@ -46,27 +47,30 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     add(groupInterface: Group | null): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         let groupCommonFactory: GroupCommonFactory | null = GroupCommonFactory.getInstance(); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(groupCommonFactory!.ADDING_LABEL); if (JThrowable.pending !== null) return;
         stringBuffer!.append(JObject.jtoString(groupInterface)); if (JThrowable.pending !== null) return;
         stringBuffer!.append(groupCommonFactory!.TO_LABEL); if (JThrowable.pending !== null) return;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(this.groupInterface)); if (JThrowable.pending !== null) return;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.groupInterface)); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, commonStrings!.ADD); if (JThrowable.pending !== null) return;
         this.list!.add(groupInterface); if (JThrowable.pending !== null) return;
     }
     
 
     isInGroup(groupInterface: Group | null): bool {
-        if (this.list!.contains(groupInterface)) {
+        if (JThrowable.pending !== null) return false;
+        if (this.list!.contains(groupInterface)) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

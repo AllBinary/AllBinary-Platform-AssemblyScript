@@ -24,18 +24,28 @@
     jclassName(): string {
         return "org.allbinary.animation.image.ScaleProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ScaleProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScaleProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ScaleProcessor.jclinitDone = true;
+        ScaleProcessor.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: ScaleProcessor | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): ScaleProcessor | null {
-        if (!ScaleProcessor.js_instanceC) {
-            ScaleProcessor.js_instanceC = true;
-            ScaleProcessor.jv_instanceC = new ScaleProcessor().jinit_ScaleProcessor_0();
-        }
+        ScaleProcessor.jclinit();
         return ScaleProcessor.jv_instanceC;
     }
     static set instanceC(value: ScaleProcessor | null) {
-        ScaleProcessor.js_instanceC = true;
+        ScaleProcessor.jclinit();
         ScaleProcessor.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        ScaleProcessor.jv_instanceC = new ScaleProcessor().jinit_ScaleProcessor_0();
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -60,9 +70,10 @@
     
 
     update(originalImage: Image | null, originalImageArray: StaticArray<Image | null> | null, ximageToShowArray: StaticArray<Image | null> | null, unused: i32, scaleX: f32, scaleY: f32, maxScaleX: f32, maxScaleY: f32): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.imageScaleUtil!.scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.imageScaleUtil).scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.UPDATE, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

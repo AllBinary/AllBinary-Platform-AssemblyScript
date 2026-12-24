@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AbeHttpRequestInfoData.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbeHttpRequestInfoData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbeHttpRequestInfoData.jclinitDone = true;
         AbeHttpRequestInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_AbeHttpRequestInfoData_0(): AbeHttpRequestInfoData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbeHttpRequestInfoData();
         return this;

@@ -42,6 +42,7 @@
     
 
     jinit_Sounds_1(soundsFactoryInterface: SoundsFactoryInterface | null): Sounds {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Sounds();
         this.soundsFactoryInterface = soundsFactoryInterface;
@@ -50,6 +51,7 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.INIT); if (JThrowable.pending !== null) return;
         let commonLabels: CommonLabels | null = CommonLabels.getInstance(); if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
@@ -60,18 +62,18 @@
         let indexString: string | null = null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         for (let i: i32 = 0; i < soundInterfaceArray!.length; i++) {
-            let soundInterface: Sound | null = soundInterfaceArray![i];
+            let soundInterface: Sound | null = JArrays.get(soundInterfaceArray, i); if (JThrowable.pending !== null) return;
             if (soundInterface != null) {
-                indexInteger = smallIntegerSingletonFactory!.getAt(i); if (JThrowable.pending !== null) return;
-                indexString = JObject.jtoString(indexInteger); if (JThrowable.pending !== null) return;
+                { const jt = smallIntegerSingletonFactory!.getAt(i); if (JThrowable.pending !== null) return; indexInteger = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = JObject.jtoString(indexInteger); if (JThrowable.pending !== null) return; indexString = jt; }; if (JThrowable.pending !== null) return;
                 stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
                 stringBuffer!.append(commonLabels!.INDEX_LABEL); if (JThrowable.pending !== null) return;
                 stringBuffer!.append(indexString); if (JThrowable.pending !== null) return;
                 stringBuffer!.append(this.soundStrings!.SOUND); if (JThrowable.pending !== null) return;
-                stringBuffer!.append(JObject.jclassOf(soundInterface)!.getName()); if (JThrowable.pending !== null) return;
+                stringBuffer!.append(jnp(JObject.jclassOf(soundInterface)).getName()); if (JThrowable.pending !== null) return;
                 this.logUtil!.putF(JObject.jtoString(stringBuffer), this, this.commonStrings!.INIT); if (JThrowable.pending !== null) return;
                 soundInterface!.init(); if (JThrowable.pending !== null) return;
-                progressCanvas!.addNormalPortion(100, JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.soundStrings!.INIT_SOUND)!.append(indexString))); if (JThrowable.pending !== null) return;
+                progressCanvas!.addNormalPortion(100, JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.soundStrings!.INIT_SOUND)).append(indexString))); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.soundsFactoryInterface!.setInitialized(true); if (JThrowable.pending !== null) return;
@@ -80,13 +82,14 @@
     
 
     stopAll(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.soundStrings!.STOP_ALL); if (JThrowable.pending !== null) return;
         let soundInterfaceArray: StaticArray<Sound | null> | null = this.soundsFactoryInterface!.getSoundInterfaceArray(); if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
         let player: Player | null = null;
         for (let index: i32 = 0; index < soundInterfaceArray!.length; index++) {
-            if (soundInterfaceArray![index] != null) {
-                player = soundInterfaceArray![index]!.getPlayerP(); if (JThrowable.pending !== null) return;
+            if (JArrays.get(soundInterfaceArray, index) != null) { if (JThrowable.pending !== null) return;
+                { const jt = jnp(JArrays.get(soundInterfaceArray, index)).getPlayerP(); if (JThrowable.pending !== null) return; player = jt; }; if (JThrowable.pending !== null) return;
                 if (player != null) {
                     player!.stop(); if (JThrowable.pending !== null) return;
                     progressCanvas!.addPortion(100, this.soundStrings!.STOPPING_SOUND, index); if (JThrowable.pending !== null) return;
@@ -97,13 +100,14 @@
     
 
     closeAll(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.soundStrings!.CLOSE_ALL); if (JThrowable.pending !== null) return;
         let soundInterfaceArray: StaticArray<Sound | null> | null = this.soundsFactoryInterface!.getSoundInterfaceArray(); if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
         let player: Player | null = null;
         for (let index: i32 = 0; index < soundInterfaceArray!.length; index++) {
-            if (soundInterfaceArray![index] != null) {
-                player = soundInterfaceArray![index]!.getPlayerP(); if (JThrowable.pending !== null) return;
+            if (JArrays.get(soundInterfaceArray, index) != null) { if (JThrowable.pending !== null) return;
+                { const jt = jnp(JArrays.get(soundInterfaceArray, index)).getPlayerP(); if (JThrowable.pending !== null) return; player = jt; }; if (JThrowable.pending !== null) return;
                 if (player != null) {
                     player!.close(); if (JThrowable.pending !== null) return;
                     progressCanvas!.addPortion(100, this.soundStrings!.CLOSING_SOUND, index); if (JThrowable.pending !== null) return;

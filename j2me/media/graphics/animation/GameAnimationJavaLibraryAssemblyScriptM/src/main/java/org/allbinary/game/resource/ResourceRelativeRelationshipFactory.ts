@@ -32,7 +32,7 @@
 
     jfields_ResourceRelativeRelationshipFactory(): void {
     this.basicArrayListUtil = BasicArrayListUtil.getInstance();
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     this.initialized = false;
     }
 
@@ -44,11 +44,13 @@
     
 
     init(level: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setInitialized(true); if (JThrowable.pending !== null) return;
     }
     
 
     getResourceRelativeRelationshipList(resource: string | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let listCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (listCanBeNull == null) {
             return this.basicArrayListUtil!.getImmutableInstance();
@@ -58,9 +60,10 @@
     
 
     addResourceRelativeRelationship(resource: string | null, hardPoint: RelativeRelationship | null): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.getResourceRelativeRelationshipList(resource); if (JThrowable.pending !== null) return;
-        if (list == this.basicArrayListUtil!.getImmutableInstance()) {
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
+        if (list == this.basicArrayListUtil!.getImmutableInstance()) { if (JThrowable.pending !== null) return;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return; list = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         list!.add(hardPoint); if (JThrowable.pending !== null) return;
         this.hashtable!.put(resource, list); if (JThrowable.pending !== null) return;
@@ -78,6 +81,7 @@
     
 
     setInitialized(initialized: bool): void {
+        if (JThrowable.pending !== null) return;
         this.initialized = initialized;
     }
     

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (BaseMenuBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); BaseMenuBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BaseMenuBehavior.jclinitDone = true;
         BaseMenuBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     initSpecialPaint(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.setNonBotPaintableP(NullPaintable.getInstance()); if (JThrowable.pending !== null) return;
     }
     

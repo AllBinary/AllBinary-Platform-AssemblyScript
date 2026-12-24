@@ -36,6 +36,7 @@
     
 
     setInputSensor(inputSensor: AllBinarySensor | null): void {
+        if (JThrowable.pending !== null) return;
         this.inputSensor = inputSensor;
     }
     
@@ -54,9 +55,10 @@
     
 
     isAnySensor(): bool {
-        if (this.inputSensor == NoAllBinarySensor.getInstance()) {
+        if (JThrowable.pending !== null) return false;
+        if (this.inputSensor == NoAllBinarySensor.getInstance()) { if (JThrowable.pending !== null) return false;
             return false;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -64,6 +66,7 @@
     
 
     setNoSensors(): void {
+        if (JThrowable.pending !== null) return;
         this.setInputSensor(NoAllBinarySensor.getInstance()); if (JThrowable.pending !== null) return;
     }
 }

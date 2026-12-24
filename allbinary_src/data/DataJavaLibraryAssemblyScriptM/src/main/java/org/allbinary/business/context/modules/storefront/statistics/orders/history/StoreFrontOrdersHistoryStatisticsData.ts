@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (StoreFrontOrdersHistoryStatisticsData.jclinitDone) return;
+        const jsaved = JThrowable.take(); StoreFrontOrdersHistoryStatisticsData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StoreFrontOrdersHistoryStatisticsData.jclinitDone = true;
         StoreFrontOrdersHistoryStatisticsData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_StoreFrontOrdersHistoryStatisticsData_0(): StoreFrontOrdersHistoryStatisticsData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StoreFrontOrdersHistoryStatisticsData();
         return this;

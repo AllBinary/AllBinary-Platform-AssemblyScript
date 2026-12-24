@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (AllBinarySensorManager.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinarySensorManager.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinarySensorManager.jclinitDone = true;
         AllBinarySensorManager.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
         AllBinarySensorManager.jv_instance = value;
     }
     static jclinit_instance(): void {
-        AllBinarySensorManager.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        AllBinarySensorManager.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -63,20 +66,22 @@
     
 
     static getInstance(): AllBinarySensorManager | null {
-        if (AllBinarySensorManager.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            AllBinarySensorManager.instance = new AllBinarySensorManager().jinit_AllBinarySensorManager_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (AllBinarySensorManager.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new AllBinarySensorManager().jinit_AllBinarySensorManager_0(); if (JThrowable.pending !== null) return null; AllBinarySensorManager.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<AllBinarySensorManager | null>(AllBinarySensorManager.instance);
     }
     
 
     jinit_AllBinarySensorManager_0(): AllBinarySensorManager {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AllBinarySensorManager();
         do {
             GyroSensorFactory.init(); if (JThrowable.pending !== null) break;
             AccelerometerSensorFactory.init(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;

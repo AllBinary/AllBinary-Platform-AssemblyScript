@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GeographicMapCellType.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapCellType.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapCellType.jclinitDone = true;
         GeographicMapCellType.jclinit_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(); if (JThrowable.pending !== null) return;
         GeographicMapCellType.jclinit_NULL_GEOGRAPHIC_MAP_CELL_TYPE(); if (JThrowable.pending !== null) return;
@@ -65,15 +68,16 @@
     
 
     jinit_GeographicMapCellType_2(type: i32, reset: i32): GeographicMapCellType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeographicMapCellType();
         this.type = type;
         if (type != JInteger.MIN_VALUE) {
             let geographicMapCellTypeFactory: GeographicMapCellTypeFactory | null = GeographicMapCellTypeFactory.getInstance(); if (JThrowable.pending !== null) return this;
             let geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null = geographicMapCellTypeFactory!.getGeographicMapCellTypeArray(); if (JThrowable.pending !== null) return this;
-            if (geographicMapCellTypeArray![type] == null || reset == 1) {
-                geographicMapCellTypeArray![type] = this;
-            } else {
+            if (JArrays.get(geographicMapCellTypeArray, type) == null || reset == 1) { if (JThrowable.pending !== null) return this;
+                JArrays.put(geographicMapCellTypeArray, type, this); if (JThrowable.pending !== null) return this;
+            } else { if (JThrowable.pending !== null) return this;
                 if (reset != -1) {
                     { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return this; }
                 } if (JThrowable.pending !== null) return this;
@@ -89,7 +93,8 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(SmallIntegerSingletonFactory.getInstance()!.getAt(this.type));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(this.type));
     }
 }
 

@@ -28,6 +28,7 @@
     
 
     static toString1(ch: u16): string | null {
+        if (JThrowable.pending !== null) return null;
         return JCharacter.toString1(ch);
     }
 }

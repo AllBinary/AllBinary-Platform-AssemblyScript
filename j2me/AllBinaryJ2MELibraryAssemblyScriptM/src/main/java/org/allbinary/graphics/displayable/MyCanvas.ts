@@ -63,34 +63,39 @@
     
 
     jinit_MyCanvas_2(name: string | null, childNameList: BasicArrayList | null): MyCanvas {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Canvas_0();
         this.jfields_MyCanvas();
         this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
         this.displayInfo!.update(this, this.canvasStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
         this.name = name;
         this.childNameList = childNameList;
-        this.commandStack = StdUtil.getInstance()!.createStack(); if (JThrowable.pending !== null) return this;
+        { const jt = jnp<StdUtil | null>(StdUtil.getInstance()).createStack(); if (JThrowable.pending !== null) return this; this.commandStack = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getWidth();
     }
     
 
     getHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getHeight();
     }
     
 
     setFullScreenMode(mode: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setFullScreenMode(mode); if (JThrowable.pending !== null) return;
         this.displayInfo!.update(this, this.canvasStrings!.SET_FULL_SCREEN_MODE); if (JThrowable.pending !== null) return;
     }
     
 
     sizeChanged(w: i32, h: i32): void {
+        if (JThrowable.pending !== null) return;
         this.displayInfo!.update(this, this.canvasStrings!.SIZE_CHANGED); if (JThrowable.pending !== null) return;
     }
     
@@ -101,12 +106,14 @@
     
 
     isCommand(command: Command | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.commandStack!.contains(command);
     }
     
 
     addCommand(command: Command | null): void {
-        if (!this.commandStack!.contains(command)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.commandStack!.contains(command)) { if (JThrowable.pending !== null) return;
             this.commandStack!.push(command); if (JThrowable.pending !== null) return;
             super.addCommand(command); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -114,12 +121,14 @@
     
 
     removeCommand(command: Command | null): void {
+        if (JThrowable.pending !== null) return;
         this.commandStack!.removeElement(command); if (JThrowable.pending !== null) return;
         super.removeCommand(command); if (JThrowable.pending !== null) return;
     }
     
 
     removeAllCommands(): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = this.commandStack!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             super.removeCommand(changetype<Command | null>(this.commandStack!.pop())); if (JThrowable.pending !== null) return;
@@ -128,6 +137,7 @@
     
 
     setCommandListener(l: CommandListener | null): void {
+        if (JThrowable.pending !== null) return;
         super.setCommandListener(l); if (JThrowable.pending !== null) return;
         this.commandListener = l;
     }
@@ -144,27 +154,31 @@
     
 
     removePauseCommand(): void {
-        this.removeCommand(MyCommandsFactory.getInstance()!.PAUSE_COMMAND); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.removeCommand(jnp<MyCommandsFactory | null>(MyCommandsFactory.getInstance()).PAUSE_COMMAND); if (JThrowable.pending !== null) return;
     }
     
 
     pause(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.canvasStrings!.PAUSE); if (JThrowable.pending !== null) return;
         this.removePauseCommand(); if (JThrowable.pending !== null) return;
-        this.addCommand(MyCommandsFactory.getInstance()!.RESUME_COMMAND); if (JThrowable.pending !== null) return;
+        this.addCommand(jnp<MyCommandsFactory | null>(MyCommandsFactory.getInstance()).RESUME_COMMAND); if (JThrowable.pending !== null) return;
         this.setPaused(true); if (JThrowable.pending !== null) return;
     }
     
 
     unPause(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.canvasStrings!.UN_PAUSE); if (JThrowable.pending !== null) return;
-        this.removeCommand(MyCommandsFactory.getInstance()!.RESUME_COMMAND); if (JThrowable.pending !== null) return;
-        this.addCommand(MyCommandsFactory.getInstance()!.PAUSE_COMMAND); if (JThrowable.pending !== null) return;
+        this.removeCommand(jnp<MyCommandsFactory | null>(MyCommandsFactory.getInstance()).RESUME_COMMAND); if (JThrowable.pending !== null) return;
+        this.addCommand(jnp<MyCommandsFactory | null>(MyCommandsFactory.getInstance()).PAUSE_COMMAND); if (JThrowable.pending !== null) return;
         this.setPaused(false); if (JThrowable.pending !== null) return;
     }
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.displayInfo!.process(); if (JThrowable.pending !== null) return;
     }
     
@@ -178,16 +192,19 @@
     
 
     hasChild(displayable: MyCanvas | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.childNameList!.contains(displayable!.name);
     }
     
 
     destroy(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Destroyed MyCanvas", this, "destroy"); if (JThrowable.pending !== null) return;
     }
     
 
     setPaused(isPaused: bool): void {
+        if (JThrowable.pending !== null) return;
         this.paused = isPaused;
     }
     
@@ -205,16 +222,19 @@
     
 
     pointerDragged(x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.touchME!.pointerDragged(x, y); if (JThrowable.pending !== null) return;
     }
     
 
     pointerPressed(x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.touchME!.pointerPressed(x, y); if (JThrowable.pending !== null) return;
     }
     
 
     pointerReleased(x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.touchME!.pointerReleased(x, y); if (JThrowable.pending !== null) return;
     }
     

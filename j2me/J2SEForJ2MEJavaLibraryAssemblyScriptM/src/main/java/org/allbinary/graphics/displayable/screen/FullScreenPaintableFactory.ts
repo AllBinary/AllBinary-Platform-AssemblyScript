@@ -14,7 +14,7 @@
  */
 // Generated Code Do Not Modify
 // package org.allbinary.graphics.displayable.screen
-// import org.allbinary.graphics.paint.NullPaintable
+// import org.allbinary.game.paint.FullScreenPaintable
 // import org.allbinary.graphics.paint.Paintable
 
 @global export class FullScreenPaintableFactory extends JObject {
@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (FullScreenPaintableFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FullScreenPaintableFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FullScreenPaintableFactory.jclinitDone = true;
         FullScreenPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
     paintable: Paintable | null = null;
 
     jfields_FullScreenPaintableFactory(): void {
-    this.paintable = NullPaintable.getInstance();
+    this.paintable = FullScreenPaintable.getInstance();
     }
 
     jinit_FullScreenPaintableFactory_0(): FullScreenPaintableFactory {

@@ -24,6 +24,7 @@
     
 
     jinit_WindowsOS_0(): WindowsOS {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GenericOperatingSystem_0();
         this.scalable = true;
         return this;

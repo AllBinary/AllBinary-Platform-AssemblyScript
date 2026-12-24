@@ -36,12 +36,13 @@
     
 
     jinit_BasicCrypt_1(keyAsString: string | null): BasicCrypt {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicCrypt();
-        let key: StaticArray<i8> | null = NullUtil.getInstance()!.NULL_BYTE_ARRAY; if (JThrowable.pending !== null) return this;
+        let key: StaticArray<i8> | null = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY; if (JThrowable.pending !== null) return this;
         do {
-            key = TsUtil.getInstance()!.getByteArray(keyAsString); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = jnn(TsUtil.getInstance()).getByteArray(keyAsString); if (JThrowable.pending !== null) break; key = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "AbCrypt(alg,key)", e); if (JThrowable.pending !== null) return this;
@@ -52,34 +53,37 @@
     
 
     encrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return this.mutilate(array);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = this.mutilate(array); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e); if (JThrowable.pending !== null) return null;
-            return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+            return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     decrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return this.mutilate(array);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = this.mutilate(array); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("decrypt Failed", this, "decrypt", e); if (JThrowable.pending !== null) return null;
-            return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+            return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     mutilate(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let value: i8 = 0;
         for (let index: i32 = 0; index < this.key!.length; index++) {
-            value = this.key![index];
-            array = this.byteUtil!.xor(array, value); if (JThrowable.pending !== null) return null;
+            value = JArrays.get(this.key, index); if (JThrowable.pending !== null) return null;
+            { const jt = this.byteUtil!.xor(array, value); if (JThrowable.pending !== null) return null; array = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return array;
     }

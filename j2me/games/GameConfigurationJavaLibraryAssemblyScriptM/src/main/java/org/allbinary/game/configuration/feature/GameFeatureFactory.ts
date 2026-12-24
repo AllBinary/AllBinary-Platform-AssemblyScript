@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GameFeatureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameFeatureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameFeatureFactory.jclinitDone = true;
         GameFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -83,6 +86,7 @@
     
 
     jinit_GameFeatureFactory_0(): GameFeatureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameFeatureFactory();
         return this;

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (RaceTrackGeographicMapCellTypes.jclinitDone) return;
+        const jsaved = JThrowable.take(); RaceTrackGeographicMapCellTypes.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RaceTrackGeographicMapCellTypes.jclinitDone = true;
         RaceTrackGeographicMapCellTypes.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,16 +70,17 @@
     
 
     jinit_RaceTrackGeographicMapCellTypes_0(): RaceTrackGeographicMapCellTypes {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RaceTrackGeographicMapCellTypes();
-        this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Left Turn", 1, 1, 0); if (JThrowable.pending !== null) return this;
-        this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Right Turn", 2, 1, 0); if (JThrowable.pending !== null) return this;
-        this.TOP_LEFT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Top Left Turn", 3, 1, 0); if (JThrowable.pending !== null) return this;
-        this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Top Right Turne", 4, 1, 0); if (JThrowable.pending !== null) return this;
-        this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Horizontal Straight", 5, 1, 0); if (JThrowable.pending !== null) return this;
-        this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Vertical Straight", 6, 1, 0); if (JThrowable.pending !== null) return this;
-        this.START_LINE_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Start Line", 7, 1, 0); if (JThrowable.pending !== null) return this;
-        this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Finish Line", 8, 1, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Left Turn", 1, 1, 0); if (JThrowable.pending !== null) return this; this.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Bottom Right Turn", 2, 1, 0); if (JThrowable.pending !== null) return this; this.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Top Left Turn", 3, 1, 0); if (JThrowable.pending !== null) return this; this.TOP_LEFT_TURN_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Top Right Turne", 4, 1, 0); if (JThrowable.pending !== null) return this; this.TOP_RIGHT_TURN_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Horizontal Straight", 5, 1, 0); if (JThrowable.pending !== null) return this; this.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Vertical Straight", 6, 1, 0); if (JThrowable.pending !== null) return this; this.VERTICAL_STRAIGHT_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Start Line", 7, 1, 0); if (JThrowable.pending !== null) return this; this.START_LINE_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new RaceTrackGeographicMapCellType().jinit_RaceTrackGeographicMapCellType_4("Finish Line", 8, 1, 0); if (JThrowable.pending !== null) return this; this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

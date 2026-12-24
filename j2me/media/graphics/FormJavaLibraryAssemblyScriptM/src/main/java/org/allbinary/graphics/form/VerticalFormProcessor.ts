@@ -29,6 +29,7 @@
     
 
     jinit_VerticalFormProcessor_1(scrollCurrentSelectionForm: ScrollCurrentSelectionForm | null): VerticalFormProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_VerticalFormProcessor();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
@@ -37,8 +38,9 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.scrollCurrentSelectionForm!.processVerticalForm(); if (JThrowable.pending !== null) return;
-        this.scrollCurrentSelectionForm!.processor = Processor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jo = this.scrollCurrentSelectionForm; const jt = Processor.getInstance(); if (JThrowable.pending !== null) return; jo!.processor = jt; }; if (JThrowable.pending !== null) return;
     }
 }
 

@@ -41,6 +41,7 @@
     
 
     jinit_CollidableBaseBehavior_1(collidable: bool): CollidableBaseBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CollidableBaseBehavior();
         this.collidable = collidable;
@@ -53,11 +54,13 @@
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 
     setCollidable(collidable: bool): void {
+        if (JThrowable.pending !== null) return;
         this.collidable = collidable;
     }
     
@@ -68,21 +71,25 @@
     
 
     collide(ownerLayer: CollidableCompositeLayer | null, allbinaryCollidableLayer: CollidableCompositeLayer | null): void {
-        { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.commonStrings!.NOT_IMPLEMENTED)!.append(CommonLabels.getInstance()!.COLON_SEP)!.append(JObject.jclassOf(this)!.getName())))); return; }
+        if (JThrowable.pending !== null) return;
+        { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.commonStrings!.NOT_IMPLEMENTED)).append(jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP)).append(jnp(JObject.jclassOf(this)).getName())))); return; }
     }
     
 
     isCollision(ownerLayer: CollidableCompositeLayer | null, collisionLayer: CollidableCompositeLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.layerCollisionUtil!.isCollision(ownerLayer, collisionLayer);
     }
     
 
     isCollisionInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.layerCollisionUtil!.isCollision(ownerLayer, changetype<AllBinaryLayer | null>(collidableInterfaceCompositeInterface));
     }
     
 
     collideInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
@@ -92,7 +99,8 @@
     
 
     getCollisionTypeWith(layerInterface: AllBinaryLayer | null): CollisionType | null {
-        return CollisionTypeFactory.getInstance()!.NONE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<CollisionTypeFactory | null>(CollisionTypeFactory.getInstance()).NONE;
     }
 }
 

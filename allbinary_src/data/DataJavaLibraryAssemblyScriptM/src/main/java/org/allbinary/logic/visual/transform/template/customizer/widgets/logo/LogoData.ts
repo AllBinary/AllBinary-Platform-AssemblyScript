@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LogoData.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogoData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogoData.jclinitDone = true;
         LogoData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     jinit_LogoData_0(): LogoData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogoData();
         return this;

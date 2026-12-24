@@ -30,6 +30,7 @@
     
 
     jinit_ScreenRepaintProcessor_1(displayable: Displayable | null): ScreenRepaintProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_ScreenRepaintProcessor();
         this.displayable = displayable;
@@ -38,6 +39,7 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         ScreenRepaintUtil.repaint(this.displayable); if (JThrowable.pending !== null) return;
     }
 }

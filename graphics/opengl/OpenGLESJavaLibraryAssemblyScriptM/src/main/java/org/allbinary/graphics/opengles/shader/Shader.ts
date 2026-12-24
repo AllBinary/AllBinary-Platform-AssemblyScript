@@ -29,9 +29,9 @@
     shaderHandle: i32 = 0;
 
     jfields_Shader(): void {
-    this.shaderName = StringUtil.getInstance()!.EMPTY_STRING;
-    this.shaderStringList = BasicArrayListUtil.getInstance()!.getImmutableInstance();
-    this.shaderAsString = StringUtil.getInstance()!.EMPTY_STRING;
+    this.shaderName = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.shaderStringList = jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
+    this.shaderAsString = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.shaderHandle = 0;
     }
 

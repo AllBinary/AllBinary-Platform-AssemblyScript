@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (WaypointCellPositionHistory.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointCellPositionHistory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointCellPositionHistory.jclinitDone = true;
         WaypointCellPositionHistory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -65,19 +68,22 @@
     
 
     add(cellPosition: CellPosition | null, layerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.positionList!.add(cellPosition); if (JThrowable.pending !== null) return;
         this.layerList!.add(layerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     addList(list: BasicArrayList | null, layerInterface: AllBinaryLayer | null): void {
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             this.add(changetype<CellPosition | null>(list!.get(index)), layerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     remove(cellPosition: CellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         let index: i32 = this.positionList!.indexOf(cellPosition); if (JThrowable.pending !== null) return;
         if (index >= 0) {
             this.positionList!.removeAt(index); if (JThrowable.pending !== null) return;
@@ -87,9 +93,10 @@
     
 
     removeLayer(layerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let index: i32 = 0;
         while (index != -1) {
-            index = this.layerList!.indexOf(layerInterface); if (JThrowable.pending !== null) return;
+            { const jt = this.layerList!.indexOf(layerInterface); if (JThrowable.pending !== null) return; index = jt; }; if (JThrowable.pending !== null) return;
             if (index >= 0) {
                 this.positionList!.removeAt(index); if (JThrowable.pending !== null) return;
                 this.layerList!.removeAt(index); if (JThrowable.pending !== null) return;
@@ -99,19 +106,22 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.positionList!.clear(); if (JThrowable.pending !== null) return;
         this.layerList!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     isCellPositionWithDrop(cellPosition: CellPosition | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.positionList!.contains(cellPosition);
     }
     
 
     anyCellPositionWithDrop(list: BasicArrayList | null): bool {
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
-            if (this.isCellPositionWithDrop(changetype<CellPosition | null>(list!.get(index)))) {
+        if (JThrowable.pending !== null) return false;
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            if (this.isCellPositionWithDrop(changetype<CellPosition | null>(list!.get(index)))) { if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -120,6 +130,7 @@
     
 
     getLayerInterface(cellPosition: CellPosition | null): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         let index: i32 = this.positionList!.indexOf(cellPosition); if (JThrowable.pending !== null) return null;
         if (index >= 0) {
             return changetype<AllBinaryLayer | null>(this.layerList!.get(index));

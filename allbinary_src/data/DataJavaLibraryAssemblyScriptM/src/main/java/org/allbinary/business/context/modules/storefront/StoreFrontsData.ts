@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (StoreFrontsData.jclinitDone) return;
+        const jsaved = JThrowable.take(); StoreFrontsData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StoreFrontsData.jclinitDone = true;
         StoreFrontsData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

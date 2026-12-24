@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GameLevelDisplayChangeEventListenersFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameLevelDisplayChangeEventListenersFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameLevelDisplayChangeEventListenersFactory.jclinitDone = true;
         GameLevelDisplayChangeEventListenersFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,16 +67,18 @@
     
 
     add(displayChangeEventListener: DisplayChangeEventListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(displayChangeEventListener); if (JThrowable.pending !== null) return;
-        DisplayChangeEventHandler.getInstance()!.addListenerInterface(displayChangeEventListener); if (JThrowable.pending !== null) return;
+        jnp<DisplayChangeEventHandler | null>(DisplayChangeEventHandler.getInstance()).addListenerInterface(displayChangeEventListener); if (JThrowable.pending !== null) return;
     }
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         let displayChangeEventHandler: BasicEventHandler | null = DisplayChangeEventHandler.getInstance(); if (JThrowable.pending !== null) return;
         let displayChangeEventListener: DisplayChangeEventListener | null = null;
-        for (let index: i32 = this.list!.size(); --index >= 0; ) {
-            displayChangeEventListener = changetype<DisplayChangeEventListener | null>(this.list!.objectArray![index]);
+        for (let index: i32 = this.list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            displayChangeEventListener = changetype<DisplayChangeEventListener | null>(JArrays.get(this.list!.objectArray, index)); if (JThrowable.pending !== null) return;
             displayChangeEventHandler!.removeListener(displayChangeEventListener); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ThemesData.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThemesData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThemesData.jclinitDone = true;
         ThemesData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_ThemesData_0(): ThemesData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ThemesData();
         return this;

@@ -30,12 +30,13 @@
     geographicMapCellPosition: GeographicMapCellPosition | null = null;
 
     jfields_PathFindingNode(): void {
-    this.parent = NullUtil.getInstance()!.NULL_OBJECT;
+    this.parent = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     this.geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     }
     
 
     jinit_PathFindingNode_2(parent: Object | null, geographicMapCellPosition: GeographicMapCellPosition | null): PathFindingNode {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PathFindingNode();
         this.parent = parent;
@@ -53,21 +54,23 @@
     
 
     setGeographicMapCellPositionP(geographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.geographicMapCellPosition = geographicMapCellPosition;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(JObject.jclassOf(this)!.getName()); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.COLON_SEP); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp(JObject.jclassOf(this)).getName()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Path: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.geographicMapCellPosition)); if (JThrowable.pending !== null) return null;
         let pathFindingNode: PathFindingNode | null = this.getParentP(); if (JThrowable.pending !== null) return null;
         while (pathFindingNode != null) {
             stringBuffer!.append(JObject.jtoString(pathFindingNode!.geographicMapCellPosition)); if (JThrowable.pending !== null) return null;
-            stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
-            pathFindingNode = pathFindingNode!.getParentP(); if (JThrowable.pending !== null) return null;
+            stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
+            { const jt = pathFindingNode!.getParentP(); if (JThrowable.pending !== null) return null; pathFindingNode = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }

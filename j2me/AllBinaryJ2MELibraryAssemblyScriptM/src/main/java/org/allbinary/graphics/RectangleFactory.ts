@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (RectangleFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); RectangleFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RectangleFactory.jclinitDone = true;
         RectangleFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
         RectangleFactory.jclinit_ARRAY_OF_ARRAYS(); if (JThrowable.pending !== null) return;
@@ -39,7 +42,7 @@
         RectangleFactory.jv_SINGLETON = value;
     }
     static jclinit_SINGLETON(): void {
-        RectangleFactory.jv_SINGLETON = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, 0, 0);
+        RectangleFactory.jv_SINGLETON = new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, 0, 0);
     }
     @lazy static jv_ARRAY_OF_ARRAYS: StaticArray<StaticArray<Rectangle | null> | null> | null = null;
     static get ARRAY_OF_ARRAYS(): StaticArray<StaticArray<Rectangle | null> | null> | null {

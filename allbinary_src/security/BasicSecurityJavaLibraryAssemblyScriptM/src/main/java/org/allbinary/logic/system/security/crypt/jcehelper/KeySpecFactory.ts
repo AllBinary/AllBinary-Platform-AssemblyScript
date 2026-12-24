@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (KeySpecFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); KeySpecFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         KeySpecFactory.jclinitDone = true;
         KeySpecFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_KeySpecFactory_0(): KeySpecFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_KeySpecFactory();
         return this;
@@ -70,16 +74,17 @@
     
 
     getInstance2(algorithm: string | null, keyData: StaticArray<i8> | null): KeySpec | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let tsUtil: TsUtil | null = TsUtil.getInstance(); if (JThrowable.pending !== null) break;
-            if (tsUtil!.compareTo(algorithm, this.DES) == 0) {
-                return new DESKeySpec().jinit_DESKeySpec_1(keyData);
-            } else if (tsUtil!.compareTo(algorithm, this.DESEDE) == 0) {
-                return new DESedeKeySpec().jinit_DESedeKeySpec_1(keyData);
-            } else {
+            if (jnn(tsUtil).compareTo(algorithm, this.DES) == 0) { if (JThrowable.pending !== null) break;
+                { const jrv = new DESKeySpec().jinit_DESKeySpec_1(keyData); if (JThrowable.pending !== null) break; return jrv; }
+            } else { if (JThrowable.pending !== null) break; if (jnn(tsUtil).compareTo(algorithm, this.DESEDE) == 0) { if (JThrowable.pending !== null) break;
+                { const jrv = new DESedeKeySpec().jinit_DESedeKeySpec_1(keyData); if (JThrowable.pending !== null) break; return jrv; }
+            } else { if (JThrowable.pending !== null) break;
                 { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); break; }
-            } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            } } if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;

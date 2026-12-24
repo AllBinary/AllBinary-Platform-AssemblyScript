@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GameBeginSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameBeginSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameBeginSound.jclinitDone = true;
         GameBeginSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_GameBeginSound_0(): GameBeginSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/begin.wav");
         return this;
     }

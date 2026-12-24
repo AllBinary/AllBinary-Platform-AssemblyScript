@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GravityUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GravityUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GravityUtil.jclinitDone = true;
         GravityUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,7 +65,8 @@
     
 
     process(velocityProperties: BasicVelocityProperties | null, customGravity: i32): void {
-        velocityProperties!.getVelocityYBasicDecimalP()!.addint(customGravity); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<BasicDecimal | null>(velocityProperties!.getVelocityYBasicDecimalP()).addint(customGravity); if (JThrowable.pending !== null) return;
     }
 }
 

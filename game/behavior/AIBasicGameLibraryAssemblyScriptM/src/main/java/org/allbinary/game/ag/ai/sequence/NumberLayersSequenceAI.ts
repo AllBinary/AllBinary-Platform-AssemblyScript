@@ -32,6 +32,7 @@
     
 
     jinit_NumberLayersSequenceAI_4(numberOfEnemiesLeft: i32, artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): NumberLayersSequenceAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SequenceAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
         this.jfields_NumberLayersSequenceAI();
         this.numberOfLayersLeft = numberOfEnemiesLeft;
@@ -40,8 +41,9 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        if (this.getIndex() == 0) {
-            if (allBinaryLayerManager!.getSize() < this.numberOfLayersLeft) {
+        if (JThrowable.pending !== null) return;
+        if (this.getIndex() == 0) { if (JThrowable.pending !== null) return;
+            if (allBinaryLayerManager!.getSize() < this.numberOfLayersLeft) { if (JThrowable.pending !== null) return;
                 this.setIndex(1); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (SpriteFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SpriteFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SpriteFactory.jclinitDone = true;
         SpriteFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,6 +65,7 @@
     
 
     createSprite(image: Image | null, frameWidth: i32, frameHeight: i32): Sprite | null {
+        if (JThrowable.pending !== null) return null;
         return new Sprite().jinit_Sprite_3(image, frameWidth, frameHeight);
     }
 }

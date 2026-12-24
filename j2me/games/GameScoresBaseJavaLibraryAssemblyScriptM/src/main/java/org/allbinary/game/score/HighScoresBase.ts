@@ -30,6 +30,7 @@
     
 
     jinit_HighScoresBase_0(): HighScoresBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HighScoresBase();
         return this;
@@ -37,16 +38,19 @@
     
 
     fetchHighScores(gameInfo: GameInfo | null, highScoresResultsListener: HighScoresResultsListener | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     fetchHighScoresPreload(gameInfo: GameInfo | null, highScoresResultsListener: HighScoresResultsListener | null, preload: bool): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     createHighScoresHelper(): HighScoresHelperBaseInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

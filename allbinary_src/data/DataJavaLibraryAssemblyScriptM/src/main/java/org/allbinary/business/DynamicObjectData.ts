@@ -24,6 +24,7 @@
     
 
     jinit_DynamicObjectData_0(): DynamicObjectData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

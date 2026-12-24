@@ -51,24 +51,26 @@
     
 
     jinit_NumberStringHud_6(prependString: string | null, max_: i32, location: i32, direction: i32, bufferZone: i32, basicColor: BasicColor | null): NumberStringHud {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicHud_4(location, direction, bufferZone, basicColor);
         this.jfields_NumberStringHud();
         this.prependString = prependString;
-        this.PREPEND_STRING = JString.toCharArray0(prependString); if (JThrowable.pending !== null) return this;
-        this.valueString = PrimitiveLongSingleton.getInstance()!.NUMBER_CHAR_ARRAYS![0]; if (JThrowable.pending !== null) return this;
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(max_ + 1); if (JThrowable.pending !== null) return this;
+        { const jt = JString.toCharArray0(prependString); if (JThrowable.pending !== null) return this; this.PREPEND_STRING = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = JArrays.get(jnp<PrimitiveLongSingleton | null>(PrimitiveLongSingleton.getInstance()).NUMBER_CHAR_ARRAYS, 0); if (JThrowable.pending !== null) return this; this.valueString = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = PrimitiveLongUtil.createPowerOfTen(max_ + 1); if (JThrowable.pending !== null) return this; this.primitiveLongUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.max = max_;
         this.value = 0;
         if (direction == 0) {
-            { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_1(BasicHudFactory.getInstance()!.DIRECTION_EXCEPTION)); return this; }
+            { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_1(jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).DIRECTION_EXCEPTION)); return this; }
         } if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.offset = font!.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font); if (JThrowable.pending !== null) return;
+        { const jt = font!.stringWidth(this.prependString) + MyFontProcessor.defaultCharWidth(font); if (JThrowable.pending !== null) return; this.offset = jt; }; if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
     }
     
@@ -79,31 +81,36 @@
     
 
     add(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.set(this.value + value); if (JThrowable.pending !== null) return;
     }
     
 
     set(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.value = value;
         if (this.value > this.max) {
             this.value = 0;
         }
-        this.valueString = this.primitiveLongUtil!.getCharArray(this.value); if (JThrowable.pending !== null) return;
-        this.valueTotalDigits = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCharArray(this.value); if (JThrowable.pending !== null) return; this.valueString = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return; this.valueTotalDigits = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     reduce(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.set(this.value - value); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paintDX(graphics, this.PREPEND_STRING, 0, this.PREPEND_STRING!.length, this.valueString, 0, this.valueTotalDigits, this.offset); if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         let charArray: StaticArray<u16> | null = this.PREPEND_STRING;
         let len: i32 = this.PREPEND_STRING!.length;

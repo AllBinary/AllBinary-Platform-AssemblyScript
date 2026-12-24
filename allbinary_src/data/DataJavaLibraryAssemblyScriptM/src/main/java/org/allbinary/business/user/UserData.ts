@@ -45,6 +45,7 @@
     
 
     jinit_UserData_0(): UserData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

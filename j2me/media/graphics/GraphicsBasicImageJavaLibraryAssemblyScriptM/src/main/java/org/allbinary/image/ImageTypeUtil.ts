@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ImageTypeUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageTypeUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageTypeUtil.jclinitDone = true;
         ImageTypeUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     jinit_ImageTypeUtil_0(): ImageTypeUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageTypeUtil();
         this.list!.add(this.JPG); if (JThrowable.pending !== null) return this;
@@ -66,10 +70,11 @@
     
 
     isSupported(mediaFileType: string | null): bool {
-        mediaFileType = JString.toLowerCase0(mediaFileType); if (JThrowable.pending !== null) return false;
-        for (let index: i32 = this.list!.size() - 1; index >= 0; index--) {
+        if (JThrowable.pending !== null) return false;
+        { const jt = JString.toLowerCase0(mediaFileType); if (JThrowable.pending !== null) return false; mediaFileType = jt; }; if (JThrowable.pending !== null) return false;
+        for (let index: i32 = this.list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let name: string | null = changetype<string | null>(this.list!.get(index)); if (JThrowable.pending !== null) return false;
-            if (JString.compareTo1(mediaFileType, name) == 0) {
+            if (JString.compareTo1(mediaFileType, name) == 0) { if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;

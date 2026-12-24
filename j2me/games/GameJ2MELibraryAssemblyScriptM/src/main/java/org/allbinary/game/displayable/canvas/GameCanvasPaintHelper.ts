@@ -30,6 +30,7 @@
     
 
     jinit_GameCanvasPaintHelper_1(gameCanvas: AllBinaryGameCanvas | null): GameCanvasPaintHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ProcessPaintable_0();
         this.jfields_GameCanvasPaintHelper();
         this.gameCanvas = gameCanvas;
@@ -42,6 +43,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameCanvas!.draw(graphics); if (JThrowable.pending !== null) return;
     }
 }

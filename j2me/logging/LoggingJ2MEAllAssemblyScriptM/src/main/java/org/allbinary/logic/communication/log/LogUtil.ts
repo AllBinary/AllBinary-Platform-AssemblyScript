@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (LogUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogUtil.jclinitDone = true;
         LogUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     jinit_LogUtil_0(): LogUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogUtil();
         return this;
@@ -67,6 +71,7 @@
     
 
     putL(log: Log | null): void {
+        if (JThrowable.pending !== null) return;
         let specialMessage: string | null = log!.getSpecialMessage(); if (JThrowable.pending !== null) return;
         let anyType: Object | null = log!.getObject(); if (JThrowable.pending !== null) return;
         let functionName: string | null = log!.getFunctionName(); if (JThrowable.pending !== null) return;
@@ -76,9 +81,10 @@
     
 
     putF(specialMessage: string | null, anyType: Object | null, functionName: string | null): void {
-        let className: string | null = CommonStrings.getInstance()!.EMPTY; if (JThrowable.pending !== null) return;
-        if (JObject.jclassOf(anyType)!.getName() != null) {
-            className = JString.new1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(JObject.jclassOf(anyType)!.getName())!.append(CommonSeps.getInstance()!.COLON)!.append(JInteger.toHexString(TsUtil.getInstance()!.hashCode1(anyType))))); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let className: string | null = jnp<CommonStrings | null>(CommonStrings.getInstance()).EMPTY; if (JThrowable.pending !== null) return;
+        if (jnp(JObject.jclassOf(anyType)).getName() != null) { if (JThrowable.pending !== null) return;
+            { const jt = JString.new1(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp(JObject.jclassOf(anyType)).getName())).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON)).append(JInteger.toHexString(jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(anyType))))); if (JThrowable.pending !== null) return; className = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let message: string | null = this.logFormatUtil!.getS(className, functionName, specialMessage); if (JThrowable.pending !== null) return;
         JSystem.print(jstr(this.LOG_SUCCESS)); if (JThrowable.pending !== null) return;
@@ -87,6 +93,7 @@
     
 
     putFS(specialMessage: string | null, className: string | null, functionName: string | null): void {
+        if (JThrowable.pending !== null) return;
         let message: string | null = this.logFormatUtil!.getS(className, functionName, specialMessage); if (JThrowable.pending !== null) return;
         JSystem.print(jstr(this.LOG_SUCCESS)); if (JThrowable.pending !== null) return;
         JSystem.println(jstr(message)); if (JThrowable.pending !== null) return;
@@ -94,11 +101,12 @@
     
 
     put(specialMessage: string | null, anyType: Object | null, functionName: string | null, exception: Object | null): void {
-        let className: string | null = CommonStrings.getInstance()!.EMPTY; if (JThrowable.pending !== null) return;
-        if (JObject.jclassOf(anyType)!.getName() != null) {
-            let hashCodeValue: i32 = TsUtil.getInstance()!.hashCode1(anyType); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let className: string | null = jnp<CommonStrings | null>(CommonStrings.getInstance()).EMPTY; if (JThrowable.pending !== null) return;
+        if (jnp(JObject.jclassOf(anyType)).getName() != null) { if (JThrowable.pending !== null) return;
+            let hashCodeValue: i32 = jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(anyType); if (JThrowable.pending !== null) return;
             let hexString: string | null = JInteger.toHexString(hashCodeValue); if (JThrowable.pending !== null) return;
-            className = JString.new1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(JObject.jclassOf(anyType)!.getName())!.append(CommonSeps.getInstance()!.COLON)!.append(hexString))); if (JThrowable.pending !== null) return;
+            { const jt = JString.new1(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp(JObject.jclassOf(anyType)).getName())).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON)).append(hexString))); if (JThrowable.pending !== null) return; className = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let message: string | null = this.logFormatUtil!.get(className, functionName, specialMessage, exception); if (JThrowable.pending !== null) return;
         JSystem.print(jstr(this.LOG_SUCCESS)); if (JThrowable.pending !== null) return;

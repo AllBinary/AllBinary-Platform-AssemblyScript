@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ColorFromEventUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ColorFromEventUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ColorFromEventUtil.jclinitDone = true;
         ColorFromEventUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -47,7 +50,7 @@
     COLOR_INT: i32 = 0;
 
     jfields_ColorFromEventUtil(): void {
-    this.YELLOW = BasicColorFactory.getInstance()!.YELLOW;
+    this.YELLOW = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).YELLOW;
     this.COLOR_INT = this.YELLOW!.intValue();
     }
 
@@ -64,9 +67,10 @@
     
 
     getForegroundColor(gameCanvasInterface: AllBinaryGameCanvas | null): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         let color: BasicColor | null = this.YELLOW;
         let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(gameCanvasInterface!.getLayerManager()); if (JThrowable.pending !== null) return null;
-        let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return null;
+        let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return null;
         if (geographicMapInterface != null) {
             let foregroundBasicColor: BasicColor | null = geographicMapInterface!.getForegroundBasicColor(); if (JThrowable.pending !== null) return null;
             color = foregroundBasicColor;

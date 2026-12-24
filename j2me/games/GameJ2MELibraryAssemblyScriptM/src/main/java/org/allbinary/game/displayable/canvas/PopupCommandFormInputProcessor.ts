@@ -27,17 +27,20 @@
     
 
     jinit_PopupCommandFormInputProcessor_5(gameKeyEventList: BasicArrayList | null, playerInputId: i32, gameCanvas: MyCanvas | null, form: ScrollSelectionForm | null, popupMenuInputProcessor: PopupMenuInputProcessor | null): PopupCommandFormInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CommandFormInputProcessor_4(gameKeyEventList, playerInputId, gameCanvas, form);
         return this;
     }
     
 
     processInput(key: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.processInput(key);
     }
     
 
     processMotionInput(motionGestureEvent: MotionGestureEvent | null): void {
+        if (JThrowable.pending !== null) return;
         super.processMotionInput(motionGestureEvent); if (JThrowable.pending !== null) return;
     }
 }

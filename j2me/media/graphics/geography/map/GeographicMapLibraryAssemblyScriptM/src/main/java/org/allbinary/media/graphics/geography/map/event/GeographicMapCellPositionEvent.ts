@@ -29,11 +29,12 @@
     geographicMapCellPosition: CellPosition | null = null;
 
     jfields_GeographicMapCellPositionEvent(): void {
-    this.geographicMapCellPosition = CellPositionFactory.getInstance()!.NONE;
+    this.geographicMapCellPosition = jnp<CellPositionFactory | null>(CellPositionFactory.getInstance()).NONE;
     }
     
 
     jinit_GeographicMapCellPositionEvent_2(anyType: Object | null, geographicMapCellPosition: CellPosition | null): GeographicMapCellPositionEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_GeographicMapCellPositionEvent();
         this.geographicMapCellPosition = geographicMapCellPosition;
@@ -42,11 +43,13 @@
     
 
     init(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.setSource(anyType); if (JThrowable.pending !== null) return;
     }
     
 
     setGeographicMapCellPosition(geographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         this.geographicMapCellPosition = geographicMapCellPosition;
     }
     
@@ -57,10 +60,11 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("CellPositionEvent: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("\nGeographicMapCellPosition: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(this.getGeographicMapCellPosition())); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.getGeographicMapCellPosition())); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
 }

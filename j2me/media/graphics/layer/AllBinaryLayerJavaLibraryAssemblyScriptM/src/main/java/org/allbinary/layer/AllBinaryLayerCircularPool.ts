@@ -25,16 +25,18 @@
     
 
     jinit_AllBinaryLayerCircularPool_0(): AllBinaryLayerCircularPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseCircularPool_0();
         return this;
     }
     
 
     initAllBinaryLayerCircularPool(allbinaryLayerFactoryInterface: AllBinaryLayerFactoryInterface | null, total: i32): void {
-        this.circularIndexUtil = CircularIndexUtil.createInstance(total); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = CircularIndexUtil.createInstance(total); if (JThrowable.pending !== null) return; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return;
         this.OBJECT_ARRAY = new StaticArray<Object | null>(total);
         for (let localIndex: i32 = 0; localIndex < total; localIndex++) {
-            this.OBJECT_ARRAY![localIndex] = allbinaryLayerFactoryInterface!.getInstance(); if (JThrowable.pending !== null) return;
+            JArrays.put(this.OBJECT_ARRAY, localIndex, allbinaryLayerFactoryInterface!.getInstance()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

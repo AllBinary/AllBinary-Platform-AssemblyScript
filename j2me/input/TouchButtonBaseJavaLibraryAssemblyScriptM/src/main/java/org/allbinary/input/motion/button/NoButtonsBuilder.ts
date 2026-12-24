@@ -37,14 +37,15 @@
     
 
     getList(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) break;
-            let list: BasicArrayList | null = BasicArrayListUtil.getInstance()!.getImmutableInstance(); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START, this, jnn(this.commonStrings).CONSTRUCTOR); if (JThrowable.pending !== null) break;
+            let list: BasicArrayList | null = jnn(BasicArrayListUtil.getInstance()).getImmutableInstance(); if (JThrowable.pending !== null) break;
             return list;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.GET_LIST, e); if (JThrowable.pending !== null) return null;
-            return BasicArrayListUtil.getInstance()!.getImmutableInstance();
+            return jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
         } if (JThrowable.pending !== null) return null;
         return null;
     }

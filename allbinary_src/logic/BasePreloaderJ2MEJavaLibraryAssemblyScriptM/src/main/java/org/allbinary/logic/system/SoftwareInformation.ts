@@ -35,11 +35,12 @@
     
 
     jinit_SoftwareInformation_3(name: string | null, version: string | null, shortName: string | null): SoftwareInformation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SoftwareInformation();
         this.name = name;
         this.version = version;
-        this.shortName = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(shortName)!.append(KotlinUtil.getShortName())); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(shortName)).append(KotlinUtil.getShortName())); if (JThrowable.pending !== null) return this; this.shortName = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -60,12 +61,13 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let NAME: string | null = "Name: ";
         let VERSION: string | null = "Version: ";
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(NAME); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getName()); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(VERSION); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getVersion()); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);

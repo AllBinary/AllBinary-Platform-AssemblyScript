@@ -34,6 +34,7 @@
     
 
     jinit_TextItemUserIdentifierVisitor_0(): TextItemUserIdentifierVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         this.jfields_TextItemUserIdentifierVisitor();
         return this;
@@ -41,26 +42,27 @@
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         let value: string | null = changetype<string | null>(anyType);
-        if (JString.length0(value) < 2) {
+        if (JString.length0(value) < 2) { if (JThrowable.pending !== null) return null;
             let charValue: u16 = JString.charAt1(value, 0); if (JThrowable.pending !== null) return null;
             let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) return null;
-            if (stringValidationUtil!.isNumber(value)) {
-                return BooleanFactory.getInstance()!.TRUE;
-            } else if (this.isLetter(charValue)) {
-                return BooleanFactory.getInstance()!.TRUE;
-            } else {
+            if (stringValidationUtil!.isNumber(value)) { if (JThrowable.pending !== null) return null;
+                return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
+            } else { if (JThrowable.pending !== null) return null; if (this.isLetter(charValue)) { if (JThrowable.pending !== null) return null;
+                return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
+            } else { if (JThrowable.pending !== null) return null;
                 do {
-                    TextNotificationUtil.getInstance()!.fireError("Only Letters & Numbers Allowed"); if (JThrowable.pending !== null) break;
-                } while (false); if (JThrowable.pending != null) {
+                    jnn(TextNotificationUtil.getInstance()).fireError("Only Letters & Numbers Allowed"); if (JThrowable.pending !== null) break;
+                } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                     let e: JException | null = changetype<JException | null>(JThrowable.take());
                     let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
                     this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.VISIT, e); if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
-                return BooleanFactory.getInstance()!.FALSE;
-            } if (JThrowable.pending !== null) return null;
-        } else {
-            return BooleanFactory.getInstance()!.FALSE;
+                return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE;
+            } } if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

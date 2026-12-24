@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (WaypointLogHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointLogHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointLogHelper.jclinitDone = true;
         WaypointLogHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

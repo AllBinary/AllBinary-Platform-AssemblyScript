@@ -32,6 +32,7 @@
     
 
     jinit_PaintableLayerComposite_1(paintableArray: StaticArray<Layer | null> | null): PaintableLayerComposite {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_PaintableLayerComposite();
         this.paintableArray = paintableArray;
@@ -40,16 +41,18 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.paintableArray!.length; --index >= 0; ) {
-            this.paintableArray![index]!.paint(graphics); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.paintableArray, index)).paint(graphics); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let paintableInterface: PaintableInterface | null = null;
         for (let index: i32 = this.paintableArray!.length; --index >= 0; ) {
-            paintableInterface = changetype<PaintableInterface | null>(this.paintableArray![index]);
+            paintableInterface = changetype<PaintableInterface | null>(JArrays.get(this.paintableArray, index)); if (JThrowable.pending !== null) return;
             paintableInterface!.paintThreed(graphics); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

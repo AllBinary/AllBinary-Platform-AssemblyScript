@@ -29,6 +29,7 @@
     
 
     getInstance(): MIDlet | null {
+        if (JThrowable.pending !== null) return null;
         return AllBinaryMidlet.getNullInstance();
     }
 }

@@ -31,6 +31,7 @@
     
 
     jinit_RTSLayerInfoPaintable_0(): RTSLayerInfoPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitUpdatePaintable_0();
         this.jfields_RTSLayerInfoPaintable();
         return this;
@@ -38,21 +39,25 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         this.initUpdatePaintable!.update(); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.initUpdatePaintable!.paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 
     updateRTSLayerInfoInit(hudPaintable: InitUpdatePaintable | null): void {
+        if (JThrowable.pending !== null) return;
         this.initUpdatePaintable = hudPaintable;
     }
     
 
     updateRTSLayerInfoSelection(hudPaintable: SelectionHudPaintable | null): void {
+        if (JThrowable.pending !== null) return;
         hudPaintable!.updateSelectionInfo(); if (JThrowable.pending !== null) return;
         this.initUpdatePaintable = hudPaintable;
     }

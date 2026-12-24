@@ -28,14 +28,15 @@
     
 
     static init(inputProcessorArray: StaticArray<GameInputProcessor | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let noInputProcessor: GameInputProcessor | null = GameInputProcessor.getInstance(); if (JThrowable.pending !== null) return;
-        let total: i32 = InputFactory.getInstance()!.MAX; if (JThrowable.pending !== null) return;
+        let total: i32 = jnp<InputFactory | null>(InputFactory.getInstance()).MAX; if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < total; index++) {
-            let inputProcessorCanBeNull: GameInputProcessor | null = inputProcessorArray![index];
+            let inputProcessorCanBeNull: GameInputProcessor | null = JArrays.get(inputProcessorArray, index); if (JThrowable.pending !== null) return;
             if (inputProcessorCanBeNull == null) {
-                inputProcessorArray![index] = noInputProcessor;
-            }
-        }
+                JArrays.put(inputProcessorArray, index, noInputProcessor); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
     }
 }
 

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GroupCommonFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GroupCommonFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GroupCommonFactory.jclinitDone = true;
         GroupCommonFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -40,7 +43,7 @@
         GroupCommonFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        GroupCommonFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        GroupCommonFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     ID: JInteger | null = null;
     GROUP_NAME_LABEL: string | null = null;
@@ -49,7 +52,7 @@
     TO_LABEL: string | null = null;
 
     jfields_GroupCommonFactory(): void {
-    this.ID = SmallIntegerSingletonFactory.getInstance()!.getAt(10);
+    this.ID = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(10);
     this.GROUP_NAME_LABEL = "Group Name: ";
     this.ID_LABEL = " Id: ";
     this.ADDING_LABEL = "Adding: ";
@@ -64,8 +67,9 @@
     
 
     static getInstance(): GroupCommonFactory | null {
-        if (GroupCommonFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            GroupCommonFactory.instance = new GroupCommonFactory().jinit_GroupCommonFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (GroupCommonFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new GroupCommonFactory().jinit_GroupCommonFactory_0(); if (JThrowable.pending !== null) return null; GroupCommonFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GroupCommonFactory | null>(GroupCommonFactory.instance);
     }

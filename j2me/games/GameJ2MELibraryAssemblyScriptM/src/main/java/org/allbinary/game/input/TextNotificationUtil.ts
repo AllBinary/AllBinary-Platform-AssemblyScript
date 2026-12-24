@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (TextNotificationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); TextNotificationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TextNotificationUtil.jclinitDone = true;
         TextNotificationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,8 +56,8 @@
     gameNotificationEventHandler: GameNotificationEventHandler | null = null;
 
     jfields_TextNotificationUtil(): void {
-    this.TWO = SmallIntegerSingletonFactory.getInstance()!.getAt(2);
-    this.FALSE = BooleanFactory.getInstance()!.FALSE;
+    this.TWO = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(2);
+    this.FALSE = jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE;
     this.gameNotificationEventHandler = GameNotificationEventHandler.getInstance();
     }
 
@@ -71,25 +74,29 @@
     
 
     fireError(message: string | null): void {
-        PrimaryPlayerQueueFactory.getInstance()!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<PlayerQueue | null>(PrimaryPlayerQueueFactory.getInstance()).add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return;
         this.fire(message); if (JThrowable.pending !== null) return;
     }
     
 
     fireNew(message: string | null): void {
-        PrimaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<PlayerQueue | null>(PrimaryPlayerQueueFactory.getInstance()).add(SelectSound.getInstance()); if (JThrowable.pending !== null) return;
         this.fire(message); if (JThrowable.pending !== null) return;
     }
     
 
     fireSuccess(message: string | null): void {
-        PrimaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<PlayerQueue | null>(PrimaryPlayerQueueFactory.getInstance()).add(SelectSound.getInstance()); if (JThrowable.pending !== null) return;
         this.fire(message); if (JThrowable.pending !== null) return;
     }
     
 
     fire(message: string | null): void {
-        let gameNotificationEvent: GameNotificationEvent | null = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, message, this.TWO, BasicColorFactory.getInstance()!.RED, this.FALSE); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let gameNotificationEvent: GameNotificationEvent | null = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, message, this.TWO, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED, this.FALSE); if (JThrowable.pending !== null) return;
         this.gameNotificationEventHandler!.fireEvent(gameNotificationEvent); if (JThrowable.pending !== null) return;
     }
 }

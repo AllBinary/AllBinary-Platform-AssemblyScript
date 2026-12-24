@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ColorFillPaintableFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ColorFillPaintableFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ColorFillPaintableFactory.jclinitDone = true;
         ColorFillPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,10 +59,11 @@
     
 
     getInstance2(basicColor: BasicColor | null, forThreedCanvas: bool): ColorFillBasePaintable | null {
-        let operatingSystem: GenericOperatingSystem | null = OperatingSystemFactory.getInstance()!.getOperatingSystemInstance(); if (JThrowable.pending !== null) return null;
-        if (operatingSystem!.isOverScan()) {
+        if (JThrowable.pending !== null) return null;
+        let operatingSystem: GenericOperatingSystem | null = jnp<OperatingSystemFactory | null>(OperatingSystemFactory.getInstance()).getOperatingSystemInstance(); if (JThrowable.pending !== null) return null;
+        if (operatingSystem!.isOverScan()) { if (JThrowable.pending !== null) return null;
             return new OverScanColorFillPaintable().jinit_OverScanColorFillPaintable_1(basicColor);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return new ColorFillPaintable().jinit_ColorFillPaintable_1(basicColor);
         } if (JThrowable.pending !== null) return null;
         return null;

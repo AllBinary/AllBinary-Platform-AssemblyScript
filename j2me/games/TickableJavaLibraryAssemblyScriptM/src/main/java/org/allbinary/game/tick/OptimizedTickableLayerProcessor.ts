@@ -27,21 +27,24 @@
     
 
     jinit_OptimizedTickableLayerProcessor_0(): OptimizedTickableLayerProcessor {
-        super.jinit_LayerProcessor_1(new OptimizedTickableLayerManager().jinit_OptimizedTickableLayerManager_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerProcessor_1(new OptimizedTickableLayerManager().jinit_OptimizedTickableLayerManager_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAt(allBinaryLayerManager: AllBinaryLayerManager | null, layerInterface: AllBinaryLayer | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let tickableInterface: AllBinaryGameLayer | null = changetype<AllBinaryGameLayer | null>(layerInterface);
         tickableInterface!.processTick(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     isProcessorLayer(layerInterface: AllBinaryLayer | null): bool {
-        if (layerInterface!.implmentsTickableInterface()) {
+        if (JThrowable.pending !== null) return false;
+        if (layerInterface!.implmentsTickableInterface()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

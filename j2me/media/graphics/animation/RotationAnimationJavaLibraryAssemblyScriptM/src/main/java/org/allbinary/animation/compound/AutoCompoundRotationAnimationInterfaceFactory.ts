@@ -27,6 +27,7 @@
     
 
     jinit_AutoCompoundRotationAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray: StaticArray<AnimationInterfaceFactoryInterface | null> | null, animationBehaviorFactory: AnimationBehaviorFactory | null): AutoCompoundRotationAnimationInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
         return this;
     }
@@ -38,6 +39,7 @@
     
 
     createAnimation(animationInterfaceArray: StaticArray<Animation | null> | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return new AutoCompoundRotationAnimation().jinit_AutoCompoundRotationAnimation_2(changetype<StaticArray<RotationAnimation | null> | null>(animationInterfaceArray), this.animationBehaviorFactory!.getOrCreateInstance());
     }
 }

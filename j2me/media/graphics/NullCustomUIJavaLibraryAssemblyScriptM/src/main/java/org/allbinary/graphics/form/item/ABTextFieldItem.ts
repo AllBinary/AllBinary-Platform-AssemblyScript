@@ -19,6 +19,7 @@
     
 
     jinit_ABTextFieldItem_10(canvas: Canvas | null, visitor: Visitor | null, label: string | null, value: string | null, maxSize: i32, layout: i32, altText: string | null, font: Font | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABTextFieldItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABTextItem_5(label, layout, altText, backgroundBasicColor, foregroundBasicColor);
         this.jfields_ABTextFieldItem();
         this.font = font;
@@ -27,7 +28,8 @@
     
 
     getLabel(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -36,7 +38,8 @@
     
 
     getString(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -49,6 +52,7 @@
     
 
     getFontHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.font!.getHeight();
     }
     

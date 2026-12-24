@@ -29,6 +29,7 @@
     
 
     jinit_HorizontalItemIndexDx_1(scrollCurrentSelectionForm: ScrollCurrentSelectionForm | null): HorizontalItemIndexDx {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ItemIndexDx_0();
         this.jfields_HorizontalItemIndexDx();
         this.scrollCurrentSelectionForm = scrollCurrentSelectionForm;
@@ -37,6 +38,7 @@
     
 
     getDx(index: i32, item: ABCustomItem | null, dx: i32, dy: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.scrollCurrentSelectionForm!.getXHorizontalForm(index, item, dx, dy);
     }
 }

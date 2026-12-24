@@ -24,6 +24,7 @@
     
 
     jinit_MultipartRequestParamsData_0(): MultipartRequestParamsData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

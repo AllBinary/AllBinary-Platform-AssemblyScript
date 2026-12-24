@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (FileUtil2.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileUtil2.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileUtil2.jclinitDone = true;
         FileUtil2.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,6 +65,7 @@
     
 
     jinit_FileUtil2_0(): FileUtil2 {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FileUtil2();
         return this;
@@ -69,14 +73,15 @@
     
 
     loadFileAsList(file: AbFile | null, max_: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let inputStream: AbFileInputStream | null = null;
         do {
-            inputStream = AbFileInputStream.createFromAbFile(file); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = AbFileInputStream.createFromAbFile(file); if (JThrowable.pending !== null) break; inputStream = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.ADD, e); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return SimpleFileUtil.getInstance()!.loadFileAsList(inputStream, max_, byteArray1);
+        return jnp<SimpleFileUtil | null>(SimpleFileUtil.getInstance()).loadFileAsList(inputStream, max_, byteArray1);
     }
 }
 

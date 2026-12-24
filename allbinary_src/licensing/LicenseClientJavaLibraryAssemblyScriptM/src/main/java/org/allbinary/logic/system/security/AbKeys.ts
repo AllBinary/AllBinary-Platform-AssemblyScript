@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (AbKeys.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbKeys.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbKeys.jclinitDone = true;
         AbKeys.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_AbKeys_0(): AbKeys {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbKeys();
         return this;
@@ -64,16 +68,17 @@
     
 
     getKey(abeClientInformation: AbeClientInformationInterface | null, keyName: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            this.logUtil!.putF(jstr("Getting Key: ") + jstr(keyName), this, "getKey"); if (JThrowable.pending !== null) break;
-            if (JString.compareTo1(keyName, "DirectX 8") == 0 || JString.compareTo1(keyName, "DirectX") == 0 || JString.compareTo1(keyName, "Low Level") == 0 || JString.compareTo1(keyName, "System Drivers") == 0) {
+            jnn(this.logUtil).putF(jstr("Getting Key: ") + jstr(keyName), this, "getKey"); if (JThrowable.pending !== null) break;
+            if (JString.compareTo1(jsnn(keyName), "DirectX 8") == 0 || JString.compareTo1(jsnn(keyName), "DirectX") == 0 || JString.compareTo1(jsnn(keyName), "Low Level") == 0 || JString.compareTo1(jsnn(keyName), "System Drivers") == 0) { if (JThrowable.pending !== null) break;
                 return "Temp For Input Library";
             } if (JThrowable.pending !== null) break;
-            return AbeLicenseInterfaceFactory.getInstance()!.getLicenseInstance(abeClientInformation)!.getKey(keyName);
+            { const jrv = jnn(jnn(AbeLicenseInterfaceFactory.getInstance()).getLicenseInstance(abeClientInformation)).getKey(keyName); if (JThrowable.pending !== null) break; return jrv; }
         } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof LicensingException) {
             let e: LicensingException | null = changetype<LicensingException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
-        } else if (JThrowable.pending != null) {
+        } else if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put("Licensing Failure", this, "getKey()", e); if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new LicensingException().jinit_LicensingException_1("Unknown License Failure")); return null; }

@@ -31,11 +31,12 @@
 
     jfields_PositionWidget(): void {
     this.position = 0;
-    this.positionString = StringUtil.getInstance()!.EMPTY_STRING;
+    this.positionString = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_PositionWidget_4(position: i32, location: i32, direction: i32, basicColor: BasicColor | null): PositionWidget {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicHud_4(location, direction, 2, basicColor);
         this.jfields_PositionWidget();
         this.updateMaxHeight = 10;
@@ -50,17 +51,20 @@
     
 
     set(position: i32): void {
+        if (JThrowable.pending !== null) return;
         this.position = position;
-        this.positionString = PositionWidget.toString1(this.get()); if (JThrowable.pending !== null) return;
+        { const jt = PositionWidget.toString1(this.get()); if (JThrowable.pending !== null) return; this.positionString = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paintString(graphics, this.positionString); if (JThrowable.pending !== null) return;
     }
     
 
     static toString1(position: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JInteger.toString1(position)); if (JThrowable.pending !== null) return null;
         if (position == 1) {

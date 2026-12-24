@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (UnitWaypointStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); UnitWaypointStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UnitWaypointStrings.jclinitDone = true;
         UnitWaypointStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -74,7 +77,7 @@
     this.ALL_VISITED = "All Visited";
     this.ALREADY_THERE_SHORT = "Again?";
     this.ALREADY_THERE = "Already There";
-    this.NEXT_PATH_NODE = jstr(CommonLabels.getInstance()!.NEXT) + jstr(" Path Node");
+    this.NEXT_PATH_NODE = jstr(jnp<CommonLabels | null>(CommonLabels.getInstance()).NEXT) + jstr(" Path Node");
     this._ALL_VISITED_SHORT = " Arrived";
     this._ALREADY_THERE_SHORT = " Again?";
     this.VISITED_MOST_OF_THE_PATH = " visited most of the path";

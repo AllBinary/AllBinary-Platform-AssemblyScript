@@ -32,6 +32,7 @@
     
 
     jinit_BasicLayerPlacement_3(layerType: LayerPlacementType | null, width: i32, height: i32): BasicLayerPlacement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicLayerPlacement();
         this.layerType = layerType;
@@ -57,6 +58,7 @@
     
 
     setLayerType(layerType: LayerPlacementType | null): void {
+        if (JThrowable.pending !== null) return;
         this.layerType = layerType;
     }
 }

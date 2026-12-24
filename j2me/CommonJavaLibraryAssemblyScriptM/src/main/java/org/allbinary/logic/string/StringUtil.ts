@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (StringUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); StringUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StringUtil.jclinitDone = true;
         StringUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,6 +70,7 @@
     
 
     jinit_StringUtil_0(): StringUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StringUtil();
         return this;
@@ -84,10 +88,11 @@
     
 
     count(string: string | null, aChar: u16): i32 {
+        if (JThrowable.pending !== null) return 0;
         let count: i32 = 0;
         let size: i32 = JString.length0(string); if (JThrowable.pending !== null) return 0;
         for (let index: i32 = 0; index < size; index++) {
-            if (JString.charAt1(string, index) == aChar) {
+            if (JString.charAt1(string, index) == aChar) { if (JThrowable.pending !== null) return 0;
                 count++;
             } if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
@@ -96,6 +101,7 @@
     
 
     toString1(anyType: Object | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (anyType != null) {
             return JObject.jtoString(anyType);
         } else {

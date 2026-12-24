@@ -41,6 +41,7 @@
     
 
     jinit_GameFeatureItemCommandListener_1(gameOptionsForm: GameOptionsForm | null): GameFeatureItemCommandListener {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameFeatureItemCommandListener();
         this.gameOptionsForm = gameOptionsForm;
@@ -49,16 +50,17 @@
     
 
     commandAction(command: Command | null, item: LcduiItem | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let itemLabel: string | null = item!.getLabel(); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.ITEM_LABEL)!.append(itemLabel)), this, MidletStrings.getInstance()!.COMMAND_ACTION); if (JThrowable.pending !== null) break;
+            let itemLabel: string | null = jnn(item).getLabel(); if (JThrowable.pending !== null) break;
+            { const jarg1 = JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(CommonLabels.getInstance()).ITEM_LABEL)).append(itemLabel)); const jarg2 = this; const jarg3 = jnn(MidletStrings.getInstance()).COMMAND_ACTION; if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, jarg2, jarg3); } if (JThrowable.pending !== null) break;
             if ((item instanceof GameConfigurationGauge)) {
-                GameConfigurationUtil.getInstance()!.change(this.gameOptionsForm, changetype<GameConfigurationGauge | null>(item)); if (JThrowable.pending !== null) break;
+                jnn(GameConfigurationUtil.getInstance()).change(this.gameOptionsForm, changetype<GameConfigurationGauge | null>(item)); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-            this.logUtil!.put(commonStrings!.EXCEPTION, this, MidletStrings.getInstance()!.COMMAND_ACTION, e); if (JThrowable.pending !== null) return;
+            this.logUtil!.put(commonStrings!.EXCEPTION, this, jnp<MidletStrings | null>(MidletStrings.getInstance()).COMMAND_ACTION, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

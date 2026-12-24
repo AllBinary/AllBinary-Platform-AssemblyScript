@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (SecondaryPlayerQueueFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SecondaryPlayerQueueFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SecondaryPlayerQueueFactory.jclinitDone = true;
         SecondaryPlayerQueueFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

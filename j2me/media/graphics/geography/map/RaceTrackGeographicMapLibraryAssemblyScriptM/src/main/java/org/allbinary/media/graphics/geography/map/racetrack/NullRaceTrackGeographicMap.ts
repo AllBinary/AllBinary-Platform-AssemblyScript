@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (NullRaceTrackGeographicMap.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRaceTrackGeographicMap.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRaceTrackGeographicMap.jclinitDone = true;
         NullRaceTrackGeographicMap.jclinit_NULL_RACE_TRACK_GEOGRAPHIC_MAP(); if (JThrowable.pending !== null) return;
     }
@@ -55,106 +58,124 @@
     
 
     getId(): JInteger | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getName(): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     reset(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getAllBinaryTiledLayer(): AllBinaryTiledLayer | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCellPositionsAt(layer: Layer | null, currentCellPositionArray: StaticArray<StaticArray<GeographicMapCellPosition | null> | null> | null, cellPositionArray: StaticArray<StaticArray<GeographicMapCellPosition | null> | null> | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     getCellPositionAtXY(x: i32, y: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCellPositionAtXYNoThrow(x: i32, y: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCellTypeFromMapCellTypeInt(cellTypeId: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     getCellTypeAtXY(x: i32, y: i32): GeographicMapCellType | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCellTypeAt(geographicMapCellPosition: GeographicMapCellPosition | null): GeographicMapCellType | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getGeographicMapCellPositionFactory(): BasicGeographicMapCellPositionFactory | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getGeographicMapCellPositionFactoryInterface(): GeographicMapCellPositionFactoryInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getForegroundBasicColor(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getBackgroundBasicColor(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getRaceTrackInfo(): RaceTrackInfo | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     setRaceTrackInfo(aRaceTrackInfo: RaceTrackInfo | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getRaceTrackData(): RaceTrackData | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     setRaceTrackData(raceTrackData: RaceTrackData | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

@@ -40,8 +40,8 @@
     this.diagonalMotionGestureAllowed = true;
     this.diagonalTolerance = 7;
     this.minimumMotionGesture = 9;
-    this.button = StringUtil.getInstance()!.EMPTY_STRING;
-    this.color = BasicColorFactory.getInstance()!.BLUE;
+    this.button = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.color = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLUE;
     this.executingActions = true;
     this.mouseButtonMask = 0;
     this.activeCommands = new BasicArrayListD().jinit_BasicArrayListD_0();
@@ -49,6 +49,7 @@
     
 
     jinit_MotionGestureConfiguration_0(): MotionGestureConfiguration {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MotionGestureConfiguration();
         return this;
@@ -56,11 +57,13 @@
     
 
     addMotionGestureAction(list: BasicArrayList | null, commandAction: CompleteMotionGestureInputEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.activeCommands!.add(new MotionGestureToMotionGestureActionAssociation().jinit_MotionGestureToMotionGestureActionAssociation_2(list, commandAction)); if (JThrowable.pending !== null) return;
     }
     
 
     clearMotionGestureAction(): void {
+        if (JThrowable.pending !== null) return;
         this.activeCommands!.clear(); if (JThrowable.pending !== null) return;
     }
     
@@ -81,11 +84,13 @@
     
 
     setExecutingActionsAllowed(executingActionAllowed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.executingActions = executingActionAllowed;
     }
     
 
     setDiagonalMotionGestureAllowed(diagonalMotionGestureAllowed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.diagonalMotionGestureAllowed = diagonalMotionGestureAllowed;
     }
     
@@ -96,6 +101,7 @@
     
 
     setDiagonalTolerance(diagonalTolerance: i32): void {
+        if (JThrowable.pending !== null) return;
         this.diagonalTolerance = diagonalTolerance;
     }
     
@@ -106,6 +112,7 @@
     
 
     setMinimumMotionGesture(minimumMotionGesture: i32): void {
+        if (JThrowable.pending !== null) return;
         this.minimumMotionGesture = minimumMotionGesture;
     }
     
@@ -116,6 +123,7 @@
     
 
     setButton(button: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.button = button;
     }
     
@@ -126,6 +134,7 @@
     
 
     setColor(color: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.color = color;
     }
     
@@ -136,6 +145,7 @@
     
 
     setMouseButtonMask(mouseButtonMask: i32): void {
+        if (JThrowable.pending !== null) return;
         this.mouseButtonMask = mouseButtonMask;
     }
 }

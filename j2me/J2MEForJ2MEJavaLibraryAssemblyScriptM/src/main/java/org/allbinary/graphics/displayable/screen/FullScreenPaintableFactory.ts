@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (FullScreenPaintableFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FullScreenPaintableFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FullScreenPaintableFactory.jclinitDone = true;
         FullScreenPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

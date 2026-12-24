@@ -14,6 +14,9 @@
 
     static jclinit(): void {
         if (BasicGeographicMapExtractedPathCacheFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicGeographicMapExtractedPathCacheFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicGeographicMapExtractedPathCacheFactory.jclinitDone = true;
         BasicGeographicMapExtractedPathCacheFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_BasicGeographicMapExtractedPathCacheFactory_0(): BasicGeographicMapExtractedPathCacheFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseBasicArrayListCache_0();
         this.jfields_BasicGeographicMapExtractedPathCacheFactory();
         return this;
@@ -51,6 +55,7 @@
     
 
     init(maxConcurrentPaths: i32, maxPaths: i32): void {
+        if (JThrowable.pending !== null) return;
         if (maxConcurrentPaths != this.maxConcurrentPaths) {
             for (let index: i32 = maxConcurrentPaths; index >= this.maxConcurrentPaths; index--) {
                 this.list!.add(new BasicArrayListS().jinit_BasicArrayListS_1(maxPaths)); if (JThrowable.pending !== null) return;
@@ -62,9 +67,10 @@
     
 
     getPath(): BasicArrayList | null {
-        if (this.list!.size() > 0) {
+        if (JThrowable.pending !== null) return null;
+        if (this.list!.size() > 0) { if (JThrowable.pending !== null) return null;
             return changetype<BasicArrayList | null>(this.list!.removeAt(0));
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return new BasicArrayListS().jinit_BasicArrayListS_1(this.maxPaths);
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -72,6 +78,7 @@
     
 
     release(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         list!.clear(); if (JThrowable.pending !== null) return;
         this.list!.add(list); if (JThrowable.pending !== null) return;
     }

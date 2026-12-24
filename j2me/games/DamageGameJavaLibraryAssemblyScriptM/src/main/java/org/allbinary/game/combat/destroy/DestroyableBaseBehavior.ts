@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DestroyableBaseBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); DestroyableBaseBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DestroyableBaseBehavior.jclinitDone = true;
         DestroyableBaseBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,12 +57,14 @@
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 
     isDestroyed(): bool {
-        { JThrowable.raise(new JException().jinit_JException_1(CommonStrings.getInstance()!.NOT_IMPLEMENTED)); return false; }
+        if (JThrowable.pending !== null) return false;
+        { JThrowable.raise(new JException().jinit_JException_1(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED)); return false; }
         return false;
     }
     

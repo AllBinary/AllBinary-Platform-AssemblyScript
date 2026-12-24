@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BasicBuildGameInitializerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicBuildGameInitializerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicBuildGameInitializerFactory.jclinitDone = true;
         BasicBuildGameInitializerFactory.jclinit_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(); if (JThrowable.pending !== null) return;
     }

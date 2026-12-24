@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BasicHighScoresGameInfoFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicHighScoresGameInfoFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicHighScoresGameInfoFactory.jclinitDone = true;
         BasicHighScoresGameInfoFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -44,8 +47,8 @@
     SINGLE_PLAYER_SERVER: GameInfo | null = null;
 
     jfields_BasicHighScoresGameInfoFactory(): void {
-    this.MULTI_PLAYER_SERVER = new GameInfo().jinit_GameInfo_5(GameTypeFactory.getInstance()!.MULTI_PLAYER, GameMode.SERVER, PlayerTypesFactory.getInstance()!.PLAYER_TYPE_ONE, 0, 0);
-    this.SINGLE_PLAYER_SERVER = new GameInfo().jinit_GameInfo_5(GameTypeFactory.getInstance()!.SINGLE_PLAYER, GameMode.SERVER, PlayerTypesFactory.getInstance()!.PLAYER_TYPE_ONE, 0, 0);
+    this.MULTI_PLAYER_SERVER = new GameInfo().jinit_GameInfo_5(jnp<GameTypeFactory | null>(GameTypeFactory.getInstance()).MULTI_PLAYER, GameMode.SERVER, jnp<PlayerTypesFactory | null>(PlayerTypesFactory.getInstance()).PLAYER_TYPE_ONE, 0, 0);
+    this.SINGLE_PLAYER_SERVER = new GameInfo().jinit_GameInfo_5(jnp<GameTypeFactory | null>(GameTypeFactory.getInstance()).SINGLE_PLAYER, GameMode.SERVER, jnp<PlayerTypesFactory | null>(PlayerTypesFactory.getInstance()).PLAYER_TYPE_ONE, 0, 0);
     }
 
     jinit_BasicHighScoresGameInfoFactory_0(): BasicHighScoresGameInfoFactory {

@@ -15,6 +15,7 @@
     
 
     jinit_OpenGLBitmap_1(bitmap: Object | null): OpenGLBitmap {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PlatformBitmapBase_0();
         this.jfields_OpenGLBitmap();
         this.bitmap = bitmap;

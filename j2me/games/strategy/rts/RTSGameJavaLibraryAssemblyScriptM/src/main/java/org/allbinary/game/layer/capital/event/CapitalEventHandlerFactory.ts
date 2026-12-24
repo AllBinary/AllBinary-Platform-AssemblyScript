@@ -44,23 +44,28 @@
 
     static jclinit(): void {
         if (CapitalEventHandlerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CapitalEventHandlerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CapitalEventHandlerFactory.jclinitDone = true;
         CapitalEventHandlerFactory.jclinit_capitalEventHandlerArray(); if (JThrowable.pending !== null) return;
         for (let index: i32 = CapitalEventHandlerFactory.capitalEventHandlerArray!.length - 1; index >= 0; index--) {
-            CapitalEventHandlerFactory.capitalEventHandlerArray![index] = new CapitalEventHandler().jinit_CapitalEventHandler_0(); if (JThrowable.pending !== null) return;
+            JArrays.put(CapitalEventHandlerFactory.capitalEventHandlerArray, index, new CapitalEventHandler().jinit_CapitalEventHandler_0()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     static getInstance1(groupInterface: Group | null): CapitalEventHandler | null {
+        if (JThrowable.pending !== null) return null;
         let groupId: i32 = (<i32>(groupInterface!.getGroupId())); if (JThrowable.pending !== null) return null;
-        return CapitalEventHandlerFactory.capitalEventHandlerArray![groupId];
+        return JArrays.get(CapitalEventHandlerFactory.capitalEventHandlerArray, groupId);
     }
     
 
     static removeAll(): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = CapitalEventHandlerFactory.capitalEventHandlerArray!.length - 1; index >= 0; index--) {
-            CapitalEventHandlerFactory.capitalEventHandlerArray![index]!.removeAllListeners(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(CapitalEventHandlerFactory.capitalEventHandlerArray, index)).removeAllListeners(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

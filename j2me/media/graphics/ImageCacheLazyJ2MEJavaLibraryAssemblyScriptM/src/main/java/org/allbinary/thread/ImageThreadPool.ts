@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (ImageThreadPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageThreadPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageThreadPool.jclinitDone = true;
         ImageThreadPool.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -58,6 +61,7 @@
     
 
     jinit_ImageThreadPool_3(poolName: string | null, numThreads: i32, priority: i32): ImageThreadPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ThreadPool_3(poolName, numThreads, priority);
         this.jfields_ImageThreadPool();
         return this;
@@ -65,6 +69,7 @@
     
 
     runTask(task: JRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         super.runTask(task); if (JThrowable.pending !== null) return;
     }
     

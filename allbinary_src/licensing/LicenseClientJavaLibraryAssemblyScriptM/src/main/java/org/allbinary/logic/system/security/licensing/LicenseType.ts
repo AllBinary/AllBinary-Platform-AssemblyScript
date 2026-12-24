@@ -28,6 +28,7 @@
     
 
     jinit_LicenseType_1(name: string | null): LicenseType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LicenseType();
         this.setName(name); if (JThrowable.pending !== null) return this;
@@ -36,6 +37,7 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
     }
     

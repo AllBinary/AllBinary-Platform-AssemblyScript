@@ -28,6 +28,7 @@
     
 
     jinit_RunAtEndAnimationListener_1(runnable: JRunnable | null): RunAtEndAnimationListener {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RunAtEndAnimationListener();
         this.runnable = runnable;

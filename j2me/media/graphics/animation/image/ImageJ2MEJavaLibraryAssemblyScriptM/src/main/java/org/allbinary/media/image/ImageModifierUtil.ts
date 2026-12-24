@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ImageModifierUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageModifierUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageModifierUtil.jclinitDone = true;
         ImageModifierUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (InputProcessorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); InputProcessorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InputProcessorFactory.jclinitDone = true;
         InputProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

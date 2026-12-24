@@ -34,9 +34,10 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         let artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null = new StaticArray<ArtificialIntelligenceInterface | null>(2);
-        artificialIntelligenceInterface![0] = new RandomPatrolAI().jinit_RandomPatrolAI_3(hashtable, ownerLayerInterface, gameInput); if (JThrowable.pending !== null) return null;
-        artificialIntelligenceInterface![1] = new TimedFireAI().jinit_TimedFireAI_3(1800, ownerLayerInterface, gameInput); if (JThrowable.pending !== null) return null;
+        JArrays.put(artificialIntelligenceInterface, 0, new RandomPatrolAI().jinit_RandomPatrolAI_3(hashtable, ownerLayerInterface, gameInput)); if (JThrowable.pending !== null) return null;
+        JArrays.put(artificialIntelligenceInterface, 1, new TimedFireAI().jinit_TimedFireAI_3(1800, ownerLayerInterface, gameInput)); if (JThrowable.pending !== null) return null;
         return new ArrayAI().jinit_ArrayAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
     }
 }

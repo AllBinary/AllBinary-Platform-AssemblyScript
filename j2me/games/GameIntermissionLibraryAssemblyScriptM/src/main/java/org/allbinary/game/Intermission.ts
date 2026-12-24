@@ -33,6 +33,7 @@
     
 
     jinit_Intermission_0(): Intermission {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Intermission();
         return this;
@@ -40,6 +41,7 @@
     
 
     setListener(enableListener: IntermissionEnableListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.intermissionEnableListener = enableListener;
     }
     
@@ -50,9 +52,10 @@
     
 
     setEnabled(enabled: bool): void {
+        if (JThrowable.pending !== null) return;
         this.enabled = enabled;
-        if (this.isEnabled()) {
-            this.getTimeDelayHelper()!.setStartTimeTNT(); if (JThrowable.pending !== null) return;
+        if (this.isEnabled()) { if (JThrowable.pending !== null) return;
+            jnp(this.getTimeDelayHelper()).setStartTimeTNT(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.intermissionEnableListener!.notifyIntermission(enabled); if (JThrowable.pending !== null) return;
     }

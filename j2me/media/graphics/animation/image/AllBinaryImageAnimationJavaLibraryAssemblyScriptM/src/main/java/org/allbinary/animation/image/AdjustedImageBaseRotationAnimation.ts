@@ -34,6 +34,7 @@
     
 
     jinit_AdjustedImageBaseRotationAnimation_6(image: Image | null, angleInfo: AngleInfo | null, totalAngle: i16, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustedImageBaseRotationAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ImageBaseRotationAnimation_4(image, angleInfo, totalAngle, animationBehavior);
         this.jfields_AdjustedImageBaseRotationAnimation();
         this.init(dx, dy); if (JThrowable.pending !== null) return this;
@@ -42,12 +43,14 @@
     
 
     init(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
         this.dy = dy;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
 }

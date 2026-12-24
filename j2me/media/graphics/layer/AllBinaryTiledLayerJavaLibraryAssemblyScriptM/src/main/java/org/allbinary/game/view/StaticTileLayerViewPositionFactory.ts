@@ -30,6 +30,7 @@
     
 
     getInstance(): ViewPositionBase | null {
+        if (JThrowable.pending !== null) return null;
         return new StaticTileLayerIntoPositionViewPosition().jinit_StaticTileLayerIntoPositionViewPosition_0();
     }
 }

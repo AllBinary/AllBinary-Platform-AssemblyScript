@@ -39,6 +39,7 @@
     
 
     jinit_GameFrameRunnable_1(allBinaryGameCanvas: AllBinaryGameCanvas | null): GameFrameRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameRunnable_0();
         this.jfields_GameFrameRunnable();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
@@ -47,15 +48,16 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
             let allBinaryGameCanvas: AllBinaryGameCanvas | null = this.allBinaryGameCanvas;
-            allBinaryGameCanvas!.getLoopTimeHelperP()!.setStartTime(this.gameTickTimeDelayHelper!.setStartTime()); if (JThrowable.pending !== null) break;
-            this.gameTickDisplayInfoSingleton!.update(); if (JThrowable.pending !== null) break;
-            allBinaryGameCanvas!.processGame(); if (JThrowable.pending !== null) break;
-            if (!allBinaryGameCanvas!.isRunning() || allBinaryGameCanvas!.isPaused()) {
-                allBinaryGameCanvas!.notifyDonePainting(); if (JThrowable.pending !== null) break;
+            jnn(jnn(allBinaryGameCanvas).getLoopTimeHelperP()).setStartTime(jnn(this.gameTickTimeDelayHelper).setStartTime()); if (JThrowable.pending !== null) break;
+            jnn(this.gameTickDisplayInfoSingleton).update(); if (JThrowable.pending !== null) break;
+            jnn(allBinaryGameCanvas).processGame(); if (JThrowable.pending !== null) break;
+            if (!jnn(allBinaryGameCanvas).isRunning() || jnn(allBinaryGameCanvas).isPaused()) { if (JThrowable.pending !== null) break;
+                jnn(allBinaryGameCanvas).notifyDonePainting(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e); if (JThrowable.pending !== null) return;

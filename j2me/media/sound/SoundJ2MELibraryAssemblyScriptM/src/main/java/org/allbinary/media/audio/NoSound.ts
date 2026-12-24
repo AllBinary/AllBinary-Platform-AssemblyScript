@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NoSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoSound.jclinitDone = true;
         NoSound.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,7 +52,8 @@
     
 
     jinit_NoSound_0(): NoSound {
-        super.jinit_Sound_1(StringUtil.getInstance()!.EMPTY_STRING);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_Sound_1(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING); if (JThrowable.pending !== null) return this;
         this.setPlayerP(NoPlayer.NO_PLAYER); if (JThrowable.pending !== null) return this;
         return this;
     }

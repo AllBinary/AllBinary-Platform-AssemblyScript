@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (CamelCaseUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); CamelCaseUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CamelCaseUtil.jclinitDone = true;
         CamelCaseUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -66,6 +69,7 @@
     
 
     getAsCamelCase(string: string | null, stringBuilder: StringMaker | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) return null;
         stringBuilder!.delete_(0, stringBuilder!.length()); if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
@@ -74,8 +78,8 @@
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return null;
         let word: string | null = null;
         for (let i: i32 = 0; i < size; i++) {
-            word = changetype<string | null>(list!.get(i)); if (JThrowable.pending !== null) return null;
-            word = (stringValidationUtil!.isEmpty(word) ? word : JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.appendchar(JCharacter.toUpperCase(JString.charAt1(word, 0)))!.append(JString.toLowerCase0(JString.substring1(word, 1))))); if (JThrowable.pending !== null) return null;
+            { const jt = changetype<string | null>(list!.get(i)); if (JThrowable.pending !== null) return null; word = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = (stringValidationUtil!.isEmpty(word) ? word : JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.appendchar(JCharacter.toUpperCase(JString.charAt1(word, 0)))).append(JString.toLowerCase0(jsnp(JString.substring1(word, 1)))))); if (JThrowable.pending !== null) return null; word = jt; }; if (JThrowable.pending !== null) return null;
             stringBuilder!.append(word); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuilder);

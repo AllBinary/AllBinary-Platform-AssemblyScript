@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (SelectSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); SelectSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SelectSound.jclinitDone = true;
         SelectSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_SelectSound_0(): SelectSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/select.wav");
         return this;
     }

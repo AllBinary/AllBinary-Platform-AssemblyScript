@@ -30,22 +30,26 @@
     
 
     visit(graph: Object | null, startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     fixPath(startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null, pathList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     isValid(graphPath: Object | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     getInvalidReason(graphPath: Object | null): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

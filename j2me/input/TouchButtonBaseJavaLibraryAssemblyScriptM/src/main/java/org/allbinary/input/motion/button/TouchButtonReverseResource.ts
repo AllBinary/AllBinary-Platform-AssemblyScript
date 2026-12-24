@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchButtonReverseResource.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonReverseResource.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonReverseResource.jclinitDone = true;
         TouchButtonReverseResource.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_TouchButtonReverseResource_0(): TouchButtonReverseResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButtonResource_2("/touch_button_reverse_64_by_64.png", "/touch_button_reverse_hint_64_by_64.png");
         return this;
     }

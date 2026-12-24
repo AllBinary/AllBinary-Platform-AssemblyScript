@@ -40,25 +40,27 @@
     
 
     jinit_DemoRunnable_1(demoGameMidlet: DemoGameMidlet | null): DemoRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DemoRunnable();
         this.demoGameMidlet = demoGameMidlet;
-        this.startDemoGameMidletEvent = new DemoGameMidletEvent().jinit_DemoGameMidletEvent_2(this.demoGameMidlet, DemoGameMidletStateFactory.getInstance()!.START_DEMO); if (JThrowable.pending !== null) return this;
+        { const jt = new DemoGameMidletEvent().jinit_DemoGameMidletEvent_2(this.demoGameMidlet, jnp<DemoGameMidletStateFactory | null>(DemoGameMidletStateFactory.getInstance()).START_DEMO); if (JThrowable.pending !== null) return this; this.startDemoGameMidletEvent = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.append("GameCanvasRunnableInterface")), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.commandAction(MyCommandsFactory.getInstance()!.SET_DISPLAYABLE, ProgressCanvasFactory.getInstance()); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.setGameCanvasRunnableInterface(this.demoGameMidlet!.createDemoGameCanvasRunnableInterface()); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.demoSetup(); if (JThrowable.pending !== null) break;
-            DemoGameMidletEventHandler.getInstance()!.fireEvent(this.startDemoGameMidletEvent); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.startGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.postDemoSetup(); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jarg1 = JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(CommonLabels.getInstance()).START_LABEL)).append("GameCanvasRunnableInterface")); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, jnn(this.commonStrings).RUN); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(MyCommandsFactory.getInstance()).SET_DISPLAYABLE; const jarg2 = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) break; jnn(this.demoGameMidlet).commandAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(this.demoGameMidlet).createDemoGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break; jnn(this.demoGameMidlet).setGameCanvasRunnableInterface(jarg1); } if (JThrowable.pending !== null) break;
+            jnn(this.demoGameMidlet).demoSetup(); if (JThrowable.pending !== null) break;
+            jnn(DemoGameMidletEventHandler.getInstance()).fireEvent(this.startDemoGameMidletEvent); if (JThrowable.pending !== null) break;
+            jnn(this.demoGameMidlet).startGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break;
+            jnn(this.demoGameMidlet).postDemoSetup(); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).END_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

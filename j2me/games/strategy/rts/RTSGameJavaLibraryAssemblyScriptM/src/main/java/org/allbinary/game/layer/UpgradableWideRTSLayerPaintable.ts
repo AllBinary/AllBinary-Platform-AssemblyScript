@@ -27,11 +27,12 @@
     cost: string | null = null;
 
     jfields_UpgradableWideRTSLayerPaintable(): void {
-    this.cost = StringUtil.getInstance()!.EMPTY_STRING;
+    this.cost = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_UpgradableWideRTSLayerPaintable_1(upgradableRTSLayerHudPaintable: UpgradableRTSLayerHudPaintable | null): UpgradableWideRTSLayerPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RTSLayerCompositePaintable_1(upgradableRTSLayerHudPaintable);
         this.jfields_UpgradableWideRTSLayerPaintable();
         return this;
@@ -39,17 +40,20 @@
     
 
     update(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         super.update(rtsLayer); if (JThrowable.pending !== null) return;
-        this.setCost(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.getUpgradeCost())!.append(CommonSeps.getInstance()!.SPACE)!.append(this.getDownGradeCost()))); if (JThrowable.pending !== null) return;
+        this.setCost(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.getUpgradeCost())).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.getDownGradeCost()))); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawString(this.getCost(), this.upgradableRTSLayerHudPaintable!.textX, this.upgradableRTSLayerHudPaintable!.costY, 0); if (JThrowable.pending !== null) return;
     }
     
 
     setCost(cost: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.cost = cost;
     }
     

@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (MyFormUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); MyFormUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MyFormUtil.jclinitDone = true;
         MyFormUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -75,17 +78,18 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
-        let isOpenGL: bool = features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL); if (JThrowable.pending !== null) return;
-        let TOTAL_CHAR_WIDTH: i32 = (SWTJOGLProcessor.getInstance()!.isJOGL() && isOpenGL ? 2 : 3); if (JThrowable.pending !== null) return;
+        let isOpenGL: bool = features!.isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL); if (JThrowable.pending !== null) return;
+        let TOTAL_CHAR_WIDTH: i32 = (jnp<SWTJOGLProcessor | null>(SWTJOGLProcessor.getInstance()).isJOGL() && isOpenGL ? 2 : 3); if (JThrowable.pending !== null) return;
         let width: i32 = MyFontProcessor.defaultStringWidth(font, TOTAL_CHAR_WIDTH); if (JThrowable.pending !== null) return;
         let pointFactory: PointFactory | null = PointFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (displayInfo!.getLastHeight() < 320) {
-            this.popupMenuRectangle = new Rectangle().jinit_Rectangle_3(pointFactory!.createXY(0, 25), width, (font!.getHeight() * 4) + 2); if (JThrowable.pending !== null) return;
-        } else {
-            this.popupMenuRectangle = new Rectangle().jinit_Rectangle_3(pointFactory!.createXY(0, displayInfo!.getLastHalfHeight() - 70), width, (font!.getHeight() * 5)); if (JThrowable.pending !== null) return;
+        if (displayInfo!.getLastHeight() < 320) { if (JThrowable.pending !== null) return;
+            { const jt = new Rectangle().jinit_Rectangle_3(pointFactory!.createXY(0, 25), width, (font!.getHeight() * 4) + 2); if (JThrowable.pending !== null) return; this.popupMenuRectangle = jt; }; if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            { const jt = new Rectangle().jinit_Rectangle_3(pointFactory!.createXY(0, displayInfo!.getLastHalfHeight() - 70), width, (font!.getHeight() * 5)); if (JThrowable.pending !== null) return; this.popupMenuRectangle = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

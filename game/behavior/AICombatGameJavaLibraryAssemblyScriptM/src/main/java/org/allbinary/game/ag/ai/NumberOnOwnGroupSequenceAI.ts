@@ -34,6 +34,7 @@
     
 
     jinit_NumberOnOwnGroupSequenceAI_4(numberOnSameTeam: StaticArray<JInteger | null> | null, artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): NumberOnOwnGroupSequenceAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SequenceAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
         this.jfields_NumberOnOwnGroupSequenceAI();
         this.numberOnSameTeam = numberOnSameTeam;
@@ -42,11 +43,12 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let layerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
         let index: i32 = this.getIndex(); if (JThrowable.pending !== null) return;
         if (this.numberOnSameTeam!.length > index) {
-            let size: i32 = GroupLayerManagerListener.getInstance()!.getGroupSizeFromInterface(layerInterface); if (JThrowable.pending !== null) return;
-            if (this.numberOnSameTeam![index]!.intValue() > size) {
+            let size: i32 = jnp<GroupLayerManagerListener | null>(GroupLayerManagerListener.getInstance()).getGroupSizeFromInterface(layerInterface); if (JThrowable.pending !== null) return;
+            if (jnp(JArrays.get(this.numberOnSameTeam, index)).intValue() > size) { if (JThrowable.pending !== null) return;
                 this.next(); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

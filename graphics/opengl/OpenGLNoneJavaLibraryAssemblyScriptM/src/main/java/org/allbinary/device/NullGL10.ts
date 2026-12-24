@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (NullGL10.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullGL10.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullGL10.jclinitDone = true;
         NullGL10.jclinit_NULL_GL10(); if (JThrowable.pending !== null) return;
     }
@@ -253,7 +256,8 @@
     
 
     glGetString(name: i32): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 

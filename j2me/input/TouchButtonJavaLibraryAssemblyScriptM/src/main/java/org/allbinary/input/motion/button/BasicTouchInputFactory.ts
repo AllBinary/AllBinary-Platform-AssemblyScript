@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (BasicTouchInputFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicTouchInputFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicTouchInputFactory.jclinitDone = true;
         BasicTouchInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
         BasicTouchInputFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        BasicTouchInputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        BasicTouchInputFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     SPECIAL_BUTTON_SEVEN_TESTING_ONLY: TouchButtonInput | null = null;
@@ -86,35 +89,38 @@
     
 
     static getInstance(): BasicTouchInputFactory | null {
-        if (BasicTouchInputFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            BasicTouchInputFactory.instance = new BasicTouchInputFactory().jinit_BasicTouchInputFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (BasicTouchInputFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new BasicTouchInputFactory().jinit_BasicTouchInputFactory_0(); if (JThrowable.pending !== null) return null; BasicTouchInputFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<BasicTouchInputFactory | null>(BasicTouchInputFactory.instance);
     }
     
 
     jinit_BasicTouchInputFactory_0(): BasicTouchInputFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicTouchInputFactory();
-        let MAX: i32 = InputFactory.getInstance()!.MAX; if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 41, "Button 7 - Testing Only May Cross Over Key Values"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 42, "Button 8 - Testing Only May Cross Over Key Values"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_SIX = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 30, "Button 6"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_FIVE = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 31, "Button 5"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_FOUR = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 32, "Button 4"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_THREE = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 33, "Button 3"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_TWO = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 34, "Button 2"); if (JThrowable.pending !== null) return this;
-        this.SPECIAL_BUTTON_ONE = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 35, "Button 1"); if (JThrowable.pending !== null) return this;
-        this.UP = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 36, "Up Button"); if (JThrowable.pending !== null) return this;
-        this.LEFT = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 37, "Left Button"); if (JThrowable.pending !== null) return this;
-        this.RIGHT = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 38, "Right Button"); if (JThrowable.pending !== null) return this;
-        this.DOWN = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 39, "Down Button"); if (JThrowable.pending !== null) return this;
-        this.NONE = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 40, "No Button"); if (JThrowable.pending !== null) return this;
+        let MAX: i32 = jnp<InputFactory | null>(InputFactory.getInstance()).MAX; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 41, "Button 7 - Testing Only May Cross Over Key Values"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_SEVEN_TESTING_ONLY = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 42, "Button 8 - Testing Only May Cross Over Key Values"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_EIGHT_TESTING_ONLY = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 30, "Button 6"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_SIX = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 31, "Button 5"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_FIVE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 32, "Button 4"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_FOUR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 33, "Button 3"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_THREE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 34, "Button 2"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_TWO = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 35, "Button 1"); if (JThrowable.pending !== null) return this; this.SPECIAL_BUTTON_ONE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 36, "Up Button"); if (JThrowable.pending !== null) return this; this.UP = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 37, "Left Button"); if (JThrowable.pending !== null) return this; this.LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 38, "Right Button"); if (JThrowable.pending !== null) return this; this.RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 39, "Down Button"); if (JThrowable.pending !== null) return this; this.DOWN = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonInput().jinit_TouchButtonInput_2(MAX - 40, "No Button"); if (JThrowable.pending !== null) return this; this.NONE = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(inputToGameKeyMapping: InputToGameKeyMapping | null): void {
+        if (JThrowable.pending !== null) return;
         if (!this.initialized) {
             this.initialized = true;
             this.list!.add(this.UP); if (JThrowable.pending !== null) return;
@@ -136,15 +142,17 @@
     
 
     updateAll(inputToGameKeyMapping: InputToGameKeyMapping | null): void {
+        if (JThrowable.pending !== null) return;
         this.updateAllFromList(this.list, inputToGameKeyMapping); if (JThrowable.pending !== null) return;
     }
     
 
     updateAllFromList(list: BasicArrayList | null, inputToGameKeyMapping: InputToGameKeyMapping | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.appendint(list!.size())), this, "updateAll"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).appendint(list!.size())), this, "updateAll"); if (JThrowable.pending !== null) return;
         let touchButtonInput: TouchButtonInput | null = null;
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
-            touchButtonInput = changetype<TouchButtonInput | null>(list!.objectArray![index]);
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            touchButtonInput = changetype<TouchButtonInput | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return;
             touchButtonInput!.update(inputToGameKeyMapping); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

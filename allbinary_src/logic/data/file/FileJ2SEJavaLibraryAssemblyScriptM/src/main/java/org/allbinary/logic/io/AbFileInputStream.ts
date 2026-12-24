@@ -28,17 +28,20 @@
     
 
     jinit_AbFileInputStream_1(name: string | null): AbFileInputStream {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JFileInputStream_1(name);
         return this;
     }
     
 
     static createFromAbFile(file: AbFile | null): AbFileInputStream | null {
-        return new AbFileInputStream().jinit_AbFileInputStream_1(AbFileNativeUtil.get(file)!.getPath());
+        if (JThrowable.pending !== null) return null;
+        return new AbFileInputStream().jinit_AbFileInputStream_1(jnp(AbFileNativeUtil.get(file)).getPath());
     }
     
 
     static createFromFile(file: JFile | null): AbFileInputStream | null {
+        if (JThrowable.pending !== null) return null;
         return new AbFileInputStream().jinit_AbFileInputStream_1(file!.getPath());
     }
 }

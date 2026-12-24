@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ByteUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ByteUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ByteUtil.jclinitDone = true;
         ByteUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,38 +51,42 @@
     
 
     jinit_ByteUtil_0(): ByteUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     xor(array: StaticArray<i8> | null, mask: i8): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let bytes: StaticArray<i8> | null = new StaticArray<i8>(array!.length);
         let size: i32 = array!.length;
         let index: i32 = 0;
         let currentByte: i8 = 0;
         while (index < size) {
-            currentByte = array![index];
-            bytes![index] = (<i8>((currentByte ^ mask)));
+            currentByte = JArrays.get(array, index); if (JThrowable.pending !== null) return null;
+            JArrays.put(bytes, index, (<i8>(((<i32>(currentByte)) ^ mask)))); if (JThrowable.pending !== null) return null;
             index++;
-        }
+        } if (JThrowable.pending !== null) return null;
         return bytes;
     }
     
 
     not(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let bytes: StaticArray<i8> | null = new StaticArray<i8>(array!.length);
         let size: i32 = array!.length;
         let index: i32 = 0;
         while (index < size) {
-            bytes![index] = (<i8>(~array![index]));
+            JArrays.put(bytes, index, (<i8>(~JArrays.get(array, index)))); if (JThrowable.pending !== null) return null;
             index++;
-        }
+        } if (JThrowable.pending !== null) return null;
         return bytes;
     }
     
 
     xorByte(array: StaticArray<i8> | null, index: i32): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let mask: i8 = 0;
         if (index == 0) {
             mask = 1;
@@ -110,37 +117,39 @@
     
 
     compare(newByteArray: StaticArray<i8> | null, oldByteArray: StaticArray<i8> | null): bool {
+        if (JThrowable.pending !== null) return false;
         if (newByteArray!.length != oldByteArray!.length) {
             return false;
         } else {
         }
         let size: i32 = newByteArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            if (newByteArray![index] != oldByteArray![index]) {
+            if (JArrays.get(newByteArray, index) != JArrays.get(oldByteArray, index)) { if (JThrowable.pending !== null) return false;
                 return false;
-            }
-        }
+            } if (JThrowable.pending !== null) return false;
+        } if (JThrowable.pending !== null) return false;
         return true;
     }
     
 
     compareWithStats(newByteArray: StaticArray<i8> | null, newSize: i32, oldByteArray: StaticArray<i8> | null, stats: StaticArray<i32> | null): bool {
+        if (JThrowable.pending !== null) return false;
         if (newSize != oldByteArray!.length) {
-            stats![0] = -1;
-            stats![2] = newSize;
-            stats![3] = oldByteArray!.length;
+            JArrays.put(stats, 0, -1); if (JThrowable.pending !== null) return false;
+            JArrays.put(stats, 2, newSize); if (JThrowable.pending !== null) return false;
+            JArrays.put(stats, 3, oldByteArray!.length); if (JThrowable.pending !== null) return false;
             return false;
         } else {
-            stats![0] = newSize;
-        }
-        stats![1] = 0;
+            JArrays.put(stats, 0, newSize); if (JThrowable.pending !== null) return false;
+        } if (JThrowable.pending !== null) return false;
+        JArrays.put(stats, 1, 0); if (JThrowable.pending !== null) return false;
         let size: i32 = newSize;
         for (let index: i32 = 0; index < size; index++) {
-            if (newByteArray![index] != oldByteArray![index]) {
+            if (JArrays.get(newByteArray, index) != JArrays.get(oldByteArray, index)) { if (JThrowable.pending !== null) return false;
                 return false;
-            }
-            stats![1]++;
-        }
+            } if (JThrowable.pending !== null) return false;
+            JArrays.at(stats, 1)[JArrays.ci]++; if (JThrowable.pending !== null) return false;
+        } if (JThrowable.pending !== null) return false;
         return true;
     }
 }

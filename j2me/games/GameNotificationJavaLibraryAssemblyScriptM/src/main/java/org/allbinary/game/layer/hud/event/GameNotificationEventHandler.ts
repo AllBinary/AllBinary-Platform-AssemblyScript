@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GameNotificationEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameNotificationEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameNotificationEventHandler.jclinitDone = true;
         GameNotificationEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_GameNotificationEventHandler_0(): GameNotificationEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         this.jfields_GameNotificationEventHandler();
         return this;
@@ -60,10 +64,11 @@
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         let eventListenerInterface: EventListenerInterface | null = NullEventListener.NULL_EVENT_LISTENER;
         let list: BasicArrayList | null = this.eventListenerInterfaceList;
-        if (list!.size() > 0) {
-            eventListenerInterface = changetype<EventListenerInterface | null>(list!.objectArray![0]);
+        if (list!.size() > 0) { if (JThrowable.pending !== null) return;
+            eventListenerInterface = changetype<EventListenerInterface | null>(JArrays.get(list!.objectArray, 0)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
         if (changetype<Object | null>(eventListenerInterface) != changetype<Object | null>(NullEventListener.NULL_EVENT_LISTENER)) {
@@ -78,6 +83,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         if (!this.enabled) {
             return;
         }

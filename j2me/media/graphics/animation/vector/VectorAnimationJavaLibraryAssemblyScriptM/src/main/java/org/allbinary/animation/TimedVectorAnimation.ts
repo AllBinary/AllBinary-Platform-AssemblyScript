@@ -31,6 +31,7 @@
     
 
     jinit_TimedVectorAnimation_3(currentPoints: StaticArray<StaticArray<StaticArray<i32> | null> | null> | null, basicColor: BasicColor | null, animationBehavior: AnimationBehavior | null): TimedVectorAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_VectorAnimation_3(currentPoints, basicColor, animationBehavior);
         this.jfields_TimedVectorAnimation();
         return this;
@@ -38,7 +39,8 @@
     
 
     nextFrame(): void {
-        if (this.timeElapsedHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime)) {
+        if (JThrowable.pending !== null) return;
+        if (this.timeElapsedHelper!.isTime(jnp<GameTickTimeDelayHelper | null>(GameTickTimeDelayHelperFactory.getInstance()).startTime)) { if (JThrowable.pending !== null) return;
             super.nextFrame(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

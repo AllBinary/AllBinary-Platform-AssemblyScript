@@ -27,6 +27,7 @@
     
 
     jinit_EmailServerConfigurationData_0(): EmailServerConfigurationData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

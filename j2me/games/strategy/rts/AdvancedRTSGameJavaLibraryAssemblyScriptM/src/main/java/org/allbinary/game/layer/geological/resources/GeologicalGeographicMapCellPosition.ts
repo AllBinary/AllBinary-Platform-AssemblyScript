@@ -29,6 +29,7 @@
     
 
     jinit_GeologicalGeographicMapCellPosition_7(column: i32, row: i32, columns: i32, rows: i32, width: i32, height: i32, geologicalResource: GeologicalResource | null): GeologicalGeographicMapCellPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GeographicMapCellPosition_6(column, row, columns, rows, width, height);
         this.jfields_GeologicalGeographicMapCellPosition();
         this.geologicalResource = geologicalResource;

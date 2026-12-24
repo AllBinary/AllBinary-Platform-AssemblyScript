@@ -30,6 +30,7 @@
     
 
     getInstance1(specialDemoGameMidlet: SpecialDemoGameMidlet | null): ABRunnable | null {
+        if (JThrowable.pending !== null) return null;
         return NullABRunnable.getInstance();
     }
 }

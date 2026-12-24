@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AbIOSystem.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbIOSystem.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbIOSystem.jclinitDone = true;
         AbIOSystem.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,9 +67,10 @@
     
 
     isType(type: string | null): bool {
-        if (JString.compareTo1(this.type, type) == 0) {
+        if (JThrowable.pending !== null) return false;
+        if (JString.compareTo1(this.type, type) == 0) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

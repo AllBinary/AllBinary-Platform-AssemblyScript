@@ -24,11 +24,12 @@
     basicColor: BasicColor | null = null;
 
     jfields_ColorChangeEvent(): void {
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     }
     
 
     jinit_ColorChangeEvent_1(anyType: Object | null): ColorChangeEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_ColorChangeEvent();
         return this;
@@ -36,6 +37,7 @@
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
     

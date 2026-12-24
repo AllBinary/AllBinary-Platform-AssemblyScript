@@ -25,12 +25,14 @@
     
 
     jinit_SpecialLeftGameInputInterfaceProcessor_1(collidableDestroyableDamageableLayer: SpecialGameInputInterface | null): SpecialLeftGameInputInterfaceProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SpecialGameInputInterfaceProcessor_1(collidableDestroyableDamageableLayer);
         return this;
     }
     
 
     processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.specialGameInputInterface!.left(); if (JThrowable.pending !== null) return;
     }
 }

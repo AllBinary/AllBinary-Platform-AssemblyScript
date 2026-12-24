@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (HorizontalScreenPatrolAI.jclinitDone) return;
+        const jsaved = JThrowable.take(); HorizontalScreenPatrolAI.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HorizontalScreenPatrolAI.jclinitDone = true;
         HorizontalScreenPatrolAI.jclinit_SOUND(); if (JThrowable.pending !== null) return;
     }
@@ -52,7 +55,7 @@
         HorizontalScreenPatrolAI.jv_SOUND = value;
     }
     static jclinit_SOUND(): void {
-        HorizontalScreenPatrolAI.jv_SOUND = SmallIntegerSingletonFactory.getInstance()!.getAt(433);
+        HorizontalScreenPatrolAI.jv_SOUND = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(433);
     }
     keyDirection: i32 = 0;
     displayInfoSingleton: DisplayInfoSingleton | null = null;
@@ -76,9 +79,10 @@
     
 
     jinit_HorizontalScreenPatrolAI_3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): HorizontalScreenPatrolAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_HorizontalScreenPatrolAI();
-        this.sound = changetype<Sound | null>(hashtable!.get(HorizontalScreenPatrolAI.SOUND)); if (JThrowable.pending !== null) return this;
+        { const jt = changetype<Sound | null>(hashtable!.get(HorizontalScreenPatrolAI.SOUND)); if (JThrowable.pending !== null) return this; this.sound = jt; }; if (JThrowable.pending !== null) return this;
         if (this.sound == null) {
             { JThrowable.raise(new JException().jinit_JException_1("No Sound Provided!!")); return this; }
         } if (JThrowable.pending !== null) return this;
@@ -87,21 +91,22 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         super.processKeyAI(this.keyDirection); if (JThrowable.pending !== null) return;
-        if (this.timeDelayHelper!.isTimeTNT()) {
+        if (this.timeDelayHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             let layerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
             let currentOwnerLayerX: i32 = layerInterface!.getXP(); if (JThrowable.pending !== null) return;
-            if (currentOwnerLayerX < -layerInterface!.getWidth()) {
-                let y: i32 = MyRandomFactory.getInstance()!.getAbsoluteNextIntAllowZero(50); if (JThrowable.pending !== null) return;
+            if (currentOwnerLayerX < -layerInterface!.getWidth()) { if (JThrowable.pending !== null) return;
+                let y: i32 = jnp<MyRandomFactory | null>(MyRandomFactory.getInstance()).getAbsoluteNextIntAllowZero(50); if (JThrowable.pending !== null) return;
                 layerInterface!.setPosition(this.displayInfoSingleton!.getLastWidth() + layerInterface!.getWidth() + 50, y, layerInterface!.getZP()); if (JThrowable.pending !== null) return;
                 this.firedIndex = 0;
-                this.firingX = this.displayInfoSingleton!.getLastHalfWidth() + MyRandomFactory.getInstance()!.getNextInt(this.displayInfoSingleton!.getLastHalfWidth()); if (JThrowable.pending !== null) return;
+                { const jt = this.displayInfoSingleton!.getLastHalfWidth() + jnp<MyRandomFactory | null>(MyRandomFactory.getInstance()).getNextInt(this.displayInfoSingleton!.getLastHalfWidth()); if (JThrowable.pending !== null) return; this.firingX = jt; }; if (JThrowable.pending !== null) return;
                 this.secondaryPlayerQueue!.add(this.sound); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            if (currentOwnerLayerX < this.firingX && currentOwnerLayerX > -layerInterface!.getWidth()) {
+            if (currentOwnerLayerX < this.firingX && currentOwnerLayerX > -layerInterface!.getWidth()) { if (JThrowable.pending !== null) return;
                 super.processKeyAI(Canvas.KEY_NUM1); if (JThrowable.pending !== null) return;
                 let gameLayerManager: AllBinaryGameLayerManager | null = changetype<AllBinaryGameLayerManager | null>(allBinaryLayerManager);
-                let FIRE: i32 = (gameLayerManager!.getGameInfo()!.getCurrentLevel() + 12) >> 2; if (JThrowable.pending !== null) return;
+                let FIRE: i32 = (jnp<GameInfo | null>(gameLayerManager!.getGameInfo()).getCurrentLevel() + 12) >> 2; if (JThrowable.pending !== null) return;
                 if (FIRE > this.MAX_FIRE) {
                     FIRE = this.MAX_FIRE;
                 }

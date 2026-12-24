@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (AngleFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AngleFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AngleFactory.jclinitDone = true;
         AngleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,7 +70,7 @@
     this.QUARTER_TOTAL_ANGLE = 90;
     this.angleArray = new StaticArray<Angle | null>((<i32>(this.TOTAL_ANGLE)));
     this.NEGATIVE_ONE = (<i16>(-1));
-    this.NOT_ANGLE = new NamedAngle().jinit_NamedAngle_2(this.NEGATIVE_ONE, CommonStrings.getInstance()!.EMPTY);
+    this.NOT_ANGLE = new NamedAngle().jinit_NamedAngle_2(this.NEGATIVE_ONE, jnp<CommonStrings | null>(CommonStrings.getInstance()).EMPTY);
     
     
     
@@ -82,41 +85,44 @@
     
 
     jinit_AngleFactory_0(): AngleFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AngleFactory();
         let commonPhoneStrings: CommonPhoneStrings | null = CommonPhoneStrings.getInstance(); if (JThrowable.pending !== null) return this;
         let total: i16 = (<i16>(this.angleArray!.length));
-        this.UP = new NamedAngle().jinit_NamedAngle_2((<i16>(0)), commonPhoneStrings!.UP); if (JThrowable.pending !== null) return this;
-        this.angleArray![0] = this.UP;
+        { const jt = new NamedAngle().jinit_NamedAngle_2((<i16>(0)), commonPhoneStrings!.UP); if (JThrowable.pending !== null) return this; this.UP = jt; }; if (JThrowable.pending !== null) return this;
+        JArrays.put(this.angleArray, 0, this.UP); if (JThrowable.pending !== null) return this;
         for (let index: i32 = 1; index < 90; index++) {
-            this.angleArray![index] = new Angle().jinit_Angle_1((<i16>(index))); if (JThrowable.pending !== null) return this;
+            JArrays.put(this.angleArray, index, new Angle().jinit_Angle_1((<i16>(index)))); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        this.RIGHT = new NamedAngle().jinit_NamedAngle_2((<i16>(90)), commonPhoneStrings!.RIGHT); if (JThrowable.pending !== null) return this;
-        this.angleArray![90] = this.RIGHT;
+        { const jt = new NamedAngle().jinit_NamedAngle_2((<i16>(90)), commonPhoneStrings!.RIGHT); if (JThrowable.pending !== null) return this; this.RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        JArrays.put(this.angleArray, 90, this.RIGHT); if (JThrowable.pending !== null) return this;
         for (let index: i32 = 91; index < 180; index++) {
-            this.angleArray![index] = new Angle().jinit_Angle_1((<i16>(index))); if (JThrowable.pending !== null) return this;
+            JArrays.put(this.angleArray, index, new Angle().jinit_Angle_1((<i16>(index)))); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        this.DOWN = new NamedAngle().jinit_NamedAngle_2((<i16>(180)), commonPhoneStrings!.DOWN); if (JThrowable.pending !== null) return this;
-        this.angleArray![180] = this.DOWN;
+        { const jt = new NamedAngle().jinit_NamedAngle_2((<i16>(180)), commonPhoneStrings!.DOWN); if (JThrowable.pending !== null) return this; this.DOWN = jt; }; if (JThrowable.pending !== null) return this;
+        JArrays.put(this.angleArray, 180, this.DOWN); if (JThrowable.pending !== null) return this;
         for (let index: i32 = 181; index < 270; index++) {
-            this.angleArray![index] = new Angle().jinit_Angle_1((<i16>(index))); if (JThrowable.pending !== null) return this;
+            JArrays.put(this.angleArray, index, new Angle().jinit_Angle_1((<i16>(index)))); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        this.LEFT = new NamedAngle().jinit_NamedAngle_2((<i16>(270)), commonPhoneStrings!.LEFT); if (JThrowable.pending !== null) return this;
-        this.angleArray![270] = this.LEFT;
+        { const jt = new NamedAngle().jinit_NamedAngle_2((<i16>(270)), commonPhoneStrings!.LEFT); if (JThrowable.pending !== null) return this; this.LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        JArrays.put(this.angleArray, 270, this.LEFT); if (JThrowable.pending !== null) return this;
         for (let index: i32 = 271; index < (<i32>(total)); index++) {
-            this.angleArray![index] = new Angle().jinit_Angle_1((<i16>(index))); if (JThrowable.pending !== null) return this;
+            JArrays.put(this.angleArray, index, new Angle().jinit_Angle_1((<i16>(index)))); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getAt(index: i32): Angle | null {
+        if (JThrowable.pending !== null) return null;
         let adjustedIndex: i32 = this.frameUtil!.adjustAngleToFrameAngle(index); if (JThrowable.pending !== null) return null;
-        return this.angleArray![adjustedIndex];
+        return JArrays.get(this.angleArray, adjustedIndex);
     }
     
 
     getClosestDirection(angle: i32): Angle | null {
+        if (JThrowable.pending !== null) return null;
         if ((angle >= 315 && angle < 360) || (angle >= 0 && angle < 45)) {
             return this.UP;
         } else if (angle >= 45 && angle < 135) {
@@ -137,12 +143,13 @@
     
 
     static main(args: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let angleFactory: AngleFactory | null = AngleFactory.getInstance(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < 360; index++) {
-            stringMaker!.appendint(index)!.append(CommonSeps.getInstance()!.FORWARD_SLASH)!.appendshort(angleFactory!.getClosestDirection(index)!.getValue())!.append(CommonSeps.getInstance()!.NEW_LINE); if (JThrowable.pending !== null) return;
+            jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.appendint(index)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).FORWARD_SLASH)).appendshort(jnp<Angle | null>(angleFactory!.getClosestDirection(index)).getValue())).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        LogUtil.getInstance()!.putF(JObject.jtoString(stringMaker), "main", "main"); if (JThrowable.pending !== null) return;
+        jnp<LogUtil | null>(LogUtil.getInstance()).putF(JObject.jtoString(stringMaker), "main", "main"); if (JThrowable.pending !== null) return;
     }
 }
 

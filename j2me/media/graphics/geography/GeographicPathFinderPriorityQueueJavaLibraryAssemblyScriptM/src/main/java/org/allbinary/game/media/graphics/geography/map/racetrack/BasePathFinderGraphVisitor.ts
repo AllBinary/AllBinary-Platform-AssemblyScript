@@ -40,6 +40,7 @@
     
 
     jinit_BasePathFinderGraphVisitor_4(geographicMapInterface: BasicGeographicMap | null, edgeMinimum: i32, minPathWeight: i32, maxPathWeight: i32): BasePathFinderGraphVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PathFinderGraphVisitorBase_0();
         this.jfields_BasePathFinderGraphVisitor();
         this.geographicMapInterface = geographicMapInterface;
@@ -55,9 +56,10 @@
     
 
     fixPath(startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null, pathList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let startPathFindingNode: PathFindingNode | null = null;
-        for (let index: i32 = startPathFindingNodeList!.size() - 1; index >= 0; index--) {
-            startPathFindingNode = changetype<PathFindingNode | null>(startPathFindingNodeList!.get(index)); if (JThrowable.pending !== null) return;
+        for (let index: i32 = startPathFindingNodeList!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            { const jt = changetype<PathFindingNode | null>(startPathFindingNodeList!.get(index)); if (JThrowable.pending !== null) return; startPathFindingNode = jt; }; if (JThrowable.pending !== null) return;
             pathList!.remove(startPathFindingNode!.geographicMapCellPosition); if (JThrowable.pending !== null) return;
             pathList!.addAt(0, startPathFindingNode!.geographicMapCellPosition); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -70,7 +72,8 @@
     
 
     getInvalidReason(graphPath: Object | null): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
 }
 

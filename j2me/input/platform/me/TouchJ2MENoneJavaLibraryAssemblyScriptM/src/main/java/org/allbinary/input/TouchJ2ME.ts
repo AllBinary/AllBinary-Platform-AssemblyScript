@@ -24,6 +24,7 @@
     
 
     jinit_TouchJ2ME_0(): TouchJ2ME {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

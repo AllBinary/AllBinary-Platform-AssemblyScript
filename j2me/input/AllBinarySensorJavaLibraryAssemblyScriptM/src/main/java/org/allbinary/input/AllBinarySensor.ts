@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AllBinarySensor.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinarySensor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinarySensor.jclinitDone = true;
         AllBinarySensor.jclinit_NULL_ALLBINARY_SENSOR(); if (JThrowable.pending !== null) return;
         AllBinarySensor.jclinit_max(); if (JThrowable.pending !== null) return;
@@ -66,6 +69,7 @@
     
 
     jinit_AllBinarySensor_0(): AllBinarySensor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AllBinarySensor();
         return this;
@@ -81,6 +85,7 @@
     
 
     static setMax(max_: i32): void {
+        if (JThrowable.pending !== null) return;
         AllBinarySensor.max = max_;
     }
     
@@ -91,16 +96,19 @@
     
 
     getId(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return AllBinarySensor.getMax();
     }
     
 
     shutdown(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, "shutdown"); if (JThrowable.pending !== null) return;
     }
     
 
     onSensorChange(): void {
+        if (JThrowable.pending !== null) return;
         ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return;
     }
 }

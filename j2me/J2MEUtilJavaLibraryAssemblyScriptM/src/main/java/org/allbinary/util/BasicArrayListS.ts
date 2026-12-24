@@ -27,9 +27,10 @@
     
 
     jinit_BasicArrayListS_1(size: i32): BasicArrayListS {
-        super.jinit_BasicArrayList_1(NullUtil.getInstance()!.NULL_OBJECT_ARRAY);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BasicArrayList_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT_ARRAY); if (JThrowable.pending !== null) return this;
         if (size < 0) {
-            { JThrowable.raise(new JIllegalArgumentException().jinit_JIllegalArgumentException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Init Size Exception: ")!.appendint(size)))); return this; }
+            { JThrowable.raise(new JIllegalArgumentException().jinit_JIllegalArgumentException_1(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Init Size Exception: ")).appendint(size)))); return this; }
         } if (JThrowable.pending !== null) return this;
         this.objectArray = new StaticArray<Object | null>(size);
         return this;

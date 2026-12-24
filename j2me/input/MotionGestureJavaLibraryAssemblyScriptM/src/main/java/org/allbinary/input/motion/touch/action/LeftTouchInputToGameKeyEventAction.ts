@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (LeftTouchInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); LeftTouchInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LeftTouchInputToGameKeyEventAction.jclinitDone = true;
         LeftTouchInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         LeftTouchInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        LeftTouchInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        LeftTouchInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (LeftTouchInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            LeftTouchInputToGameKeyEventAction.instance = new LeftTouchInputToGameKeyEventAction().jinit_LeftTouchInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (LeftTouchInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new LeftTouchInputToGameKeyEventAction().jinit_LeftTouchInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; LeftTouchInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(LeftTouchInputToGameKeyEventAction.instance);
     }
     
 
     jinit_LeftTouchInputToGameKeyEventAction_0(): LeftTouchInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Left Action", TouchMotionGestureFactory.getInstance()!.LEFT, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Left Action", jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).LEFT, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

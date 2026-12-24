@@ -38,6 +38,7 @@
     
 
     jinit_ImageArrayRotationAnimationInfo_5(imageArray: StaticArray<Image | null> | null, angleIncrement: i32, totalAngle: i32, dx: i32, dy: i32): ImageArrayRotationAnimationInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageArrayRotationAnimationInfo();
         this.imageArray = imageArray;
@@ -50,6 +51,7 @@
     
 
     setImageArray(imageArray: StaticArray<Image | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.imageArray = imageArray;
     }
     
@@ -60,11 +62,13 @@
     
 
     getAngleInfoP(): AngleInfo | null {
+        if (JThrowable.pending !== null) return null;
         return AngleInfo.getInstance1((<i16>(this.angleIncrement)));
     }
     
 
     setTotalAngle(totalAngle: i32): void {
+        if (JThrowable.pending !== null) return;
         this.totalAngle = totalAngle;
     }
     
@@ -75,6 +79,7 @@
     
 
     setDx(dx: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
     }
     
@@ -85,6 +90,7 @@
     
 
     setDy(dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dy = dy;
     }
     

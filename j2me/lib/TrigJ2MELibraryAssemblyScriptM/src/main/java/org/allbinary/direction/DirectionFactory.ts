@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (DirectionFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); DirectionFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DirectionFactory.jclinitDone = true;
         DirectionFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,10 +63,10 @@
 
     jfields_DirectionFactory(): void {
     this.NAME = "DIRECTION";
-    this.LEFT = new Direction().jinit_Direction_4(CommonPhoneStrings.getInstance()!.LEFT, "WEST", 0, 1);
-    this.RIGHT = new Direction().jinit_Direction_4(CommonPhoneStrings.getInstance()!.RIGHT, "EAST", 1, 0);
-    this.DOWN = new Direction().jinit_Direction_4(CommonPhoneStrings.getInstance()!.DOWN, "SOUTH", 2, 0);
-    this.UP = new Direction().jinit_Direction_4(CommonPhoneStrings.getInstance()!.UP, "NORTH", 3, 0);
+    this.LEFT = new Direction().jinit_Direction_4(jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).LEFT, "WEST", 0, 1);
+    this.RIGHT = new Direction().jinit_Direction_4(jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).RIGHT, "EAST", 1, 0);
+    this.DOWN = new Direction().jinit_Direction_4(jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).DOWN, "SOUTH", 2, 0);
+    this.UP = new Direction().jinit_Direction_4(jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).UP, "NORTH", 3, 0);
     
     
     
@@ -82,17 +85,18 @@
     
 
     jinit_DirectionFactory_0(): DirectionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DirectionFactory();
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return this;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return this;
-        this.UP_LEFT = new Direction().jinit_Direction_4("UP LEFT", JObject.jtoString(stringBuffer!.append(this.UP!.getOtherName())!.append(commonSeps!.SPACE)!.append(this.LEFT!.getOtherName())), 4, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new Direction().jinit_Direction_4("UP LEFT", JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringBuffer!.append(this.UP!.getOtherName())).append(commonSeps!.SPACE)).append(this.LEFT!.getOtherName())), 4, 0); if (JThrowable.pending !== null) return this; this.UP_LEFT = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
-        this.UP_RIGHT = new Direction().jinit_Direction_4("UP RIGHT", JObject.jtoString(stringBuffer!.append(this.UP!.getOtherName())!.append(commonSeps!.SPACE)!.append(this.RIGHT!.getOtherName())), 5, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new Direction().jinit_Direction_4("UP RIGHT", JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringBuffer!.append(this.UP!.getOtherName())).append(commonSeps!.SPACE)).append(this.RIGHT!.getOtherName())), 5, 0); if (JThrowable.pending !== null) return this; this.UP_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
-        this.DOWN_LEFT = new Direction().jinit_Direction_4("DOWN LEFT", JObject.jtoString(stringBuffer!.append(this.DOWN!.getOtherName())!.append(commonSeps!.SPACE)!.append(this.LEFT!.getOtherName())), 6, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new Direction().jinit_Direction_4("DOWN LEFT", JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringBuffer!.append(this.DOWN!.getOtherName())).append(commonSeps!.SPACE)).append(this.LEFT!.getOtherName())), 6, 0); if (JThrowable.pending !== null) return this; this.DOWN_LEFT = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
-        this.DOWN_RIGHT = new Direction().jinit_Direction_4("DOWN RIGHT", JObject.jtoString(stringBuffer!.append(this.DOWN!.getOtherName())!.append(commonSeps!.SPACE)!.append(this.RIGHT!.getOtherName())), 7, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new Direction().jinit_Direction_4("DOWN RIGHT", JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringBuffer!.append(this.DOWN!.getOtherName())).append(commonSeps!.SPACE)).append(this.RIGHT!.getOtherName())), 7, 0); if (JThrowable.pending !== null) return this; this.DOWN_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

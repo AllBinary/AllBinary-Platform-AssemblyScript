@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GeographicPathFinderBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicPathFinderBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicPathFinderBase.jclinitDone = true;
         GeographicPathFinderBase.jclinit_NULL_GEOGRAPHIC_PATH_FINDER_BASE(); if (JThrowable.pending !== null) return;
     }
@@ -56,12 +59,14 @@
     
 
     searchTotalPath(startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null, totalPaths: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     searchTotalPathN(startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null, totalPaths: i32, multipassState: MultipassState | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

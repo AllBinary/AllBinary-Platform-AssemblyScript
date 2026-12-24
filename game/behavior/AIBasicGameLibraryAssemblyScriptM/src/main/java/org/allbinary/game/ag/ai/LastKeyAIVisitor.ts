@@ -30,11 +30,12 @@
 
     jfields_LastKeyAIVisitor(): void {
     this.logUtil = LogUtil.getInstance();
-    this.TRUE = BooleanFactory.getInstance()!.TRUE;
+    this.TRUE = jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
     }
     
 
     jinit_LastKeyAIVisitor_0(): LastKeyAIVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         this.jfields_LastKeyAIVisitor();
         return this;
@@ -42,13 +43,14 @@
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let basicAI: BasicAI | null = changetype<BasicAI | null>(anyType);
-            let key: i32 = basicAI!.getLastKey(); if (JThrowable.pending !== null) break;
+            let key: i32 = jnn(basicAI).getLastKey(); if (JThrowable.pending !== null) break;
             if (key != -1) {
-                basicAI!.processKeyAI(key); if (JThrowable.pending !== null) break;
+                jnn(basicAI).processKeyAI(key); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.VISIT, e); if (JThrowable.pending !== null) return null;

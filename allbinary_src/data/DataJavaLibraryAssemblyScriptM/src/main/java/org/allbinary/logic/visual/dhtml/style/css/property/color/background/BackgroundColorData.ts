@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BackgroundColorData.jclinitDone) return;
+        const jsaved = JThrowable.take(); BackgroundColorData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BackgroundColorData.jclinitDone = true;
         BackgroundColorData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_BackgroundColorData_0(): BackgroundColorData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BackgroundColorData();
         return this;

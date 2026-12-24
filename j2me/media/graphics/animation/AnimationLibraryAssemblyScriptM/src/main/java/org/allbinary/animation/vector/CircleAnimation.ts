@@ -30,13 +30,14 @@
     height: i32 = 0;
 
     jfields_CircleAnimation(): void {
-    this.TOTAL_ANGLE = (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE));
+    this.TOTAL_ANGLE = (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE));
     
     
     }
     
 
     jinit_CircleAnimation_3(width: i32, height: i32, basicColor: BasicColor | null): CircleAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_CircleAnimation();
         this.width = width;
@@ -51,17 +52,20 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor()); if (JThrowable.pending !== null) return;
         graphics!.drawArc(x, y, this.width, this.height, 0, this.TOTAL_ANGLE); if (JThrowable.pending !== null) return;
     }
     
 
     getBasicColorP(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         return super.getBasicColorP();
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         super.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
 }

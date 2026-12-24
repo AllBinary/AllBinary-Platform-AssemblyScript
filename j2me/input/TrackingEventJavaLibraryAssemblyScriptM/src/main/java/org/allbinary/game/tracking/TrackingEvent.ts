@@ -31,9 +31,10 @@
     
 
     jinit_TrackingEvent_1(allBinaryLayerInterface: Object | null): TrackingEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(allBinaryLayerInterface);
         this.jfields_TrackingEvent();
-        if (allBinaryLayerInterface != changetype<Object | null>(TrackingEventHandler.getInstance())) {
+        if (allBinaryLayerInterface != changetype<Object | null>(TrackingEventHandler.getInstance())) { if (JThrowable.pending !== null) return this;
             this.setLayerInterface(changetype<AllBinaryLayer | null>(allBinaryLayerInterface)); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
@@ -41,6 +42,7 @@
     
 
     init(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.setSource(anyType); if (JThrowable.pending !== null) return;
     }
     
@@ -51,16 +53,19 @@
     
 
     setLayerInterface(layerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.layerInterface = layerInterface;
     }
     
 
     setLayerInterfaceForCircularStaticPool(layerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.layerInterface = layerInterface;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("TrackingEvent: \n"); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("LayerInterface: "); if (JThrowable.pending !== null) return null;

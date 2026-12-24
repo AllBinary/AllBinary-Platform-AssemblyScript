@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ThreadUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreadUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreadUtil.jclinitDone = true;
         ThreadUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,9 +65,10 @@
     
 
     isRunning(thread: JThread | null): bool {
-        if (thread != null && thread!.isAlive()) {
+        if (JThrowable.pending !== null) return false;
+        if (thread != null && thread!.isAlive()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -72,7 +76,8 @@
     
 
     join(thread: JThread | null): void {
-        if (ThreadUtil.getInstance()!.isRunning(thread)) {
+        if (JThrowable.pending !== null) return;
+        if (jnp(ThreadUtil.getInstance()).isRunning(thread)) { if (JThrowable.pending !== null) return;
             this.logUtil!.putF("Waiting for Thread To Join/End", this, this.JOIN); if (JThrowable.pending !== null) return;
             thread!.join(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

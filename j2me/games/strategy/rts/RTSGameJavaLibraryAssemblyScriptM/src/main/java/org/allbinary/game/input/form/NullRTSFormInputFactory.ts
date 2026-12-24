@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullRTSFormInputFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRTSFormInputFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRTSFormInputFactory.jclinitDone = true;
         NullRTSFormInputFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         NullRTSFormInputFactory.jv_SINGLETON = value;
     }
     static jclinit_SINGLETON(): void {
-        NullRTSFormInputFactory.jv_SINGLETON = new RTSFormInput().jinit_RTSFormInput_1(BasicGroupFactory.getInstance()!.NONE_ARRAY);
+        NullRTSFormInputFactory.jv_SINGLETON = new RTSFormInput().jinit_RTSFormInput_1(jnp<BasicGroupFactory | null>(BasicGroupFactory.getInstance()).NONE_ARRAY);
     }
 
     jinit_NullRTSFormInputFactory_0(): NullRTSFormInputFactory {

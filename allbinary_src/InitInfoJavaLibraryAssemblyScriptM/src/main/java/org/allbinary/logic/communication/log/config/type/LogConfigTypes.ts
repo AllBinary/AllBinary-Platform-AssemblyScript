@@ -46,6 +46,9 @@
 
     static jclinit(): void {
         if (LogConfigTypes.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogConfigTypes.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogConfigTypes.jclinitDone = true;
         LogConfigTypes.jclinit_LOGGING(); if (JThrowable.pending !== null) return;
         LogConfigTypes.init(); if (JThrowable.pending !== null) return;
@@ -53,22 +56,24 @@
     
 
     jinit_LogConfigTypes_0(): LogConfigTypes {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static init(): void {
+        if (JThrowable.pending !== null) return;
         do {
             PreLogUtil.put("Initialize LogconfigTypes", "LogConfigTypes", "init()"); if (JThrowable.pending !== null) break;
             LogConfigTypeFactory.getInstance(); if (JThrowable.pending !== null) break;
             let loggingInitInfo: LoggingInitInfo | null = new LoggingInitInfo().jinit_LoggingInitInfo_0(); if (JThrowable.pending !== null) break;
             let logConfigTypeVector: BasicArrayList | null = LoggingInitInfo.getTypeList(); if (JThrowable.pending !== null) break;
-            PreLogUtil.put(jstr("Number Of Log Configs: ") + jstr(loggingInitInfo!.getNumberOfLogConfigs()), "LogConfigTypes", "init()"); if (JThrowable.pending !== null) break;
-            PreLogUtil.put(jstr("Number Of Log Config Type Names: ") + jstr(logConfigTypeVector!.size()), "LogConfigTypes", "init()"); if (JThrowable.pending !== null) break;
-            LogConfigTypes.LOGGING!.addAllList(logConfigTypeVector); if (JThrowable.pending !== null) break;
-            LogConfigTypes.LOGGING!.add(LogConfigTypeFactory.getInstance()!.NETBEANS_MODULE); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            PreLogUtil.put(jstr("Number Of Log Configs: ") + jstr(jnn(loggingInitInfo).getNumberOfLogConfigs()), "LogConfigTypes", "init()"); if (JThrowable.pending !== null) break;
+            PreLogUtil.put(jstr("Number Of Log Config Type Names: ") + jstr(jnn(logConfigTypeVector).size()), "LogConfigTypes", "init()"); if (JThrowable.pending !== null) break;
+            jnn(LogConfigTypes.LOGGING).addAllList(logConfigTypeVector); if (JThrowable.pending !== null) break;
+            jnn(LogConfigTypes.LOGGING).add(jnn(LogConfigTypeFactory.getInstance()).NETBEANS_MODULE); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putSE("Unable to initialize LogConfigTypes", "LogConfigTypes", "init()", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -76,9 +81,10 @@
     
 
     static getInstance1(node: Node | null): LogConfigType | null {
-        let nameValueNode: Node | null = DomSearchHelper.getNode(LogConfigTypeData.getInstance()!.NAME, node!.getChildNodes()); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let nameValueNode: Node | null = DomSearchHelper.getNode(jnp<LogConfigTypeData | null>(LogConfigTypeData.getInstance()).NAME, node!.getChildNodes()); if (JThrowable.pending !== null) return null;
         let name: string | null = DomNodeHelper.getTextNodeValue_1(nameValueNode); if (JThrowable.pending !== null) return null;
-        let descriptionValueNode: Node | null = DomSearchHelper.getNodeNoThrow(LogConfigTypeData.getInstance()!.DESCRIPTION, node!.getChildNodes()); if (JThrowable.pending !== null) return null;
+        let descriptionValueNode: Node | null = DomSearchHelper.getNodeNoThrow(jnp<LogConfigTypeData | null>(LogConfigTypeData.getInstance()).DESCRIPTION, node!.getChildNodes()); if (JThrowable.pending !== null) return null;
         if (descriptionValueNode != null) {
             let description: string | null = DomNodeHelper.getTextNodeValue_1(descriptionValueNode); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -86,8 +92,8 @@
         let size: i32 = availableLogConfigTypes!.size(); if (JThrowable.pending !== null) return null;
         let logConfigType: LogConfigType | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            logConfigType = changetype<LogConfigType | null>(availableLogConfigTypes!.get(index)); if (JThrowable.pending !== null) return null;
-            if (JString.compareTo1(logConfigType!.getName(), name) == 0) {
+            { const jt = changetype<LogConfigType | null>(availableLogConfigTypes!.get(index)); if (JThrowable.pending !== null) return null; logConfigType = jt; }; if (JThrowable.pending !== null) return null;
+            if (JString.compareTo1(jsnp(logConfigType!.getName()), name) == 0) { if (JThrowable.pending !== null) return null;
                 return logConfigType;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

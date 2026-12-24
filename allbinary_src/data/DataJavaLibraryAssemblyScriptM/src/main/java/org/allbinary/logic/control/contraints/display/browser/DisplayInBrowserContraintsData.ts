@@ -28,6 +28,7 @@
     
 
     jinit_DisplayInBrowserContraintsData_0(): DisplayInBrowserContraintsData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

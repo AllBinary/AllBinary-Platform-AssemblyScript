@@ -25,18 +25,28 @@
     jclassName(): string {
         return "org.allbinary.device.NullGL10";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (NullGL10.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullGL10.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        NullGL10.jclinitDone = true;
+        NullGL10.jclinit_NULL_GL10(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_NULL_GL10: NullGL10 | null = null;
-    @lazy static js_NULL_GL10: bool = false;
     static get NULL_GL10(): NullGL10 | null {
-        if (!NullGL10.js_NULL_GL10) {
-            NullGL10.js_NULL_GL10 = true;
-            NullGL10.jv_NULL_GL10 = new NullGL10().jinit_NullGL10_0();
-        }
+        NullGL10.jclinit();
         return NullGL10.jv_NULL_GL10;
     }
     static set NULL_GL10(value: NullGL10 | null) {
-        NullGL10.js_NULL_GL10 = true;
+        NullGL10.jclinit();
         NullGL10.jv_NULL_GL10 = value;
+    }
+    static jclinit_NULL_GL10(): void {
+        NullGL10.jv_NULL_GL10 = new NullGL10().jinit_NullGL10_0();
     }
 
     jinit_NullGL10_0(): NullGL10 {
@@ -100,17 +110,17 @@
     }
     
 
-    glColorPointer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void {
+    glColorPointer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void {
         return;
     }
     
 
-    glCompressedTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, imageSize: i32, data: Buffer | null): void {
+    glCompressedTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, imageSize: i32, data: JBuffer | null): void {
         return;
     }
     
 
-    glCompressedTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, imageSize: i32, data: Buffer | null): void {
+    glCompressedTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, imageSize: i32, data: JBuffer | null): void {
         return;
     }
     
@@ -135,7 +145,7 @@
     }
     
 
-    glDeleteTextures_2(n: i32, textures: IntBuffer | null): void {
+    glDeleteTextures_2(n: i32, textures: JIntBuffer | null): void {
         return;
     }
     
@@ -170,7 +180,7 @@
     }
     
 
-    glDrawElements(mode: i32, count: i32, type: i32, indices: Buffer | null): void {
+    glDrawElements(mode: i32, count: i32, type: i32, indices: JBuffer | null): void {
         return;
     }
     
@@ -205,7 +215,7 @@
     }
     
 
-    glFogfv_2(pname: i32, params: FloatBuffer | null): void {
+    glFogfv_2(pname: i32, params: JFloatBuffer | null): void {
         return;
     }
     
@@ -225,7 +235,7 @@
     }
     
 
-    glGenTextures_2(n: i32, textures: IntBuffer | null): void {
+    glGenTextures_2(n: i32, textures: JIntBuffer | null): void {
         return;
     }
     
@@ -240,13 +250,14 @@
     }
     
 
-    glGetIntegerv_2(pname: i32, params: IntBuffer | null): void {
+    glGetIntegerv_2(pname: i32, params: JIntBuffer | null): void {
         return;
     }
     
 
     glGetString(name: i32): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -265,7 +276,7 @@
     }
     
 
-    glLightModelfv_2(pname: i32, params: FloatBuffer | null): void {
+    glLightModelfv_2(pname: i32, params: JFloatBuffer | null): void {
         return;
     }
     
@@ -280,7 +291,7 @@
     }
     
 
-    glLightfv_3(light: i32, pname: i32, params: FloatBuffer | null): void {
+    glLightfv_3(light: i32, pname: i32, params: JFloatBuffer | null): void {
         return;
     }
     
@@ -300,7 +311,7 @@
     }
     
 
-    glLoadMatrixf_1(m: FloatBuffer | null): void {
+    glLoadMatrixf_1(m: JFloatBuffer | null): void {
         return;
     }
     
@@ -320,7 +331,7 @@
     }
     
 
-    glMaterialfv_3(face: i32, pname: i32, params: FloatBuffer | null): void {
+    glMaterialfv_3(face: i32, pname: i32, params: JFloatBuffer | null): void {
         return;
     }
     
@@ -335,7 +346,7 @@
     }
     
 
-    glMultMatrixf_1(m: FloatBuffer | null): void {
+    glMultMatrixf_1(m: JFloatBuffer | null): void {
         return;
     }
     
@@ -350,7 +361,7 @@
     }
     
 
-    glNormalPointer(type: i32, stride: i32, pointer: Buffer | null): void {
+    glNormalPointer(type: i32, stride: i32, pointer: JBuffer | null): void {
         return;
     }
     
@@ -385,7 +396,7 @@
     }
     
 
-    glReadPixels(x: i32, y: i32, width: i32, height: i32, format: i32, type: i32, pixels: Buffer | null): void {
+    glReadPixels(x: i32, y: i32, width: i32, height: i32, format: i32, type: i32, pixels: JBuffer | null): void {
         return;
     }
     
@@ -440,7 +451,7 @@
     }
     
 
-    glTexCoordPointer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void {
+    glTexCoordPointer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void {
         return;
     }
     
@@ -455,12 +466,12 @@
     }
     
 
-    glTexEnvfv_3(target: i32, pname: i32, params: FloatBuffer | null): void {
+    glTexEnvfv_3(target: i32, pname: i32, params: JFloatBuffer | null): void {
         return;
     }
     
 
-    glTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: i32, type: i32, pixels: Buffer | null): void {
+    glTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: i32, type: i32, pixels: JBuffer | null): void {
         return;
     }
     
@@ -475,7 +486,7 @@
     }
     
 
-    glTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, type: i32, pixels: Buffer | null): void {
+    glTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, type: i32, pixels: JBuffer | null): void {
         return;
     }
     
@@ -485,7 +496,7 @@
     }
     
 
-    glVertexPointer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void {
+    glVertexPointer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void {
         return;
     }
     

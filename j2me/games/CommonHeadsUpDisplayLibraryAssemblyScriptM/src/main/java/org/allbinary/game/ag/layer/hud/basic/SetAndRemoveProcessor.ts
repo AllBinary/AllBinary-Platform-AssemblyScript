@@ -29,6 +29,7 @@
     
 
     jinit_SetAndRemoveProcessor_1(updateMeasurementProcessor: PlayerGameNotificationHud | null): SetAndRemoveProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_SetAndRemoveProcessor();
         this.updateMeasurementProcessor = updateMeasurementProcessor;
@@ -37,6 +38,7 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.updateMeasurementProcessor!.setAndRemoveProcess(); if (JThrowable.pending !== null) return;
     }
 }

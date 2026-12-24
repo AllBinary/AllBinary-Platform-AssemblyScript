@@ -24,11 +24,12 @@
     name: string | null = null;
 
     jfields_ImageCacheable(): void {
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_ImageCacheable_2(name: string | null, anyType: Object | null): ImageCacheable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageCacheable();
         return this;

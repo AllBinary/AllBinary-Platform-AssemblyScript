@@ -29,14 +29,16 @@
     
 
     getInstance1(raceTrackData: RaceTrackData | null): TiledLayer | null {
+        if (JThrowable.pending !== null) return null;
         let mapArray: StaticArray<StaticArray<i32> | null> | null = raceTrackData!.getMapArray(); if (JThrowable.pending !== null) return null;
-        return new TiledLayer().jinit_TiledLayer_5(mapArray![0]!.length, mapArray!.length, raceTrackData!.getTileSetImage(), raceTrackData!.getCellWidth(), raceTrackData!.getCellHeight());
+        return new TiledLayer().jinit_TiledLayer_5(JArrays.lenp(JArrays.get(mapArray, 0)), mapArray!.length, raceTrackData!.getTileSetImage(), raceTrackData!.getCellWidth(), raceTrackData!.getCellHeight());
     }
     
 
     getMiniInstance(raceTrackData: RaceTrackData | null): TiledLayer | null {
+        if (JThrowable.pending !== null) return null;
         let mapArray: StaticArray<StaticArray<i32> | null> | null = raceTrackData!.getMapArray(); if (JThrowable.pending !== null) return null;
-        return new TiledLayer().jinit_TiledLayer_5(mapArray![0]!.length, mapArray!.length, raceTrackData!.getMiniTileSetImage(), raceTrackData!.getMiniCellWidth(), raceTrackData!.getMiniCellHeight());
+        return new TiledLayer().jinit_TiledLayer_5(JArrays.lenp(JArrays.get(mapArray, 0)), mapArray!.length, raceTrackData!.getMiniTileSetImage(), raceTrackData!.getMiniCellWidth(), raceTrackData!.getMiniCellHeight());
     }
 }
 

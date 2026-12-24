@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CollidableNeverCollideBehaviorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CollidableNeverCollideBehaviorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CollidableNeverCollideBehaviorFactory.jclinitDone = true;
         CollidableNeverCollideBehaviorFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }

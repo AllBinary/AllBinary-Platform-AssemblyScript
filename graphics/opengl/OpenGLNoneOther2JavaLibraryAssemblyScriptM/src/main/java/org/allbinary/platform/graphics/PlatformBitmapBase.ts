@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (PlatformBitmapBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformBitmapBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformBitmapBase.jclinitDone = true;
         PlatformBitmapBase.jclinit_NULL_PLATFORM_BITMAP_BASE(); if (JThrowable.pending !== null) return;
     }
@@ -49,7 +52,7 @@
 
     jfields_PlatformBitmapBase(): void {
     this.alpha = 255;
-    this.basicColor = BasicColorFactory.getInstance()!.NULL_COLOR;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).NULL_COLOR;
     }
 
     jinit_PlatformBitmapBase_0(): PlatformBitmapBase {

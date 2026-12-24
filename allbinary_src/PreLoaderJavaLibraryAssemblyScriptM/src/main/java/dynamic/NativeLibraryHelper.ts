@@ -28,6 +28,7 @@
     
 
     jinit_NativeLibraryHelper_1(library: string | null): NativeLibraryHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NativeLibraryHelper();
         this.library = library;
@@ -36,6 +37,7 @@
     
 
     load(): void {
+        if (JThrowable.pending !== null) return;
         JSystem.loadLibrary(this.library); if (JThrowable.pending !== null) return;
     }
 }

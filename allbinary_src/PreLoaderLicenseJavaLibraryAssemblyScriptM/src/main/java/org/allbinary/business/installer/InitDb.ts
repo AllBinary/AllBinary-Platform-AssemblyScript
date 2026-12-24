@@ -44,6 +44,7 @@
     
 
     jinit_InitDb_0(): InitDb {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InitDb();
         return this;
@@ -51,6 +52,7 @@
     
 
     jinit_InitDb_1(dbConnectionInfo: DbConnectionInfo | null): InitDb {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InitDb();
         return this;
@@ -58,6 +60,7 @@
     
 
     setHelper(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.anyType = anyType;
     }
     
@@ -68,12 +71,13 @@
     
 
     getHostName(): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let dynamicClass: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) break;
-            let method: JMethod | null = dynamicClass!.getMethod(this.METHOD_CALL_GET_HOST_NAME, null); if (JThrowable.pending !== null) break;
-            let result: string | null = changetype<string | null>(method!.invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
+            let method: JMethod | null = jnn(dynamicClass).getMethod(this.METHOD_CALL_GET_HOST_NAME, null); if (JThrowable.pending !== null) break;
+            let result: string | null = changetype<string | null>(jnn(method).invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
             return result;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return null;
         } if (JThrowable.pending !== null) return null;
@@ -82,12 +86,13 @@
     
 
     addUsers(): bool {
+        if (JThrowable.pending !== null) return false;
         do {
             let dynamicClass: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) break;
-            let method: JMethod | null = dynamicClass!.getMethod(this.METHOD_CALL_ADD_USERS, null); if (JThrowable.pending !== null) break;
-            let result: JBoolean | null = changetype<JBoolean | null>(method!.invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
-            return result!.booleanValue();
-        } while (false); if (JThrowable.pending != null) {
+            let method: JMethod | null = jnn(dynamicClass).getMethod(this.METHOD_CALL_ADD_USERS, null); if (JThrowable.pending !== null) break;
+            let result: JBoolean | null = changetype<JBoolean | null>(jnn(method).invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
+            { const jrv = jnn(result).booleanValue(); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return false;
         } if (JThrowable.pending !== null) return false;
@@ -96,12 +101,13 @@
     
 
     addDatabases(): bool {
+        if (JThrowable.pending !== null) return false;
         do {
             let dynamicClass: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) break;
-            let method: JMethod | null = dynamicClass!.getMethod(this.METHOD_CALL_ADD_DATABASES, null); if (JThrowable.pending !== null) break;
-            let result: JBoolean | null = changetype<JBoolean | null>(method!.invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
-            return result!.booleanValue();
-        } while (false); if (JThrowable.pending != null) {
+            let method: JMethod | null = jnn(dynamicClass).getMethod(this.METHOD_CALL_ADD_DATABASES, null); if (JThrowable.pending !== null) break;
+            let result: JBoolean | null = changetype<JBoolean | null>(jnn(method).invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
+            { const jrv = jnn(result).booleanValue(); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return false;
         } if (JThrowable.pending !== null) return false;
@@ -110,12 +116,13 @@
     
 
     addTables(): bool {
+        if (JThrowable.pending !== null) return false;
         do {
             let dynamicClass: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) break;
-            let method: JMethod | null = dynamicClass!.getMethod(this.METHOD_CALL_ADD_TABLES, null); if (JThrowable.pending !== null) break;
-            let result: JBoolean | null = changetype<JBoolean | null>(method!.invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
-            return result!.booleanValue();
-        } while (false); if (JThrowable.pending != null) {
+            let method: JMethod | null = jnn(dynamicClass).getMethod(this.METHOD_CALL_ADD_TABLES, null); if (JThrowable.pending !== null) break;
+            let result: JBoolean | null = changetype<JBoolean | null>(jnn(method).invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
+            { const jrv = jnn(result).booleanValue(); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return false;
         } if (JThrowable.pending !== null) return false;
@@ -124,12 +131,13 @@
     
 
     useTemporaryMainPath(): bool {
+        if (JThrowable.pending !== null) return false;
         do {
             let dynamicClass: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) break;
-            let method: JMethod | null = dynamicClass!.getMethod(this.METHOD_CALL_TEMP_MAIN_PATH, null); if (JThrowable.pending !== null) break;
-            let result: JBoolean | null = changetype<JBoolean | null>(method!.invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
-            return result!.booleanValue();
-        } while (false); if (JThrowable.pending != null) {
+            let method: JMethod | null = jnn(dynamicClass).getMethod(this.METHOD_CALL_TEMP_MAIN_PATH, null); if (JThrowable.pending !== null) break;
+            let result: JBoolean | null = changetype<JBoolean | null>(jnn(method).invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
+            { const jrv = jnn(result).booleanValue(); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return false;
         } if (JThrowable.pending !== null) return false;
@@ -138,12 +146,13 @@
     
 
     useNormalMainPath(): bool {
+        if (JThrowable.pending !== null) return false;
         do {
             let dynamicClass: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) break;
-            let method: JMethod | null = dynamicClass!.getMethod(this.METHOD_CALL_MAIN_PATH, null); if (JThrowable.pending !== null) break;
-            let result: JBoolean | null = changetype<JBoolean | null>(method!.invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
-            return result!.booleanValue();
-        } while (false); if (JThrowable.pending != null) {
+            let method: JMethod | null = jnn(dynamicClass).getMethod(this.METHOD_CALL_MAIN_PATH, null); if (JThrowable.pending !== null) break;
+            let result: JBoolean | null = changetype<JBoolean | null>(jnn(method).invoke(this.anyType, null)); if (JThrowable.pending !== null) break;
+            { const jrv = jnn(result).booleanValue(); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return false;
         } if (JThrowable.pending !== null) return false;

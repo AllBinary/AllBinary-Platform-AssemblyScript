@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (DownGameKeyEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); DownGameKeyEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DownGameKeyEventHandler.jclinitDone = true;
         DownGameKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
         DownGameKeyEventHandler.jclinit_instanceArray(); if (JThrowable.pending !== null) return;
@@ -68,17 +71,19 @@
     
 
     getInstanceForDevice(deviceId: i32): DownGameKeyEventHandlerBase | null {
+        if (JThrowable.pending !== null) return null;
         let playerInputId: i32 = this.playerInputIdFactory!.getPlayerForDevice(deviceId); if (JThrowable.pending !== null) return null;
-        return DownGameKeyEventHandler.instanceArray![playerInputId];
+        return JArrays.get(DownGameKeyEventHandler.instanceArray, playerInputId);
     }
     
 
     getInstanceForPlayer(playerInputId: i32): DownGameKeyEventHandlerBase | null {
-        return DownGameKeyEventHandler.instanceArray![playerInputId];
+        return JArrays.get(DownGameKeyEventHandler.instanceArray, playerInputId);
     }
     
 
     jinit_DownGameKeyEventHandler_0(): DownGameKeyEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DownGameKeyEventHandlerBase_0();
         this.jfields_DownGameKeyEventHandler();
         return this;
@@ -86,25 +91,28 @@
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
         for (let index: i32 = DownGameKeyEventHandler.instanceArray!.length - 1; index >= 0; index--) {
-            DownGameKeyEventHandler.instanceArray![index]!.removeAllListeners(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(DownGameKeyEventHandler.instanceArray, index)).removeAllListeners(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeListenerSingleThreaded(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         super.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
         for (let index: i32 = DownGameKeyEventHandler.instanceArray!.length - 1; index >= 0; index--) {
-            DownGameKeyEventHandler.instanceArray![index]!.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(DownGameKeyEventHandler.instanceArray, index)).removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
         for (let index: i32 = DownGameKeyEventHandler.instanceArray!.length - 1; index >= 0; index--) {
-            DownGameKeyEventHandler.instanceArray![index]!.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(DownGameKeyEventHandler.instanceArray, index)).removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

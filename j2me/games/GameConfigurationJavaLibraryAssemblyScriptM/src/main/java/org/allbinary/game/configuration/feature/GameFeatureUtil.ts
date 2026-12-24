@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (GameFeatureUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameFeatureUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameFeatureUtil.jclinitDone = true;
         GameFeatureUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -77,6 +80,7 @@
     
 
     setDefault(choiceGroup: ChoiceGroup | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let METHOD_NAME: string | null = "setDefault";
         let SELECTED_ARRAY_RETURN: string | null = "selectedArray_return[";
@@ -88,7 +92,7 @@
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < selectedArray_return!.length; index++) {
-            let isSelected: bool = selectedArray_return![index];
+            let isSelected: bool = JArrays.get(selectedArray_return, index); if (JThrowable.pending !== null) return;
             stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
             stringBuffer!.append(SELECTED_ARRAY_RETURN); if (JThrowable.pending !== null) return;
             stringBuffer!.appendint(index); if (JThrowable.pending !== null) return;
@@ -97,10 +101,10 @@
             this.logUtil!.putF(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) return;
             let selectedChoiceLabel: string | null = choiceGroup!.getString(index); if (JThrowable.pending !== null) return;
             let gameFeature: Feature | null = Feature.getInstance1(selectedChoiceLabel); if (JThrowable.pending !== null) return;
-            if (features!.isDefault(gameFeature)) {
+            if (features!.isDefault(gameFeature)) { if (JThrowable.pending !== null) return;
                 features!.add(gameFeature); if (JThrowable.pending !== null) return;
                 choiceGroup!.setSelectedIndex(index, true); if (JThrowable.pending !== null) return;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 features!.remove(gameFeature); if (JThrowable.pending !== null) return;
                 choiceGroup!.setSelectedIndex(index, false); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -109,6 +113,7 @@
     
 
     updateMultiple(choiceGroup: ChoiceGroup | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let METHOD_NAME: string | null = "updateMultiple";
         let SELECTED_ARRAY_RETURN: string | null = "selectedArray_return[";
@@ -120,7 +125,7 @@
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < selectedArray_return!.length; index++) {
-            let isSelected: bool = selectedArray_return![index];
+            let isSelected: bool = JArrays.get(selectedArray_return, index); if (JThrowable.pending !== null) return;
             stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
             stringBuffer!.append(SELECTED_ARRAY_RETURN); if (JThrowable.pending !== null) return;
             stringBuffer!.appendint(index); if (JThrowable.pending !== null) return;
@@ -129,16 +134,17 @@
             this.logUtil!.putF(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) return;
             let selectedChoiceLabel: string | null = choiceGroup!.getString(index); if (JThrowable.pending !== null) return;
             let gameFeature: Feature | null = Feature.getInstance1(selectedChoiceLabel); if (JThrowable.pending !== null) return;
-            if (!isSelected && features!.isFeature(gameFeature)) {
+            if (!isSelected && features!.isFeature(gameFeature)) { if (JThrowable.pending !== null) return;
                 features!.remove(gameFeature); if (JThrowable.pending !== null) return;
-            } else if (isSelected && !features!.isFeature(gameFeature)) {
+            } else { if (JThrowable.pending !== null) return; if (isSelected && !features!.isFeature(gameFeature)) { if (JThrowable.pending !== null) return;
                 features!.add(gameFeature); if (JThrowable.pending !== null) return;
-            } if (JThrowable.pending !== null) return;
+            } } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     updateExclusiveForChoiceGroup(choiceGroup: ChoiceGroup | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let METHOD_NAME: string | null = "updateExclusive";
         let SELECTED_ARRAY_RETURN: string | null = "selectedArray_return[";
@@ -149,7 +155,7 @@
         stringBuffer!.appendint(total); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < selectedArray_return!.length; index++) {
-            let isSelected: bool = selectedArray_return![index];
+            let isSelected: bool = JArrays.get(selectedArray_return, index); if (JThrowable.pending !== null) return;
             stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
             stringBuffer!.append(SELECTED_ARRAY_RETURN); if (JThrowable.pending !== null) return;
             stringBuffer!.appendint(index); if (JThrowable.pending !== null) return;
@@ -165,11 +171,12 @@
     
 
     isExclusive(itemLabel: string | null): bool {
-        let enumeration: JEnumeration | null = GameFeatureChoiceGroups.getExclusiveInstance()!.get()!.keys(); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let enumeration: JEnumeration | null = jnp<ABHashtable | null>(jnp<GameFeatureChoiceGroups | null>(GameFeatureChoiceGroups.getExclusiveInstance()).get()).keys(); if (JThrowable.pending !== null) return false;
         let name: string | null = null;
-        while (this.enumerationUtil!.hasMoreElements(enumeration)) {
-            name = changetype<string | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return false;
-            if (this.tsUtil!.compareTo(itemLabel, name) == 0) {
+        while ((this.enumerationUtil!.hasMoreElements(enumeration)) && JThrowable.pending === null) {
+            { const jt = changetype<string | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return false; name = jt; }; if (JThrowable.pending !== null) return false;
+            if (this.tsUtil!.compareTo(itemLabel, name) == 0) { if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -178,31 +185,33 @@
     
 
     updateExclusive(selectedChoiceLabel: string | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.ITEM_LABEL)!.append(selectedChoiceLabel)), this, "updateExclusive"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).ITEM_LABEL)).append(selectedChoiceLabel)), this, "updateExclusive"); if (JThrowable.pending !== null) return;
         let gameFeature: Feature | null = Feature.getInstance1(selectedChoiceLabel); if (JThrowable.pending !== null) return;
-        let hashtable: ABHashtable | null = GameFeatureChoiceGroups.getExclusiveInstance()!.get(); if (JThrowable.pending !== null) return;
-        let objectArray: StaticArray<Object | null> | null = HashtableUtil.getInstance()!.getKeysAsArray(hashtable); if (JThrowable.pending !== null) return;
+        let hashtable: ABHashtable | null = jnp<GameFeatureChoiceGroups | null>(GameFeatureChoiceGroups.getExclusiveInstance()).get(); if (JThrowable.pending !== null) return;
+        let objectArray: StaticArray<Object | null> | null = jnp<HashtableUtil | null>(HashtableUtil.getInstance()).getKeysAsArray(hashtable); if (JThrowable.pending !== null) return;
         let basicArrayList: BasicArrayList | null = null;
         let anyType: Object | null = null;
         let size: i32 = objectArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            anyType = changetype<Object | null>(objectArray![index]);
-            basicArrayList = changetype<BasicArrayList | null>(hashtable!.get(anyType)); if (JThrowable.pending !== null) return;
+            anyType = changetype<Object | null>(JArrays.get(objectArray, index)); if (JThrowable.pending !== null) return;
+            { const jt = changetype<BasicArrayList | null>(hashtable!.get(anyType)); if (JThrowable.pending !== null) return; basicArrayList = jt; }; if (JThrowable.pending !== null) return;
             this.updateExclusiveList(gameFeature, basicArrayList); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     updateExclusiveList(gameFeature: Feature | null, list: BasicArrayList | null): void {
-        if (list!.contains(gameFeature)) {
+        if (JThrowable.pending !== null) return;
+        if (list!.contains(gameFeature)) { if (JThrowable.pending !== null) return;
             let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
             let addIndex: i32 = list!.indexOf(gameFeature); if (JThrowable.pending !== null) return;
             let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
             for (let index: i32 = 0; index < size; index++) {
                 if (addIndex != index) {
-                    features!.remove(changetype<Feature | null>(list!.objectArray![index])); if (JThrowable.pending !== null) return;
+                    features!.remove(changetype<Feature | null>(JArrays.get(list!.objectArray, index))); if (JThrowable.pending !== null) return;
                 } else {
-                    features!.add(changetype<Feature | null>(list!.objectArray![index])); if (JThrowable.pending !== null) return;
+                    features!.add(changetype<Feature | null>(JArrays.get(list!.objectArray, index))); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

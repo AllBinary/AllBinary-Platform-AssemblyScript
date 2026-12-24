@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LastKeyAIVisitorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LastKeyAIVisitorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LastKeyAIVisitorFactory.jclinitDone = true;
         LastKeyAIVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

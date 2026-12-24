@@ -32,7 +32,8 @@
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 

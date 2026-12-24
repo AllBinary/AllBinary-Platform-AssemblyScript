@@ -35,6 +35,7 @@
     
 
     jinit_HealthBar_4(layerInterface: AllBinaryLayer | null, healthInterface: Health | null, animationInterface: HealthBarAnimation | null, direction: i32): HealthBar {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_HealthBar();
         this.allbinaryLayer = layerInterface;
@@ -47,16 +48,19 @@
     
 
     onHealthChange(): void {
-        this.animationInterface!.onHealthChange(this.healthInterface!.getHealth() * this.allbinaryLayer!.getWidth() / this.healthInterface!.getMaxHealth()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.animationInterface!.onHealthChange(jidiv(<i32>(this.healthInterface!.getHealth() * this.allbinaryLayer!.getWidth()), <i32>(this.healthInterface!.getMaxHealth()))); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintXY(graphics, 0, 0); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintThreedXYZ(graphics, 0, 0, 0); if (JThrowable.pending !== null) return;
     }
 }

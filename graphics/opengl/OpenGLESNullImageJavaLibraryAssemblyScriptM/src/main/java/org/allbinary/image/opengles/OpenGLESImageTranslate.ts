@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (OpenGLESImageTranslate.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLESImageTranslate.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLESImageTranslate.jclinitDone = true;
         OpenGLESImageTranslate.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     translate(gl: GL10 | null, openGLESImage: OpenGLESImage | null, x: f32, y: f32): void {
+        if (JThrowable.pending !== null) return;
         openGLESImage!.imageProcessor!.translate(gl, x, y); if (JThrowable.pending !== null) return;
     }
     

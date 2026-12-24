@@ -25,18 +25,28 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageRotationUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageRotationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageRotationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ImageRotationUtil.jclinitDone = true;
+        ImageRotationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageRotationUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageRotationUtil | null {
-        if (!ImageRotationUtil.js_instance) {
-            ImageRotationUtil.js_instance = true;
-            ImageRotationUtil.jv_instance = new ImageRotationUtil().jinit_ImageRotationUtil_0();
-        }
+        ImageRotationUtil.jclinit();
         return ImageRotationUtil.jv_instance;
     }
     static set instance(value: ImageRotationUtil | null) {
-        ImageRotationUtil.js_instance = true;
+        ImageRotationUtil.jclinit();
         ImageRotationUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageRotationUtil.jv_instance = new ImageRotationUtil().jinit_ImageRotationUtil_0();
     }
     imageJ2SERotationUtil: ImageJ2SERotationUtil | null = null;
 
@@ -51,6 +61,7 @@
     
 
     jinit_ImageRotationUtil_0(): ImageRotationUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageRotationUtil();
         return this;
@@ -58,40 +69,42 @@
     
 
     rotateImage(originalImage: Image | null, image: Image | null, totalAngle: i32): void {
-        if (image!.isMutable()) {
+        if (JThrowable.pending !== null) return;
+        if (image!.isMutable()) { if (JThrowable.pending !== null) return;
             let j2seImage: J2SEMutableImage | null = changetype<J2SEMutableImage | null>(image);
             let newBufferedImage: BufferedImage | null = changetype<BufferedImage | null>(j2seImage!.getImage()); if (JThrowable.pending !== null) return;
             let originalAwtImage: Image | null = null;
-            if (originalImage!.isMutable()) {
+            if (originalImage!.isMutable()) { if (JThrowable.pending !== null) return;
                 let originalJ2SEImage: J2SEMutableImage | null = changetype<J2SEMutableImage | null>(originalImage);
-                originalAwtImage = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return;
-            } else {
+                { const jt = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return; originalAwtImage = jt; }; if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return;
                 let originalJ2SEImage: J2SEImmutableImage | null = changetype<J2SEImmutableImage | null>(originalImage);
-                originalAwtImage = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return;
+                { const jt = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return; originalAwtImage = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             this.imageJ2SERotationUtil!.rotateImage(originalAwtImage, newBufferedImage, totalAngle); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             PreLogUtil.putOE("Not Mutable", this, "getRotatedImage", new JException().jinit_JException_0()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     createRotatedImage(originalImage: Image | null, rotationInDegrees: i32): Image | null {
-        let image: Image | null = ImageCreationUtil.getInstance()!.createImageWH(originalImage!.getWidth(), originalImage!.getHeight()); if (JThrowable.pending !== null) return null;
-        if (image!.isMutable()) {
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<ImageCreationUtil | null>(ImageCreationUtil.getInstance()).createImageWH(originalImage!.getWidth(), originalImage!.getHeight()); if (JThrowable.pending !== null) return null;
+        if (image!.isMutable()) { if (JThrowable.pending !== null) return null;
             let originalAwtImage: Image | null = null;
-            if (originalImage!.isMutable()) {
+            if (originalImage!.isMutable()) { if (JThrowable.pending !== null) return null;
                 let originalJ2SEImage: J2SEMutableImage | null = changetype<J2SEMutableImage | null>(originalImage);
-                originalAwtImage = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return null;
-            } else {
+                { const jt = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return null; originalAwtImage = jt; }; if (JThrowable.pending !== null) return null;
+            } else { if (JThrowable.pending !== null) return null;
                 let originalJ2SEImage: J2SEImmutableImage | null = changetype<J2SEImmutableImage | null>(originalImage);
-                originalAwtImage = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return null;
+                { const jt = changetype<Image | null>(originalJ2SEImage!.getImage()); if (JThrowable.pending !== null) return null; originalAwtImage = jt; }; if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             let j2seImage: J2SEMutableImage | null = changetype<J2SEMutableImage | null>(image);
             let newBufferedImage: BufferedImage | null = changetype<BufferedImage | null>(j2seImage!.getImage()); if (JThrowable.pending !== null) return null;
             let bufferedImage: BufferedImage | null = this.imageJ2SERotationUtil!.createRotatedImage(originalAwtImage, newBufferedImage, rotationInDegrees); if (JThrowable.pending !== null) return null;
             return image;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1("Not Mutable")); return null; }
         } if (JThrowable.pending !== null) return null;
         return null;

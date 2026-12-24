@@ -38,6 +38,7 @@
     
 
     jinit_CommonGameInitialization_2(resourceInitializationArray: StaticArray<ResourceInitialization | null> | null, portion: i32): CommonGameInitialization {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseGameInitialization_2(resourceInitializationArray, portion);
         this.jfields_CommonGameInitialization();
         return this;
@@ -45,25 +46,27 @@
     
 
     init(abeClientInformation: AbeClientInformationInterface | null, commandListener: CommandListener | null, level: i32): void {
+        if (JThrowable.pending !== null) return;
         super.init(abeClientInformation, commandListener, level); if (JThrowable.pending !== null) return;
         let resourceLoadingLevelFactory: ResourceLoadingLevelFactory | null = ResourceLoadingLevelFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (!this.isGameInitialized() && level == resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()) {
+        if (!this.isGameInitialized() && level == resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()) { if (JThrowable.pending !== null) return;
             this.setGameInitialized(true); if (JThrowable.pending !== null) return;
             let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
-            SmallIntegerSingletonFactory.getInstance()!.init(); if (JThrowable.pending !== null) return;
+            jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).init(); if (JThrowable.pending !== null) return;
             progressCanvas!.addNormalPortion(50, "Integers"); if (JThrowable.pending !== null) return;
-            PointFactory.getInstance()!.init(); if (JThrowable.pending !== null) return;
+            jnp<PointFactory | null>(PointFactory.getInstance()).init(); if (JThrowable.pending !== null) return;
             progressCanvas!.addNormalPortion(50, "Points"); if (JThrowable.pending !== null) return;
             AngleFactory.getInstance(); if (JThrowable.pending !== null) return;
             progressCanvas!.addNormalPortion(50, "Angles"); if (JThrowable.pending !== null) return;
             this.initGame(); if (JThrowable.pending !== null) return;
-            this.resourceInitializationArray![this.GAME_RESOURCES]!.init(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.resourceInitializationArray, this.GAME_RESOURCES)).init(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.resourceInitialization(level); if (JThrowable.pending !== null) return;
     }
     
 
     initGame(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
 }

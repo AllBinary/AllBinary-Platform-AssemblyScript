@@ -28,11 +28,13 @@
     
 
     static getInstanceMaxLevel(gameInfo: GameInfo | null, maxLevel: i32): GameInfo | null {
+        if (JThrowable.pending !== null) return null;
         return new GameInfo().jinit_GameInfo_5(gameInfo!.getGameType(), gameInfo!.getGameMode(), gameInfo!.getPlayerType(), maxLevel, gameInfo!.getCurrentLevel());
     }
     
 
     static getInstance1(gameInfo: GameInfo | null): GameInfo | null {
+        if (JThrowable.pending !== null) return null;
         return new GameInfo().jinit_GameInfo_5(gameInfo!.getGameType(), gameInfo!.getGameMode(), gameInfo!.getPlayerType(), gameInfo!.getHighestLevel(), gameInfo!.getCurrentLevel());
     }
 }

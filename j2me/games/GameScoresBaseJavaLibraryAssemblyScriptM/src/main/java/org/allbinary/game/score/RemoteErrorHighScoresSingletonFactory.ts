@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (RemoteErrorHighScoresSingletonFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); RemoteErrorHighScoresSingletonFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RemoteErrorHighScoresSingletonFactory.jclinitDone = true;
         RemoteErrorHighScoresSingletonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         RemoteErrorHighScoresSingletonFactory.jv_SINGLETON = value;
     }
     static jclinit_SINGLETON(): void {
-        RemoteErrorHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(CommonStrings.getInstance()!.LOADING, "Remote High Scores Did Not Load", CommonStrings.getInstance()!.PERIODS);
+        RemoteErrorHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(jnp<CommonStrings | null>(CommonStrings.getInstance()).LOADING, "Remote High Scores Did Not Load", jnp<CommonStrings | null>(CommonStrings.getInstance()).PERIODS);
     }
 
     jinit_RemoteErrorHighScoresSingletonFactory_0(): RemoteErrorHighScoresSingletonFactory {

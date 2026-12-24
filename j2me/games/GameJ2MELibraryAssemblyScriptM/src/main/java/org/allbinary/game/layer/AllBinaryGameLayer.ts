@@ -49,13 +49,14 @@
     jfields_AllBinaryGameLayer(): void {
     this.commonStrings = CommonStrings.getInstance();
     this.basicSetColorUtil = BasicColorSetUtil.getInstance();
-    this.RED = BasicColorFactory.getInstance()!.RED;
+    this.RED = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED;
     this.paintable = AllBinaryGameLayer.createPaintable();
     this.gameKeyEventList = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     
 
     static createPaintable(): Paintable | null {
+        if (JThrowable.pending !== null) return null;
         if (SWTUtil.isSWT) {
             return new SWTBlackPaintable().jinit_SWTBlackPaintable_0();
         } if (JThrowable.pending !== null) return null;
@@ -64,6 +65,7 @@
     
 
     jinit_AllBinaryGameLayer_3(name: string | null, layerInfo: Rectangle | null, viewPosition: ViewPositionBase | null): AllBinaryGameLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryLayer_3(name, layerInfo, viewPosition);
         this.jfields_AllBinaryGameLayer();
         return this;
@@ -71,6 +73,7 @@
     
 
     set(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
@@ -85,40 +88,47 @@
     
 
     processInput(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     processTick(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onViewPositionChangeEvent(): void {
+        if (JThrowable.pending !== null) return;
         this.onChangeEvent(this.viewPositionEvent); if (JThrowable.pending !== null) return;
     }
     
 
     onChangeEvent(layerManagerEvent: ViewPositionEvent | null): void {
-        if (GameLayerUtil.isOnScreen(this)) {
+        if (JThrowable.pending !== null) return;
+        if (GameLayerUtil.isOnScreen(this)) { if (JThrowable.pending !== null) return;
             this.setVisible(true); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.setVisible(false); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     paintFirst(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintable!.paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 
     paintDebug(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let viewPosition: ViewPositionBase | null = this.getViewPosition(); if (JThrowable.pending !== null) return;
         let viewX: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) return;
         let viewY: i32 = viewPosition!.getY(); if (JThrowable.pending !== null) return;
@@ -128,12 +138,14 @@
     
 
     setWidth(width: i32): void {
+        if (JThrowable.pending !== null) return;
         super.setLayerWidth(width); if (JThrowable.pending !== null) return;
         this.setHalfWidth(width >> 1); if (JThrowable.pending !== null) return;
     }
     
 
     setHeight(height: i32): void {
+        if (JThrowable.pending !== null) return;
         super.setLayerHeight(height); if (JThrowable.pending !== null) return;
         this.setHalfHeight(height >> 1); if (JThrowable.pending !== null) return;
     }

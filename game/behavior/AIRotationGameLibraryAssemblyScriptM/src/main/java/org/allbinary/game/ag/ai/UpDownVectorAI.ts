@@ -37,17 +37,19 @@
     
 
     jinit_UpDownVectorAI_2(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): UpDownVectorAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_UpDownVectorAI();
         let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface | null = changetype<VelocityInterfaceCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return this;
-        this.velocityInterface = velocityInterfaceCompositeInterface!.getVelocityProperties(); if (JThrowable.pending !== null) return this;
-        this.velocityInterface!.getVelocityYBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return this;
+        { const jt = velocityInterfaceCompositeInterface!.getVelocityProperties(); if (JThrowable.pending !== null) return this; this.velocityInterface = jt; }; if (JThrowable.pending !== null) return this;
+        jnp<BasicDecimal | null>(this.velocityInterface!.getVelocityYBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        let y: i32 = this.getOwnerLayerInterface()!.getHeight() * 270; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let y: i32 = jnp(this.getOwnerLayerInterface()).getHeight() * 270; if (JThrowable.pending !== null) return;
         if (this.index < 5) {
             let basicDecimal: BasicDecimal | null = this.velocityInterface!.getVelocityYBasicDecimalP(); if (JThrowable.pending !== null) return;
             basicDecimal!.setint(0); if (JThrowable.pending !== null) return;

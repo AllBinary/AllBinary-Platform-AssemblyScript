@@ -1,5 +1,8 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
+// import java.nio.Buffer
+// import java.nio.FloatBuffer
+// import java.nio.IntBuffer
 
 @global export interface GL10 extends GL {
     
@@ -37,13 +40,13 @@
     glColorMask(red: bool, green: bool, blue: bool, alpha: bool): void;
     
 
-    glColorPointer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void;
+    glColorPointer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void;
     
 
-    glCompressedTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, imageSize: i32, data: Buffer | null): void;
+    glCompressedTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, imageSize: i32, data: JBuffer | null): void;
     
 
-    glCompressedTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, imageSize: i32, data: Buffer | null): void;
+    glCompressedTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, imageSize: i32, data: JBuffer | null): void;
     
 
     glCopyTexImage2D(target: i32, level: i32, internalformat: i32, x: i32, y: i32, width: i32, height: i32, border: i32): void;
@@ -58,7 +61,7 @@
     glDeleteTextures_3(n: i32, textures: StaticArray<i32> | null, offset: i32): void;
     
 
-    glDeleteTextures_2(n: i32, textures: IntBuffer | null): void;
+    glDeleteTextures_2(n: i32, textures: JIntBuffer | null): void;
     
 
     glDepthFunc(func: i32): void;
@@ -79,7 +82,7 @@
     glDrawArrays(mode: i32, first: i32, count: i32): void;
     
 
-    glDrawElements(mode: i32, count: i32, type: i32, indices: Buffer | null): void;
+    glDrawElements(mode: i32, count: i32, type: i32, indices: JBuffer | null): void;
     
 
     glEnable(cap: i32): void;
@@ -100,7 +103,7 @@
     glFogfv_3(pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glFogfv_2(pname: i32, params: FloatBuffer | null): void;
+    glFogfv_2(pname: i32, params: JFloatBuffer | null): void;
     
 
     glFrontFace(mode: i32): void;
@@ -112,7 +115,7 @@
     glGenTextures_3(n: i32, textures: StaticArray<i32> | null, offset: i32): void;
     
 
-    glGenTextures_2(n: i32, textures: IntBuffer | null): void;
+    glGenTextures_2(n: i32, textures: JIntBuffer | null): void;
     
 
     glGetError(): i32;
@@ -121,7 +124,7 @@
     glGetIntegerv_3(pname: i32, params: StaticArray<i32> | null, offset: i32): void;
     
 
-    glGetIntegerv_2(pname: i32, params: IntBuffer | null): void;
+    glGetIntegerv_2(pname: i32, params: JIntBuffer | null): void;
     
 
     glGetString(name: i32): string | null;
@@ -136,7 +139,7 @@
     glLightModelfv_3(pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glLightModelfv_2(pname: i32, params: FloatBuffer | null): void;
+    glLightModelfv_2(pname: i32, params: JFloatBuffer | null): void;
     
 
     glLightf(light: i32, pname: i32, param: f32): void;
@@ -145,7 +148,7 @@
     glLightfv_4(light: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glLightfv_3(light: i32, pname: i32, params: FloatBuffer | null): void;
+    glLightfv_3(light: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
     glLineWidth(width: f32): void;
@@ -157,7 +160,7 @@
     glLoadMatrixf_2(m: StaticArray<f32> | null, offset: i32): void;
     
 
-    glLoadMatrixf_1(m: FloatBuffer | null): void;
+    glLoadMatrixf_1(m: JFloatBuffer | null): void;
     
 
     glLogicOp(opcode: i32): void;
@@ -169,7 +172,7 @@
     glMaterialfv_4(face: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glMaterialfv_3(face: i32, pname: i32, params: FloatBuffer | null): void;
+    glMaterialfv_3(face: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
     glMatrixMode(mode: i32): void;
@@ -178,7 +181,7 @@
     glMultMatrixf_2(m: StaticArray<f32> | null, offset: i32): void;
     
 
-    glMultMatrixf_1(m: FloatBuffer | null): void;
+    glMultMatrixf_1(m: JFloatBuffer | null): void;
     
 
     glMultiTexCoord4f(target: i32, s: f32, t: f32, r: f32, q: f32): void;
@@ -187,7 +190,7 @@
     glNormal3f(nx: f32, ny: f32, nz: f32): void;
     
 
-    glNormalPointer(type: i32, stride: i32, pointer: Buffer | null): void;
+    glNormalPointer(type: i32, stride: i32, pointer: JBuffer | null): void;
     
 
     glOrthof(left: f32, right: f32, bottom: f32, top: f32, zNear: f32, zFar: f32): void;
@@ -208,7 +211,7 @@
     glPushMatrix(): void;
     
 
-    glReadPixels(x: i32, y: i32, width: i32, height: i32, format: i32, type: i32, pixels: Buffer | null): void;
+    glReadPixels(x: i32, y: i32, width: i32, height: i32, format: i32, type: i32, pixels: JBuffer | null): void;
     
 
     glRotatef(angle: f32, x: f32, y: f32, z: f32): void;
@@ -241,7 +244,7 @@
     glStencilOp(fail: i32, zfail: i32, zpass: i32): void;
     
 
-    glTexCoordPointer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void;
+    glTexCoordPointer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void;
     
 
     glTexEnvf(target: i32, pname: i32, param: f32): void;
@@ -250,10 +253,10 @@
     glTexEnvfv_4(target: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glTexEnvfv_3(target: i32, pname: i32, params: FloatBuffer | null): void;
+    glTexEnvfv_3(target: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
-    glTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: i32, type: i32, pixels: Buffer | null): void;
+    glTexImage2D(target: i32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: i32, type: i32, pixels: JBuffer | null): void;
     
 
     glTexParameterf(target: i32, pname: i32, param: f32): void;
@@ -262,13 +265,13 @@
     glTexParameteri(target: i32, pname: i32, param: i32): void;
     
 
-    glTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, type: i32, pixels: Buffer | null): void;
+    glTexSubImage2D(target: i32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: i32, type: i32, pixels: JBuffer | null): void;
     
 
     glTranslatef(x: f32, y: f32, z: f32): void;
     
 
-    glVertexPointer(size: i32, type: i32, stride: i32, pointer: Buffer | null): void;
+    glVertexPointer(size: i32, type: i32, stride: i32, pointer: JBuffer | null): void;
     
 
     glViewport(x: i32, y: i32, width: i32, height: i32): void;

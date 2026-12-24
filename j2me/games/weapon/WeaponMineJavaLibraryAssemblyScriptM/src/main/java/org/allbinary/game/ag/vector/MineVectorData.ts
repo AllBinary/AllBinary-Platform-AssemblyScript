@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (MineVectorData.jclinitDone) return;
+        const jsaved = JThrowable.take(); MineVectorData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MineVectorData.jclinitDone = true;
         MineVectorData.jclinit_points(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_MineVectorData_0(): MineVectorData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

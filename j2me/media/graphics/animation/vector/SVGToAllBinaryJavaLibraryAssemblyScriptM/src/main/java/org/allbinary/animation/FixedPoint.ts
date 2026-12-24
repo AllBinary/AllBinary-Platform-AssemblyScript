@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (FixedPoint.jclinitDone) return;
+        const jsaved = JThrowable.take(); FixedPoint.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FixedPoint.jclinitDone = true;
         FixedPoint.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,7 +63,7 @@
     
 
     div(a: i32, b: i32): i32 {
-        return (<i32>(((((<i64>(a))) << 16) / (<i64>(b)))));
+        return (<i32>((jldiv(<i64>((((<i64>(a))) << 16)), <i64>((<i64>(b)))))));
     }
     
 

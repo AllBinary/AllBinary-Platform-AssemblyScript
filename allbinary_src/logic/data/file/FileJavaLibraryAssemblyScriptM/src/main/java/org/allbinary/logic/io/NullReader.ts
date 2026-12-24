@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullReader.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullReader.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullReader.jclinitDone = true;
         NullReader.jclinit_NULL_READER(); if (JThrowable.pending !== null) return;
     }
@@ -50,11 +53,13 @@
     
 
     read_0(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     read_3(cbuf: StaticArray<u16> | null, off: i32, len: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     

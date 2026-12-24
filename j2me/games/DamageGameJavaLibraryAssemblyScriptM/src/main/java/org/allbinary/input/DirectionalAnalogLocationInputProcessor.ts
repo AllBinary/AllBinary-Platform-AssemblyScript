@@ -55,17 +55,18 @@
     
 
     jinit_DirectionalAnalogLocationInputProcessor_1(inputProcessorArray: StaticArray<GameInputProcessor | null> | null): DirectionalAnalogLocationInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AnalogLocationInputProcessor_0();
         this.jfields_DirectionalAnalogLocationInputProcessor();
         this.inputProcessorArray = inputProcessorArray;
         do {
-            this.leftGameKeyEvent = GameKeyEventFactory.getInstance()!.getInstanceForInput(this, this.gameKeyFactory!.LEFT); if (JThrowable.pending !== null) break;
-            this.rightGameKeyEvent = GameKeyEventFactory.getInstance()!.getInstanceForInput(this, this.gameKeyFactory!.RIGHT); if (JThrowable.pending !== null) break;
-            this.upGameKeyEvent = GameKeyEventFactory.getInstance()!.getInstanceForInput(this, this.gameKeyFactory!.UP); if (JThrowable.pending !== null) break;
-            this.downGameKeyEvent = GameKeyEventFactory.getInstance()!.getInstanceForInput(this, this.gameKeyFactory!.DOWN); if (JThrowable.pending !== null) break;
-            this.leftTriggerGameKeyEvent = GameKeyEventFactory.getInstance()!.getInstanceForInput(this, this.gameKeyFactory!.KEY_NUM0); if (JThrowable.pending !== null) break;
-            this.rightTriggerGameKeyEvent = GameKeyEventFactory.getInstance()!.getInstanceForInput(this, this.gameKeyFactory!.KEY_NUM5); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = jnn(GameKeyEventFactory.getInstance()).getInstanceForInput(this, jnn(this.gameKeyFactory).LEFT); if (JThrowable.pending !== null) break; this.leftGameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(GameKeyEventFactory.getInstance()).getInstanceForInput(this, jnn(this.gameKeyFactory).RIGHT); if (JThrowable.pending !== null) break; this.rightGameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(GameKeyEventFactory.getInstance()).getInstanceForInput(this, jnn(this.gameKeyFactory).UP); if (JThrowable.pending !== null) break; this.upGameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(GameKeyEventFactory.getInstance()).getInstanceForInput(this, jnn(this.gameKeyFactory).DOWN); if (JThrowable.pending !== null) break; this.downGameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(GameKeyEventFactory.getInstance()).getInstanceForInput(this, jnn(this.gameKeyFactory).KEY_NUM0); if (JThrowable.pending !== null) break; this.leftTriggerGameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(GameKeyEventFactory.getInstance()).getInstanceForInput(this, jnn(this.gameKeyFactory).KEY_NUM5); if (JThrowable.pending !== null) break; this.rightTriggerGameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return this;
@@ -75,30 +76,31 @@
     
 
     process(allbinaryLayerManager: AllBinaryLayerManager | null, analogLocationInput: AnalogLocationInput | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             let customGPoint: CustomGPoint | null = null;
-            customGPoint = analogLocationInput!.getCustomGPoint(); if (JThrowable.pending !== null) break;
-            let x: i32 = customGPoint!.getX(); if (JThrowable.pending !== null) break;
-            let y: i32 = customGPoint!.getY(); if (JThrowable.pending !== null) break;
-            let leftTrigger: i32 = analogLocationInput!.getLeftTrigger(); if (JThrowable.pending !== null) break;
-            let rightTrigger: i32 = analogLocationInput!.getRightTrigger(); if (JThrowable.pending !== null) break;
+            { const jt = jnn(analogLocationInput).getCustomGPoint(); if (JThrowable.pending !== null) break; customGPoint = jt; }; if (JThrowable.pending !== null) break;
+            let x: i32 = jnn(customGPoint).getX(); if (JThrowable.pending !== null) break;
+            let y: i32 = jnn(customGPoint).getY(); if (JThrowable.pending !== null) break;
+            let leftTrigger: i32 = jnn(analogLocationInput).getLeftTrigger(); if (JThrowable.pending !== null) break;
+            let rightTrigger: i32 = jnn(analogLocationInput).getRightTrigger(); if (JThrowable.pending !== null) break;
             if (x < 0) {
-                this.inputProcessorArray![this.leftGameKeyEvent!.getKey()]!.processAnalog(allbinaryLayerManager, this.leftGameKeyEvent, x); if (JThrowable.pending !== null) break;
+                jnn(JArrays.getn(this.inputProcessorArray, jnn(this.leftGameKeyEvent).getKey())).processAnalog(allbinaryLayerManager, this.leftGameKeyEvent, x); if (JThrowable.pending !== null) break;
             } else if (x > 0) {
-                this.inputProcessorArray![this.rightGameKeyEvent!.getKey()]!.processAnalog(allbinaryLayerManager, this.rightGameKeyEvent, x); if (JThrowable.pending !== null) break;
+                jnn(JArrays.getn(this.inputProcessorArray, jnn(this.rightGameKeyEvent).getKey())).processAnalog(allbinaryLayerManager, this.rightGameKeyEvent, x); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             if (y < 0) {
-                this.inputProcessorArray![this.downGameKeyEvent!.getKey()]!.processAnalog(allbinaryLayerManager, this.downGameKeyEvent, y); if (JThrowable.pending !== null) break;
+                jnn(JArrays.getn(this.inputProcessorArray, jnn(this.downGameKeyEvent).getKey())).processAnalog(allbinaryLayerManager, this.downGameKeyEvent, y); if (JThrowable.pending !== null) break;
             } else if (y > 0) {
-                this.inputProcessorArray![this.upGameKeyEvent!.getKey()]!.processAnalog(allbinaryLayerManager, this.upGameKeyEvent, y); if (JThrowable.pending !== null) break;
+                jnn(JArrays.getn(this.inputProcessorArray, jnn(this.upGameKeyEvent).getKey())).processAnalog(allbinaryLayerManager, this.upGameKeyEvent, y); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             if (leftTrigger > 0) {
-                this.inputProcessorArray![this.leftTriggerGameKeyEvent!.getKey()]!.processAnalog(allbinaryLayerManager, this.leftTriggerGameKeyEvent, leftTrigger); if (JThrowable.pending !== null) break;
+                jnn(JArrays.getn(this.inputProcessorArray, jnn(this.leftTriggerGameKeyEvent).getKey())).processAnalog(allbinaryLayerManager, this.leftTriggerGameKeyEvent, leftTrigger); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             if (rightTrigger > 0) {
-                this.inputProcessorArray![this.rightTriggerGameKeyEvent!.getKey()]!.processAnalog(allbinaryLayerManager, this.rightTriggerGameKeyEvent, rightTrigger); if (JThrowable.pending !== null) break;
+                jnn(JArrays.getn(this.inputProcessorArray, jnn(this.rightTriggerGameKeyEvent).getKey())).processAnalog(allbinaryLayerManager, this.rightTriggerGameKeyEvent, rightTrigger); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put("Unable to process analog input", this, commonStrings!.PROCESS, e); if (JThrowable.pending !== null) return;

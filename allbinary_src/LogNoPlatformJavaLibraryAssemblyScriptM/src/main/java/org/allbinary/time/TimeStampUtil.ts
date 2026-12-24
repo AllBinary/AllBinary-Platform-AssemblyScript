@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (TimeStampUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); TimeStampUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TimeStampUtil.jclinitDone = true;
         TimeStampUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,12 +54,14 @@
     
 
     jinit_TimeStampUtil_0(): TimeStampUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getAsString(): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

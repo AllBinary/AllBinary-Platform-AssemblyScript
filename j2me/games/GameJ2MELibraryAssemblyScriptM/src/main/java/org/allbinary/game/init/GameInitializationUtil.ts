@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (GameInitializationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameInitializationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameInitializationUtil.jclinitDone = true;
         GameInitializationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,32 +65,34 @@
     
 
     initDemo(abeClientInformation: AbeClientInformationInterface | null, canvas: MyCanvas | null, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory | null): void {
+        if (JThrowable.pending !== null) return;
         let mainFeatureFactory: MainFeatureFactory | null = MainFeatureFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (ChangedGameFeatureListener.getInstance()!.isChangedFeature(mainFeatureFactory!.STATIC)) {
+        if (jnp<ChangedGameFeatureListener | null>(ChangedGameFeatureListener.getInstance()).isChangedFeature(mainFeatureFactory!.STATIC)) { if (JThrowable.pending !== null) return;
             let gameInitializationInterface: GameInitializationInterface | null = gameInitializationInterfaceFactoryInterface!.getInstance(); if (JThrowable.pending !== null) return;
             let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
-            if (features!.isFeature(mainFeatureFactory!.LOAD_ALL)) {
+            if (features!.isFeature(mainFeatureFactory!.LOAD_ALL)) { if (JThrowable.pending !== null) return;
                 this.initGame(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface); if (JThrowable.pending !== null) return;
-            } else if (features!.isFeature(mainFeatureFactory!.LOAD_ONDEMAND)) {
+            } else { if (JThrowable.pending !== null) return; if (features!.isFeature(mainFeatureFactory!.LOAD_ONDEMAND)) { if (JThrowable.pending !== null) return;
                 let resourceLoadingLevelFactory: ResourceLoadingLevelFactory | null = ResourceLoadingLevelFactory.getInstance(); if (JThrowable.pending !== null) return;
                 gameInitializationInterface!.init(abeClientInformation, canvas!.getCustomCommandListener(), resourceLoadingLevelFactory!.LOAD_EARLY!.getLevel()); if (JThrowable.pending !== null) return;
                 this.EVENT!.setResourceLoadingLevel(resourceLoadingLevelFactory!.LOAD_EARLY); if (JThrowable.pending !== null) return;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 { JThrowable.raise(new JException().jinit_JException_1("No Loading Feature Available")); return; }
-            } if (JThrowable.pending !== null) return;
-            GameInitializedEventHandler.getInstance()!.fireEvent(this.EVENT); if (JThrowable.pending !== null) return;
+            } } if (JThrowable.pending !== null) return;
+            jnp<GameInitializedEventHandler | null>(GameInitializedEventHandler.getInstance()).fireEvent(this.EVENT); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     initGame(abeClientInformation: AbeClientInformationInterface | null, canvas: MyCanvas | null, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory | null): void {
-        if (ChangedGameFeatureListener.getInstance()!.isChangedFeature(MainFeatureFactory.getInstance()!.STATIC)) {
+        if (JThrowable.pending !== null) return;
+        if (jnp<ChangedGameFeatureListener | null>(ChangedGameFeatureListener.getInstance()).isChangedFeature(jnp<MainFeatureFactory | null>(MainFeatureFactory.getInstance()).STATIC)) { if (JThrowable.pending !== null) return;
             let gameInitializationInterface: GameInitializationInterface | null = gameInitializationInterfaceFactoryInterface!.getInstance(); if (JThrowable.pending !== null) return;
             let resourceLoadingLevelFactory: ResourceLoadingLevelFactory | null = ResourceLoadingLevelFactory.getInstance(); if (JThrowable.pending !== null) return;
             gameInitializationInterface!.init(abeClientInformation, canvas!.getCustomCommandListener(), resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()); if (JThrowable.pending !== null) return;
             this.EVENT!.setResourceLoadingLevel(resourceLoadingLevelFactory!.LOAD_ALL); if (JThrowable.pending !== null) return;
-            GameInitializedEventHandler.getInstance()!.fireEvent(this.EVENT); if (JThrowable.pending !== null) return;
-            ChangedGameFeatureListener.getInstance()!.remove(MainFeatureFactory.getInstance()!.STATIC); if (JThrowable.pending !== null) return;
+            jnp<GameInitializedEventHandler | null>(GameInitializedEventHandler.getInstance()).fireEvent(this.EVENT); if (JThrowable.pending !== null) return;
+            jnp<ChangedGameFeatureListener | null>(ChangedGameFeatureListener.getInstance()).remove(jnp<MainFeatureFactory | null>(MainFeatureFactory.getInstance()).STATIC); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

@@ -27,12 +27,14 @@
     
 
     jinit_ClassUtil_0(): ClassUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static viewAll_2_ObjectString(anyType: Object | null, lineBreak: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (anyType != null) {
             return ClassUtil.viewAll_2_ObjectString(JObject.jclassOf(anyType), lineBreak);
         } else {
@@ -43,6 +45,7 @@
     
 
     static viewAll_2_ClassString(myClass: JClass | null, lineBreak: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (myClass != null) {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
             let classes: StaticArray<JClass | null> | null = myClass!.getClasses(); if (JThrowable.pending !== null) return null;
@@ -58,7 +61,7 @@
             stringBuffer!.append(lineBreak); if (JThrowable.pending !== null) return null;
             for (let index: i32 = 0; index < classes!.length; index++) {
                 stringBuffer!.append("Class: "); if (JThrowable.pending !== null) return null;
-                stringBuffer!.append(classes![index]!.getName()); if (JThrowable.pending !== null) return null;
+                stringBuffer!.append(jnp(JArrays.get(classes, index)).getName()); if (JThrowable.pending !== null) return null;
                 stringBuffer!.append(lineBreak); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             stringBuffer!.append(InterfaceUtil.viewAll(myClass, lineBreak)); if (JThrowable.pending !== null) return null;

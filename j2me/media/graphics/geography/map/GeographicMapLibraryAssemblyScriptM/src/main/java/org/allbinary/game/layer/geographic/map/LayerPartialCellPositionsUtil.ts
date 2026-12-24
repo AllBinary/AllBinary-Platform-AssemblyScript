@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (LayerPartialCellPositionsUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerPartialCellPositionsUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerPartialCellPositionsUtil.jclinitDone = true;
         LayerPartialCellPositionsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     getAll(geographicMapInterface: BasicGeographicMap | null, layerInterface: AllBinaryLayer | null, reusableList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         reusableList!.clear(); if (JThrowable.pending !== null) return null;
         let topLeftGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP(), layerInterface!.getYP()); if (JThrowable.pending !== null) return null;
         let topRightGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() + layerInterface!.getWidth(), layerInterface!.getYP()); if (JThrowable.pending !== null) return null;
@@ -64,10 +68,10 @@
         if (topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition) {
             reusableList!.add(topRightGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomLeftGeographicMapCellPosition)) {
+        if (bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomLeftGeographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
             reusableList!.add(bottomLeftGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomRightGeographicMapCellPosition)) {
+        if (bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomRightGeographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
             reusableList!.add(bottomRightGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return reusableList;
@@ -75,6 +79,7 @@
     
 
     getAllDXY(geographicMapInterface: BasicGeographicMap | null, layerInterface: AllBinaryLayer | null, dx: i32, dy: i32, reusableList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         reusableList!.clear(); if (JThrowable.pending !== null) return null;
         let topLeftGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() + dx, layerInterface!.getYP() + dy); if (JThrowable.pending !== null) return null;
         let topRightGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterface!.getCellPositionAtXYNoThrow(layerInterface!.getXP() + layerInterface!.getWidth() + dx, layerInterface!.getYP() + dy); if (JThrowable.pending !== null) return null;
@@ -86,10 +91,10 @@
         if (topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition) {
             reusableList!.add(topRightGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomLeftGeographicMapCellPosition)) {
+        if (bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomLeftGeographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
             reusableList!.add(bottomLeftGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomRightGeographicMapCellPosition)) {
+        if (bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList!.contains(bottomRightGeographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
             reusableList!.add(bottomRightGeographicMapCellPosition); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return reusableList;

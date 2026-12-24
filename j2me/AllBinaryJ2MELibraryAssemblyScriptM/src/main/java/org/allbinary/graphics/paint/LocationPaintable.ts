@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LocationPaintable.jclinitDone) return;
+        const jsaved = JThrowable.take(); LocationPaintable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LocationPaintable.jclinitDone = true;
         LocationPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

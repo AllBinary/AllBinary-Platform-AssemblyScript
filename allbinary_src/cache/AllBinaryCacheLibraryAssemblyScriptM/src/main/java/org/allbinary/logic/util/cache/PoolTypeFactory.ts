@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (PoolTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PoolTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PoolTypeFactory.jclinitDone = true;
         PoolTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -29,7 +32,7 @@
     VECTOR_POOL: PoolType | null = null;
 
     jfields_PoolTypeFactory(): void {
-    this.VECTOR_POOL = new PoolType().jinit_PoolType_1(CacheTypeFactory.getInstance()!.NO_CACHE);
+    this.VECTOR_POOL = new PoolType().jinit_PoolType_1(jnp<CacheTypeFactory | null>(CacheTypeFactory.getInstance()).NO_CACHE);
     }
 
     jinit_PoolTypeFactory_0(): PoolTypeFactory {

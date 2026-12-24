@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OperatingSystemFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OperatingSystemFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OperatingSystemFactory.jclinitDone = true;
         OperatingSystemFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -58,6 +61,7 @@
     
 
     jinit_OperatingSystemFactory_0(): OperatingSystemFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OperatingSystemFactory();
         return this;
@@ -65,12 +69,13 @@
     
 
     getOperatingSystemInstance(): GenericOperatingSystem | null {
+        if (JThrowable.pending !== null) return null;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
         do {
-            let osString: string | null = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("OperatingSystem Info: ")!.append(JObject.jtoString(this.genericOperatingSystem))); if (JThrowable.pending !== null) break;
+            let osString: string | null = JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("OperatingSystem Info: ")).append(JObject.jtoString(this.genericOperatingSystem))); if (JThrowable.pending !== null) break;
             JSystem.println(jstr(osString)); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(osString, this, commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.logUtil).putF(osString, this, jnn(commonStrings).GET_INSTANCE); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

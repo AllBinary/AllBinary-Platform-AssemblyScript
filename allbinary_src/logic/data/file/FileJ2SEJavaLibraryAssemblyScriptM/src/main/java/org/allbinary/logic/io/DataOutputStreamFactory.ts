@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DataOutputStreamFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); DataOutputStreamFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DataOutputStreamFactory.jclinitDone = true;
         DataOutputStreamFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     getInstanceForAbFile(file: AbFile | null): AbDataOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         let idFileOutputStream: AbFileOutputStream | null = AbFileOutputStream.createFromAbFile(file); if (JThrowable.pending !== null) return null;
         let idOutData: AbDataOutputStream | null = new AbDataOutputStream().jinit_AbDataOutputStream_1(idFileOutputStream); if (JThrowable.pending !== null) return null;
         return idOutData;
@@ -61,6 +65,7 @@
     
 
     getInstance2(filePath: string | null, fileName: string | null): AbDataOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         let fileStreamFactory: FileStreamFactory | null = FileStreamFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let fileOutputStream: AbFileOutputStream | null = fileStreamFactory!.getFileOutputStreamInstance(filePath, fileName); if (JThrowable.pending !== null) return null;
         let idOutData: AbDataOutputStream | null = new AbDataOutputStream().jinit_AbDataOutputStream_1(fileOutputStream); if (JThrowable.pending !== null) return null;

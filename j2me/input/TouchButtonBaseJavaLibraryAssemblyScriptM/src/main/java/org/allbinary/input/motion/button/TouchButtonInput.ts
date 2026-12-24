@@ -43,6 +43,7 @@
     
 
     jinit_TouchButtonInput_2(id: i32, name: string | null): TouchButtonInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Input_2(id, name);
         this.jfields_TouchButtonInput();
         let inputFactory: InputFactory | null = InputFactory.getInstance(); if (JThrowable.pending !== null) return this;
@@ -52,10 +53,11 @@
     
 
     update(inputToGameKeyMapping: InputToGameKeyMapping | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let gameKey: GameKey | null = inputToGameKeyMapping!.getInstance1(this.getId()); if (JThrowable.pending !== null) break;
-            this.gameKeyEvent = this.gameKeyEventFactory!.getInstanceForInput(this, gameKey); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            let gameKey: GameKey | null = jnn(inputToGameKeyMapping).getInstance1(this.getId()); if (JThrowable.pending !== null) break;
+            { const jt = jnn(this.gameKeyEventFactory).getInstanceForInput(this, gameKey); if (JThrowable.pending !== null) break; this.gameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.UPDATE, e); if (JThrowable.pending !== null) return;

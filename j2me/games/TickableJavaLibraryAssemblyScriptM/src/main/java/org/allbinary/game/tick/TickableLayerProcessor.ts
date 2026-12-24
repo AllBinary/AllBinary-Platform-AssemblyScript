@@ -26,21 +26,24 @@
     
 
     jinit_TickableLayerProcessor_0(): TickableLayerProcessor {
-        super.jinit_LayerProcessor_1(new TickableLayerManager().jinit_TickableLayerManager_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerProcessor_1(new TickableLayerManager().jinit_TickableLayerManager_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAt(allBinaryLayerManager: AllBinaryLayerManager | null, layerInterface: AllBinaryLayer | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let tickableInterface: TickableInterface | null = changetype<TickableInterface | null>(layerInterface);
         tickableInterface!.processTick(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     isProcessorLayer(layerInterface: AllBinaryLayer | null): bool {
-        if (layerInterface!.implmentsTickableInterface()) {
+        if (JThrowable.pending !== null) return false;
+        if (layerInterface!.implmentsTickableInterface()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

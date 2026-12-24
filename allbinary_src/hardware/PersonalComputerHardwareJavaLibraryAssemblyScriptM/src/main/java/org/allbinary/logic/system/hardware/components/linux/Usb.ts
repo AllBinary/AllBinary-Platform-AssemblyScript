@@ -30,6 +30,7 @@
     
 
     jinit_Usb_1(data: string | null): Usb {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Usb();
         this.data = data;

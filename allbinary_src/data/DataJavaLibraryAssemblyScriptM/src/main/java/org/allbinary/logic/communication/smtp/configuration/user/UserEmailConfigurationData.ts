@@ -24,6 +24,7 @@
     
 
     jinit_UserEmailConfigurationData_0(): UserEmailConfigurationData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

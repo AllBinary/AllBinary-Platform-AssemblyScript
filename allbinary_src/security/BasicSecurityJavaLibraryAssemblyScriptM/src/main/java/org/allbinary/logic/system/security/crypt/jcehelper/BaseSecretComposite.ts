@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (BaseSecretComposite.jclinitDone) return;
+        const jsaved = JThrowable.take(); BaseSecretComposite.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BaseSecretComposite.jclinitDone = true;
         BaseSecretComposite.jclinit_NULL_SECRET_COMPOSITE(); if (JThrowable.pending !== null) return;
     }
@@ -49,12 +52,14 @@
     
 
     encrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
-        return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
     }
     
 
     decrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
-        return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
     }
 }
 

@@ -32,24 +32,28 @@
     
 
     paint_3(alphaBitmap: OpenGLBitmap | null, originalBitmap: OpenGLBitmap | null, index: i32): OpenGLBitmap | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     paint_4(colorBitmap: OpenGLBitmap | null, originalBitmap: OpenGLBitmap | null, alpha: i32, basicColor: BasicColor | null): OpenGLBitmap | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     createImage(name: string | null): OpenGLBitmap | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     createImageFromInputStream(inputStream: JInputStream | null): OpenGLBitmap | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

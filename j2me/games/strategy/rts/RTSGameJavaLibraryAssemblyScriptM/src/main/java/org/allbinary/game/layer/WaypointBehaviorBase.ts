@@ -43,15 +43,17 @@
     
 
     jinit_WaypointBehaviorBase_0(): WaypointBehaviorBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_WaypointBehaviorBase();
-        this.ownedWaypointList = new BasicArrayListS().jinit_BasicArrayListS_1(1); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListS().jinit_BasicArrayListS_1(1); if (JThrowable.pending !== null) return this; this.ownedWaypointList = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 
@@ -75,6 +77,7 @@
     
 
     setWaypoint(waypoint: WaypointBase | null): void {
+        if (JThrowable.pending !== null) return;
         this.waypoint = waypoint;
     }
     
@@ -85,48 +88,56 @@
     
 
     getMovementLogicAsString(): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     isWaypointListEmptyOrOnlyTargets(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     isInSensorRange(layerInterface: CollidableDestroyableDamageableLayer | null, targetDistance: i32): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     getCurrentTargetLayerInterface(): CollidableDestroyableDamageableLayer | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCurrentTargetingStateString(): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     isTrackingWaypoint(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     getCurrentPathGeographicMapCellPosition(): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getCurrentGeographicMapCellHistory(): GeographicMapCellHistory | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
@@ -138,39 +149,46 @@
     
 
     getNextUnvisitedPathGeographicMapCellPosition(): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     needToMove(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
     
 
     setWaypointPathsList(waypointPathsList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getWaypointPathsList(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     setTarget(layerInterface: PathFindingLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     setTargetWithDistance(layerInterface: PathFindingLayerInterface | null, anotherTargetDistance: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     clearTarget(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     

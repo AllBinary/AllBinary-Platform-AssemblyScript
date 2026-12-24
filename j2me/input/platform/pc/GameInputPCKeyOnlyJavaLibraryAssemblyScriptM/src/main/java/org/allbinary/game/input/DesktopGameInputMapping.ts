@@ -29,6 +29,7 @@
     
 
     getDefault(): InputToGameKeyMapping | null {
+        if (JThrowable.pending !== null) return null;
         return new DesktopDefaultGameInputMapping().jinit_DesktopDefaultGameInputMapping_0()!.getInputMapping();
     }
 }

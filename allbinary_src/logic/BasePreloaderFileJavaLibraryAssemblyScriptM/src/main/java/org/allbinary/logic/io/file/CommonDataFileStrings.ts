@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CommonDataFileStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); CommonDataFileStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CommonDataFileStrings.jclinitDone = true;
         CommonDataFileStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

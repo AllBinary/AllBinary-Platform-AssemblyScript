@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (QuoteRequestData.jclinitDone) return;
+        const jsaved = JThrowable.take(); QuoteRequestData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         QuoteRequestData.jclinitDone = true;
         QuoteRequestData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_QuoteRequestData_0(): QuoteRequestData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_QuoteRequestData();
         return this;

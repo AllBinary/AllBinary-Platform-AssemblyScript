@@ -37,20 +37,22 @@
     
 
     jinit_MotionEventFactory_2(source: Object | null, id: i32): MotionEventFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MotionEventFactory();
         this.source = source;
         this.id = id;
-        MotionEventFactory.index = TouchMotionGestureFactory.getInstance()!.LAST_MOTION!.getId(); if (JThrowable.pending !== null) return this;
+        { const jt = jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).LAST_MOTION!.getId(); if (JThrowable.pending !== null) return this; MotionEventFactory.index = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstance(): AllBinaryEventObject | null {
+        if (JThrowable.pending !== null) return null;
         let inputFactory: InputFactory | null = InputFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let input: Input | null = inputFactory!.getInstanceById(MotionEventFactory.index++); if (JThrowable.pending !== null) return null;
         if (input == inputFactory!.NO_INPUT) {
-            return new MotionGestureEvent().jinit_MotionGestureEvent_3(this.source, this.id, changetype<MotionGestureInput | null>(TouchMotionGestureFactory.getInstance()!.NO_MOTION));
+            return new MotionGestureEvent().jinit_MotionGestureEvent_3(this.source, this.id, changetype<MotionGestureInput | null>(jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).NO_MOTION));
         } else {
             return new MotionGestureEvent().jinit_MotionGestureEvent_3(this.source, this.id, changetype<MotionGestureInput | null>(input));
         } if (JThrowable.pending !== null) return null;

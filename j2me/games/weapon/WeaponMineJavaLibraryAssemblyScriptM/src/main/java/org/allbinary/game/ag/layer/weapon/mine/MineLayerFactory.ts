@@ -31,6 +31,7 @@
     
 
     jinit_MineLayerFactory_1(viewPositionFactoryInterface: ViewPositionFactoryInterface | null): MineLayerFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MineLayerFactory();
         this.viewPositionFactoryInterface = viewPositionFactoryInterface;
@@ -39,6 +40,7 @@
     
 
     getInstance(): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         return new MineLayer().jinit_MineLayer_1(this.viewPositionFactoryInterface!.getInstance());
     }
 }

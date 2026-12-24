@@ -31,6 +31,7 @@
     
 
     jinit_SingleAnalogControllerVisitor_1(playerInputId: i32): SingleAnalogControllerVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AnalogControllerVisitor_0();
         this.jfields_SingleAnalogControllerVisitor();
         this.playerInputId = playerInputId;
@@ -39,7 +40,8 @@
     
 
     process(allbinaryLayerManager: AllBinaryLayerManager | null, analogLocationInputProcessor: AnalogLocationInputProcessor | null): void {
-        let analogLocationInput: AnalogLocationInput | null = AnalogLocationInputFactory.getInstance()!.getInstanceForPlayer(this.playerInputId); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let analogLocationInput: AnalogLocationInput | null = jnp<AnalogLocationInputFactory | null>(AnalogLocationInputFactory.getInstance()).getInstanceForPlayer(this.playerInputId); if (JThrowable.pending !== null) return;
         analogLocationInputProcessor!.process(allbinaryLayerManager, analogLocationInput); if (JThrowable.pending !== null) return;
     }
 }

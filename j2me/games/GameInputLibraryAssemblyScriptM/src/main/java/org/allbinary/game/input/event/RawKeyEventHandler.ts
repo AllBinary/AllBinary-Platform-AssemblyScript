@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (RawKeyEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); RawKeyEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RawKeyEventHandler.jclinitDone = true;
         RawKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,63 +66,71 @@
     
 
     jinit_RawKeyEventHandler_0(): RawKeyEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RawKeyEventHandler();
-        this.eventListenerInterfaceList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.eventListenerInterfaceList = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     removeAllListeners(): void {
-        this.eventListenerInterfaceList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return; this.eventListenerInterfaceList = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     addListeners(vector: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let eventListenerInterface: RawKeyEventListener | null = null;
         let size: i32 = vector!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
-            eventListenerInterface = changetype<RawKeyEventListener | null>(vector!.get(index)); if (JThrowable.pending !== null) return;
+            { const jt = changetype<RawKeyEventListener | null>(vector!.get(index)); if (JThrowable.pending !== null) return; eventListenerInterface = jt; }; if (JThrowable.pending !== null) return;
             this.addListener(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     addListenerSingleThreaded(eventListenerInterface: RawKeyEventListener | null): void {
-        if (!this.eventListenerInterfaceList!.contains(eventListenerInterface)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.eventListenerInterfaceList!.contains(eventListenerInterface)) { if (JThrowable.pending !== null) return;
             this.eventListenerInterfaceList!.add(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     addListener(eventListenerInterface: RawKeyEventListener | null): void {
-        if (!this.eventListenerInterfaceList!.contains(eventListenerInterface)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.eventListenerInterfaceList!.contains(eventListenerInterface)) { if (JThrowable.pending !== null) return;
             this.eventListenerInterfaceList!.add(eventListenerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeListenerSingleThreaded(eventListenerInterface: RawKeyEventListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.eventListenerInterfaceList!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: RawKeyEventListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.eventListenerInterfaceList!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     fireEvent(keyCode: i32, deviceId: i32, repeated: bool): void {
+        if (JThrowable.pending !== null) return;
         let eventListenerInterface: RawKeyEventListener | null = null;
         let index: i32 = 0;
-        while (index < this.eventListenerInterfaceList!.size()) {
+        while ((index < this.eventListenerInterfaceList!.size()) && JThrowable.pending === null) {
             do {
-                eventListenerInterface = changetype<RawKeyEventListener | null>(this.eventListenerInterfaceList!.get(index)); if (JThrowable.pending !== null) break;
+                { const jt = changetype<RawKeyEventListener | null>(jnn(this.eventListenerInterfaceList).get(index)); if (JThrowable.pending !== null) break; eventListenerInterface = jt; }; if (JThrowable.pending !== null) break;
                 this.process(keyCode, deviceId, repeated, eventListenerInterface); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-                this.logUtil!.put(commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             index++;
         } if (JThrowable.pending !== null) return;
@@ -127,6 +138,7 @@
     
 
     process(keyCode: i32, deviceId: i32, repeated: bool, eventListenerInterface: RawKeyEventListener | null): void {
+        if (JThrowable.pending !== null) return;
         eventListenerInterface!.onEventRaw(keyCode, deviceId, repeated); if (JThrowable.pending !== null) return;
     }
     
@@ -137,17 +149,18 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(RawKeyEventHandler.TOTAL_LISTENERS); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.eventListenerInterfaceList!.size()); if (JThrowable.pending !== null) return null;
         let eventListenerInterface: RawKeyEventListener | null = null;
         let index: i32 = 0;
-        while (index < this.eventListenerInterfaceList!.size()) {
+        while ((index < this.eventListenerInterfaceList!.size()) && JThrowable.pending === null) {
             do {
-                eventListenerInterface = changetype<RawKeyEventListener | null>(this.eventListenerInterfaceList!.get(index)); if (JThrowable.pending !== null) break;
-                stringBuffer!.append(RawKeyEventHandler.LISTENER_LABEL); if (JThrowable.pending !== null) break;
-                stringBuffer!.append(JObject.jtoString(eventListenerInterface)); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                { const jt = changetype<RawKeyEventListener | null>(jnn(this.eventListenerInterfaceList).get(index)); if (JThrowable.pending !== null) break; eventListenerInterface = jt; }; if (JThrowable.pending !== null) break;
+                jnn(stringBuffer).append(RawKeyEventHandler.LISTENER_LABEL); if (JThrowable.pending !== null) break;
+                { const jarg1 = JObject.jtoString(eventListenerInterface); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.TOSTRING, e); if (JThrowable.pending !== null) return null;

@@ -29,7 +29,8 @@
     
 
     jinit_ImageArraySingletonAnimationInterfaceFactory_1(imageArray: StaticArray<Image | null> | null): ImageArraySingletonAnimationInterfaceFactory {
-        super.jinit_SingletonAnimationInterfaceFactory_1(new ImageArrayAnimation().jinit_ImageArrayAnimation_2(imageArray, AnimationBehavior.getInstance()));
+        if (JThrowable.pending !== null) return this;
+        super.jinit_SingletonAnimationInterfaceFactory_1(new ImageArrayAnimation().jinit_ImageArrayAnimation_2(imageArray, AnimationBehavior.getInstance())); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

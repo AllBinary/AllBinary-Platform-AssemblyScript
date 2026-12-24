@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ContextConfigurationData.jclinitDone) return;
+        const jsaved = JThrowable.take(); ContextConfigurationData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ContextConfigurationData.jclinitDone = true;
         ContextConfigurationData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -47,8 +50,8 @@
 
     jfields_ContextConfigurationData(): void {
     this.NAME = "CONTEXT_CONFIGURATION_NAME";
-    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.UNCRYPTED_EXTENSION;
-    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.ENCRYPTED_EXTENSION;
+    this.UNCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).UNCRYPTED_EXTENSION;
+    this.ENCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).ENCRYPTED_EXTENSION;
     }
     
 
@@ -58,6 +61,7 @@
     
 
     jinit_ContextConfigurationData_0(): ContextConfigurationData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ContextConfigurationData();
         return this;

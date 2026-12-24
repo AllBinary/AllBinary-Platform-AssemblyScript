@@ -14,6 +14,9 @@
 
     static jclinit(): void {
         if (FontDebugBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); FontDebugBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FontDebugBase.jclinitDone = true;
         FontDebugBase.jclinit_instanceBase(); if (JThrowable.pending !== null) return;
     }

@@ -31,15 +31,17 @@
     
 
     jinit_SecuredNativeLibraryHelperWrapper_1(securedNativeLibraryInterface: SecuredNativeLibraryInterface | null): SecuredNativeLibraryHelperWrapper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_NativeLibraryHelperWrapper_1(securedNativeLibraryInterface!.getLibraryName());
-        this.jfields_SecuredNativeLibraryHelperWrapper();
+        this.jfields_SecuredNativeLibraryHelperWrapper(); if (JThrowable.pending !== null) return this;
         this.securedNativeLibraryInterface = securedNativeLibraryInterface;
         return this;
     }
     
 
     unlock(abeClientInformation: AbeClientInformationInterface | null): bool {
-        return this.securedNativeLibraryInterface!.unlock(AbKeys.getInstance()!.getKey(abeClientInformation, this.securedNativeLibraryInterface!.getName()));
+        if (JThrowable.pending !== null) return false;
+        return this.securedNativeLibraryInterface!.unlock(jnp<AbKeys | null>(AbKeys.getInstance()).getKey(abeClientInformation, this.securedNativeLibraryInterface!.getName()));
     }
 }
 

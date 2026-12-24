@@ -37,6 +37,7 @@
     
 
     jinit_SaveHighScoreRunnable_2(isLast: bool, textBox: HighScoreTextBox | null): SaveHighScoreRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SaveHighScoreRunnable();
         this.isLast = isLast;
@@ -46,14 +47,15 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
         do {
             if (this.isLast) {
-                this.textBox!.submit(); if (JThrowable.pending !== null) break;
+                jnn(this.textBox).submit(); if (JThrowable.pending !== null) break;
             } else {
-                this.textBox!.saveHighScore(); if (JThrowable.pending !== null) break;
+                jnn(this.textBox).saveHighScore(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             logUtil!.put(commonStrings!.EXCEPTION, this, "run", e); if (JThrowable.pending !== null) return;

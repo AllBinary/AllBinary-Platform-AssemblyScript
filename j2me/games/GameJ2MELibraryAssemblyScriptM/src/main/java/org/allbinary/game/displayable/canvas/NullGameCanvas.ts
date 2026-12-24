@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (NullGameCanvas.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullGameCanvas.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullGameCanvas.jclinitDone = true;
         NullGameCanvas.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -47,7 +50,7 @@
         NullGameCanvas.jv_instance = value;
     }
     static jclinit_instance(): void {
-        NullGameCanvas.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        NullGameCanvas.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     @lazy static readonly NO_GAME: string | null = "No Background Game";
     static readonly TYPE: i32 = 1;
@@ -59,11 +62,12 @@
     
 
     static createNull(): NullGameCanvas | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return new NullGameCanvas().jinit_NullGameCanvas_1(AllBinaryGameLayerManager.getNullInstance());
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = new NullGameCanvas().jinit_NullGameCanvas_1(AllBinaryGameLayerManager.getNullInstance()); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            LogUtil.getInstance()!.put(CommonStrings.getInstance()!.EXCEPTION, "NullGameCanvas", CommonStrings.getInstance()!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
+            jnp<LogUtil | null>(LogUtil.getInstance()).put(jnp<CommonStrings | null>(CommonStrings.getInstance()).EXCEPTION, "NullGameCanvas", jnp<CommonStrings | null>(CommonStrings.getInstance()).GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -71,14 +75,16 @@
     
 
     static getInstance(): NullGameCanvas | null {
-        if (NullGameCanvas.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            NullGameCanvas.instance = NullGameCanvas.createNull(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (NullGameCanvas.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = NullGameCanvas.createNull(); if (JThrowable.pending !== null) return null; NullGameCanvas.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<NullGameCanvas | null>(NullGameCanvas.instance);
     }
     
 
     static createCanvas(gameLayerManager: AllBinaryGameLayerManager | null): NullGameCanvas | null {
+        if (JThrowable.pending !== null) return null;
         let nullGameCanvas: NullGameCanvas | null = new NullGameCanvas().jinit_NullGameCanvas_1(gameLayerManager); if (JThrowable.pending !== null) return null;
         nullGameCanvas!.setInitialized(true); if (JThrowable.pending !== null) return null;
         nullGameCanvas!.setTitle(NullGameCanvas.NO_GAME); if (JThrowable.pending !== null) return null;
@@ -87,8 +93,9 @@
     
 
     jinit_NullGameCanvas_1(gameLayerManager: AllBinaryGameLayerManager | null): NullGameCanvas {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryGameCanvas_5(NullCommandListener.NULL_COMMAND_LISTENER, gameLayerManager, NoHighScoresFactory.getInstance(), BasicBuildGameInitializerFactory.NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY, false);
-        this.jfields_NullGameCanvas();
+        this.jfields_NullGameCanvas(); if (JThrowable.pending !== null) return this;
         super.setWait(1200); if (JThrowable.pending !== null) return this;
         return this;
     }
@@ -100,6 +107,7 @@
     
 
     setRunning(running: bool): void {
+        if (JThrowable.pending !== null) return;
         this.runningNull = running;
     }
     
@@ -110,16 +118,19 @@
     
 
     pause(): void {
+        if (JThrowable.pending !== null) return;
         this.setPaused(true); if (JThrowable.pending !== null) return;
     }
     
 
     unPause(): void {
+        if (JThrowable.pending !== null) return;
         this.setPaused(false); if (JThrowable.pending !== null) return;
     }
     
 
     initCommands(cmdListener: CommandListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.removeAllCommands(); if (JThrowable.pending !== null) return;
         this.setCommandListener(cmdListener); if (JThrowable.pending !== null) return;
     }
@@ -134,10 +145,11 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF(this.commonStrings!.START_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).END_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

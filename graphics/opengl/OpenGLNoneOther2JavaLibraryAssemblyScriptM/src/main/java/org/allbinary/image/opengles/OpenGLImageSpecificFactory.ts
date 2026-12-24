@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OpenGLImageSpecificFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLImageSpecificFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLImageSpecificFactory.jclinitDone = true;
         OpenGLImageSpecificFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

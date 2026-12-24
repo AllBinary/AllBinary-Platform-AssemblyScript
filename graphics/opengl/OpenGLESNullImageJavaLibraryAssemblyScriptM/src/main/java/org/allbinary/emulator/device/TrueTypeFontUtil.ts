@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (TrueTypeFontUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); TrueTypeFontUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TrueTypeFontUtil.jclinitDone = true;
         TrueTypeFontUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_TrueTypeFontUtil_0(): TrueTypeFontUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TrueTypeFontUtilBase_1(1);
         this.jfields_TrueTypeFontUtil();
         return this;
@@ -64,18 +68,21 @@
     
 
     getAsTextureSize(textureSize: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     getCellSize(cellSize: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     getFontBitmap(filename: string | null, fontSize: i32, cellSize: i32, basicColor: BasicColor | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
@@ -86,12 +93,14 @@
     
 
     getFontBitmapGL(gl: GL10 | null, filename: string | null, cellSize: i32, basicColor: BasicColor | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getFontWidths(filename: string | null, fontSize: i32): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

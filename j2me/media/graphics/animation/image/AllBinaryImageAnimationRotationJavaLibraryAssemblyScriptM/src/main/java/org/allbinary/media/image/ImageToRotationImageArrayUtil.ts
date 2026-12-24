@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ImageToRotationImageArrayUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageToRotationImageArrayUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageToRotationImageArrayUtil.jclinitDone = true;
         ImageToRotationImageArrayUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,18 +52,20 @@
     
 
     jinit_ImageToRotationImageArrayUtil_0(): ImageToRotationImageArrayUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     generate(image: Image | null, angleIncrement: i32, totalAngle: i32): StaticArray<Image | null> | null {
+        if (JThrowable.pending !== null) return null;
         let imageRotationUtil: ImageRotationUtil | null = ImageRotationUtil.getInstance(); if (JThrowable.pending !== null) return null;
-        let totalFrames: i32 = totalAngle / angleIncrement;
+        let totalFrames: i32 = jidiv(<i32>(totalAngle), <i32>(angleIncrement)); if (JThrowable.pending !== null) return null;
         let imageArray: StaticArray<Image | null> | null = new StaticArray<Image | null>(totalFrames);
-        imageArray![0] = image;
+        JArrays.put(imageArray, 0, image); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 1; index < totalFrames; index++) {
-            imageArray![index] = imageRotationUtil!.createRotatedImage(image, index * angleIncrement); if (JThrowable.pending !== null) return null;
+            JArrays.put(imageArray, index, imageRotationUtil!.createRotatedImage(image, index * angleIncrement)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return imageArray;
     }

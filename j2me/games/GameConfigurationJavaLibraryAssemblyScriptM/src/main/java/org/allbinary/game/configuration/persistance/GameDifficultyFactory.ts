@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GameDifficultyFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameDifficultyFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameDifficultyFactory.jclinitDone = true;
         GameDifficultyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     setLevel(level: i32): void {
+        if (JThrowable.pending !== null) return;
         this.level = level;
     }
     

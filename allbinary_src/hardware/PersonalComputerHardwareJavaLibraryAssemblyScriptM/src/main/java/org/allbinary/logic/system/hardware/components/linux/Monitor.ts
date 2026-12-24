@@ -30,6 +30,7 @@
     
 
     jinit_Monitor_1(data: string | null): Monitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Monitor();
         this.data = data;

@@ -29,12 +29,14 @@
     
 
     jinit_VisualWaypointLayer_10(remoteInfo: RemoteInfo | null, parentLayer: PathFindingLayerInterface | null, groupInterface: StaticArray<Group | null> | null, rootName: string | null, name: string | null, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface | null, rectangle: Rectangle | null, x: i32, y: i32): VisualWaypointLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_WaypointLayer_10(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y);
         return this;
     }
     
 
     createHudPaintable(): SelectionHudPaintable | null {
+        if (JThrowable.pending !== null) return null;
         let rtsLayerHudPaintable: WaypointInfoHudPaintable | null = WaypointInfoHudPaintableSingleton.getInstance(); if (JThrowable.pending !== null) return null;
         rtsLayerHudPaintable!.setBasicColorP(this.allBinaryGameLayerManagerP!.getForegroundBasicColor()); if (JThrowable.pending !== null) return null;
         rtsLayerHudPaintable!.setRtsLayer(this); if (JThrowable.pending !== null) return null;
@@ -43,6 +45,7 @@
     
 
     getHudPaintable(): SelectionHudPaintable | null {
+        if (JThrowable.pending !== null) return null;
         let rtsLayerHudPaintable: WaypointInfoHudPaintable | null = WaypointInfoHudPaintableSingleton.getInstance(); if (JThrowable.pending !== null) return null;
         return rtsLayerHudPaintable;
     }

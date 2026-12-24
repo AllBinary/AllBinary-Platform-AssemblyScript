@@ -34,6 +34,7 @@
     
 
     visitBool(visitorInterface: Visitor | null): bool {
+        if (JThrowable.pending !== null) return false;
         let result: JBoolean | null = changetype<JBoolean | null>(visitorInterface!.visit_1_Object(this.nullUtil!.NULL_OBJECT)); if (JThrowable.pending !== null) return false;
         let result2: bool = result!.booleanValue(); if (JThrowable.pending !== null) return false;
         return result2;
@@ -41,25 +42,26 @@
     
 
     visit(visitorInterface: Visitor | null, timeDelayHelper: TimeDelayHelper | null): void {
+        if (JThrowable.pending !== null) return;
         let tookTooLong: bool = false;
         let WAITING_FOR: string | null = "Waiting for: ";
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(WAITING_FOR)!.append(StringUtil.getInstance()!.toString1(visitorInterface))), this, this.commonStrings!.VISIT); if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(WAITING_FOR)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(visitorInterface))), this, this.commonStrings!.VISIT); if (JThrowable.pending !== null) return;
         let index: i32 = 0;
-        while (this.visitBool(visitorInterface)) {
-            if (index % 10 == 0) {
-                PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(WAITING_FOR)!.appendint(index)), this, this.commonStrings!.VISIT); if (JThrowable.pending !== null) return;
+        while ((this.visitBool(visitorInterface)) && JThrowable.pending === null) {
+            if (index % 10 == 0) { if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(WAITING_FOR)).appendint(index)), this, this.commonStrings!.VISIT); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             index++;
             {
                 this.threadObjectUtil!.waitObjectFor(this, 1800); if (JThrowable.pending !== null) return;
             }
-            if (timeDelayHelper!.isTimeTNT()) {
+            if (timeDelayHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
                 tookTooLong = true;
                 break;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         if (tookTooLong) {
-            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.VISIT, new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Took Too Long: ")!.append(StringUtil.getInstance()!.toString1(visitorInterface))))); if (JThrowable.pending !== null) return;
+            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.VISIT, new JException().jinit_JException_1(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Took Too Long: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(visitorInterface))))); if (JThrowable.pending !== null) return;
         } else {
             PreLogUtil.put(JObject.jtoString(timeDelayHelper), this, this.commonStrings!.VISIT); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -67,6 +69,7 @@
     
 
     stopWaiting(): void {
+        if (JThrowable.pending !== null) return;
         {
             this.threadObjectUtil!.notifyObject(this); if (JThrowable.pending !== null) return;
         }

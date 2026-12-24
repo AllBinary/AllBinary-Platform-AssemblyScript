@@ -54,7 +54,7 @@
     
     
     this.myFontProcessor = new UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-    this.costString = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
+    this.costString = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_CHAR_ARRAY;
     this.len = 0;
     this.adjustedCostX = 0;
     this.fontHeight = 0;
@@ -62,6 +62,7 @@
     
 
     jinit_RTSLayerCostAnimation_2(image: Image | null, layerInterfaceFactoryInterface: CostLayerInterfaceFactoryInterface | null): RTSLayerCostAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_RTSLayerCostAnimation();
         this.image = image;
@@ -72,22 +73,25 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.adjustedCostX = font!.stringWidth(this.DOLLAR); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = font!.stringWidth(this.DOLLAR); if (JThrowable.pending !== null) return; this.adjustedCostX = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     onEvent(event: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onTechEvent(event: AllBinaryEventObject | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             this.update(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "onTechEvent", e); if (JThrowable.pending !== null) return;
@@ -96,13 +100,15 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         this.len = 0;
-        this.costString = this.primitiveLongUtil!.getCharArray(this.layerInterfaceFactoryInterface!.getCost()); if (JThrowable.pending !== null) return;
-        this.len = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCharArray(this.layerInterfaceFactoryInterface!.getCost()); if (JThrowable.pending !== null) return; this.costString = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return; this.len = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         let adjustedCostY: i32 = this.image!.getHeight() - this.fontHeight; if (JThrowable.pending !== null) return;

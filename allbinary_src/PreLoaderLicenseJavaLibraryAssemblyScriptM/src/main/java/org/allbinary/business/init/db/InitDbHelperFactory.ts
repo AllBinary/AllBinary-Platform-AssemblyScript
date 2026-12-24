@@ -27,23 +27,26 @@
     
 
     jinit_InitDbHelperFactory_0(): InitDbHelperFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getInstance2(abeClientInformation: AbeClientInformationInterface | null, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         let params: StaticArray<Object | null> | null = new StaticArray<Object | null>(1);
         let classes: StaticArray<JClass | null> | null = new StaticArray<JClass | null>(1);
-        classes![0] = JClass.ofName("DatabaseConnectionInfoInterface");
-        params![0] = changetype<Object | null>(databaseConnectionInfoInterface);
-        let anyType: Object | null = AbeFactory.getInstance()!.getInstance4(abeClientInformation, InitDbHelperFactory.CLASSNAME, classes, params); if (JThrowable.pending !== null) return null;
+        JArrays.put(classes, 0, JClass.ofName("DatabaseConnectionInfoInterface")); if (JThrowable.pending !== null) return null;
+        JArrays.put(params, 0, changetype<Object | null>(databaseConnectionInfoInterface)); if (JThrowable.pending !== null) return null;
+        let anyType: Object | null = jnp<AbeFactory | null>(AbeFactory.getInstance()).getInstance4(abeClientInformation, InitDbHelperFactory.CLASSNAME, classes, params); if (JThrowable.pending !== null) return null;
         return anyType;
     }
     
 
     static getInstance1(abeClientInformation: AbeClientInformationInterface | null): Object | null {
-        let anyType: Object | null = AbeFactory.getInstance()!.getInstance4(abeClientInformation, InitDbHelperFactory.CLASSNAME, null, null); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let anyType: Object | null = jnp<AbeFactory | null>(AbeFactory.getInstance()).getInstance4(abeClientInformation, InitDbHelperFactory.CLASSNAME, null, null); if (JThrowable.pending !== null) return null;
         return anyType;
     }
 }

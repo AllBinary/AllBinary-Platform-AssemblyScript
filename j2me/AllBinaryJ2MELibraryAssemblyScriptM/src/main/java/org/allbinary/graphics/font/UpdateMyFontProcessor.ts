@@ -29,6 +29,7 @@
     
 
     jinit_UpdateMyFontProcessor_1(keyValueDrawCharArray: UpdateMyFontInterface | null): UpdateMyFontProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_MyFontProcessor_0();
         this.jfields_UpdateMyFontProcessor();
         this.updateMeasurementProcessor = keyValueDrawCharArray;
@@ -37,6 +38,7 @@
     
 
     process(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.updateMeasurementProcessor!.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
     }
 }

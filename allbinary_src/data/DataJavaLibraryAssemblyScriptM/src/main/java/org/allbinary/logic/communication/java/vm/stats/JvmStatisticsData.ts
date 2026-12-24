@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (JvmStatisticsData.jclinitDone) return;
+        const jsaved = JThrowable.take(); JvmStatisticsData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         JvmStatisticsData.jclinitDone = true;
         JvmStatisticsData.jclinit_NAME(); if (JThrowable.pending !== null) return;
         JvmStatisticsData.jclinit_TOTAL_MEMORY_BYTES(); if (JThrowable.pending !== null) return;
@@ -174,6 +177,7 @@
     
 
     jinit_JvmStatisticsData_0(): JvmStatisticsData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

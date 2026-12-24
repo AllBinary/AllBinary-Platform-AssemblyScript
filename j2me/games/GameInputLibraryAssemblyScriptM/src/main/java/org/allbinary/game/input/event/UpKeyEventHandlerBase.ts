@@ -37,6 +37,7 @@
     
 
     jinit_UpKeyEventHandlerBase_0(): UpKeyEventHandlerBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         this.jfields_UpKeyEventHandlerBase();
         return this;
@@ -44,49 +45,54 @@
     
 
     addListener(playerGameInput: PlayerGameInput | null): void {
-        if (!this.list!.contains(playerGameInput)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(playerGameInput)) { if (JThrowable.pending !== null) return;
             this.list!.add(playerGameInput); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
     }
     
 
     removeListenerSingleThreaded(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
         super.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     fireEventForInteger(eventObject: JInteger | null): void {
-        for (let index: i32 = this.list!.size(); --index >= 0; ) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
             do {
-                let playerGameInput: PlayerGameInput | null = changetype<PlayerGameInput | null>(this.list!.objectArray![index]);
-                playerGameInput!.onUpKeyEvent(eventObject); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let playerGameInput: PlayerGameInput | null = changetype<PlayerGameInput | null>(JArrays.getn(jnn(this.list).objectArray, index)); if (JThrowable.pending !== null) break;
+                jnn(playerGameInput).onUpKeyEvent(eventObject); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let index: i32 = 0;
         let eventListenerInterface: EventListenerInterface | null = null;
-        while (index < this.eventListenerInterfaceList!.size()) {
+        while ((index < this.eventListenerInterfaceList!.size()) && JThrowable.pending === null) {
             do {
-                eventListenerInterface = changetype<EventListenerInterface | null>(this.eventListenerInterfaceList!.get(index)); if (JThrowable.pending !== null) break;
+                { const jt = changetype<EventListenerInterface | null>(jnn(this.eventListenerInterfaceList).get(index)); if (JThrowable.pending !== null) break; eventListenerInterface = jt; }; if (JThrowable.pending !== null) break;
                 this.processForInteger(eventObject, eventListenerInterface); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             index++;
         } if (JThrowable.pending !== null) return;
@@ -94,22 +100,24 @@
     
 
     processForInteger(eventObject: JInteger | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let upKeyEventListenerInterface: UpKeyEventListenerInterface | null = changetype<UpKeyEventListenerInterface | null>(eventListenerInterface);
         upKeyEventListenerInterface!.onUpKeyEvent(eventObject); if (JThrowable.pending !== null) return;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(super.toString()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(UpKeyEventHandlerBase.TOTAL_LISTENERS); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.list!.size()); if (JThrowable.pending !== null) return null;
-        for (let index: i32 = 0; index < this.list!.size(); index++) {
+        for (let index: i32 = 0; (index < this.list!.size()) && JThrowable.pending === null; index++) {
             do {
-                let eventListenerInterface: EventListenerInterface | null = changetype<EventListenerInterface | null>(this.list!.get(index)); if (JThrowable.pending !== null) break;
-                stringBuffer!.append(UpKeyEventHandlerBase.LISTENER_LABEL); if (JThrowable.pending !== null) break;
-                stringBuffer!.append(JObject.jtoString(eventListenerInterface)); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let eventListenerInterface: EventListenerInterface | null = changetype<EventListenerInterface | null>(jnn(this.list).get(index)); if (JThrowable.pending !== null) break;
+                jnn(stringBuffer).append(UpKeyEventHandlerBase.LISTENER_LABEL); if (JThrowable.pending !== null) break;
+                { const jarg1 = JObject.jtoString(eventListenerInterface); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.TOSTRING, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;

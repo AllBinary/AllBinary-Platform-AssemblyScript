@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (HttpData.jclinitDone) return;
+        const jsaved = JThrowable.take(); HttpData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HttpData.jclinitDone = true;
         HttpData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     jinit_HttpData_0(): HttpData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HttpData();
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return this;

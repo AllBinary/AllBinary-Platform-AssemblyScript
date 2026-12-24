@@ -33,19 +33,22 @@
     
 
     jinit_LogBuffer_0(): LogBuffer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogBuffer();
-        this.logEntryVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.logEntryVector = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     add(log: Log | null): void {
+        if (JThrowable.pending !== null) return;
         this.logEntryVector!.add(log); if (JThrowable.pending !== null) return;
     }
     
 
     logAll(): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = this.logEntryVector!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             let log: Log | null = changetype<Log | null>(this.logEntryVector!.get(index)); if (JThrowable.pending !== null) return;

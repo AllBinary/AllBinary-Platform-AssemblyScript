@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (ShaderUpdater.jclinitDone) return;
+        const jsaved = JThrowable.take(); ShaderUpdater.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ShaderUpdater.jclinitDone = true;
         ShaderUpdater.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

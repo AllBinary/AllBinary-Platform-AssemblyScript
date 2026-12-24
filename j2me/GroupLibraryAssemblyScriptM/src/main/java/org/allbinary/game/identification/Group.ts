@@ -27,13 +27,14 @@
     string: string | null = null;
 
     jfields_Group(): void {
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     
-    this.string = StringUtil.getInstance()!.EMPTY_STRING;
+    this.string = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_Group_2(teamName: string | null, teamId: i16): Group {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Group();
         this.teamId = teamId;
@@ -48,6 +49,7 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
         let groupCommonFactory: GroupCommonFactory | null = GroupCommonFactory.getInstance(); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
@@ -55,7 +57,7 @@
         stringBuffer!.append(this.name); if (JThrowable.pending !== null) return;
         stringBuffer!.append(groupCommonFactory!.ID_LABEL); if (JThrowable.pending !== null) return;
         stringBuffer!.appendshort(this.teamId); if (JThrowable.pending !== null) return;
-        this.string = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return; this.string = jt; }; if (JThrowable.pending !== null) return;
     }
     
 

@@ -28,6 +28,7 @@
     
 
     jinit_PoolType_1(cacheType: CacheType | null): PoolType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PoolType();
         this.cacheType = cacheType;
@@ -41,6 +42,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let POOL_TYPE: string | null = "PoolType: ";
         return jstr(POOL_TYPE) + jstr(JObject.jtoString(this.getCacheType()));
     }

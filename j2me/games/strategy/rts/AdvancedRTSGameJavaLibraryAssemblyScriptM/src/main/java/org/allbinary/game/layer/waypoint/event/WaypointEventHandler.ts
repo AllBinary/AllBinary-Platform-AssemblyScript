@@ -26,12 +26,14 @@
     
 
     jinit_WaypointEventHandler_0(): WaypointEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let waypointEventListenerInterface: WaypointEventListenerInterface | null = (changetype<WaypointEventListenerInterface | null>(eventListenerInterface));
         waypointEventListenerInterface!.onWaypointEvent(changetype<RTSLayerEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

@@ -31,6 +31,7 @@
     
 
     jinit_VehicleProperties_2(velocityProperties: VelocityProperties | null, vehicleFrictionProperties: VehicleFrictionProperties | null): VehicleProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_VehicleProperties();
         this.velocityProperties = velocityProperties;
@@ -45,6 +46,7 @@
     
 
     setVehicleFrictionProperties(vehicleFrictionProperties: VehicleFrictionProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.vehicleFrictionProperties = vehicleFrictionProperties;
     }
     

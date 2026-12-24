@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (FormTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FormTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FormTypeFactory.jclinitDone = true;
         FormTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,7 +53,7 @@
 
     jfields_FormTypeFactory(): void {
     this.UNK = "Unknown FormType";
-    this.NULL_FORM_TYPE = new FormType().jinit_FormType_1(StringUtil.getInstance()!.NULL_STRING);
+    this.NULL_FORM_TYPE = new FormType().jinit_FormType_1(jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING);
     this.TEMP_HORIZONTAL_FORM = new FormType().jinit_FormType_1("TempHorizontal");
     this.HORIZONTAL_FORM = new FormType().jinit_FormType_1("Horizontal");
     this.VERTICAL_CENTER_FORM = new FormType().jinit_FormType_1("Vertical");
@@ -69,11 +72,12 @@
     
 
     getFormType(): FormType | null {
+        if (JThrowable.pending !== null) return null;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return null;
         let formType: FormType | null = null;
-        if (displayInfo!.isPortrait()) {
+        if (displayInfo!.isPortrait()) { if (JThrowable.pending !== null) return null;
             formType = this.VERTICAL_CENTER_FORM;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             formType = this.HORIZONTAL_FORM;
         } if (JThrowable.pending !== null) return null;
         return formType;

@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ABToGBUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ABToGBUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ABToGBUtil.jclinitDone = true;
         ABToGBUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

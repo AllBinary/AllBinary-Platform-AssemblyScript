@@ -30,6 +30,7 @@
     
 
     jinit_GeologicalResource_1(initTotal: i32): GeologicalResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeologicalResource();
         this.initTotal = initTotal;
@@ -39,24 +40,27 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.setTotal(this.initTotal); if (JThrowable.pending !== null) return;
     }
     
 
     add(value: i32): void {
+        if (JThrowable.pending !== null) return;
         let max_: i32 = JInteger.MAX_VALUE;
-        if (this.getTotal() + value > max_) {
+        if (this.getTotal() + value > max_) { if (JThrowable.pending !== null) return;
             this.setTotal(max_); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.setTotal(this.getTotal() + value); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     remove(value: i32): void {
-        if (this.getTotal() - value < 0) {
+        if (JThrowable.pending !== null) return;
+        if (this.getTotal() - value < 0) { if (JThrowable.pending !== null) return;
             this.setTotal(0); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.setTotal(this.getTotal() - value); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
@@ -68,6 +72,7 @@
     
 
     setTotal(total: i32): void {
+        if (JThrowable.pending !== null) return;
         this.total = total;
     }
 }

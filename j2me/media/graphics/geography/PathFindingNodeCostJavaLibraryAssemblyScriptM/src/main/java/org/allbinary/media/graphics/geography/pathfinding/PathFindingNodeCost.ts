@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (PathFindingNodeCost.jclinitDone) return;
+        const jsaved = JThrowable.take(); PathFindingNodeCost.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PathFindingNodeCost.jclinitDone = true;
         PathFindingNodeCost.jclinit_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY(); if (JThrowable.pending !== null) return;
     }
@@ -54,13 +57,14 @@
     
 
     jinit_PathFindingNodeCost_3(parent: Object | null, geographicMapCellPosition: GeographicMapCellPosition | null, pathFindingNodeCostInfo: PathFindingNodeCostInfo | null): PathFindingNodeCost {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PathFindingNode_2(parent, geographicMapCellPosition);
         this.jfields_PathFindingNodeCost();
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
         if (this.geographicMapCellPosition == null) {
             { JThrowable.raise(new JException().jinit_JException_1("No GeographicMapCellPosition")); return this; }
         } if (JThrowable.pending !== null) return this;
-        if (this.getPathFindingNodeCostInfo() == null) {
+        if (this.getPathFindingNodeCostInfo() == null) { if (JThrowable.pending !== null) return this;
             { JThrowable.raise(new JException().jinit_JException_1("No PathFindingNodeCostInfo")); return this; }
         } if (JThrowable.pending !== null) return this;
         return this;
@@ -73,19 +77,22 @@
     
 
     setPathFindingNodeCostInfo(pathFindingNodeCostInfo: PathFindingNodeCostInfo | null): void {
+        if (JThrowable.pending !== null) return;
         this.pathFindingNodeCostInfoP = pathFindingNodeCostInfo;
     }
     
 
     compareTo(pathFindingNodeCost: PathFindingNodeCost | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.pathFindingNodeCostInfoP!.compareTo(pathFindingNodeCost!.pathFindingNodeCostInfoP);
     }
     
 
     toString0(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(JObject.jclassOf(this)!.getName()); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.COLON_SEP); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp(JObject.jclassOf(this)).getName()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.getPathFindingNodeCostInfo())); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Path: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.geographicMapCellPosition)); if (JThrowable.pending !== null) return null;

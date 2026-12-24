@@ -35,6 +35,7 @@
     
 
     jinit_IndexedAnimation_1(animationBehavior: AnimationBehavior | null): IndexedAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_IndexedAnimation();
         this.animationBehaviorP = animationBehavior;
@@ -48,6 +49,7 @@
     
 
     reset(): void {
+        if (JThrowable.pending !== null) return;
         this.animationBehaviorP!.reset(); if (JThrowable.pending !== null) return;
         this.setFrame(0); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +65,7 @@
     
 
     getAnimationSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return 0; }
         return 0;
     }
@@ -78,9 +81,10 @@
     
 
     isLastFrame(): bool {
-        if (this.getFrame() == this.getSize() - 1) {
+        if (JThrowable.pending !== null) return false;
+        if (this.getFrame() == this.getSize() - 1) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -92,11 +96,13 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     setState(indexedAnimation: IndexedAnimation | null): void {
+        if (JThrowable.pending !== null) return;
         this.setFrame(indexedAnimation!.getFrame()); if (JThrowable.pending !== null) return;
         this.setDx(indexedAnimation!.getDx()); if (JThrowable.pending !== null) return;
         this.setDy(indexedAnimation!.getDy()); if (JThrowable.pending !== null) return;

@@ -28,6 +28,7 @@
     
 
     jinit_AudioContentTypeData_1(name: string | null): AudioContentTypeData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AudioContentTypeData();
         this.name = name;

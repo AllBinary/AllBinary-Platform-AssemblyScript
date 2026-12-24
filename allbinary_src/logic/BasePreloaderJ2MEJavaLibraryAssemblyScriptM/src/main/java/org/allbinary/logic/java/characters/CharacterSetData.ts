@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CharacterSetData.jclinitDone) return;
+        const jsaved = JThrowable.take(); CharacterSetData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CharacterSetData.jclinitDone = true;
         CharacterSetData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_CharacterSetData_0(): CharacterSetData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CharacterSetData();
         return this;

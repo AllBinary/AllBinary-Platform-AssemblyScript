@@ -38,6 +38,7 @@
     
 
     jinit_EndGameProcessor_1(gameCanvas: AllBinaryGameCanvas | null): EndGameProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_EndGameProcessor();
         this.gameCanvas = gameCanvas;
@@ -46,21 +47,22 @@
     
 
     process(): void {
-        if (this.gameCanvas!.isHighScoreSubmitted()) {
-            if (this.gameCanvas!.getGameStateTimeHelper()!.isElapsedTNT(this.WAIT)) {
-                if (this.gameCanvas!.getGameState() == this.gameStateFactory!.SHOW_END_RESULT_GAME_STATE) {
+        if (JThrowable.pending !== null) return;
+        if (this.gameCanvas!.isHighScoreSubmitted()) { if (JThrowable.pending !== null) return;
+            if (jnp<TimeDelayHelper | null>(this.gameCanvas!.getGameStateTimeHelper()).isElapsedTNT(this.WAIT)) { if (JThrowable.pending !== null) return;
+                if (this.gameCanvas!.getGameState() == this.gameStateFactory!.SHOW_END_RESULT_GAME_STATE) { if (JThrowable.pending !== null) return;
                     let highScoresBase: HighScoresHelperBase | null = changetype<HighScoresHelperBase | null>(this.gameCanvas!.highScoresHelper);
                     let highScores: HighScores | null = highScoresBase!.getSelectedHighScores(); if (JThrowable.pending !== null) return;
-                    if (highScores != NullHighScoresSingletonFactory.getInstance()) {
+                    if (highScores != NullHighScoresSingletonFactory.getInstance()) { if (JThrowable.pending !== null) return;
                         highScoresBase!.selectHighScores(); if (JThrowable.pending !== null) return;
-                        this.gameCanvas!.getRealHighScoresPaintable()!.setHighScores(highScores); if (JThrowable.pending !== null) return;
+                        jnp<HighScoresPaintable | null>(this.gameCanvas!.getRealHighScoresPaintable()).setHighScores(highScores); if (JThrowable.pending !== null) return;
                         this.gameCanvas!.setGameState(this.gameStateFactory!.SHOW_HIGH_SCORE_GAME_STATE); if (JThrowable.pending !== null) return;
                         this.gameCanvas!.setHighScoresPaintable(this.gameCanvas!.getRealHighScoresPaintable()); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
-                } else if (this.gameCanvas!.getGameState() == this.gameStateFactory!.SHOW_HIGH_SCORE_GAME_STATE) {
+                } else { if (JThrowable.pending !== null) return; if (this.gameCanvas!.getGameState() == this.gameStateFactory!.SHOW_HIGH_SCORE_GAME_STATE) { if (JThrowable.pending !== null) return;
                     this.gameCanvas!.setGameState(this.gameStateFactory!.SHOW_END_RESULT_GAME_STATE); if (JThrowable.pending !== null) return;
                     this.gameCanvas!.setHighScoresPaintable(NullPaintable.getInstance()); if (JThrowable.pending !== null) return;
-                } if (JThrowable.pending !== null) return;
+                } } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

@@ -24,6 +24,7 @@
     
 
     jinit_RootTransformInfoData_0(): RootTransformInfoData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

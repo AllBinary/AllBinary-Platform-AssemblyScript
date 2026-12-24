@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (DemoGameMidletStateFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); DemoGameMidletStateFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DemoGameMidletStateFactory.jclinitDone = true;
         DemoGameMidletStateFactory.jclinit_STATE(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     jinit_DemoGameMidletStateFactory_0(): DemoGameMidletStateFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DemoGameMidletStateFactory();
         return this;

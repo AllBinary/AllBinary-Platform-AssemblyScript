@@ -42,11 +42,12 @@
     
 
     hasSolidBlock(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null): bool {
+        if (JThrowable.pending !== null) return false;
         let size: i32 = geographicMapInterfaceArray!.length;
         let basicTopViewGeographicMapCellTypeFactory: BasicTopViewGeographicMapCellTypeFactory | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = changetype<BasicTopViewGeographicMapCellTypeFactory | null>(geographicMapInterfaceArray![index]!.getGeographicMapCellTypeFactory()); if (JThrowable.pending !== null) return false;
-            if (basicTopViewGeographicMapCellTypeFactory!.BLOCK_CELL_TYPE!.isType(geographicMapCellTypeArray![index])) {
+            { const jt = changetype<BasicTopViewGeographicMapCellTypeFactory | null>(jnp(JArrays.get(geographicMapInterfaceArray, index)).getGeographicMapCellTypeFactory()); if (JThrowable.pending !== null) return false; basicTopViewGeographicMapCellTypeFactory = jt; }; if (JThrowable.pending !== null) return false;
+            if (basicTopViewGeographicMapCellTypeFactory!.BLOCK_CELL_TYPE!.isType(JArrays.get(geographicMapCellTypeArray, index))) { if (JThrowable.pending !== null) return false;
                 return true;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;

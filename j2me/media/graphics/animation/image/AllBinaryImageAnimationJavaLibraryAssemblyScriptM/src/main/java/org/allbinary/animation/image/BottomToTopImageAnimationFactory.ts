@@ -27,12 +27,14 @@
     
 
     jinit_BottomToTopImageAnimationFactory_2(image: Image | null, animationBehaviorFactory: AnimationBehaviorFactory | null): BottomToTopImageAnimationFactory {
-        super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance(), image!.getWidth(), image!.getHeight(), 0, 0, animationBehaviorFactory);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance(), image!.getWidth(), image!.getHeight(), 0, 0, animationBehaviorFactory); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let scaledImage: Image | null = this.animationFactoryImageScaleUtil!.createImage(this.getImage(), this.animationFactoryInitializationVisitor!.width, this.animationFactoryInitializationVisitor!.height, this.scaleProperties!.scaleWidth, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
         return new BottomToTopImageAnimation().jinit_BottomToTopImageAnimation_2(scaledImage, this.animationBehaviorFactory!.getOrCreateInstance());
     }

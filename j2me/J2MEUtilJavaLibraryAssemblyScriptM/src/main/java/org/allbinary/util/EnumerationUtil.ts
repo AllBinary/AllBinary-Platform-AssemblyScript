@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (EnumerationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); EnumerationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         EnumerationUtil.jclinitDone = true;
         EnumerationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,18 +60,21 @@
     
 
     hasMoreElements(enumeration: JEnumeration | null): bool {
+        if (JThrowable.pending !== null) return false;
         return enumeration!.hasMoreElements();
     }
     
 
     nextElement(enumeration: JEnumeration | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         return enumeration!.nextElement();
     }
     
 
     getAsArray(enumeration: JEnumeration | null): StaticArray<Object | null> | null {
+        if (JThrowable.pending !== null) return null;
         let basicArrayList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
-        while (this.hasMoreElements(enumeration)) {
+        while ((this.hasMoreElements(enumeration)) && JThrowable.pending === null) {
             basicArrayList!.add(this.nextElement(enumeration)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return basicArrayList!.toArray();

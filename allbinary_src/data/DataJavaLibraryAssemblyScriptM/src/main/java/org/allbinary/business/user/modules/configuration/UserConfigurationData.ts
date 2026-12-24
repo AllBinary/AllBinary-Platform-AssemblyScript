@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (UserConfigurationData.jclinitDone) return;
+        const jsaved = JThrowable.take(); UserConfigurationData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UserConfigurationData.jclinitDone = true;
         UserConfigurationData.jclinit_UNCRYPTED_EXTENSION(); if (JThrowable.pending !== null) return;
         UserConfigurationData.jclinit_ENCRYPTED_EXTENSION(); if (JThrowable.pending !== null) return;
@@ -41,7 +44,7 @@
         UserConfigurationData.jv_UNCRYPTED_EXTENSION = value;
     }
     static jclinit_UNCRYPTED_EXTENSION(): void {
-        UserConfigurationData.jv_UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.UNCRYPTED_EXTENSION;
+        UserConfigurationData.jv_UNCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).UNCRYPTED_EXTENSION;
     }
     @lazy static jv_ENCRYPTED_EXTENSION: string | null = null;
     static get ENCRYPTED_EXTENSION(): string | null {
@@ -53,11 +56,12 @@
         UserConfigurationData.jv_ENCRYPTED_EXTENSION = value;
     }
     static jclinit_ENCRYPTED_EXTENSION(): void {
-        UserConfigurationData.jv_ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.ENCRYPTED_EXTENSION;
+        UserConfigurationData.jv_ENCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).ENCRYPTED_EXTENSION;
     }
     
 
     jinit_UserConfigurationData_0(): UserConfigurationData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

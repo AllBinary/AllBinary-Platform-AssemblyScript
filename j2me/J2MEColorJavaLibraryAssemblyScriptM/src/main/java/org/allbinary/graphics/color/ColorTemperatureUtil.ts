@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ColorTemperatureUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ColorTemperatureUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ColorTemperatureUtil.jclinitDone = true;
         ColorTemperatureUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     getBasicColor(thirdTemp: i32): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         let basicColor: BasicColor | null = this.basicColorFactory!.RED;
         if (thirdTemp > 3700) {
             basicColor = this.basicColorFactory!.PURPLE;

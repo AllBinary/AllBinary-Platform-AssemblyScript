@@ -25,7 +25,8 @@
     
 
     jinit_NoGameGameNotificationHud_0(): NoGameGameNotificationHud {
-        super.jinit_GameNotificationHud_4(BasicHudFactory.getInstance()!.TOPCENTER, BasicHudFactory.getInstance()!.HORIZONTAL, 2, BasicColorFactory.getInstance()!.RED);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameNotificationHud_4(jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).TOPCENTER, jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).HORIZONTAL, 2, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED); if (JThrowable.pending !== null) return this;
         this.updateMaxWidth = 40;
         this.updateMaxHeight = 14;
         return this;

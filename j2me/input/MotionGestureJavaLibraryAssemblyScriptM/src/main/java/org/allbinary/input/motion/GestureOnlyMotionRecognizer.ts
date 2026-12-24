@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (GestureOnlyMotionRecognizer.jclinitDone) return;
+        const jsaved = JThrowable.take(); GestureOnlyMotionRecognizer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GestureOnlyMotionRecognizer.jclinitDone = true;
         GestureOnlyMotionRecognizer.jclinit_index(); if (JThrowable.pending !== null) return;
         GestureOnlyMotionRecognizer.jclinit_pointCircularPool(); if (JThrowable.pending !== null) return;
@@ -66,15 +69,17 @@
     
 
     jinit_GestureOnlyMotionRecognizer_0(): GestureOnlyMotionRecognizer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_MotionRecognizer_0();
         this.jfields_GestureOnlyMotionRecognizer();
         this.id = GestureOnlyMotionRecognizer.index++;
-        this.motionGestureRecognizer = new MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id); if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id); if (JThrowable.pending !== null) return this; this.motionGestureRecognizer = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processStartMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         let point: CustomGPoint | null = changetype<CustomGPoint | null>(GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance()); if (JThrowable.pending !== null) return;
         point!.setX(x); if (JThrowable.pending !== null) return;
         point!.setY(y); if (JThrowable.pending !== null) return;
@@ -83,6 +88,7 @@
     
 
     processEndMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         let point: CustomGPoint | null = changetype<CustomGPoint | null>(GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance()); if (JThrowable.pending !== null) return;
         point!.setX(x); if (JThrowable.pending !== null) return;
         point!.setY(y); if (JThrowable.pending !== null) return;
@@ -91,6 +97,7 @@
     
 
     processDraggedMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         let point: CustomGPoint | null = changetype<CustomGPoint | null>(GestureOnlyMotionRecognizer.pointCircularPool!.getNextInstance()); if (JThrowable.pending !== null) return;
         point!.setX(x); if (JThrowable.pending !== null) return;
         point!.setY(y); if (JThrowable.pending !== null) return;

@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (RandomRotationFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); RandomRotationFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RandomRotationFactory.jclinitDone = true;
         RandomRotationFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,6 +67,7 @@
     
 
     getInstanceList(vector: BasicArrayList | null, howMuch: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let graphicsPipe: BasicGraphicsPipeline | null = new BasicGraphicsPipeline().jinit_BasicGraphicsPipeline_1(vector); if (JThrowable.pending !== null) return null;
         graphicsPipe!.createMatrix(); if (JThrowable.pending !== null) return null;
         graphicsPipe!.rotateToAngle(this.angleFactory!.getAt(this.getNextRandomAngle(howMuch))); if (JThrowable.pending !== null) return null;
@@ -72,6 +76,7 @@
     
 
     getNextRandomAngle(howMuch: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.myRandomFactory!.getNextInt(howMuch * 10);
     }
 }

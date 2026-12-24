@@ -30,6 +30,7 @@
     
 
     jinit_ResourceLoadingLevel_2(name: string | null, level: i32): ResourceLoadingLevel {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ResourceLoadingLevel();
         this.name = name;

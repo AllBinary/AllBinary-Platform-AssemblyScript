@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (AnalogLocationInput.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnalogLocationInput.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnalogLocationInput.jclinitDone = true;
         AnalogLocationInput.jclinit_NULL_ANALOG_LOCATION_INPUT(); if (JThrowable.pending !== null) return;
     }
@@ -43,10 +46,11 @@
     
 
     jinit_AnalogLocationInput_1(playerId: i32): AnalogLocationInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AnalogLocationInput();
         this.playerId = playerId;
-        this.customGPoint = new CustomGPoint().jinit_CustomGPoint_3(0, 0, 0); if (JThrowable.pending !== null) return this;
+        { const jt = new CustomGPoint().jinit_CustomGPoint_3(0, 0, 0); if (JThrowable.pending !== null) return this; this.customGPoint = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -67,6 +71,7 @@
     
 
     setRz(rz: i32): void {
+        if (JThrowable.pending !== null) return;
         this.rz = rz;
     }
     
@@ -77,6 +82,7 @@
     
 
     setRightTrigger(rightTrigger: i32): void {
+        if (JThrowable.pending !== null) return;
         this.rightTrigger = rightTrigger;
     }
     
@@ -87,6 +93,7 @@
     
 
     setLeftTrigger(leftTrigger: i32): void {
+        if (JThrowable.pending !== null) return;
         this.leftTrigger = leftTrigger;
     }
 }

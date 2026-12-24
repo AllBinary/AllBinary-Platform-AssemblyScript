@@ -42,6 +42,9 @@
 
     static jclinit(): void {
         if (PersistentInputMapping.jclinitDone) return;
+        const jsaved = JThrowable.take(); PersistentInputMapping.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PersistentInputMapping.jclinitDone = true;
         PersistentInputMapping.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,7 +58,7 @@
         PersistentInputMapping.jv_instance = value;
     }
     static jclinit_instance(): void {
-        PersistentInputMapping.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        PersistentInputMapping.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -77,23 +80,26 @@
     
 
     static getNullInstance(): PersistentInputMapping | null {
-        if (PersistentInputMapping.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            PersistentInputMapping.instance = new PersistentInputMapping().jinit_PersistentInputMapping_1(GamePersistanceStrings.getInstance()!.SAVED_INPUT_CONFIGURATION_RECORD_ID); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (PersistentInputMapping.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new PersistentInputMapping().jinit_PersistentInputMapping_1(jnp<GamePersistanceStrings | null>(GamePersistanceStrings.getInstance()).SAVED_INPUT_CONFIGURATION_RECORD_ID); if (JThrowable.pending !== null) return null; PersistentInputMapping.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<PersistentInputMapping | null>(PersistentInputMapping.instance);
     }
     
 
     jinit_PersistentInputMapping_1(name: string | null): PersistentInputMapping {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PersistentInputMapping();
-        this.inputPersistance = new InputPersistance().jinit_InputPersistance_1(name); if (JThrowable.pending !== null) return this;
+        { const jt = new InputPersistance().jinit_InputPersistance_1(name); if (JThrowable.pending !== null) return this; this.inputPersistance = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getTotalMapped(): i32 {
-        return this.getInputMapping()!.getHashtable()!.size();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(jnp(this.getInputMapping()).getHashtable()).size();
     }
     
 
@@ -103,37 +109,42 @@
     
 
     getDefault(): InputToGameKeyMapping | null {
+        if (JThrowable.pending !== null) return null;
         return InputToGameKeyMapping.getNullInstance();
     }
     
 
     setDefault(abeClientInformation: AbeClientInformationInterface | null): void {
-        this.getInputMapping()!.removeAll(); if (JThrowable.pending !== null) return;
-        this.getInputMapping()!.addMapping(this.getDefault()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(this.getInputMapping()).removeAll(); if (JThrowable.pending !== null) return;
+        jnp(this.getInputMapping()).addMapping(this.getDefault()); if (JThrowable.pending !== null) return;
         this.save(abeClientInformation); if (JThrowable.pending !== null) return;
     }
     
 
     update(abeClientInformation: AbeClientInformationInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.inputPersistance!.deleteAll(abeClientInformation); if (JThrowable.pending !== null) return;
         this.save(abeClientInformation); if (JThrowable.pending !== null) return;
     }
     
 
     save(abeClientInformation: AbeClientInformationInterface | null): void {
-        this.inputPersistance!.save(abeClientInformation, this.getInputMapping()!.getHashtable()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.inputPersistance!.save(abeClientInformation, jnp(this.getInputMapping()).getHashtable()); if (JThrowable.pending !== null) return;
         this.inputMappingEvent!.setInputToGameKeyMapping(this.getInputMapping()); if (JThrowable.pending !== null) return;
-        if (this.getInputMappingEventListenerInterface() != null) {
-            this.getInputMappingEventListenerInterface()!.onInputMappingEvent(this.inputMappingEvent); if (JThrowable.pending !== null) return;
+        if (this.getInputMappingEventListenerInterface() != null) { if (JThrowable.pending !== null) return;
+            jnp(this.getInputMappingEventListenerInterface()).onInputMappingEvent(this.inputMappingEvent); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     init(abeClientInformation: AbeClientInformationInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.INIT); if (JThrowable.pending !== null) return;
         do {
-            this.inputPersistance!.loadAll(abeClientInformation); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.inputPersistance).loadAll(abeClientInformation); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
             this.inputPersistance!.deleteRecoreStore(abeClientInformation); if (JThrowable.pending !== null) return;
@@ -148,13 +159,13 @@
         let mappedToInput: Input | null = null;
         let gameActionInput: Input | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            hashtable = changetype<ABHashtable | null>(list!.objectArray![index]);
-            enumeration = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return;
-            while (this.enumerationUtil!.hasMoreElements(enumeration)) {
-                mappedToInput = changetype<Input | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return;
-                gameActionInput = changetype<Input | null>(hashtable!.get(mappedToInput)); if (JThrowable.pending !== null) return;
+            hashtable = changetype<ABHashtable | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return;
+            { const jt = hashtable!.keys(); if (JThrowable.pending !== null) return; enumeration = changetype<JEnumeration | null>(jt); }; if (JThrowable.pending !== null) return;
+            while ((this.enumerationUtil!.hasMoreElements(enumeration)) && JThrowable.pending === null) {
+                { const jt = changetype<Input | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return; mappedToInput = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = changetype<Input | null>(hashtable!.get(mappedToInput)); if (JThrowable.pending !== null) return; gameActionInput = jt; }; if (JThrowable.pending !== null) return;
                 totalMappedTo++;
-                this.getInputMapping()!.add(gameActionInput, mappedToInput); if (JThrowable.pending !== null) return;
+                jnp(this.getInputMapping()).add(gameActionInput, mappedToInput); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
@@ -167,6 +178,7 @@
     
 
     setInputMappingEventListenerInterface(inputMappingEventListenerInterface: InputMappingEventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.inputMappingEventListenerInterface = inputMappingEventListenerInterface;
     }
     
@@ -182,12 +194,14 @@
     
 
     isDelete(input: Input | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return false; }
         return false;
     }
     
 
     isSystemInput(input: Input | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return false; }
         return false;
     }

@@ -28,7 +28,8 @@
     
 
     jinit_MotionLaptopDefaultGameInputMapping_0(): MotionLaptopDefaultGameInputMapping {
-        super.jinit_PersistentInputMapping_1(GamePersistanceStrings.getInstance()!.DEFAULT_INPUT_MAPPING_RECORD_ID);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_PersistentInputMapping_1(jnp<GamePersistanceStrings | null>(GamePersistanceStrings.getInstance()).DEFAULT_INPUT_MAPPING_RECORD_ID); if (JThrowable.pending !== null) return this;
         let pcKeyFactory: PCKeyFactory | null = PCKeyFactory.getInstance(); if (JThrowable.pending !== null) return this;
         let inputToGameKeyMapping: InputToGameKeyMapping | null = this.getInputMapping(); if (JThrowable.pending !== null) return this;
         let gameKeyFactory: GameKeyFactory | null = GameKeyFactory.getInstance(); if (JThrowable.pending !== null) return this;

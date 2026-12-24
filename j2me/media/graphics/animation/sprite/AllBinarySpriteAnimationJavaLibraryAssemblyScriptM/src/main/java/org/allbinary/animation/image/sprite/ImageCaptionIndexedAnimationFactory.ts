@@ -69,9 +69,10 @@
     
 
     jinit_ImageCaptionIndexedAnimationFactory_11(captionImage: Image | null, spriteMovieImage: Image | null, soundInterface: Sound | null, frameWidth: i32, frameHeight: i32, captionDx: i32, captionDy: i32, dx: i32, dy: i32, time: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): ImageCaptionIndexedAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageCaptionIndexedAnimationFactory();
-        if (animationBehaviorFactory == AnimationBehaviorFactory.getInstance()) {
+        if (animationBehaviorFactory == AnimationBehaviorFactory.getInstance()) { if (JThrowable.pending !== null) return this;
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         this.captionImage = captionImage;
@@ -90,10 +91,11 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let scaledImage: Image | null = this.animationFactoryImageScaleUtil!.createImage(this.captionImage, this.captionImage!.getWidth(), this.captionImage!.getHeight(), this.scaleProperties!.scaleWidth, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
         let animationInterface: Animation | null = new ImageAnimation().jinit_ImageAnimation_2(scaledImage, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null;
         let sprite: Sprite | null = this.animationFactorySpriteScaleUtil!.createImage(this.spriteMovieImage, this.frameWidth, this.frameHeight, this.scaleProperties!.scaleWidth, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
-        let movieIndexedAnimationInterface: IndexedAnimation | null = new SpriteIndexedAnimation().jinit_SpriteIndexedAnimation_4(sprite, this.spriteMovieImage, BasicColorUtil.getInstance()!.ZERO_ARRAY, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null;
+        let movieIndexedAnimationInterface: IndexedAnimation | null = new SpriteIndexedAnimation().jinit_SpriteIndexedAnimation_4(sprite, this.spriteMovieImage, jnp<BasicColorUtil | null>(BasicColorUtil.getInstance()).ZERO_ARRAY, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null;
         let player: Player | null = this.soundInterface!.getPlayerP(); if (JThrowable.pending !== null) return null;
         if (player == null) {
             { JThrowable.raise(new JException().jinit_JException_1("Sound Was not Initialized")); return null; }
@@ -103,6 +105,7 @@
     
 
     setInitialScale(scaleProperties: ScaleProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.scaleProperties = scaleProperties;
     }
 }

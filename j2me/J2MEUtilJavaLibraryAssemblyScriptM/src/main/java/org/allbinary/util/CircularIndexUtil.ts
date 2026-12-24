@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (CircularIndexUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); CircularIndexUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CircularIndexUtil.jclinitDone = true;
         CircularIndexUtil.jclinit_NULL_CIRCULAR_INDEX_UTIL(); if (JThrowable.pending !== null) return;
     }
@@ -58,6 +61,7 @@
     
 
     jinit_CircularIndexUtil_2(index: i32, size: i32): CircularIndexUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CircularIndexUtil();
         this.setSize(size); if (JThrowable.pending !== null) return this;
@@ -67,6 +71,7 @@
     
 
     next(): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (this.index >= this.lastIndex) {
             this.index = 0;
         } else {
@@ -77,6 +82,7 @@
     
 
     previous(): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (this.index < 1) {
             this.index = this.lastIndex;
         } else {
@@ -87,6 +93,7 @@
     
 
     setIndex(index: i32): void {
+        if (JThrowable.pending !== null) return;
         if (index > this.lastIndex) {
             return;
         }
@@ -100,16 +107,19 @@
     
 
     static createInstance(max_: i32): CircularIndexUtil | null {
+        if (JThrowable.pending !== null) return null;
         return new CircularIndexUtil().jinit_CircularIndexUtil_2(0, max_);
     }
     
 
     static createInstanceAt(index: i32, max_: i32): CircularIndexUtil | null {
+        if (JThrowable.pending !== null) return null;
         return new CircularIndexUtil().jinit_CircularIndexUtil_2(index, max_);
     }
     
 
     setSize(size: i32): void {
+        if (JThrowable.pending !== null) return;
         this.size = size;
         this.lastIndex = size - 1;
         this.index = 0;
@@ -122,7 +132,8 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.INDEX_LABEL)!.appendint(this.index)!.append("lastIndex: ")!.appendint(this.lastIndex)!.append("size: ")!.appendint(this.size));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).INDEX_LABEL)).appendint(this.index)).append("lastIndex: ")).appendint(this.lastIndex)).append("size: ")).appendint(this.size));
     }
 }
 

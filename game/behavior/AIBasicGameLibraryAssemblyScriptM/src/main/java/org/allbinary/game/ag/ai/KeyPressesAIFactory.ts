@@ -34,7 +34,8 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
-        let isSingleKeyProcessing: bool = InputFeatureFactory.getInstance()!.isSingleKeyProcessing(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let isSingleKeyProcessing: bool = jnp<InputFeatureFactory | null>(InputFeatureFactory.getInstance()).isSingleKeyProcessing(); if (JThrowable.pending !== null) return null;
         if (isSingleKeyProcessing) {
             return new KeyPressesAI().jinit_KeyPressesAI_3(hashtable, ownerLayerInterface, gameInput);
         } else {

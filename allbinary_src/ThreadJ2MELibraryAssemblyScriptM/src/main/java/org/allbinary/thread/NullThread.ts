@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NullThread.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullThread.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullThread.jclinitDone = true;
         NullThread.jclinit_NULL_THREAD(); if (JThrowable.pending !== null) return;
     }

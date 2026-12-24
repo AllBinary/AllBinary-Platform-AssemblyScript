@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ItemColorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ItemColorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ItemColorFactory.jclinitDone = true;
         ItemColorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

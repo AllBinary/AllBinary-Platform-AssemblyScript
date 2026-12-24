@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (MIDPUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); MIDPUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MIDPUtil.jclinitDone = true;
         MIDPUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,26 +65,31 @@
     
 
     createImageWH(width: i32, height: i32): Image | null {
+        if (JThrowable.pending !== null) return null;
         return Image.createImageWH(width, height);
     }
     
 
     createImageFromByteArray(imageData: StaticArray<i8> | null, imageOffset: i32, imageLength: i32): Image | null {
+        if (JThrowable.pending !== null) return null;
         return Image.createImageFromByteArray(imageData, imageOffset, imageLength);
     }
     
 
     createImageFromInputStream(inputStream: JInputStream | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         return Image.createImageFromInputStream(inputStream);
     }
     
 
     createPlayerFromInputStream(inputStream: JInputStream | null, type: string | null): Player | null {
+        if (JThrowable.pending !== null) return null;
         return Manager.createPlayerFromInputStream(inputStream, type);
     }
     
 
     appendItem(form: Form | null, item: LcduiItem | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         return form!.appendItem(item);
     }
 }

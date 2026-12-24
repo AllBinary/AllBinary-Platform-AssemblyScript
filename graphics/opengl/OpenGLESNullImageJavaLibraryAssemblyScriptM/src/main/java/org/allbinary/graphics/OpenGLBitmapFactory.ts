@@ -17,6 +17,9 @@
 
     static jclinit(): void {
         if (OpenGLBitmapFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLBitmapFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLBitmapFactory.jclinitDone = true;
         OpenGLBitmapFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -35,7 +38,7 @@
     ARGB_8888: OpenGLBitmapConfig | null = null;
 
     jfields_OpenGLBitmapFactory(): void {
-    this.ARGB_8888 = new OpenGLBitmapConfig().jinit_OpenGLBitmapConfig_1(NullUtil.getInstance()!.NULL_OBJECT);
+    this.ARGB_8888 = new OpenGLBitmapConfig().jinit_OpenGLBitmapConfig_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT);
     }
 
     jinit_OpenGLBitmapFactory_0(): OpenGLBitmapFactory {
@@ -51,17 +54,20 @@
     
 
     createBitmap_3(width: i32, height: i32, config: OpenGLBitmapConfig | null): OpenGLBitmap | null {
-        return new OpenGLBitmap().jinit_OpenGLBitmap_1(NullUtil.getInstance()!.NULL_OBJECT);
+        if (JThrowable.pending !== null) return null;
+        return new OpenGLBitmap().jinit_OpenGLBitmap_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT);
     }
     
 
     decodeStream(inputStream: JInputStream | null): OpenGLBitmap | null {
-        return new OpenGLBitmap().jinit_OpenGLBitmap_1(NullUtil.getInstance()!.NULL_OBJECT);
+        if (JThrowable.pending !== null) return null;
+        return new OpenGLBitmap().jinit_OpenGLBitmap_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT);
     }
     
 
     createBitmap(image: Image | null): PlatformBitmapBase | null {
-        return new OpenGLBitmap().jinit_OpenGLBitmap_1(NullUtil.getInstance()!.NULL_OBJECT);
+        if (JThrowable.pending !== null) return null;
+        return new OpenGLBitmap().jinit_OpenGLBitmap_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT);
     }
 }
 

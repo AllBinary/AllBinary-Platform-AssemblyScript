@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (HtmlNameMathData.jclinitDone) return;
+        const jsaved = JThrowable.take(); HtmlNameMathData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HtmlNameMathData.jclinitDone = true;
         HtmlNameMathData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_HtmlNameMathData_0(): HtmlNameMathData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HtmlNameMathData();
         return this;

@@ -40,6 +40,9 @@
 
     static jclinit(): void {
         if (AllBinaryLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryLayer.jclinitDone = true;
         AllBinaryLayer.jclinit_NULL_ALLBINARY_LAYER(); if (JThrowable.pending !== null) return;
     }
@@ -53,7 +56,7 @@
         AllBinaryLayer.jv_NULL_ALLBINARY_LAYER = value;
     }
     static jclinit_NULL_ALLBINARY_LAYER(): void {
-        AllBinaryLayer.jv_NULL_ALLBINARY_LAYER = new AllBinaryLayer().jinit_AllBinaryLayer_3(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
+        AllBinaryLayer.jv_NULL_ALLBINARY_LAYER = new AllBinaryLayer().jinit_AllBinaryLayer_3(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION);
     }
     @lazy static readonly TYPE: string | null = "Type: ";
     viewPositionEvent: ViewPositionEvent | null = null;
@@ -72,10 +75,11 @@
     
 
     jinit_AllBinaryLayer_3(name: string | null, rectangle: Rectangle | null, viewPosition: ViewPositionBase | null): AllBinaryLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Layer_2(rectangle!.getWidth(), rectangle!.getHeight());
-        this.jfields_AllBinaryLayer();
+        this.jfields_AllBinaryLayer(); if (JThrowable.pending !== null) return this;
         let localName: string | null = null;
-        localName = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(name)!.append(CommonSeps.getInstance()!.COLON)!.append(JInteger.toHexString(TsUtil.getInstance()!.hashCode1(this)))); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(name)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON)).append(JInteger.toHexString(jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(this)))); if (JThrowable.pending !== null) return this; localName = jt; }; if (JThrowable.pending !== null) return this;
         this.name = localName;
         let point: GPoint | null = rectangle!.getPoint(); if (JThrowable.pending !== null) return this;
         this.setPosition(point!.getX(), point!.getY(), point!.getZ()); if (JThrowable.pending !== null) return this;
@@ -88,51 +92,61 @@
     
 
     setPosition(x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         super.setPosition(x, y, z); if (JThrowable.pending !== null) return;
     }
     
 
     moveDXYZ(dx: i32, dy: i32, dz: i32): void {
+        if (JThrowable.pending !== null) return;
         super.moveDXYZ(dx, dy, dz); if (JThrowable.pending !== null) return;
     }
     
 
     getXP(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getXP();
     }
     
 
     getYP(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getYP();
     }
     
 
     getZP(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getZP();
     }
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getWidth();
     }
     
 
     getHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getHeight();
     }
     
 
     setVisible(visible: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setVisible(visible); if (JThrowable.pending !== null) return;
     }
     
 
     isVisible(): bool {
+        if (JThrowable.pending !== null) return false;
         return super.isVisible();
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
     }
     
@@ -145,17 +159,24 @@
     }
     
 
+    release(): void {
+    }
+    
+
     getX2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getXP() + this.getWidth();
     }
     
 
     getY2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getYP() + this.getHeight();
     }
     
 
     getZ2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return (<i32>(((<i64>(this.getZP())) + this.getDepth())));
     }
     
@@ -166,6 +187,7 @@
     
 
     setHalfWidth(halfWidth: i32): void {
+        if (JThrowable.pending !== null) return;
         this.halfWidth = halfWidth;
     }
     
@@ -176,6 +198,7 @@
     
 
     setHalfHeight(halfHeight: i32): void {
+        if (JThrowable.pending !== null) return;
         this.halfHeight = halfHeight;
     }
     
@@ -186,6 +209,7 @@
     
 
     getHalfDepth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return (<i32>(this.getDepth())) / 2;
     }
     
@@ -196,12 +220,14 @@
     
 
     setViewPosition(viewPosition: ViewPositionBase | null): void {
+        if (JThrowable.pending !== null) return;
         this.viewPosition = viewPosition;
     }
     
 
     getGroupInterface(): StaticArray<Group | null> | null {
-        return BasicGroupFactory.getInstance()!.NONE_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<BasicGroupFactory | null>(BasicGroupFactory.getInstance()).NONE_ARRAY;
     }
     
 
@@ -226,21 +252,25 @@
     
 
     implementsThreedInterface(): bool {
-        return OpenGLFeatureUtil.getInstance()!.isAnyThreed();
+        if (JThrowable.pending !== null) return false;
+        return jnp<OpenGLFeatureUtil | null>(OpenGLFeatureUtil.getInstance()).isAnyThreed();
     }
     
 
     getType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     getMultiPlayerType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     toStringAppend(stringBuffer: StringMaker | null): void {
+        if (JThrowable.pending !== null) return;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return;
         let positionStrings: PositionStrings | null = PositionStrings.getInstance(); if (JThrowable.pending !== null) return;
         let commonLabels: CommonLabels | null = CommonLabels.getInstance(); if (JThrowable.pending !== null) return;
@@ -267,6 +297,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         this.toStringAppend(stringBuffer); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);

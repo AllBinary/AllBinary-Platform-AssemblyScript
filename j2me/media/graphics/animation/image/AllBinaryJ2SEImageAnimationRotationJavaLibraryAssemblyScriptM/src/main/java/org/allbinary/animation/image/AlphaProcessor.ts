@@ -22,18 +22,28 @@
     jclassName(): string {
         return "org.allbinary.animation.image.AlphaProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (AlphaProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); AlphaProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        AlphaProcessor.jclinitDone = true;
+        AlphaProcessor.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: AlphaProcessor | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): AlphaProcessor | null {
-        if (!AlphaProcessor.js_instanceC) {
-            AlphaProcessor.js_instanceC = true;
-            AlphaProcessor.jv_instanceC = new AlphaProcessor().jinit_AlphaProcessor_0();
-        }
+        AlphaProcessor.jclinit();
         return AlphaProcessor.jv_instanceC;
     }
     static set instanceC(value: AlphaProcessor | null) {
-        AlphaProcessor.js_instanceC = true;
+        AlphaProcessor.jclinit();
         AlphaProcessor.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        AlphaProcessor.jv_instanceC = new AlphaProcessor().jinit_AlphaProcessor_0();
     }
 
     jinit_AlphaProcessor_0(): AlphaProcessor {
@@ -48,6 +58,7 @@
     
 
     updateAlpha(imageModifierUtil: ImageModifierUtil | null, originalImage: Image | null, imageToShow: Image | null, index: i32, alpha: i32): void {
+        if (JThrowable.pending !== null) return;
         imageModifierUtil!.setAlpha(originalImage, imageToShow, index, alpha); if (JThrowable.pending !== null) return;
     }
 }

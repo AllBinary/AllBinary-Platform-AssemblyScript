@@ -38,6 +38,9 @@
 
     static jclinit(): void {
         if (GameFeatureFormUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameFeatureFormUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameFeatureFormUtil.jclinitDone = true;
         GameFeatureFormUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -74,19 +77,20 @@
     
 
     getChoiceGroup(hashtable: ABHashtable | null, name: string | null, option: i32): ChoiceGroup | null {
+        if (JThrowable.pending !== null) return null;
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        let choiceGroup: ChoiceGroup | null = new ChoiceGroup().jinit_ChoiceGroup_4(name, option, StringUtil.getInstance()!.getArrayInstance(), NullImage.NULL_IMAGE_ARRAY); if (JThrowable.pending !== null) return null;
+        let choiceGroup: ChoiceGroup | null = new ChoiceGroup().jinit_ChoiceGroup_4(name, option, jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance(), NullImage.NULL_IMAGE_ARRAY); if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = changetype<BasicArrayList | null>(hashtable!.get(changetype<Object | null>(name))); if (JThrowable.pending !== null) return null;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return null;
         let ADD_CHOICE: string | null = ": Adding Choice: ";
         let GET_CHOICE_GROUP: string | null = "getChoiceGroup";
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
-            let gameFeature: Feature | null = changetype<Feature | null>(list!.objectArray![index]);
+            let gameFeature: Feature | null = changetype<Feature | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return null;
             stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-            this.logUtil!.putF(JObject.jtoString(stringMaker!.append(name)!.append(ADD_CHOICE)!.append(JObject.jtoString(gameFeature))), this, GET_CHOICE_GROUP); if (JThrowable.pending !== null) return null;
+            this.logUtil!.putF(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(name)).append(ADD_CHOICE)).append(JObject.jtoString(gameFeature))), this, GET_CHOICE_GROUP); if (JThrowable.pending !== null) return null;
             choiceGroup!.append(JObject.jtoString(gameFeature), NullImage.NULL_IMAGE); if (JThrowable.pending !== null) return null;
-            if (features!.isFeature(gameFeature)) {
+            if (features!.isFeature(gameFeature)) { if (JThrowable.pending !== null) return null;
                 choiceGroup!.setSelectedIndex(index, true); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -95,29 +99,31 @@
     
 
     addChoiceGroup(form: CommandForm | null, hashtable: ABHashtable | null, option: i32): void {
+        if (JThrowable.pending !== null) return;
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let ADDING_CHOICE_GROUP: string | null = "Adding Choice Group: ";
         let ADD_CHOICE_GROUP: string | null = "addChoiceGroup";
         let size: i32 = hashtable!.size(); if (JThrowable.pending !== null) return;
-        let objectArray: StaticArray<Object | null> | null = HashtableUtil.getInstance()!.getKeysAsArray(hashtable); if (JThrowable.pending !== null) return;
+        let objectArray: StaticArray<Object | null> | null = jnp<HashtableUtil | null>(HashtableUtil.getInstance()).getKeysAsArray(hashtable); if (JThrowable.pending !== null) return;
         let name: string | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            name = changetype<string | null>(objectArray![index]);
+            name = changetype<string | null>(JArrays.get(objectArray, index)); if (JThrowable.pending !== null) return;
             stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return;
-            this.logUtil!.putF(JObject.jtoString(stringMaker!.append(ADDING_CHOICE_GROUP)!.append(name)), this, ADD_CHOICE_GROUP); if (JThrowable.pending !== null) return;
+            this.logUtil!.putF(JObject.jtoString(jnp<StringMaker | null>(stringMaker!.append(ADDING_CHOICE_GROUP)).append(name)), this, ADD_CHOICE_GROUP); if (JThrowable.pending !== null) return;
             this.meUtil!.appendItem(form, this.getChoiceGroup(hashtable, name, option)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setDefault(form: CommandForm | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = form!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             let item: LcduiItem | null = form!.get(index); if (JThrowable.pending !== null) return;
             if ((item instanceof GameConfigurationGauge)) {
-                GameConfigurationUtil.getInstance()!.setDefault(changetype<GameConfigurationGauge | null>(item)); if (JThrowable.pending !== null) return;
+                jnp<GameConfigurationUtil | null>(GameConfigurationUtil.getInstance()).setDefault(changetype<GameConfigurationGauge | null>(item)); if (JThrowable.pending !== null) return;
             } else if ((item instanceof ChoiceGroup)) {
-                GameFeatureUtil.getInstance()!.setDefault(changetype<ChoiceGroup | null>(item)); if (JThrowable.pending !== null) return;
+                jnp<GameFeatureUtil | null>(GameFeatureUtil.getInstance()).setDefault(changetype<ChoiceGroup | null>(item)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

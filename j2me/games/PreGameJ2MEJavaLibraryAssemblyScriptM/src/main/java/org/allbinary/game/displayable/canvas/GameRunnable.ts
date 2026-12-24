@@ -33,6 +33,7 @@
     
 
     jinit_GameRunnable_0(): GameRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameRunnable();
         return this;
@@ -40,11 +41,13 @@
     
 
     run(): void {
-        DisplayInfoSingleton.getInstance()!.process(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<DisplayInfoSingleton | null>(DisplayInfoSingleton.getInstance()).process(); if (JThrowable.pending !== null) return;
     }
     
 
     processLoopSleep(): void {
+        if (JThrowable.pending !== null) return;
         JThread.sleep(this.waitInMillis); if (JThrowable.pending !== null) return;
     }
 }

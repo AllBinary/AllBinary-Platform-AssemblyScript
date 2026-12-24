@@ -30,11 +30,12 @@
     
 
     static getInstance3(width: i32, height: i32, sequentialAnimationInterface: IndexedAnimation | null): StaticArray<Image | null> | null {
+        if (JThrowable.pending !== null) return null;
         let size: i32 = sequentialAnimationInterface!.getAnimationSize(); if (JThrowable.pending !== null) return null;
         let imageArray: StaticArray<Image | null> | null = new StaticArray<Image | null>(size);
         for (let index: i32 = 0; index < size; index++) {
             sequentialAnimationInterface!.setFrame(index); if (JThrowable.pending !== null) return null;
-            imageArray![index] = AnimationFrameToImageUtil.getInstance()!.getInstanceWH(width, height, sequentialAnimationInterface); if (JThrowable.pending !== null) return null;
+            JArrays.put(imageArray, index, jnp<AnimationFrameToImageUtil | null>(AnimationFrameToImageUtil.getInstance()).getInstanceWH(width, height, sequentialAnimationInterface)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return imageArray;
     }

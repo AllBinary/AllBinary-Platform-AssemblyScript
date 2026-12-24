@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AbPathData.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbPathData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbPathData.jclinitDone = true;
         AbPathData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,9 +51,9 @@
     SEPARATOR: string | null = null;
 
     jfields_AbPathData(): void {
-    this.EXTENSION_SEP = CommonSeps.getInstance()!.PERIOD;
+    this.EXTENSION_SEP = jnp<CommonSeps | null>(CommonSeps.getInstance()).PERIOD;
     this.SEPARATORCHAR = (<u16>0x2F);
-    this.SEPARATOR = CommonSeps.getInstance()!.FORWARD_SLASH;
+    this.SEPARATOR = jnp<CommonSeps | null>(CommonSeps.getInstance()).FORWARD_SLASH;
     }
     
 
@@ -60,6 +63,7 @@
     
 
     jinit_AbPathData_0(): AbPathData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbPathData();
         return this;

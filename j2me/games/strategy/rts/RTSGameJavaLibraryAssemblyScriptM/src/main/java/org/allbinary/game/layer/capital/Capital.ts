@@ -28,6 +28,7 @@
     
 
     jinit_Capital_0(): Capital {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Capital();
         return this;
@@ -40,11 +41,13 @@
     
 
     removeMoney(points: i32): void {
+        if (JThrowable.pending !== null) return;
         this.value -= points;
     }
     
 
     addMoney(points: i32): void {
+        if (JThrowable.pending !== null) return;
         this.value += points;
     }
 }

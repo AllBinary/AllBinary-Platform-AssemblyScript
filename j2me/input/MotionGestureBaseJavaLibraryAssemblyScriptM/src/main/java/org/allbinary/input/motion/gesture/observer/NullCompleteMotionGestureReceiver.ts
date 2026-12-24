@@ -31,6 +31,7 @@
     
 
     jinit_NullCompleteMotionGestureReceiver_0(): NullCompleteMotionGestureReceiver {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NullCompleteMotionGestureReceiver();
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;

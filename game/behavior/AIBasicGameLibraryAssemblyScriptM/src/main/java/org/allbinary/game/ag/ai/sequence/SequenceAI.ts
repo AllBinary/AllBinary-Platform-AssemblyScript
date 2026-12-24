@@ -38,6 +38,7 @@
     
 
     jinit_SequenceAI_3(artificialIntelligenceInterfaceArray: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): SequenceAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ArrayAI_3(artificialIntelligenceInterfaceArray, ownerLayerInterface, gameInput);
         this.jfields_SequenceAI();
         return this;
@@ -45,14 +46,16 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        this.getArtificialIntelligenceInterface()![this.index]!.processAI(allBinaryLayerManager); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.getArtificialIntelligenceInterface(), this.index)).processAI(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     next(): void {
+        if (JThrowable.pending !== null) return;
         this.index++;
         let artificialIntelligenceInterface: ArtificialIntelligenceInterface | null = this.getSelectedArtificialIntelligenceInterface(); if (JThrowable.pending !== null) return;
-        if (artificialIntelligenceInterface!.getId() == ArtificialIntelligence.AI_ID) {
+        if (artificialIntelligenceInterface!.getId() == ArtificialIntelligence.AI_ID) { if (JThrowable.pending !== null) return;
             let artificialIntelligenceTransitionInterface: ArtificialIntelligenceTransitionInterface | null = changetype<ArtificialIntelligenceTransitionInterface | null>(artificialIntelligenceInterface);
             artificialIntelligenceTransitionInterface!.transition(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -65,12 +68,14 @@
     
 
     setIndex(index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.index = index;
     }
     
 
     getSelectedArtificialIntelligenceInterface(): ArtificialIntelligenceInterface | null {
-        return this.getArtificialIntelligenceInterface()![this.index];
+        if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.getArtificialIntelligenceInterface(), this.index);
     }
     
 
@@ -80,10 +85,11 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(super.toString()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Selected AI: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(this.getSelectedArtificialIntelligenceInterface())); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.getSelectedArtificialIntelligenceInterface())); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
 }

@@ -44,6 +44,9 @@
 
     static jclinit(): void {
         if (AllBinaryMidlet.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryMidlet.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryMidlet.jclinitDone = true;
         AllBinaryMidlet.jclinit_NULL_ALLBINARY_MIDLET(); if (JThrowable.pending !== null) return;
     }
@@ -57,7 +60,7 @@
         AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET = value;
     }
     static jclinit_NULL_ALLBINARY_MIDLET(): void {
-        AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET = NullUtil.getInstance()!.NULL_OBJECT;
+        AllBinaryMidlet.jv_NULL_ALLBINARY_MIDLET = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -75,20 +78,22 @@
     this.SETTING_ = "Setting: ";
     this._DISPLAY_ = " Display: ";
     this.SETTING_NO_TITLE = "Setting: No Title, Display: ";
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     this.midletDestroyed = false;
     }
     
 
     static getNullInstance(): AllBinaryMidlet | null {
-        if (AllBinaryMidlet.NULL_ALLBINARY_MIDLET == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            AllBinaryMidlet.NULL_ALLBINARY_MIDLET = new AllBinaryMidlet().jinit_AllBinaryMidlet_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (AllBinaryMidlet.NULL_ALLBINARY_MIDLET == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new AllBinaryMidlet().jinit_AllBinaryMidlet_0(); if (JThrowable.pending !== null) return null; AllBinaryMidlet.NULL_ALLBINARY_MIDLET = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<AllBinaryMidlet | null>(AllBinaryMidlet.NULL_ALLBINARY_MIDLET);
     }
     
 
     jinit_AllBinaryMidlet_0(): AllBinaryMidlet {
+        if (JThrowable.pending !== null) return this;
         super.jinit_MIDlet_0();
         this.jfields_AllBinaryMidlet();
         this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, "AllBinaryMidlet::AllBinaryMidlet"); if (JThrowable.pending !== null) return this;
@@ -97,10 +102,14 @@
     
 
     setDisplay(newDisplay: Displayable | null): void {
-        let title: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let title: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return;
         if (newDisplay != NullCanvas.NULL_CANVAS) {
-            title = newDisplay!.getTitle(); if (JThrowable.pending !== null) return;
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.SETTING_)!.append(title)!.append(this._DISPLAY_)!.append(StringUtil.getInstance()!.toString1(newDisplay))), this, this.SET_DISPLAY); if (JThrowable.pending !== null) return;
+            { const jt = newDisplay!.getTitle(); if (JThrowable.pending !== null) return; title = jt; }; if (JThrowable.pending !== null) return;
+            if (title == null) {
+                { const jt = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return; title = jt; }; if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+            this.logUtil!.putF(JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.SETTING_)).append(title)).append(this._DISPLAY_)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(newDisplay))), this, this.SET_DISPLAY); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let display: Display | null = this.getDisplay(); if (JThrowable.pending !== null) return;
         display!.setCurrent(newDisplay); if (JThrowable.pending !== null) return;
@@ -108,16 +117,19 @@
     
 
     getDisplay(): Display | null {
+        if (JThrowable.pending !== null) return null;
         return Display.getDisplay(this);
     }
     
 
     getCurrentDisplayable(): Displayable | null {
-        return Display.getDisplay(this)!.getCurrent();
+        if (JThrowable.pending !== null) return null;
+        return jnp(Display.getDisplay(this)).getCurrent();
     }
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.midletDestroyed = destroyed;
     }
     
@@ -128,12 +140,14 @@
     
 
     startApp(): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     pauseApp(): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
@@ -142,12 +156,13 @@
     
 
     destroyApp(unconditional: bool): void {
+        if (JThrowable.pending !== null) return;
         let METHOD_NAME: string | null = "AllBinaryMidlet::destroyApp";
         do {
-            this.logUtil!.putF(this.commonStrings!.START, this, METHOD_NAME); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START, this, METHOD_NAME); if (JThrowable.pending !== null) break;
             PreLogUtil.put(Memory.getInfo(), this, METHOD_NAME); if (JThrowable.pending !== null) break;
             this.setDestroyed(true); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, METHOD_NAME, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -155,20 +170,23 @@
     
 
     setStartStateHashtable(hashtable: ABHashtable | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.append(StringUtil.getInstance()!.toString1(hashtable))), this, "setStartStateHashtable"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(hashtable))), this, "setStartStateHashtable"); if (JThrowable.pending !== null) return;
         this.hashtable = hashtable;
     }
     
 
     getStartStateHashtable(): ABHashtable | null {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.append(StringUtil.getInstance()!.toString1(this.hashtable))), this, "getStartStateHashtable"); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.hashtable))), this, "getStartStateHashtable"); if (JThrowable.pending !== null) return null;
         return this.hashtable;
     }
     
 
     getCurrentStateHashtable(): ABHashtable | null {
+        if (JThrowable.pending !== null) return null;
         this.logUtil!.putF(this.commonStrings!.START, this, "getStateHashtable"); if (JThrowable.pending !== null) return null;
-        return StdUtil.getInstance()!.NULL_TABLE;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
     
 

@@ -11,6 +11,7 @@
     
 
     jinit_ABTextItem_5(label: string | null, layout: i32, altText: string | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABTextItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryCustomCustomItem_3(label, backgroundBasicColor, foregroundBasicColor);
         return this;
     }
@@ -30,21 +31,25 @@
     
 
     getMinimumWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getMinimumWidth();
     }
     
 
     getMinimumHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getMinimumHeight();
     }
     
 
     getLabel(): string | null {
+        if (JThrowable.pending !== null) return null;
         return super.getLabel();
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
     }
 }

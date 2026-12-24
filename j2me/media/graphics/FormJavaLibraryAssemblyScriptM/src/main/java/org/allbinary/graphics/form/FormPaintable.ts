@@ -30,6 +30,7 @@
     
 
     jinit_FormPaintable_1(form: PaintableForm | null): FormPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_FormPaintable();
         this.form = form;
@@ -38,6 +39,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.form!.paint(graphics); if (JThrowable.pending !== null) return;
     }
     

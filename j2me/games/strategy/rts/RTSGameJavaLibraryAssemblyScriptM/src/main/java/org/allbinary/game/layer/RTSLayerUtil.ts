@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (RTSLayerUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); RTSLayerUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RTSLayerUtil.jclinitDone = true;
         RTSLayerUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -77,24 +80,26 @@
     
 
     createWeaponProperties(weaponProperties: WeaponProperties | null, currentLevel: i32, lastLevel: i32): WeaponProperties | null {
+        if (JThrowable.pending !== null) return null;
         let reloadTime: i64 = weaponProperties!.getReloadTime(); if (JThrowable.pending !== null) return null;
         if (lastLevel > currentLevel) {
             reloadTime = reloadTime + (<i64>50);
         } else if (lastLevel < currentLevel) {
             reloadTime = reloadTime - (<i64>50);
         }
-        let newWeaponProperties: WeaponProperties | null = new WeaponProperties().jinit_WeaponProperties_5(reloadTime, weaponProperties!.getTargetingTime(), weaponProperties!.getSpeed()!.getUnscaled(), weaponProperties!.getDamage() / lastLevel * currentLevel, weaponProperties!.getDissipation()); if (JThrowable.pending !== null) return null;
+        let newWeaponProperties: WeaponProperties | null = new WeaponProperties().jinit_WeaponProperties_5(reloadTime, weaponProperties!.getTargetingTime(), jnp<BasicDecimal | null>(weaponProperties!.getSpeed()).getUnscaled(), jidiv(<i32>(weaponProperties!.getDamage()), <i32>(lastLevel)) * currentLevel, weaponProperties!.getDissipation()); if (JThrowable.pending !== null) return null;
         return newWeaponProperties;
     }
     
 
     downgrade(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         rtsLayer!.setLevel(rtsLayer!.getLevel() - 1); if (JThrowable.pending !== null) return;
         let partInterfaceArray: StaticArray<PartInterface | null> | null = rtsLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return;
         let size: i32 = partInterfaceArray!.length;
         let partInterface: BasicWeaponPart | null = null;
         for (let index: i32 = size; --index >= 0; ) {
-            partInterface = changetype<BasicWeaponPart | null>(partInterfaceArray![index]);
+            partInterface = changetype<BasicWeaponPart | null>(JArrays.get(partInterfaceArray, index)); if (JThrowable.pending !== null) return;
             partInterface!.setWeaponProperties(this.createWeaponProperties(partInterface!.getWeaponProperties(), rtsLayer!.getLevel(), rtsLayer!.getLevel() + 1)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         rtsLayer!.select(); if (JThrowable.pending !== null) return;
@@ -102,12 +107,13 @@
     
 
     upgrade(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         rtsLayer!.setLevel(rtsLayer!.getLevel() + 1); if (JThrowable.pending !== null) return;
         let partInterfaceArray: StaticArray<PartInterface | null> | null = rtsLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return;
         let size: i32 = partInterfaceArray!.length;
         let partInterface: BasicWeaponPart | null = null;
         for (let index: i32 = size; --index >= 0; ) {
-            partInterface = changetype<BasicWeaponPart | null>(partInterfaceArray![index]);
+            partInterface = changetype<BasicWeaponPart | null>(JArrays.get(partInterfaceArray, index)); if (JThrowable.pending !== null) return;
             partInterface!.setWeaponProperties(this.createWeaponProperties(partInterface!.getWeaponProperties(), rtsLayer!.getLevel(), rtsLayer!.getLevel() - 1)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         rtsLayer!.select(); if (JThrowable.pending !== null) return;
@@ -115,33 +121,36 @@
     
 
     getCostExponential(cost: i64): i64 {
-        return ((cost * cost * cost) / (cost * (<i64>1000)));
+        return (jldiv(<i64>((cost * cost * cost)), <i64>((cost * (<i64>1000)))));
     }
     
 
     getWeaponPropertiesCost(weaponProperties: WeaponProperties | null): i32 {
-        let cost: i64 = ((<i64>(weaponProperties!.getDamage() + weaponProperties!.getRange())) + ((this.MAX_RELOAD_TIME / weaponProperties!.getReloadTime()) >> 1)); if (JThrowable.pending !== null) return 0;
-        cost = this.getCostExponential(cost); if (JThrowable.pending !== null) return 0;
+        if (JThrowable.pending !== null) return 0;
+        let cost: i64 = ((<i64>(weaponProperties!.getDamage() + weaponProperties!.getRange())) + ((jldiv(<i64>(this.MAX_RELOAD_TIME), <i64>(weaponProperties!.getReloadTime()))) >> 1)); if (JThrowable.pending !== null) return 0;
+        { const jt = this.getCostExponential(cost); if (JThrowable.pending !== null) return 0; cost = jt; }; if (JThrowable.pending !== null) return 0;
         return (<i32>(cost));
     }
     
 
     getCost(rtsLayer: RTSLayer | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let total: i32 = 0;
         let partInterfaceArray: StaticArray<PartInterface | null> | null = rtsLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return 0;
         let size: i32 = partInterfaceArray!.length;
         let partInterface: BasicWeaponPart | null = null;
         let weaponProperties: WeaponProperties | null = null;
         for (let index: i32 = size - 1; index >= 0; index--) {
-            partInterface = changetype<BasicWeaponPart | null>(partInterfaceArray![index]);
-            weaponProperties = partInterface!.getWeaponProperties(); if (JThrowable.pending !== null) return 0;
-            total += this.getWeaponPropertiesCost(weaponProperties); if (JThrowable.pending !== null) return 0;
+            partInterface = changetype<BasicWeaponPart | null>(JArrays.get(partInterfaceArray, index)); if (JThrowable.pending !== null) return 0;
+            { const jt = partInterface!.getWeaponProperties(); if (JThrowable.pending !== null) return 0; weaponProperties = jt; }; if (JThrowable.pending !== null) return 0;
+            { const jt = this.getWeaponPropertiesCost(weaponProperties); if (JThrowable.pending !== null) return 0; total += jt; }; if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
         return total;
     }
     
 
     getDowngradeCost(rtsLayer: RTSLayer | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let partInterfaceArray: StaticArray<PartInterface | null> | null = rtsLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return 0;
         let size: i32 = partInterfaceArray!.length;
         let downgradeCost: i32 = 0;
@@ -150,19 +159,20 @@
         let downgradeWeaponCost: i32 = 0;
         let currentWeaponCost: i32 = 0;
         for (let index: i32 = size - 1; index >= 0; index--) {
-            partInterface = changetype<BasicWeaponPart | null>(partInterfaceArray![index]);
-            weaponProperties = partInterface!.getWeaponProperties(); if (JThrowable.pending !== null) return 0;
-            downgradeWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer!.getLevel() - 1, rtsLayer!.getLevel())); if (JThrowable.pending !== null) return 0;
-            currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties); if (JThrowable.pending !== null) return 0;
+            partInterface = changetype<BasicWeaponPart | null>(JArrays.get(partInterfaceArray, index)); if (JThrowable.pending !== null) return 0;
+            { const jt = partInterface!.getWeaponProperties(); if (JThrowable.pending !== null) return 0; weaponProperties = jt; }; if (JThrowable.pending !== null) return 0;
+            { const jt = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer!.getLevel() - 1, rtsLayer!.getLevel())); if (JThrowable.pending !== null) return 0; downgradeWeaponCost = jt; }; if (JThrowable.pending !== null) return 0;
+            { const jt = this.getWeaponPropertiesCost(weaponProperties); if (JThrowable.pending !== null) return 0; currentWeaponCost = jt; }; if (JThrowable.pending !== null) return 0;
             downgradeCost += (currentWeaponCost - downgradeWeaponCost);
         } if (JThrowable.pending !== null) return 0;
-        downgradeCost = downgradeCost * 9 / 10;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Total Cost: ")!.appendint(downgradeCost)), this, "getDowngradeCost"); if (JThrowable.pending !== null) return 0;
+        downgradeCost = downgradeCost * 9 / 10; if (JThrowable.pending !== null) return 0;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Total Cost: ")).appendint(downgradeCost)), this, "getDowngradeCost"); if (JThrowable.pending !== null) return 0;
         return downgradeCost;
     }
     
 
     getUpgradeCost(rtsLayer: RTSLayer | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let upgradeCost: i32 = 0;
         let partInterfaceArray: StaticArray<PartInterface | null> | null = rtsLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return 0;
         let size: i32 = partInterfaceArray!.length;
@@ -171,21 +181,22 @@
         let upgradedWeaponCost: i32 = 0;
         let currentWeaponCost: i32 = 0;
         for (let index: i32 = size - 1; index >= 0; index--) {
-            partInterface = changetype<BasicWeaponPart | null>(partInterfaceArray![index]);
-            weaponProperties = partInterface!.getWeaponProperties(); if (JThrowable.pending !== null) return 0;
-            upgradedWeaponCost = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer!.getLevel() + 1, rtsLayer!.getLevel())); if (JThrowable.pending !== null) return 0;
-            currentWeaponCost = this.getWeaponPropertiesCost(weaponProperties); if (JThrowable.pending !== null) return 0;
+            partInterface = changetype<BasicWeaponPart | null>(JArrays.get(partInterfaceArray, index)); if (JThrowable.pending !== null) return 0;
+            { const jt = partInterface!.getWeaponProperties(); if (JThrowable.pending !== null) return 0; weaponProperties = jt; }; if (JThrowable.pending !== null) return 0;
+            { const jt = this.getWeaponPropertiesCost(this.createWeaponProperties(weaponProperties, rtsLayer!.getLevel() + 1, rtsLayer!.getLevel())); if (JThrowable.pending !== null) return 0; upgradedWeaponCost = jt; }; if (JThrowable.pending !== null) return 0;
+            { const jt = this.getWeaponPropertiesCost(weaponProperties); if (JThrowable.pending !== null) return 0; currentWeaponCost = jt; }; if (JThrowable.pending !== null) return 0;
             upgradeCost += (upgradedWeaponCost - currentWeaponCost);
         } if (JThrowable.pending !== null) return 0;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Total Cost: ")!.appendint(upgradeCost)), this, "getUpgradeCost"); if (JThrowable.pending !== null) return 0;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Total Cost: ")).appendint(upgradeCost)), this, "getUpgradeCost"); if (JThrowable.pending !== null) return 0;
         return upgradeCost;
     }
     
 
     destroyAndClear(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let rtsLayer: RTSLayer | null = null;
-        for (let index: i32 = list!.size() - 1; index >= 0; index--) {
-            rtsLayer = changetype<RTSLayer | null>(list!.get(index)); if (JThrowable.pending !== null) return;
+        for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            { const jt = changetype<RTSLayer | null>(list!.get(index)); if (JThrowable.pending !== null) return; rtsLayer = jt; }; if (JThrowable.pending !== null) return;
             rtsLayer!.setDestroyed(true); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         list!.clear(); if (JThrowable.pending !== null) return;
@@ -193,12 +204,13 @@
     
 
     createFakeRTSLayerHashtable(baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap | null): ABHashtable | null {
-        let hashtable: ABHashtable | null = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let hashtable: ABHashtable | null = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(); if (JThrowable.pending !== null) return null;
         let layerManager: FakeLayerManager | null = new FakeLayerManager().jinit_FakeLayerManager_1(GameInfo.NONE); if (JThrowable.pending !== null) return null;
         layerManager!.setGeographicMapInterface(StaticArray.fromArray<BasicGeographicMap | null>([baseRaceTrackGeographicMap])); if (JThrowable.pending !== null) return null;
         hashtable!.put(AllBinaryGameLayerManager.ID, layerManager); if (JThrowable.pending !== null) return null;
-        hashtable!.put(DirectionFactory.getInstance()!.NAME, DirectionFactory.getInstance()!.LEFT); if (JThrowable.pending !== null) return null;
-        hashtable!.put(this.groupCommonFactory!.ID, BasicGroupFactory.getInstance()!.NONE_ARRAY); if (JThrowable.pending !== null) return null;
+        hashtable!.put(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).NAME, jnp<DirectionFactory | null>(DirectionFactory.getInstance()).LEFT); if (JThrowable.pending !== null) return null;
+        hashtable!.put(this.groupCommonFactory!.ID, jnp<BasicGroupFactory | null>(BasicGroupFactory.getInstance()).NONE_ARRAY); if (JThrowable.pending !== null) return null;
         return hashtable;
     }
 }

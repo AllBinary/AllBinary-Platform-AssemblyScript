@@ -29,6 +29,7 @@
     
 
     jinit_BaseAnimationInterfaceFactoryInterfaceComposite_1(basicAnimationInterfaceFactoryInterfaceArray: StaticArray<BasicAnimationInterfaceFactoryInterface | null> | null): BaseAnimationInterfaceFactoryInterfaceComposite {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BaseAnimationInterfaceFactoryInterfaceComposite();
         this.basicAnimationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray;
@@ -37,7 +38,8 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
-        return NullAnimationFactory.getFactoryInstance()!.getInstance1(0);
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0);
     }
     
 
@@ -47,6 +49,7 @@
     
 
     setBasicAnimationInterfaceFactoryInterfaceArray(basicAnimationInterfaceFactoryInterfaceArray: StaticArray<BasicAnimationInterfaceFactoryInterface | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicAnimationInterfaceFactoryInterfaceArray = basicAnimationInterfaceFactoryInterfaceArray;
     }
     

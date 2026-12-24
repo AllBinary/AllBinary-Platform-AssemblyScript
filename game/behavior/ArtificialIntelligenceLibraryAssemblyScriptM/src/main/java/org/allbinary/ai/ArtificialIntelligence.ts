@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ArtificialIntelligence.jclinitDone) return;
+        const jsaved = JThrowable.take(); ArtificialIntelligence.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ArtificialIntelligence.jclinitDone = true;
         ArtificialIntelligence.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,6 +53,7 @@
     
 
     jinit_ArtificialIntelligence_0(): ArtificialIntelligence {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

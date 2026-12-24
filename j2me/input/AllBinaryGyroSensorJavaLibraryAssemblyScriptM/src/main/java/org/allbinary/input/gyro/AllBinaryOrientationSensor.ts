@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (AllBinaryOrientationSensor.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryOrientationSensor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryOrientationSensor.jclinitDone = true;
         AllBinaryOrientationSensor.jclinit_NULL_ALLBINARY_ORIENTATION_SENSOR(); if (JThrowable.pending !== null) return;
     }
@@ -55,11 +58,13 @@
     
 
     setCompleteMotionGestureInputEventListener(completeMotionGestureInputEventListenerInterface: CompleteMotionGestureInputEventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.listener = completeMotionGestureInputEventListenerInterface;
     }
     
 
     jinit_AllBinaryOrientationSensor_0(): AllBinaryOrientationSensor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinarySensor_0();
         this.jfields_AllBinaryOrientationSensor();
         return this;
@@ -67,6 +72,7 @@
     
 
     getOrientation(): Orientation | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return null; }
         return null;
     }

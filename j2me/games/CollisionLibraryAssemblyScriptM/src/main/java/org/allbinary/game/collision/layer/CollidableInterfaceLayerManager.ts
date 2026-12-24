@@ -25,7 +25,8 @@
     
 
     jinit_CollidableInterfaceLayerManager_0(): CollidableInterfaceLayerManager {
-        super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerManager_1(LayerManagerNoDebug.getInstance()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

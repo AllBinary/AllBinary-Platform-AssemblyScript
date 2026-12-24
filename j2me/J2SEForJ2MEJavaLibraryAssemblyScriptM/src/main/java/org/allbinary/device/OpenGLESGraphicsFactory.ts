@@ -14,6 +14,7 @@
     
 
     getOpenGLESGraphicsInstance(): OpenGLESGraphics | null {
+        if (JThrowable.pending !== null) return null;
         return OpenGLESNullGraphicsFactory.getInstance();
     }
 }

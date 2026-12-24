@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (GameConfigurationTextInput.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameConfigurationTextInput.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameConfigurationTextInput.jclinitDone = true;
         GameConfigurationTextInput.jclinit_hashtable(); if (JThrowable.pending !== null) return;
         GameConfigurationTextInput.jclinit_SIMULATOR_IP(); if (JThrowable.pending !== null) return;
@@ -44,7 +47,7 @@
         GameConfigurationTextInput.jv_hashtable = value;
     }
     static jclinit_hashtable(): void {
-        GameConfigurationTextInput.jv_hashtable = StdUtil.getInstance()!.createHashtable();
+        GameConfigurationTextInput.jv_hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
     @lazy static jv_SIMULATOR_IP: GameConfigurationTextInput | null = null;
     static get SIMULATOR_IP(): GameConfigurationTextInput | null {
@@ -74,12 +77,13 @@
     text: string | null = null;
 
     jfields_GameConfigurationTextInput(): void {
-    this.label = StringUtil.getInstance()!.EMPTY_STRING;
-    this.text = StringUtil.getInstance()!.EMPTY_STRING;
+    this.label = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.text = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_GameConfigurationTextInput_2(label: string | null, text: string | null): GameConfigurationTextInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameConfigurationTextInput();
         this.setText(text); if (JThrowable.pending !== null) return this;
@@ -90,6 +94,7 @@
     
 
     static update(textField: TextField | null): void {
+        if (JThrowable.pending !== null) return;
         let anyType: Object | null = changetype<Object | null>(textField!.getLabel()); if (JThrowable.pending !== null) return;
         let gameConfigurationTextInput: GameConfigurationTextInput | null = changetype<GameConfigurationTextInput | null>(GameConfigurationTextInput.hashtable!.get(anyType)); if (JThrowable.pending !== null) return;
         gameConfigurationTextInput!.setText(textField!.getString()); if (JThrowable.pending !== null) return;
@@ -97,6 +102,7 @@
     
 
     setText(text: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.text = text;
     }
     
@@ -107,6 +113,7 @@
     
 
     setLabel(label: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.label = label;
     }
     

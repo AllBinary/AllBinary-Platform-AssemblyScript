@@ -34,11 +34,12 @@
     
 
     jinit_CharacterFrictionProperties_3(airFriction: i32, waterFriction: i32, collisionFriction: i32): CharacterFrictionProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_FrictionProperties_0();
         this.jfields_CharacterFrictionProperties();
-        this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction; if (JThrowable.pending !== null) return this;
-        this.COLLISION_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - collisionFriction; if (JThrowable.pending !== null) return this;
-        this.WATER_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - waterFriction; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - airFriction; if (JThrowable.pending !== null) return this; this.AIR_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - collisionFriction; if (JThrowable.pending !== null) return this; this.COLLISION_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - waterFriction; if (JThrowable.pending !== null) return this; this.WATER_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     

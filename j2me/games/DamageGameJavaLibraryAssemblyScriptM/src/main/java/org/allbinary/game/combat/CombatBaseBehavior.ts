@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (CombatBaseBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); CombatBaseBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CombatBaseBehavior.jclinitDone = true;
         CombatBaseBehavior.jclinit_NULL_COMBAT_BEHAVIOR(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     jinit_CombatBaseBehavior_2(damageableBaseBehavior: DamageableBaseBehavior | null, destroyableBaseBehavior: DestroyableBaseBehavior | null): CombatBaseBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CombatBaseBehavior();
         this.damageableBaseBehavior = damageableBaseBehavior;
@@ -78,6 +82,7 @@
     
 
     setReadyForExplosion(readyForExplosion: bool): void {
+        if (JThrowable.pending !== null) return;
         this.readyForExplosion = readyForExplosion;
     }
 }

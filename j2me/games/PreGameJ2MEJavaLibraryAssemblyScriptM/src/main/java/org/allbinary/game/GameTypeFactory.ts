@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GameTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameTypeFactory.jclinitDone = true;
         GameTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,7 +52,7 @@
 
     jfields_GameTypeFactory(): void {
     this.NULL_GAME_TYPE_ARRAY = new StaticArray<GameType | null>(0);
-    this.NONE = new GameType().jinit_GameType_1(StringUtil.getInstance()!.NULL_STRING);
+    this.NONE = new GameType().jinit_GameType_1(jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING);
     this.SINGLE_PLAYER = new GameType().jinit_GameType_1("Single Player");
     this.MULTI_PLAYER = new GameType().jinit_GameType_1("Multi Player");
     this.BOT = new GameType().jinit_GameType_1("Artificial Player");

@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (LogFormatUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogFormatUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogFormatUtil.jclinitDone = true;
         LogFormatUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -71,7 +74,7 @@
     this.STACK_TRACE = "\nStack Trace: ";
     this.TIME = "Time: ";
     this.CLASS_NAME = this.commonSeps!.SPACE;
-    this.FUNCTION_CALL = CommonLabels.getInstance()!.COLON_SEP;
+    this.FUNCTION_CALL = jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP;
     this.SPECIAL_MESSAGE = "> ";
     this.stringUtil = StringUtil.getInstance();
     this.exceptionUtil = ExceptionUtil.getInstance();
@@ -85,6 +88,7 @@
     
 
     jinit_LogFormatUtil_0(): LogFormatUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogFormatUtil();
         return this;
@@ -92,6 +96,7 @@
     
 
     get(className: string | null, functionName: string | null, specialMessage: string | null, exception: Object | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = this.getF(className, functionName); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getO(exception)); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.SPECIAL_MESSAGE); if (JThrowable.pending !== null) return null;
@@ -102,6 +107,7 @@
     
 
     getS(className: string | null, functionName: string | null, specialMessage: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = this.getF(className, functionName); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.SPECIAL_MESSAGE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(specialMessage); if (JThrowable.pending !== null) return null;
@@ -111,6 +117,7 @@
     
 
     getF(className: string | null, functionName: string | null): StringMaker | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.TIME); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.timeStampUtil!.getAsString()); if (JThrowable.pending !== null) return null;
@@ -123,6 +130,7 @@
     
 
     getO(exception: Object | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (exception != changetype<Object | null>(this.nullUtil!.NULL_OBJECT)) {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
             stringBuffer!.append(this.LOG_ERROR); if (JThrowable.pending !== null) return null;
@@ -136,7 +144,7 @@
             } if (JThrowable.pending !== null) return null;
             return JObject.jtoString(stringBuffer);
         } else {
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

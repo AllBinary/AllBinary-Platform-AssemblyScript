@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GameTickDisplayInfoSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameTickDisplayInfoSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameTickDisplayInfoSingleton.jclinitDone = true;
         GameTickDisplayInfoSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,10 +70,11 @@
     
 
     update(): void {
-        this.lastWidth = this.displayInfoSingleton!.getLastWidth(); if (JThrowable.pending !== null) return;
-        this.lastHeight = this.displayInfoSingleton!.getLastHeight(); if (JThrowable.pending !== null) return;
-        this.lastHalfWidth = this.displayInfoSingleton!.getLastHalfWidth(); if (JThrowable.pending !== null) return;
-        this.lastHalfHeight = this.displayInfoSingleton!.getLastHalfHeight(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = this.displayInfoSingleton!.getLastWidth(); if (JThrowable.pending !== null) return; this.lastWidth = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.displayInfoSingleton!.getLastHeight(); if (JThrowable.pending !== null) return; this.lastHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.displayInfoSingleton!.getLastHalfWidth(); if (JThrowable.pending !== null) return; this.lastHalfWidth = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.displayInfoSingleton!.getLastHalfHeight(); if (JThrowable.pending !== null) return; this.lastHalfHeight = jt; }; if (JThrowable.pending !== null) return;
     }
     
 

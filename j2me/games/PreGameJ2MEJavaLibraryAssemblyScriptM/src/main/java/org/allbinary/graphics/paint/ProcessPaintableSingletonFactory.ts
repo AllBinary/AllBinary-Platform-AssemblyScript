@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ProcessPaintableSingletonFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ProcessPaintableSingletonFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ProcessPaintableSingletonFactory.jclinitDone = true;
         ProcessPaintableSingletonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_ProcessPaintableSingletonFactory_0(): ProcessPaintableSingletonFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

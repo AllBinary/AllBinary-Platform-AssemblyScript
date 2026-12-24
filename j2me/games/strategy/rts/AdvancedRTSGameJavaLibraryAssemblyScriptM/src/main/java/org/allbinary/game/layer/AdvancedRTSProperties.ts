@@ -42,16 +42,19 @@
     
 
     static createPropertiesSimulated(): AdvancedRTSProperties | null {
+        if (JThrowable.pending !== null) return null;
         return new AdvancedRTSProperties().jinit_AdvancedRTSProperties_4(NoShakeAnimationListener.NO_SHAKE_ANIMATION_LISTENER, AllBinaryNoVibration.NO_VIBRATION, 0, new WaypointBehaviorBase().jinit_WaypointBehaviorBase_0());
     }
     
 
     static createProperties(): AdvancedRTSProperties | null {
-        return new AdvancedRTSProperties().jinit_AdvancedRTSProperties_4(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), GameConfigurationCentral.getInstance()!.VIBRATION!.getValue()!.intValue() * 100, new WaypointBehaviorBase().jinit_WaypointBehaviorBase_0());
+        if (JThrowable.pending !== null) return null;
+        return new AdvancedRTSProperties().jinit_AdvancedRTSProperties_4(ShakeAnimationListenerFactory.getInstance(), AllBinaryVibration.getInstance(), jnp(jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).VIBRATION!.getValue()).intValue() * 100, new WaypointBehaviorBase().jinit_WaypointBehaviorBase_0());
     }
     
 
     jinit_AdvancedRTSProperties_4(shakeListener: ShakeAnimationListener | null, vibration: AllBinaryVibrationME | null, duration: i32, waypointBehaviorBase: TickableInterface | null): AdvancedRTSProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AdvancedRTSProperties();
         this.shakeListener = shakeListener;

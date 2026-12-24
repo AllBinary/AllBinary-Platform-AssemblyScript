@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (BuildingSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); BuildingSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BuildingSound.jclinitDone = true;
         BuildingSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_BuildingSound_0(): BuildingSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/building.wav");
         return this;
     }

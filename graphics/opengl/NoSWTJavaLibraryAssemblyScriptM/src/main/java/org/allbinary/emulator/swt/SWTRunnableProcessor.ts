@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (SWTRunnableProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); SWTRunnableProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SWTRunnableProcessor.jclinitDone = true;
         SWTRunnableProcessor.jclinit_instanceR(); if (JThrowable.pending !== null) return;
     }

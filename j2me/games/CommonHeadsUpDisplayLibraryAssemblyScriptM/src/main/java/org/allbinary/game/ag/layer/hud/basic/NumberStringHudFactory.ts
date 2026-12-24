@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (NumberStringHudFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NumberStringHudFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NumberStringHudFactory.jclinitDone = true;
         NumberStringHudFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,17 +63,19 @@
     
 
     static getInstance(): NumberStringHudFactory | null {
-        if (NumberStringHudFactory.instance == changetype<Object | null>(NullUtil.getInstance())) {
-            NumberStringHudFactory.instance = new NumberStringHudFactory().jinit_NumberStringHudFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (NumberStringHudFactory.instance == changetype<Object | null>(NullUtil.getInstance())) { if (JThrowable.pending !== null) return null;
+            { const jt = new NumberStringHudFactory().jinit_NumberStringHudFactory_0(); if (JThrowable.pending !== null) return null; NumberStringHudFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<NumberStringHudFactory | null>(NumberStringHudFactory.instance);
     }
     
 
     createHud(): NumberStringHud | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return new NumberStringHud().jinit_NumberStringHud_6(StringUtil.getInstance()!.EMPTY_STRING, 9, BasicHudFactory.getInstance()!.ABSOLUTE, 1, 0, BasicColorFactory.getInstance()!.NULL_COLOR);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = new NumberStringHud().jinit_NumberStringHud_6(jnn(StringUtil.getInstance()).EMPTY_STRING, 9, jnn(BasicHudFactory.getInstance()).ABSOLUTE, 1, 0, jnn(BasicColorFactory.getInstance()).NULL_COLOR); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return null;
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;

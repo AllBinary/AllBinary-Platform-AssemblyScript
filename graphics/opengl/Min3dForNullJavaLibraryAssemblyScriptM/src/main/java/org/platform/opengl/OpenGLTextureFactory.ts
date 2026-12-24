@@ -14,6 +14,9 @@
 
     static jclinit(): void {
         if (OpenGLTextureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLTextureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLTextureFactory.jclinitDone = true;
         OpenGLTextureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,6 +45,7 @@
     
 
     jinit_OpenGLTextureFactory_0(): OpenGLTextureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PlatformTextureBaseFactory_0();
         this.jfields_OpenGLTextureFactory();
         return this;
@@ -49,6 +53,7 @@
     
 
     load(gl: GL10 | null, target: i32, level: i32, image: Image | null, border: i32, flip: bool): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

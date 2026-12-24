@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LicenseInterfaceSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); LicenseInterfaceSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LicenseInterfaceSingleton.jclinitDone = true;
         LicenseInterfaceSingleton.jclinit_licenseInterface(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     static init(licenseInterface: AbeLicenseInterface | null): void {
+        if (JThrowable.pending !== null) return;
         if (licenseInterface != null) {
             LicenseInterfaceSingleton.licenseInterface = licenseInterface;
         }

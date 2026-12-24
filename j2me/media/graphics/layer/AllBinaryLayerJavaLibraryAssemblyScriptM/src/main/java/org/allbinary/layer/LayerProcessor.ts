@@ -31,6 +31,7 @@
     
 
     jinit_LayerProcessor_1(layerManager: LayerManager | null): LayerProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LayerProcessor();
         this.layerManager = layerManager;
@@ -39,11 +40,13 @@
     
 
     processAt(allBinaryLayerManager: AllBinaryLayerManager | null, layerInterface: AllBinaryLayer | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     isProcessorLayer(layerInterface: AllBinaryLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return false; }
         return false;
     }
@@ -55,6 +58,7 @@
     
 
     process(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let layerManager: LayerManager | null = this.getLayerManager(); if (JThrowable.pending !== null) return;
         let size: i32 = layerManager!.getSize(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {

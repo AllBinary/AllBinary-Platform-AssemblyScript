@@ -38,6 +38,7 @@
     
 
     jinit_AllBinaryMediaManager_0(): AllBinaryMediaManager {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -58,30 +59,33 @@
     
 
     static init(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
         let commonString: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         logUtil!.putF(commonString!.START, AllBinaryMediaManager.THIS, commonString!.INIT); if (JThrowable.pending !== null) return;
-        ProgressCanvasFactory.getInstance()!.addNormalPortion(50, "Media Manager"); if (JThrowable.pending !== null) return;
+        jnp(ProgressCanvasFactory.getInstance()).addNormalPortion(50, "Media Manager"); if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.init(); if (JThrowable.pending !== null) return;
     }
     
 
     static shutdown(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.stopAll(); if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.closeAll(); if (JThrowable.pending !== null) return;
-        TsUtil.getInstance()!.gc(); if (JThrowable.pending !== null) return;
+        jnp<TsUtil | null>(TsUtil.getInstance()).gc(); if (JThrowable.pending !== null) return;
     }
     
 
     static createPlayer(resource: string | null): Player | null {
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.SOUND)) {
-            if (TsUtil.getInstance()!.compareTo(resource, Manager.TONE_DEVICE_LOCATOR) == 0) {
+        if (JThrowable.pending !== null) return null;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).SOUND)) { if (JThrowable.pending !== null) return null;
+            if (jnp<TsUtil | null>(TsUtil.getInstance()).compareTo(resource, Manager.TONE_DEVICE_LOCATOR) == 0) { if (JThrowable.pending !== null) return null;
                 return Manager.createPlayer(resource);
-            } else {
-                let inputStream: JInputStream | null = ResourceUtil.getInstance()!.getResourceAsStream(resource); if (JThrowable.pending !== null) return null;
-                return MIDPUtil.getInstance()!.createPlayerFromInputStream(inputStream, AudioContentTypeDataFactory.getInstance()!.MIME_AUDIO_WAV!.getName());
+            } else { if (JThrowable.pending !== null) return null;
+                let inputStream: JInputStream | null = jnp<ResourceUtil | null>(ResourceUtil.getInstance()).getResourceAsStream(resource); if (JThrowable.pending !== null) return null;
+                return jnp<MIDPUtil | null>(MIDPUtil.getInstance()).createPlayerFromInputStream(inputStream, jnp<AudioContentTypeDataFactory | null>(AudioContentTypeDataFactory.getInstance()).MIME_AUDIO_WAV!.getName());
             } if (JThrowable.pending !== null) return null;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return NoPlayer.NO_PLAYER;
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -89,7 +93,8 @@
     
 
     static playTone(frequency: i32, time: i32, volume: i32): void {
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.SOUND)) {
+        if (JThrowable.pending !== null) return;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).SOUND)) { if (JThrowable.pending !== null) return;
             Manager.playTone(frequency, time, volume); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

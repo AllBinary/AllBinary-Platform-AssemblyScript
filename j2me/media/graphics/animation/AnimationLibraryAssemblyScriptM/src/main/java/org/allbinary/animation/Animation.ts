@@ -35,15 +35,16 @@
 
     jfields_Animation(): void {
     this.basicSetColorUtil = BasicColorSetUtil.getInstance();
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     this.colorP = 0;
-    this.changeBasicColorP = BasicColorFactory.getInstance()!.NULL_COLOR;
+    this.changeBasicColorP = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).NULL_COLOR;
     this.changeColorP = 0;
     this.alphaP = 0;
     }
     
 
     jinit_Animation_0(): Animation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Animation();
         return this;
@@ -51,6 +52,7 @@
     
 
     setAlpha(alpha: i32): void {
+        if (JThrowable.pending !== null) return;
         this.alphaP = alpha;
     }
     
@@ -60,6 +62,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor()); if (JThrowable.pending !== null) return;
     }
     
@@ -79,8 +82,9 @@
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
-        this.colorP = this.basicColor!.intValue(); if (JThrowable.pending !== null) return;
+        { const jt = this.basicColor!.intValue(); if (JThrowable.pending !== null) return; this.colorP = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -94,8 +98,9 @@
     
 
     changeBasicColor(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.changeBasicColorP = basicColor;
-        this.changeColorP = this.changeBasicColorP!.intValue(); if (JThrowable.pending !== null) return;
+        { const jt = this.changeBasicColorP!.intValue(); if (JThrowable.pending !== null) return; this.changeColorP = jt; }; if (JThrowable.pending !== null) return;
     }
     
 

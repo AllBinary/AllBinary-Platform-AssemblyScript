@@ -29,19 +29,20 @@
     
 
     visit(lastMap: TiledMap | null, mapData: StaticArray<StaticArray<i32> | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = mapData!.length;
-        let size2: i32 = mapData![0]!.length - 7;
+        let size2: i32 = JArrays.lenp(JArrays.get(mapData, 0)) - 7; if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             for (let index2: i32 = 0; index2 < size2; index2 += 7) {
-                mapData![index]![index2] = 1;
-                mapData![index]![index2 + 1] = 17;
-                mapData![index]![index2 + 2] = 33;
-                mapData![index]![index2 + 3] = 49;
-                mapData![index]![index2 + 4] = 65;
-                mapData![index]![index2 + 5] = 81;
-                mapData![index]![index2 + 6] = 97;
-            }
-        }
+                JArrays.put(JArrays.get(mapData, index), index2, 1); if (JThrowable.pending !== null) return;
+                JArrays.put(JArrays.get(mapData, index), index2 + 1, 17); if (JThrowable.pending !== null) return;
+                JArrays.put(JArrays.get(mapData, index), index2 + 2, 33); if (JThrowable.pending !== null) return;
+                JArrays.put(JArrays.get(mapData, index), index2 + 3, 49); if (JThrowable.pending !== null) return;
+                JArrays.put(JArrays.get(mapData, index), index2 + 4, 65); if (JThrowable.pending !== null) return;
+                JArrays.put(JArrays.get(mapData, index), index2 + 5, 81); if (JThrowable.pending !== null) return;
+                JArrays.put(JArrays.get(mapData, index), index2 + 6, 97); if (JThrowable.pending !== null) return;
+            } if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
     }
 }
 

@@ -33,6 +33,7 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new RandomPatrolAI().jinit_RandomPatrolAI_3(hashtable, ownerLayerInterface, gameInput);
     }
 }

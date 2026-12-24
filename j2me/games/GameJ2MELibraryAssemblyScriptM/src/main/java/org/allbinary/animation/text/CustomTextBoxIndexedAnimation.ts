@@ -36,68 +36,78 @@
 
     jfields_CustomTextBoxIndexedAnimation(): void {
     
-    this.lastText = StringUtil.getInstance()!.INIT_STRING;
+    this.lastText = jnp<StringUtil | null>(StringUtil.getInstance()).INIT_STRING;
     this.hasChanged = true;
     this.textChangeListener = TextChangeListener.getInstance();
     }
     
 
     jinit_CustomTextBoxIndexedAnimation_1(customTextBox: CustomTextBox | null): CustomTextBoxIndexedAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IndexedAnimation_1(AnimationBehavior.getInstance());
-        this.jfields_CustomTextBoxIndexedAnimation();
+        this.jfields_CustomTextBoxIndexedAnimation(); if (JThrowable.pending !== null) return this;
         this.customTextBox = customTextBox;
         return this;
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
-        this.customTextBox!.getTextFieldItem()!.setForegroundBasicColorP(basicColor); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<ABTextFieldItem | null>(this.customTextBox!.getTextFieldItem()).setForegroundBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
     
 
     setBackgroundBasicColorP(basicColor: BasicColor | null): void {
-        this.customTextBox!.getTextFieldItem()!.setBackgroundBasicColorP(basicColor); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<ABTextFieldItem | null>(this.customTextBox!.getTextFieldItem()).setBackgroundBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
     
 
     setTextWithOnMeasure(text: string | null, textChangeListener: TextChangeListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.setText(text); if (JThrowable.pending !== null) return;
         this.textChangeListener = textChangeListener;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         this.textChangeListener!.onMeasure(); if (JThrowable.pending !== null) return;
-        this.textChangeListener = TextChangeListener.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = TextChangeListener.getInstance(); if (JThrowable.pending !== null) return; this.textChangeListener = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setText(text: string | null): void {
+        if (JThrowable.pending !== null) return;
         if (this.lastText != text) {
             this.hasChanged = true;
             this.lastText = text;
-            this.customTextBox!.getTextFieldItem()!.setString(text); if (JThrowable.pending !== null) return;
+            jnp<ABTextFieldItem | null>(this.customTextBox!.getTextFieldItem()).setString(text); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     getText(): string | null {
-        return this.customTextBox!.getTextFieldItem()!.getString();
+        if (JThrowable.pending !== null) return null;
+        return jnp<ABTextFieldItem | null>(this.customTextBox!.getTextFieldItem()).getString();
     }
     
 
     onEventRaw(keyCode: i32, deviceId: i32, repeated: bool): void {
+        if (JThrowable.pending !== null) return;
         this.customTextBox!.onEventRaw(keyCode, deviceId, repeated); if (JThrowable.pending !== null) return;
     }
     
 
     getFontHeight(): i32 {
-        return this.customTextBox!.getTextFieldItem()!.getFontHeight();
+        if (JThrowable.pending !== null) return 0;
+        return jnp<ABTextFieldItem | null>(this.customTextBox!.getTextFieldItem()).getFontHeight();
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.customTextBox!.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
     }
     
@@ -107,6 +117,7 @@
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getWidth();
     }
 }

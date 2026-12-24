@@ -29,11 +29,12 @@
     
 
     compareTo(anyType: Object | null): i32 {
-        if (TsUtil.getInstance()!.hashCode1(this) < TsUtil.getInstance()!.hashCode1(anyType)) {
+        if (JThrowable.pending !== null) return 0;
+        if (jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(this) < jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(anyType)) { if (JThrowable.pending !== null) return 0;
             return -1;
-        } else if (TsUtil.getInstance()!.hashCode1(this) > TsUtil.getInstance()!.hashCode1(anyType)) {
+        } else { if (JThrowable.pending !== null) return 0; if (jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(this) > jnp<TsUtil | null>(TsUtil.getInstance()).hashCode1(anyType)) { if (JThrowable.pending !== null) return 0;
             return 1;
-        } if (JThrowable.pending !== null) return 0;
+        } } if (JThrowable.pending !== null) return 0;
         return 0;
     }
 }

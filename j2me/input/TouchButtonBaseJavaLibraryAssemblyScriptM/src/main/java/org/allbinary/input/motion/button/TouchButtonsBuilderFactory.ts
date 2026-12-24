@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchButtonsBuilderFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonsBuilderFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonsBuilderFactory.jclinitDone = true;
         TouchButtonsBuilderFactory.jclinit_NO_TOUCH_BUTTON_BUILDER_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     getInstance(): BaseTouchInput | null {
+        if (JThrowable.pending !== null) return null;
         return NoButtonsTouchInputFactory.getInstance();
     }
 }

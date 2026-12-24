@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (SoundStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); SoundStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SoundStrings.jclinitDone = true;
         SoundStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

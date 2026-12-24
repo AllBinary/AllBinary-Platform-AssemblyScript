@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GraphicsFeatureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GraphicsFeatureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GraphicsFeatureFactory.jclinitDone = true;
         GraphicsFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -52,7 +55,7 @@
     VECTOR_TO_IMAGE_GRAPHICS: GraphicsFeature | null = null;
 
     jfields_GraphicsFeatureFactory(): void {
-    this.NONE = new GraphicsFeature().jinit_GraphicsFeature_1(StringUtil.getInstance()!.NULL_STRING);
+    this.NONE = new GraphicsFeature().jinit_GraphicsFeature_1(jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING);
     this.TRANSPARENT_IMAGE_CREATION = new GraphicsFeature().jinit_GraphicsFeature_1("Transparent Image Creation");
     this.IMAGE_GRAPHICS = new GraphicsFeature().jinit_GraphicsFeature_1("Image Graphics");
     this.IMAGE_ROTATION_ON_THE_FLY = new GraphicsFeature().jinit_GraphicsFeature_1("Image Rotated On The Fly");
@@ -70,6 +73,7 @@
     
 
     jinit_GraphicsFeatureFactory_0(): GraphicsFeatureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GraphicsFeatureFactory();
         return this;

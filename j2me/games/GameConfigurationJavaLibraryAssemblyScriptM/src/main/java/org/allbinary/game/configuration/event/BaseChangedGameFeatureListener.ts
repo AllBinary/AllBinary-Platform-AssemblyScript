@@ -51,42 +51,48 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(CommonStrings.getInstance()!.NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return;
     }
     
 
     onGameFeatureChange(gameFeatureEvent: GameFeatureEvent | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.gameFeatureUtil!.GAME_FEATURE_CHANGED)!.append(gameFeatureEvent!.getWhatChanged())), this, this.gameFeatureUtil!.ON_GAME_FEATURE_CHANGE); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.gameFeatureUtil!.GAME_FEATURE_CHANGED)).append(gameFeatureEvent!.getWhatChanged())), this, this.gameFeatureUtil!.ON_GAME_FEATURE_CHANGE); if (JThrowable.pending !== null) return;
         this.list!.add(gameFeatureEvent!.getGameOption()); if (JThrowable.pending !== null) return;
         this.setChanged(true); if (JThrowable.pending !== null) return;
     }
     
 
     add(gameFeature: Feature | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(gameFeature); if (JThrowable.pending !== null) return;
     }
     
 
     remove(gameFeature: Feature | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(gameFeature); if (JThrowable.pending !== null) return;
     }
     
 
     setChanged(initialized: bool): void {
+        if (JThrowable.pending !== null) return;
         this.changed = initialized;
-        if (!this.isChanged()) {
+        if (!this.isChanged()) { if (JThrowable.pending !== null) return;
             this.list!.clear(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isChangedFeature(gameFeature: Feature | null): bool {
+        if (JThrowable.pending !== null) return false;
         let isChanged: bool = this.list!.contains(gameFeature); if (JThrowable.pending !== null) return false;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return false;
         stringBuffer!.append("GameFeature: "); if (JThrowable.pending !== null) return false;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(gameFeature)); if (JThrowable.pending !== null) return false;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(gameFeature)); if (JThrowable.pending !== null) return false;
         stringBuffer!.append(" isFeature: "); if (JThrowable.pending !== null) return false;
-        stringBuffer!.appendboolean(Features.getInstance()!.isFeature(gameFeature)); if (JThrowable.pending !== null) return false;
+        stringBuffer!.appendboolean(jnp<Features | null>(Features.getInstance()).isFeature(gameFeature)); if (JThrowable.pending !== null) return false;
         stringBuffer!.append(" isChanged: "); if (JThrowable.pending !== null) return false;
         stringBuffer!.appendboolean(isChanged); if (JThrowable.pending !== null) return false;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "isChanged"); if (JThrowable.pending !== null) return false;

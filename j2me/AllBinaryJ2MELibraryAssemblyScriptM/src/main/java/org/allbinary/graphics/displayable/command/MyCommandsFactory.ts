@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (MyCommandsFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); MyCommandsFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MyCommandsFactory.jclinitDone = true;
         MyCommandsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,11 +52,11 @@
     RESUME_COMMAND: Command | null = null;
 
     jfields_MyCommandsFactory(): void {
-    this.NO_COMMAND = new Command().jinit_Command_4(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING, -1, -1);
-    this.GAUGE_CHANGE = new Command().jinit_Command_4("GAUGE_CHANGE", StringUtil.getInstance()!.EMPTY_STRING, Command.ITEM, 1);
-    this.SET_DISPLAYABLE = new Command().jinit_Command_4("Display", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 2);
-    this.PAUSE_COMMAND = new Command().jinit_Command_4("Pause", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 0);
-    this.RESUME_COMMAND = new Command().jinit_Command_4("Resume", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 0);
+    this.NO_COMMAND = new Command().jinit_Command_4(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, -1, -1);
+    this.GAUGE_CHANGE = new Command().jinit_Command_4("GAUGE_CHANGE", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.ITEM, 1);
+    this.SET_DISPLAYABLE = new Command().jinit_Command_4("Display", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.SCREEN, 2);
+    this.PAUSE_COMMAND = new Command().jinit_Command_4("Pause", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.SCREEN, 0);
+    this.RESUME_COMMAND = new Command().jinit_Command_4("Resume", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.SCREEN, 0);
     }
     
 
@@ -63,6 +66,7 @@
     
 
     jinit_MyCommandsFactory_0(): MyCommandsFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MyCommandsFactory();
         return this;

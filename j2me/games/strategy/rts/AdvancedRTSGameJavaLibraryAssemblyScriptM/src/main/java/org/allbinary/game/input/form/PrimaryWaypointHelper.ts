@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PrimaryWaypointHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); PrimaryWaypointHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PrimaryWaypointHelper.jclinitDone = true;
         PrimaryWaypointHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     jinit_PrimaryWaypointHelper_0(): PrimaryWaypointHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PrimaryWaypointHelper();
         return this;
@@ -68,6 +72,7 @@
     
 
     setWaypointLayer(waypointLayer: WaypointLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.waypointLayer = waypointLayer;
     }
 }

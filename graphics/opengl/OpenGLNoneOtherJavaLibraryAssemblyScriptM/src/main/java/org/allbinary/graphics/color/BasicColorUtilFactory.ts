@@ -28,6 +28,7 @@
     
 
     static getInstance(): BasicColorUtil | null {
+        if (JThrowable.pending !== null) return null;
         return BasicColorUtil.getInstance();
     }
 }

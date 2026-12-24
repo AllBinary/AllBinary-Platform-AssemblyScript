@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (PathFindingNodeCostInfoFactoryBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); PathFindingNodeCostInfoFactoryBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PathFindingNodeCostInfoFactoryBase.jclinitDone = true;
         PathFindingNodeCostInfoFactoryBase.jclinit_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(); if (JThrowable.pending !== null) return;
     }
@@ -50,11 +53,13 @@
     
 
     create(geographicMapInterface: BasicGeographicMap | null, comingFromGeographicMapCellPosition: GeographicMapCellPosition | null, geographicMapCellPosition: GeographicMapCellPosition | null, costFromStart: i64, costToEnd: i64): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getTotalCost(geographicMapInterface: BasicGeographicMap | null, comingFromGeographicMapCellPosition: GeographicMapCellPosition | null, geographicMapCellPosition: GeographicMapCellPosition | null): i64 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }

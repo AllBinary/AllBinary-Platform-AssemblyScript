@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PlatformInputMappingFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformInputMappingFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformInputMappingFactory.jclinitDone = true;
         PlatformInputMappingFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,11 +67,12 @@
     
 
     getPersistentInputMappingInstance(): PersistentInputMapping | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            if (this.inputToGameKeyMapping == PersistentInputMapping.getNullInstance()) {
-                this.inputToGameKeyMapping = new NormalJ2MEGameInputMapping().jinit_NormalJ2MEGameInputMapping_0(); if (JThrowable.pending !== null) break;
+            if (this.inputToGameKeyMapping == PersistentInputMapping.getNullInstance()) { if (JThrowable.pending !== null) break;
+                { const jt = new NormalJ2MEGameInputMapping().jinit_NormalJ2MEGameInputMapping_0(); if (JThrowable.pending !== null) break; this.inputToGameKeyMapping = jt; }; if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;

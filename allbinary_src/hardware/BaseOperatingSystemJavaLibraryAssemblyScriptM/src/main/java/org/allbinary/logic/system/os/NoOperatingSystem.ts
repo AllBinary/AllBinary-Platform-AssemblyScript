@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoOperatingSystem.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoOperatingSystem.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoOperatingSystem.jclinitDone = true;
         NoOperatingSystem.jclinit_NO_OPERATING_SYSTEM(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_NoOperatingSystem_0(): NoOperatingSystem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GenericOperatingSystem_0();
         return this;
     }

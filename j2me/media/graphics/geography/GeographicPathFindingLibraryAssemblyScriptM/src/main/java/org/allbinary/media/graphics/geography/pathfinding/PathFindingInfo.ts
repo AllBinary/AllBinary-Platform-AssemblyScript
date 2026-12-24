@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (PathFindingInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); PathFindingInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PathFindingInfo.jclinitDone = true;
         PathFindingInfo.jclinit_NULL_PATH_FINDING_INFO(); if (JThrowable.pending !== null) return;
     }
@@ -40,7 +43,7 @@
         PathFindingInfo.jv_NULL_PATH_FINDING_INFO = value;
     }
     static jclinit_NULL_PATH_FINDING_INFO(): void {
-        PathFindingInfo.jv_NULL_PATH_FINDING_INFO = new PathFindingInfo().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance()!.getImmutableInstance(), BasicArrayListUtil.getInstance()!.getImmutableInstance());
+        PathFindingInfo.jv_NULL_PATH_FINDING_INFO = new PathFindingInfo().jinit_PathFindingInfo_3(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance(), jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance());
     }
     pathFinder: GeographicPathFinderBase | null = null;
     startPathFindingNodeList: BasicArrayList | null = null;
@@ -56,6 +59,7 @@
     
 
     jinit_PathFindingInfo_3(pathFindingNodeCostInfoFactoryInterface: PathFindingNodeCostInfoFactoryBase | null, startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null): PathFindingInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PathFindingInfo();
         this.pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface;
@@ -81,16 +85,19 @@
     
 
     addStartPathFindingNode(startPathFindingNode: PathFindingNode | null): void {
+        if (JThrowable.pending !== null) return;
         this.startPathFindingNodeList!.add(startPathFindingNode); if (JThrowable.pending !== null) return;
     }
     
 
     addEndPathFindingNode(endPathFindingNode: PathFindingNode | null): void {
+        if (JThrowable.pending !== null) return;
         this.endPathFindingNodeList!.add(endPathFindingNode); if (JThrowable.pending !== null) return;
     }
     
 
     setPathFinder(pathFinder: GeographicPathFinderBase | null): void {
+        if (JThrowable.pending !== null) return;
         this.pathFinder = pathFinder;
     }
     

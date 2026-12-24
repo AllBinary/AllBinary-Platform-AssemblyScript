@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (InitializerData.jclinitDone) return;
+        const jsaved = JThrowable.take(); InitializerData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InitializerData.jclinitDone = true;
         InitializerData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -140,6 +143,7 @@
     
 
     getJdbcDriverSolutionInfo(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("1. A JDBC driver you specified is not in your classpath.<br/>"); if (JThrowable.pending !== null) return null;

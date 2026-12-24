@@ -29,6 +29,7 @@
     
 
     jinit_AbSqlData_0(): AbSqlData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullSpecialAnimationFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullSpecialAnimationFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullSpecialAnimationFactory.jclinitDone = true;
         NullSpecialAnimationFactory.jclinit_NULL_SPECIAL_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -45,6 +48,7 @@
     
 
     jinit_NullSpecialAnimationFactory_0(): NullSpecialAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -56,11 +60,13 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return SpecialAnimation.getInstance();
     }
     
 
     getInstanceAnimation(animationInterface: Animation | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return SpecialAnimation.getInstance();
     }
     

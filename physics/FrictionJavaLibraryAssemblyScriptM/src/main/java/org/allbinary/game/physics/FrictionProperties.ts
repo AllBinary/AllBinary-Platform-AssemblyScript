@@ -26,12 +26,14 @@
     
 
     jinit_FrictionProperties_0(): FrictionProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     friction(velocityProperties: VelocityProperties | null, nominator: i32): void {
+        if (JThrowable.pending !== null) return;
         DragVelocityBehavior.instance!.reduce(velocityProperties, nominator, FrictionData.getFrictionDenominator()); if (JThrowable.pending !== null) return;
     }
 }

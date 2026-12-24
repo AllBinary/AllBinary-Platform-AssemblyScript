@@ -37,6 +37,7 @@
     
 
     jinit_ImageAnimation_2(image: Image | null, animationBehavior: AnimationBehavior | null): ImageAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IndexedAnimation_1(animationBehavior);
         this.jfields_ImageAnimation();
         this.image = image;
@@ -45,6 +46,7 @@
     
 
     getAnimationSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getSize();
     }
     
@@ -76,11 +78,13 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawImage(this.image, x, y, this.anchor); if (JThrowable.pending !== null) return;
     }
     
@@ -91,12 +95,14 @@
     
 
     close(): void {
-        DisposalUtil.getInstance()!.disposeImage(this.image); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<DisposalUtil | null>(DisposalUtil.getInstance()).disposeImage(this.image); if (JThrowable.pending !== null) return;
     }
     
 
     finalize(): void {
-        DisposalUtil.getInstance()!.disposeImage(this.image); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<DisposalUtil | null>(DisposalUtil.getInstance()).disposeImage(this.image); if (JThrowable.pending !== null) return;
     }
 }
 

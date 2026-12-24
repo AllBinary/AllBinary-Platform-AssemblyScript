@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (OpenGLImageCacheFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLImageCacheFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLImageCacheFactory.jclinitDone = true;
         OpenGLImageCacheFactory.jclinit_IMAGE_CACHE(); if (JThrowable.pending !== null) return;
     }

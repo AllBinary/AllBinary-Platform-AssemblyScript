@@ -30,6 +30,7 @@
     
 
     jinit_IndexedAnimationBehaviorFactory_2(loopTotal: i32, frameDelayTime: i64): IndexedAnimationBehaviorFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AnimationBehaviorFactory_0();
         this.jfields_IndexedAnimationBehaviorFactory();
         this.loopTotal = loopTotal;
@@ -39,6 +40,7 @@
     
 
     getOrCreateInstance(): AnimationBehavior | null {
+        if (JThrowable.pending !== null) return null;
         return new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(this.loopTotal, this.frameDelayTime);
     }
 }

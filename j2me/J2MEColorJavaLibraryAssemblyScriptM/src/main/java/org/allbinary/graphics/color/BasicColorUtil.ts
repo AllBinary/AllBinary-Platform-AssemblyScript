@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BasicColorUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicColorUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicColorUtil.jclinitDone = true;
         BasicColorUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -65,6 +68,7 @@
     
 
     getRGB(red: i32, green: i32, blue: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let value: i32 = 0;
         if (this.isAlpha) {
             if (this.ffOpaque) {

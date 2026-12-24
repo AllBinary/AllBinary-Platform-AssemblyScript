@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (FormUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); FormUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FormUtil.jclinitDone = true;
         FormUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     createFormRectangle(): Rectangle | null {
+        if (JThrowable.pending !== null) return null;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return null;
         let pointFactory: PointFactory | null = PointFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(pointFactory!.createXY(30, 10), displayInfo!.getLastWidth() - 30, displayInfo!.getLastHeight() - 35); if (JThrowable.pending !== null) return null;

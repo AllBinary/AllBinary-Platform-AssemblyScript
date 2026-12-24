@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (TerrainEventCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); TerrainEventCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TerrainEventCircularStaticPool.jclinitDone = true;
         TerrainEventCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,11 +63,13 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.EVENT_POOL!.initAllBinaryEventCircularPool(new TerrainEventFactory().jinit_TerrainEventFactory_0()); if (JThrowable.pending !== null) return;
     }
     
 
     getNext(basicTerrainInfo: BasicTerrainInfo | null): TerrainEvent | null {
+        if (JThrowable.pending !== null) return null;
         let trackingEvent: TerrainEvent | null = changetype<TerrainEvent | null>(this.EVENT_POOL!.getNextInstance()); if (JThrowable.pending !== null) return null;
         trackingEvent!.setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo); if (JThrowable.pending !== null) return null;
         return trackingEvent;

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NullImage.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullImage.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullImage.jclinitDone = true;
         NullImage.jclinit_NULL_IMAGE_ARRAY(); if (JThrowable.pending !== null) return;
         NullImage.jclinit_NULL_IMAGE(); if (JThrowable.pending !== null) return;

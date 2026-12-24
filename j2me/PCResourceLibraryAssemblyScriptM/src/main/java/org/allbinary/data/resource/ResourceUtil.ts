@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (ResourceUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ResourceUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ResourceUtil.jclinitDone = true;
         ResourceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,8 +58,8 @@
 
     jfields_ResourceUtil(): void {
     this.logUtil = LogUtil.getInstance();
-    this.path = StringUtil.getInstance()!.EMPTY_STRING;
-    this.ext = StringUtil.getInstance()!.EMPTY_STRING;
+    this.path = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.ext = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -66,6 +69,7 @@
     
 
     jinit_ResourceUtil_0(): ResourceUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ResourceUtil();
         return this;
@@ -73,6 +77,7 @@
     
 
     setLoadingPaths(path: string | null, ext: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.path = path;
         this.ext = ext;
     }
@@ -83,11 +88,12 @@
     
 
     getResourceAsStream(resource: string | null): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let inputStream: JInputStream | null = this.getResourceAsStreamAtStart(resource, 2); if (JThrowable.pending !== null) return null;
         if (inputStream == null) {
-            inputStream = this.getResourceAsStreamAtStart(resource, 1); if (JThrowable.pending !== null) return null;
+            { const jt = this.getResourceAsStreamAtStart(resource, 1); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
             if (inputStream == null) {
-                { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Unable to obtain: ")!.append(resource)))); return null; }
+                { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Unable to obtain: ")).append(resource)))); return null; }
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return inputStream;
@@ -95,10 +101,11 @@
     
 
     getResourceAsStreamAtStart(resource: string | null, startIndex: i32): JInputStream | null {
-        let inputStream: JInputStream | null = new JFileInputStream().jinit_JFileInputStream_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.path)!.append(resource)!.append(this.ext))); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let inputStream: JInputStream | null = new JFileInputStream().jinit_JFileInputStream_1(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.path)).append(resource)).append(this.ext))); if (JThrowable.pending !== null) return null;
         if (inputStream != null) {
             let byteArray: StaticArray<i8> | null = new StaticArray<i8>(inputStream!.available()); if (JThrowable.pending !== null) return null;
-            StreamUtil.getInstance()!.getByteArray(inputStream, new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(), byteArray); if (JThrowable.pending !== null) return null;
+            jnp<StreamUtil | null>(StreamUtil.getInstance()).getByteArray(inputStream, new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(), byteArray); if (JThrowable.pending !== null) return null;
             return new JByteArrayInputStream().jinit_JByteArrayInputStream_1(byteArray);
         } if (JThrowable.pending !== null) return null;
         return inputStream;

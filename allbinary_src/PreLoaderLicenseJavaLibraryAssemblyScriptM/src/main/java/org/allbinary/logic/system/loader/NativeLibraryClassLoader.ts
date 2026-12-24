@@ -28,6 +28,7 @@
     
 
     jinit_NativeLibraryClassLoader_1(parent: JClassLoader | null): NativeLibraryClassLoader {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JClassLoader_1(parent);
         this.jfields_NativeLibraryClassLoader();
         return this;

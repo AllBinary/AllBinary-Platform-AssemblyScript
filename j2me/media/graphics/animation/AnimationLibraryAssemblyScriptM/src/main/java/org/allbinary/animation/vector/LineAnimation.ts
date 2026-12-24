@@ -32,12 +32,13 @@
 
     jfields_LineAnimation(): void {
     this.newLine = JArrays.new2<i32>(2, 2);
-    this.tempLine = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
+    this.tempLine = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY_ARRAY;
     this.line = JArrays.new2<i32>(2, 2);
     }
     
 
     jinit_LineAnimation_1(basicColor: BasicColor | null): LineAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_LineAnimation();
         this.setBasicColorP(basicColor); if (JThrowable.pending !== null) return this;
@@ -46,10 +47,11 @@
     
 
     init(x: i32, y: i32): void {
-        this.newLine![0]![0] = x;
-        this.newLine![0]![1] = y;
-        this.newLine![1]![0] = x;
-        this.newLine![1]![1] = y;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 0), 0, x); if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 0), 1, y); if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 1), 0, x); if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 1), 1, y); if (JThrowable.pending !== null) return;
         this.tempLine = this.line;
         this.line = this.newLine;
         this.newLine = this.tempLine;
@@ -57,10 +59,11 @@
     
 
     setPosition(x: i32, y: i32, z: i32): void {
-        this.newLine![0]![0] = this.line![1]![0];
-        this.newLine![0]![1] = this.line![1]![1];
-        this.newLine![1]![0] = x;
-        this.newLine![1]![1] = y;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 0), 0, JArrays.get(JArrays.get(this.line, 1), 0)); if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 0), 1, JArrays.get(JArrays.get(this.line, 1), 1)); if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 1), 0, x); if (JThrowable.pending !== null) return;
+        JArrays.put(JArrays.get(this.newLine, 1), 1, y); if (JThrowable.pending !== null) return;
         this.tempLine = this.line;
         this.line = this.newLine;
         this.newLine = this.tempLine;
@@ -68,9 +71,10 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         let currentLine: StaticArray<StaticArray<i32> | null> | null = this.line;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor()); if (JThrowable.pending !== null) return;
-        graphics!.drawLine(currentLine![0]![0], currentLine![0]![1], currentLine![1]![0], currentLine![1]![1]); if (JThrowable.pending !== null) return;
+        graphics!.drawLine(JArrays.get(JArrays.get(currentLine, 0), 0), JArrays.get(JArrays.get(currentLine, 0), 1), JArrays.get(JArrays.get(currentLine, 1), 0), JArrays.get(JArrays.get(currentLine, 1), 1)); if (JThrowable.pending !== null) return;
     }
     
 
@@ -79,11 +83,13 @@
     
 
     getBasicColorP(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         return super.getBasicColorP();
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         super.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
 }

@@ -41,6 +41,9 @@
 
     static jclinit(): void {
         if (OpenGLCapabilities.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLCapabilities.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLCapabilities.jclinitDone = true;
         OpenGLCapabilities.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -127,6 +130,7 @@
     
 
     jinit_OpenGLCapabilities_0(): OpenGLCapabilities {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OpenGLCapabilities();
         return this;
@@ -143,108 +147,118 @@
     
 
     initCapabilities(gl: GL10 | null): void {
+        if (JThrowable.pending !== null) return;
         let METHOD_NAME: string | null = "initGLCapabilities";
         do {
             let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) break;
             let openGLFeatureFactory: OpenGLFeatureFactory | null = OpenGLFeatureFactory.getInstance(); if (JThrowable.pending !== null) break;
             let openGLImageSpecificFactory: OpenGLImageSpecificFactory | null = OpenGLImageSpecificFactory.getInstance(); if (JThrowable.pending !== null) break;
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) break;
-            this.glVersionString = gl!.glGetString(GL10_JStatics.GL_VERSION); if (JThrowable.pending !== null) break;
+            { const jt = jnn(gl).glGetString(GL10_JStatics.GL_VERSION); if (JThrowable.pending !== null) break; this.glVersionString = jt; }; if (JThrowable.pending !== null) break;
             let GL_SHADING_LANGUAGE_VERSION: i32 = 0x8b8c;
-            this.glShaderVersionString = gl!.glGetString(GL_SHADING_LANGUAGE_VERSION); if (JThrowable.pending !== null) break;
+            let fixedES: bool = this.glVersionString != null && (JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES-CM 1.") || JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES-CL 1.") || JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES 1.")); if (JThrowable.pending !== null) break;
+            { const jt = (!(fixedES) ? jnn(gl).glGetString(GL_SHADING_LANGUAGE_VERSION) : null); if (JThrowable.pending !== null) break; this.glShaderVersionString = jt; }; if (JThrowable.pending !== null) break;
             if (this.glShaderVersionString == null) {
-                this.glShaderVersionString = this.stringUtil!.EMPTY_STRING;
-            }
+                { const jt = jnn(this.stringUtil).EMPTY_STRING; if (JThrowable.pending !== null) break; this.glShaderVersionString = jt; }; if (JThrowable.pending !== null) break;
+            } if (JThrowable.pending !== null) break;
             do {
-                if (this.glShaderVersionString != null && JString.indexOf1(this.glShaderVersionString, (<u16>0x2E)) >= 0) {
-                    let startIndex: i32 = JString.lastIndexOf1(this.glShaderVersionString, (<u16>0x20)); if (JThrowable.pending !== null) break;
+                if (this.glShaderVersionString != null && JString.indexOf1(jsnn(this.glShaderVersionString), (<u16>0x2E)) >= 0) { if (JThrowable.pending !== null) break;
+                    let startIndex: i32 = JString.lastIndexOf1(jsnn(this.glShaderVersionString), (<u16>0x20)); if (JThrowable.pending !== null) break;
                     if (startIndex >= 0) {
-                        this.glShaderVersionString = JString.substring1(this.glShaderVersionString, startIndex + 1); if (JThrowable.pending !== null) break;
+                        { const jt = JString.substring1(jsnn(this.glShaderVersionString), startIndex + 1); if (JThrowable.pending !== null) break; this.glShaderVersionString = jt; }; if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                    this.shaderVersion = JInteger.parseInt1(JString.replace2(this.glShaderVersionString, CommonSeps.getInstance()!.PERIOD, StringUtil.getInstance()!.EMPTY_STRING)); if (JThrowable.pending !== null) break;
+                    { const jt = JInteger.parseInt1(JString.replace2(jsnn(this.glShaderVersionString), jnn(CommonSeps.getInstance()).PERIOD, jnn(StringUtil.getInstance()).EMPTY_STRING)); if (JThrowable.pending !== null) break; this.shaderVersion = jt; }; if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) break;
-                this.logUtil!.put(commonStrings!.EXCEPTION, this, METHOD_NAME, e); if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).put(jnn(commonStrings).EXCEPTION, this, METHOD_NAME, e); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            this.glRenderer = gl!.glGetString(GL10_JStatics.GL_RENDERER); if (JThrowable.pending !== null) break;
-            this.glVendor = gl!.glGetString(GL10_JStatics.GL_VENDOR); if (JThrowable.pending !== null) break;
-            this.glExtensions = gl!.glGetString(GL10_JStatics.GL_EXTENSIONS); if (JThrowable.pending !== null) break;
-            if (JString.indexOf1(this.glExtensions, this.GL_EXT_GPU_SHADER_100) >= 0) {
+            { const jt = jnn(gl).glGetString(GL10_JStatics.GL_RENDERER); if (JThrowable.pending !== null) break; this.glRenderer = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(gl).glGetString(GL10_JStatics.GL_VENDOR); if (JThrowable.pending !== null) break; this.glVendor = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(gl).glGetString(GL10_JStatics.GL_EXTENSIONS); if (JThrowable.pending !== null) break; this.glExtensions = jt; }; if (JThrowable.pending !== null) break;
+            if (JString.indexOf1(jsnn(this.glExtensions), this.GL_EXT_GPU_SHADER_100) >= 0) { if (JThrowable.pending !== null) break;
                 this.glExtensionGPUShader100 = true;
-            } else {
+            } else { if (JThrowable.pending !== null) break;
                 this.glExtensionGPUShader100 = false;
             } if (JThrowable.pending !== null) break;
-            if (JString.indexOf1(this.glExtensions, this.GL_EXT_GPU_SHADER4) >= 0) {
+            if (JString.indexOf1(jsnn(this.glExtensions), this.GL_EXT_GPU_SHADER4) >= 0) { if (JThrowable.pending !== null) break;
                 this.glExtensionGPUShader4 = true;
-            } else {
+            } else { if (JThrowable.pending !== null) break;
                 this.glExtensionGPUShader4 = false;
             } if (JThrowable.pending !== null) break;
             if (this.glRenderer == null) {
-                this.glRenderer = this.stringUtil!.EMPTY_STRING;
-            }
-            if (JString.indexOf1(JString.toLowerCase0(this.glRenderer), "pixelflinger") >= 0) {
+                { const jt = jnn(this.stringUtil).EMPTY_STRING; if (JThrowable.pending !== null) break; this.glRenderer = jt; }; if (JThrowable.pending !== null) break;
+            } if (JThrowable.pending !== null) break;
+            if (JString.indexOf1(jsnn(JString.toLowerCase0(jsnn(this.glRenderer))), "pixelflinger") >= 0) { if (JThrowable.pending !== null) break;
                 this.acceleratedString = jstr("Probably Not for ") + jstr(this.glRenderer);
                 this.possiblyAccelerated = false;
-            } else {
+            } else { if (JThrowable.pending !== null) break;
                 this.acceleratedString = jstr("Probably for ") + jstr(this.glRenderer);
                 this.possiblyAccelerated = true;
             } if (JThrowable.pending !== null) break;
             this.glExtensionDrawTexture = false;
             if (this.glVersionString == null) {
-                this.glVersionString = this.stringUtil!.EMPTY_STRING;
+                { const jt = jnn(this.stringUtil).EMPTY_STRING; if (JThrowable.pending !== null) break; this.glVersionString = jt; }; if (JThrowable.pending !== null) break;
                 this.glVersion = this.VERSION_UNK;
-            } else if (JString.indexOf1(this.glVersionString, " 1.0") >= 0) {
+            } else if (JString.indexOf1(jsnn(this.glVersionString), " 1.0") >= 0) { if (JThrowable.pending !== null) break;
                 this.glVersion = this.VERSION_1_0;
-            } else if (JString.indexOf1(this.glVersionString, " 1.1") >= 0) {
+            } else { if (JThrowable.pending !== null) break; if (JString.indexOf1(jsnn(this.glVersionString), " 1.1") >= 0) { if (JThrowable.pending !== null) break;
                 this.glVersion = this.VERSION_1_1;
-            } else {
+            } else { if (JThrowable.pending !== null) break; if (JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES 2.0")) { if (JThrowable.pending !== null) break;
+                this.glVersion = this.VERSION_2_0;
+            } else { if (JThrowable.pending !== null) break; if (JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES 3.0")) { if (JThrowable.pending !== null) break;
+                this.glVersion = this.VERSION_3_0;
+            } else { if (JThrowable.pending !== null) break; if (JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES 3.1")) { if (JThrowable.pending !== null) break;
+                this.glVersion = this.VERSION_3_1;
+            } else { if (JThrowable.pending !== null) break; if (JString.startsWith1(jsnn(this.glVersionString), "OpenGL ES 3.2")) { if (JThrowable.pending !== null) break;
+                this.glVersion = this.VERSION_3_2;
+            } else { if (JThrowable.pending !== null) break;
                 this.glVersion = this.VERSION_UNK;
-            } if (JThrowable.pending !== null) break;
+            } } } } } } if (JThrowable.pending !== null) break;
             if ((gl instanceof GL11)) {
                 this.glInstanceVersion = this.VERSION_1_1;
             } else if ((gl instanceof GL10)) {
                 this.glInstanceVersion = this.VERSION_1_0;
             }
             if (this.glVendor == null) {
-                this.glVendor = this.stringUtil!.EMPTY_STRING;
-            }
+                { const jt = jnn(this.stringUtil).EMPTY_STRING; if (JThrowable.pending !== null) break; this.glVendor = jt; }; if (JThrowable.pending !== null) break;
+            } if (JThrowable.pending !== null) break;
             if (this.glExtensions == null) {
-                this.glExtensions = this.stringUtil!.EMPTY_STRING;
-            }
+                { const jt = jnn(this.stringUtil).EMPTY_STRING; if (JThrowable.pending !== null) break; this.glExtensions = jt; }; if (JThrowable.pending !== null) break;
+            } if (JThrowable.pending !== null) break;
             if (this.possiblyAccelerated) {
-                PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("VBO:?")!.appendboolean((this.glInstanceVersion == this.VERSION_1_1))!.append("||")!.appendboolean(this.isExtension(openGLFeatureFactory!.OPENGL_VERTEX_BUFFER_OBJECT))), this, METHOD_NAME); if (JThrowable.pending !== null) break;
-                if ((this.glInstanceVersion == this.VERSION_1_1 || this.isExtension(openGLFeatureFactory!.OPENGL_VERTEX_BUFFER_OBJECT))) {
-                    if (AndroidUtil.isAndroid()) {
+                PreLogUtil.put(JObject.jtoString(jnn(jnn(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("VBO:?")).appendboolean((this.glInstanceVersion == this.VERSION_1_1))).append("||")).appendboolean(this.isExtension(jnn(openGLFeatureFactory).OPENGL_VERTEX_BUFFER_OBJECT))), this, METHOD_NAME); if (JThrowable.pending !== null) break;
+                if ((this.glInstanceVersion == this.VERSION_1_1 || this.isExtension(jnn(openGLFeatureFactory).OPENGL_VERTEX_BUFFER_OBJECT))) { if (JThrowable.pending !== null) break;
+                    if (AndroidUtil.isAndroid()) { if (JThrowable.pending !== null) break;
                         PreLogUtil.put("VBO implementation was detected, but disabled by default for Android", this, METHOD_NAME); if (JThrowable.pending !== null) break;
-                    } else {
+                    } else { if (JThrowable.pending !== null) break;
                         PreLogUtil.put("VBO implementation was detected, but disabled for now", this, METHOD_NAME); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) break;
-            if (features!.isDefault(openGLFeatureFactory!.OPENGL_AUTO_SELECT)) {
+            if (jnn(features).isDefault(jnn(openGLFeatureFactory).OPENGL_AUTO_SELECT)) { if (JThrowable.pending !== null) break;
                 if (this.vertexBufferObjectSupport) {
-                    openGLImageSpecificFactory!.setImageFactory(new OpenGLESGL11VBOImageFactory().jinit_OpenGLESGL11VBOImageFactory_0()); if (JThrowable.pending !== null) break;
+                    { const jarg1 = new OpenGLESGL11VBOImageFactory().jinit_OpenGLESGL11VBOImageFactory_0(); if (JThrowable.pending !== null) break; jnn(openGLImageSpecificFactory).setImageFactory(jarg1); } if (JThrowable.pending !== null) break;
                 } else {
-                    stringBuffer!.append("OpenGL is on but "); if (JThrowable.pending !== null) break;
-                    stringBuffer!.append(stringUtil!.toString1(openGLFeatureFactory!.OPENGL_DRAW_TEXTURE)); if (JThrowable.pending !== null) break;
-                    stringBuffer!.append(" was not available"); if (JThrowable.pending !== null) break;
+                    jnn(stringBuffer).append("OpenGL is on but "); if (JThrowable.pending !== null) break;
+                    { const jarg1 = jnn(stringUtil).toString1(jnn(openGLFeatureFactory).OPENGL_DRAW_TEXTURE); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
+                    jnn(stringBuffer).append(" was not available"); if (JThrowable.pending !== null) break;
                     PreLogUtil.put(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) break;
-                    openGLImageSpecificFactory!.setImageFactory(new OpenGLESGL10ImageFactory().jinit_OpenGLESGL10ImageFactory_0()); if (JThrowable.pending !== null) break;
+                    { const jarg1 = new OpenGLESGL10ImageFactory().jinit_OpenGLESGL10ImageFactory_0(); if (JThrowable.pending !== null) break; jnn(openGLImageSpecificFactory).setImageFactory(jarg1); } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
-            } else {
-                stringBuffer!.append(stringUtil!.toString1(openGLFeatureFactory!.OPENGL_AUTO_SELECT)); if (JThrowable.pending !== null) break;
-                stringBuffer!.append(" is not on"); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                { const jarg1 = jnn(stringUtil).toString1(jnn(openGLFeatureFactory).OPENGL_AUTO_SELECT); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
+                jnn(stringBuffer).append(" is not on"); if (JThrowable.pending !== null) break;
                 PreLogUtil.put(JObject.jtoString(stringBuffer), this, METHOD_NAME); if (JThrowable.pending !== null) break;
-                openGLImageSpecificFactory!.setImageFactory(new OpenGLESGL10ImageFactory().jinit_OpenGLESGL10ImageFactory_0()); if (JThrowable.pending !== null) break;
+                { const jarg1 = new OpenGLESGL10ImageFactory().jinit_OpenGLESGL10ImageFactory_0(); if (JThrowable.pending !== null) break; jnn(openGLImageSpecificFactory).setImageFactory(jarg1); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             let maxTextureSizeArray: StaticArray<i32> | null = new StaticArray<i32>(1);
-            gl!.glGetIntegerv_3(GL10_JStatics.GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0); if (JThrowable.pending !== null) break;
-            this.maxTextureSize = maxTextureSizeArray![0];
+            jnn(gl).glGetIntegerv_3(GL10_JStatics.GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0); if (JThrowable.pending !== null) break;
+            { const jt = JArrays.getn(maxTextureSizeArray, 0); if (JThrowable.pending !== null) break; this.maxTextureSize = jt; }; if (JThrowable.pending !== null) break;
             this.initialized = true;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, METHOD_NAME, e); if (JThrowable.pending !== null) return;
@@ -253,6 +267,7 @@
     
 
     isExtension(gameFeature: OpenGLFeature | null): bool {
+        if (JThrowable.pending !== null) return false;
         let index: i32 = JString.indexOf1(this.glExtensions, gameFeature!.getName()); if (JThrowable.pending !== null) return false;
         if (index >= 0) {
             return true;
@@ -264,6 +279,7 @@
     
 
     isGlExtensionDrawTexture(): bool {
+        if (JThrowable.pending !== null) return false;
         this.requireInitialization(); if (JThrowable.pending !== null) return false;
         return this.glExtensionDrawTexture;
     }
@@ -275,48 +291,56 @@
     
 
     isGlExtensionGPUShader4(): bool {
+        if (JThrowable.pending !== null) return false;
         this.requireInitialization(); if (JThrowable.pending !== null) return false;
         return this.glExtensionGPUShader4;
     }
     
 
     getGlVersion(): string | null {
+        if (JThrowable.pending !== null) return null;
         this.requireInitialization(); if (JThrowable.pending !== null) return null;
         return this.glVersion;
     }
     
 
     getGlVersionString(): string | null {
+        if (JThrowable.pending !== null) return null;
         this.requireInitialization(); if (JThrowable.pending !== null) return null;
         return this.glVersionString;
     }
     
 
     getGlShaderVersion(): string | null {
+        if (JThrowable.pending !== null) return null;
         this.requireInitialization(); if (JThrowable.pending !== null) return null;
         return this.glShaderVersionString;
     }
     
 
     isGlThreedDrawTexture(): bool {
+        if (JThrowable.pending !== null) return false;
         this.requireInitialization(); if (JThrowable.pending !== null) return false;
         return this.glThreedDrawTexture;
     }
     
 
     getGlRenderer(): string | null {
+        if (JThrowable.pending !== null) return null;
         this.requireInitialization(); if (JThrowable.pending !== null) return null;
         return this.glRenderer;
     }
     
 
     isVertexBufferObjectSupport(): bool {
+        if (JThrowable.pending !== null) return false;
         this.requireInitialization(); if (JThrowable.pending !== null) return false;
         return this.vertexBufferObjectSupport;
     }
     
 
     isTextureSizeValid(widthAndHeight: i32): bool {
+        if (JThrowable.pending !== null) return false;
         this.requireInitialization(); if (JThrowable.pending !== null) return false;
         if (this.maxTextureSize >= widthAndHeight) {
             return true;
@@ -326,6 +350,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("GL_VERSION: "); if (JThrowable.pending !== null) return null;
@@ -348,14 +373,14 @@
         stringBuffer!.append(commonSeps!.NEW_LINE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" GL_EXTENSIONS: "); if (JThrowable.pending !== null) return null;
         do {
-            let tokenizer: Tokenizer | null = new Tokenizer().jinit_Tokenizer_1(commonSeps!.SPACE); if (JThrowable.pending !== null) break;
-            let list: BasicArrayList | null = tokenizer!.getTokensFromString(this.glExtensions, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) break;
-            let size: i32 = list!.size(); if (JThrowable.pending !== null) break;
+            let tokenizer: Tokenizer | null = new Tokenizer().jinit_Tokenizer_1(jnn(commonSeps).SPACE); if (JThrowable.pending !== null) break;
+            let list: BasicArrayList | null = jnn(tokenizer).getTokensFromString(this.glExtensions, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(list).size(); if (JThrowable.pending !== null) break;
             for (let index: i32 = 0; index < size; index++) {
-                stringBuffer!.append(commonSeps!.NEW_LINE); if (JThrowable.pending !== null) break;
-                stringBuffer!.append(this.stringUtil!.toString1(list!.objectArray![index])); if (JThrowable.pending !== null) break;
+                jnn(stringBuffer).append(jnn(commonSeps).NEW_LINE); if (JThrowable.pending !== null) break;
+                { const jarg1 = jnn(this.stringUtil).toString1(JArrays.getn(jnn(list).objectArray, index)); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.TOSTRING, e); if (JThrowable.pending !== null) return null;

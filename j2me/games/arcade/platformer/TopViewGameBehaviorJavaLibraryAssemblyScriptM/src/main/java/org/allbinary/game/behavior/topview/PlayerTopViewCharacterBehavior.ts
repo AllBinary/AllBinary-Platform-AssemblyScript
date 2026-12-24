@@ -44,11 +44,13 @@
     
 
     terrainEvent(layer: AllBinaryLayer | null, direction: Direction | null, x: i32, y: i32, geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellPosition: GeographicMapCellPosition | null): void {
-        TrackingEventHandler.getInstance()!.fireEvent(TrackingEventCircularStaticPool.getInstance()!.getNextInstance(layer)); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<TrackingEventHandler | null>(TrackingEventHandler.getInstance()).fireEvent(jnp<TrackingEventCircularStaticPool | null>(TrackingEventCircularStaticPool.getInstance()).getNextInstance(layer)); if (JThrowable.pending !== null) return;
     }
     
 
     terrainMove(layer: AllBinaryLayer | null, geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         let basicGeographicMapUtil: BasicGeographicMapUtil | null = BasicGeographicMapUtil.getInstance(); if (JThrowable.pending !== null) return;
         basicGeographicMapUtil!.setPosition(geographicMapInterfaceArray, x, y); if (JThrowable.pending !== null) return;
     }
@@ -59,7 +61,8 @@
     
 
     isTiledLayerMoveable(terrainTiledLayer: AllBinaryTiledLayer | null, x: i32, y: i32): bool {
-        return (terrainTiledLayer!.getXP() + DisplayInfoSingleton.getInstance()!.getLastWidth() < terrainTiledLayer!.getWidth() || x < 0) && (terrainTiledLayer!.getXP() > 0 || x > 0);
+        if (JThrowable.pending !== null) return false;
+        return (terrainTiledLayer!.getXP() + jnp<DisplayInfoSingleton | null>(DisplayInfoSingleton.getInstance()).getLastWidth() < terrainTiledLayer!.getWidth() || x < 0) && (terrainTiledLayer!.getXP() > 0 || x > 0);
     }
 }
 

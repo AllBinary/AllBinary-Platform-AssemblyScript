@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (PartInterfaceUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); PartInterfaceUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PartInterfaceUtil.jclinitDone = true;
         PartInterfaceUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

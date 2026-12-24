@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (OpenGLESNullGraphicsFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLESNullGraphicsFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLESNullGraphicsFactory.jclinitDone = true;
         OpenGLESNullGraphicsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

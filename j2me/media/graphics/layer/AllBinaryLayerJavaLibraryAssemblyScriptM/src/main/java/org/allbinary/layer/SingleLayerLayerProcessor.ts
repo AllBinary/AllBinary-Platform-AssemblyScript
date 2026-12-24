@@ -23,12 +23,14 @@
     
 
     jinit_SingleLayerLayerProcessor_0(): SingleLayerLayerProcessor {
-        super.jinit_LayerProcessor_1(new SingleLayerLayerManager().jinit_SingleLayerLayerManager_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerProcessor_1(new SingleLayerLayerManager().jinit_SingleLayerLayerManager_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     process(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let layerManager: LayerManager | null = this.getLayerManager(); if (JThrowable.pending !== null) return;
         this.processAt(allBinaryLayerManager, changetype<AllBinaryLayer | null>(layerManager!.getLayerAt(0)), 0); if (JThrowable.pending !== null) return;
     }

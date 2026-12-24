@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (ImageCopyUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageCopyUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageCopyUtil.jclinitDone = true;
         ImageCopyUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -72,6 +75,7 @@
     
 
     jinit_ImageCopyUtil_0(): ImageCopyUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageCopyUtil();
         return this;
@@ -79,20 +83,22 @@
     
 
     createImageForRotation(originalImage: Image | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         return this.createImage(originalImage);
     }
     
 
     createImage(originalImage: Image | null): Image | null {
-        if (!this.features!.isFeature(this.gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION)) {
+        if (JThrowable.pending !== null) return null;
+        if (!this.features!.isFeature(this.gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION)) { if (JThrowable.pending !== null) return null;
             this.logUtil!.put(this.NO_COPY, this, this.commonStrings!.CONSTRUCTOR, new JException().jinit_JException_0()); if (JThrowable.pending !== null) return null;
             return originalImage;
         } if (JThrowable.pending !== null) return null;
         let image: Image | null = this.imageCreationUtil!.createImageWH(originalImage!.getWidth(), originalImage!.getHeight()); if (JThrowable.pending !== null) return null;
-        if (image!.isMutable()) {
-            image!.getGraphics()!.drawImage(originalImage, 0, 0, this.anchor); if (JThrowable.pending !== null) return null;
+        if (image!.isMutable()) { if (JThrowable.pending !== null) return null;
+            jnp<Graphics | null>(image!.getGraphics()).drawImage(originalImage, 0, 0, this.anchor); if (JThrowable.pending !== null) return null;
             return image;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1("Not Mutable")); return null; }
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -100,7 +106,8 @@
     
 
     createImageScale(originalImage: Image | null, canvasScale: f32, resize: bool): Image | null {
-        if (!this.features!.isFeature(this.gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION)) {
+        if (JThrowable.pending !== null) return null;
+        if (!this.features!.isFeature(this.gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION)) { if (JThrowable.pending !== null) return null;
             this.logUtil!.put(this.NO_COPY, this, this.commonStrings!.CONSTRUCTOR, new JException().jinit_JException_0()); if (JThrowable.pending !== null) return null;
             return originalImage;
         } if (JThrowable.pending !== null) return null;
@@ -115,13 +122,13 @@
             }
         }
         let image: Image | null = this.imageCreationUtil!.createImageWH(newWidth, newHeight); if (JThrowable.pending !== null) return null;
-        if (image!.isMutable()) {
+        if (image!.isMutable()) { if (JThrowable.pending !== null) return null;
             let halfWidthDelta: i32 = (newWidth - originalImage!.getWidth()) / 2; if (JThrowable.pending !== null) return null;
             let halfHeightDelta: i32 = (newHeight - originalImage!.getHeight()) / 2; if (JThrowable.pending !== null) return null;
             let graphics: Graphics | null = image!.getGraphics(); if (JThrowable.pending !== null) return null;
             graphics!.drawImage(originalImage, halfWidthDelta, halfHeightDelta, this.anchor); if (JThrowable.pending !== null) return null;
             return image;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1("Not Mutable")); return null; }
         } if (JThrowable.pending !== null) return null;
         return null;

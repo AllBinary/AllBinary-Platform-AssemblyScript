@@ -40,6 +40,7 @@
     
 
     jinit_HealthBarAnimation_2(layerInterface: AllBinaryLayer | null, location: i32): HealthBarAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_HealthBarAnimation();
         this.allbinaryLayer = layerInterface;
@@ -48,42 +49,44 @@
         if (this.location != basicHudFactory!.TOPLEFT && this.location != basicHudFactory!.BOTTOMLEFT) {
             { JThrowable.raise(new JException().jinit_JException_1("Location Not Valid")); return this; }
         } if (JThrowable.pending !== null) return this;
-        if (layerInterface!.getWidth() > 40) {
+        if (layerInterface!.getWidth() > 40) { if (JThrowable.pending !== null) return this;
             this.thickness = 3;
-        } else if (layerInterface!.getWidth() > 20) {
+        } else { if (JThrowable.pending !== null) return this; if (layerInterface!.getWidth() > 20) { if (JThrowable.pending !== null) return this;
             this.thickness = 2;
-        } else {
+        } else { if (JThrowable.pending !== null) return this;
             this.thickness = 1;
-        } if (JThrowable.pending !== null) return this;
+        } } if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     onHealthChange(newX2: i32): void {
+        if (JThrowable.pending !== null) return;
         this.x2 = newX2;
         let quarter: i32 = (this.allbinaryLayer!.getWidth() >> 2); if (JThrowable.pending !== null) return;
         if (this.x2 > quarter * 3) {
             this.basicColor = this.basicColorFactory!.GREEN;
-            this.colorP = this.basicColor!.intValue(); if (JThrowable.pending !== null) return;
+            { const jt = this.basicColor!.intValue(); if (JThrowable.pending !== null) return; this.colorP = jt; }; if (JThrowable.pending !== null) return;
         } else if (this.x2 > quarter * 2) {
             this.basicColor = this.basicColorFactory!.YELLOW;
-            this.colorP = this.basicColor!.intValue(); if (JThrowable.pending !== null) return;
+            { const jt = this.basicColor!.intValue(); if (JThrowable.pending !== null) return; this.colorP = jt; }; if (JThrowable.pending !== null) return;
         } else if (this.x2 > quarter) {
             this.basicColor = this.basicColorFactory!.ORANGE;
-            this.colorP = this.basicColor!.intValue(); if (JThrowable.pending !== null) return;
+            { const jt = this.basicColor!.intValue(); if (JThrowable.pending !== null) return; this.colorP = jt; }; if (JThrowable.pending !== null) return;
         } else {
             this.basicColor = this.basicColorFactory!.RED;
-            this.colorP = this.basicColor!.intValue(); if (JThrowable.pending !== null) return;
+            { const jt = this.basicColor!.intValue(); if (JThrowable.pending !== null) return; this.colorP = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     getY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let basicHudFactory: BasicHudFactory | null = BasicHudFactory.getInstance(); if (JThrowable.pending !== null) return 0;
         if (this.location == basicHudFactory!.TOPLEFT) {
-            return this.allbinaryLayer!.getViewPosition()!.getY() - 4;
+            return jnp<ViewPositionBase | null>(this.allbinaryLayer!.getViewPosition()).getY() - 4;
         } else if (this.location == basicHudFactory!.BOTTOMLEFT) {
-            return this.allbinaryLayer!.getViewPosition()!.getY2() + 4;
+            return jnp<ViewPositionBase | null>(this.allbinaryLayer!.getViewPosition()).getY2() + 4;
         } if (JThrowable.pending !== null) return 0;
         return -1;
     }

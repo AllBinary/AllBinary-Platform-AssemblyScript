@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (CommonPhoneStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); CommonPhoneStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CommonPhoneStrings.jclinitDone = true;
         CommonPhoneStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

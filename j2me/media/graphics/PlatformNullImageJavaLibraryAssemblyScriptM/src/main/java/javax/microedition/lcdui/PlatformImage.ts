@@ -55,6 +55,7 @@
     
 
     getGraphics(graphicsSurface: Object | null, width: i32, height: i32, image: Image | null): Graphics | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
@@ -77,7 +78,8 @@
     
 
     getData(image: Image | null): StaticArray<i32> | null {
-        return NullUtil.getInstance()!.NULL_INT_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY;
     }
 }
 

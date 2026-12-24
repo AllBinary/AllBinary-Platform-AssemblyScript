@@ -25,7 +25,8 @@
     
 
     jinit_PlatformShaderComposite_7(requiresOpenGLVersion: string | null, shaderArray: StaticArray<Shader | null> | null, compositeShaderUpdater: CompositeShaderUpdater | null, shaderInitializer: ShaderInitializer | null, modelViewProjection: ModelViewProjection | null, colorOpenGLProcessor: OpenGLProcessor | null, vertexOpenGLProcessor: OpenGLProcessor | null): PlatformShaderComposite {
-        super.jinit_ShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory.getInstance());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_ShaderComposite_8(requiresOpenGLVersion, shaderArray, compositeShaderUpdater, shaderInitializer, modelViewProjection, colorOpenGLProcessor, vertexOpenGLProcessor, NullOpenGLProcessorFactory.getInstance()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

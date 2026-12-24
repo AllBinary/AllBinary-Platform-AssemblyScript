@@ -59,6 +59,7 @@
     
 
     jinit_FormInputProcessor_1(allBinaryGameCanvas: AllBinaryGameCanvas | null): FormInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InputProcessor_0();
         this.jfields_FormInputProcessor();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
@@ -67,12 +68,13 @@
     
 
     keyPressedByDevice(keyCode: i32, deviceId: i32): void {
+        if (JThrowable.pending !== null) return;
         do {
-            PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.inputFactory!.KEY_CODE_LABEL)!.appendint(keyCode)!.append(CommonSeps.getInstance()!.SPACE)!.append(this.inputFactory!.DEVICE_ID_LABEL)!.appendint(deviceId)), this, this.gameInputStrings!.KEY_PRESSED); if (JThrowable.pending !== null) break;
-            let input: Input | null = this.inputFactory!.getInstanceById(keyCode); if (JThrowable.pending !== null) break;
-            let gameKeyEvent: GameKeyEvent | null = this.gameKeyEventFactory!.getInstanceForInput(this.allBinaryGameCanvas, input); if (JThrowable.pending !== null) break;
-            this.downKeyEventHandler!.fireEventForGameKeyEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            PreLogUtil.put(JObject.jtoString(jnn(jnn(jnn(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(this.inputFactory).KEY_CODE_LABEL)).appendint(keyCode)).append(jnn(CommonSeps.getInstance()).SPACE)).append(jnn(this.inputFactory).DEVICE_ID_LABEL)).appendint(deviceId)), this, jnn(this.gameInputStrings).KEY_PRESSED); if (JThrowable.pending !== null) break;
+            let input: Input | null = jnn(this.inputFactory).getInstanceById(keyCode); if (JThrowable.pending !== null) break;
+            let gameKeyEvent: GameKeyEvent | null = jnn(this.gameKeyEventFactory).getInstanceForInput(this.allBinaryGameCanvas, input); if (JThrowable.pending !== null) break;
+            jnn(this.downKeyEventHandler).fireEventForGameKeyEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.ADD_KEY_EVENT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -80,17 +82,18 @@
     
 
     keyReleasedByDevice(canvas: Canvas | null, keyCode: i32, deviceId: i32): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let input: Input | null = this.inputFactory!.getInstanceById(keyCode); if (JThrowable.pending !== null) break;
-            if (this.platformKeyFactory!.isEnter(input)) {
-                PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.inputFactory!.KEY_CODE_LABEL)!.appendint(keyCode)!.append(CommonSeps.getInstance()!.SPACE)!.append(this.inputFactory!.DEVICE_ID_LABEL)!.appendint(deviceId)), this, this.gameInputStrings!.KEY_RELEASED); if (JThrowable.pending !== null) break;
-                let gameKey: GameKey | null = GameKeyFactory.getInstance()!.KEY_NUM0; if (JThrowable.pending !== null) break;
+            let input: Input | null = jnn(this.inputFactory).getInstanceById(keyCode); if (JThrowable.pending !== null) break;
+            if (jnn(this.platformKeyFactory).isEnter(input)) { if (JThrowable.pending !== null) break;
+                PreLogUtil.put(JObject.jtoString(jnn(jnn(jnn(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(this.inputFactory).KEY_CODE_LABEL)).appendint(keyCode)).append(jnn(CommonSeps.getInstance()).SPACE)).append(jnn(this.inputFactory).DEVICE_ID_LABEL)).appendint(deviceId)), this, jnn(this.gameInputStrings).KEY_RELEASED); if (JThrowable.pending !== null) break;
+                let gameKey: GameKey | null = jnn(GameKeyFactory.getInstance()).KEY_NUM0; if (JThrowable.pending !== null) break;
                 let gameKeyEventSourceInterface: GameKeyEventSourceInterface | null = changetype<GameKeyEventSourceInterface | null>(canvas);
-                let gameKeyEvent: GameKeyEvent | null = this.gameKeyEventFactory!.getInstanceForInput(gameKeyEventSourceInterface, gameKey); if (JThrowable.pending !== null) break;
-                this.upGameKeyEventHandler!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
-                this.upGameKeyEventHandler!.getInstanceForDevice(deviceId)!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
+                let gameKeyEvent: GameKeyEvent | null = jnn(this.gameKeyEventFactory).getInstanceForInput(gameKeyEventSourceInterface, gameKey); if (JThrowable.pending !== null) break;
+                jnn(this.upGameKeyEventHandler).fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
+                jnn(jnn(this.upGameKeyEventHandler).getInstanceForDevice(deviceId)).fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.ADD_KEY_EVENT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

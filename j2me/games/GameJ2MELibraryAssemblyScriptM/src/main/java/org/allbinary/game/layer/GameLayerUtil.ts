@@ -26,12 +26,14 @@
     
 
     jinit_GameLayerUtil_0(): GameLayerUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static isOnScreen(layer: AllBinaryLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return false;
         let viewPosition: ViewPositionBase | null = layer!.getViewPosition(); if (JThrowable.pending !== null) return false;
         return GameLayerUtil.isInside(viewPosition!.getX(), viewPosition!.getY(), viewPosition!.getX2(), viewPosition!.getY2(), 0, 0, displayInfo!.getLastWidth(), displayInfo!.getLastHeight());

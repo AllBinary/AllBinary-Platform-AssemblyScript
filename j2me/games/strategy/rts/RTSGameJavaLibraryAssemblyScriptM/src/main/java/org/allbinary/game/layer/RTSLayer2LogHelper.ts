@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (RTSLayer2LogHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); RTSLayer2LogHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RTSLayer2LogHelper.jclinitDone = true;
         RTSLayer2LogHelper.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -23,6 +23,7 @@
     
 
     jinit_TouchFeature_1(name: string | null): TouchFeature {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Feature_1(name);
         return this;
     }

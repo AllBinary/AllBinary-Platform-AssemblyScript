@@ -48,6 +48,7 @@
     
 
     jinit_HighScoresCanvasLevelChangeInputProcessor_1(highScoresCanvas: HighScoresCanvas | null): HighScoresCanvasLevelChangeInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_HighScoresCanvasInputProcessor_1(highScoresCanvas);
         this.jfields_HighScoresCanvasLevelChangeInputProcessor();
         return this;
@@ -55,43 +56,48 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     open(): void {
-        GameKeyEventHandler.getInstance()!.addListener(this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<GameKeyEventHandler | null>(GameKeyEventHandler.getInstance()).addListener(this); if (JThrowable.pending !== null) return;
     }
     
 
     close(): void {
-        GameKeyEventHandler.getInstance()!.removeListener(this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<GameKeyEventHandler | null>(GameKeyEventHandler.getInstance()).removeListener(this); if (JThrowable.pending !== null) return;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.getGameKeyEventList(); if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
-            let anyType: Object | null = list!.objectArray![index];
+            let anyType: Object | null = JArrays.get(list!.objectArray, index); if (JThrowable.pending !== null) return;
             let key: i32 = GameKeyEventUtil.getKey(anyType); if (JThrowable.pending !== null) return;
             if (key == Canvas.RIGHT) {
-                this.getHighScoresCanvas()!.getGameInfo()!.nextGameLevel(); if (JThrowable.pending !== null) return;
+                jnp(jnp(this.getHighScoresCanvas()).getGameInfo()).nextGameLevel(); if (JThrowable.pending !== null) return;
             } else if (key == Canvas.LEFT) {
-                this.getHighScoresCanvas()!.getGameInfo()!.previousGameLevel(); if (JThrowable.pending !== null) return;
+                jnp(jnp(this.getHighScoresCanvas()).getGameInfo()).previousGameLevel(); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.getHighScoresCanvas()!.executeUpdate(); if (JThrowable.pending !== null) return;
+            jnp(this.getHighScoresCanvas()).executeUpdate(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         list!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         let width: i32 = this.displayInfoSingleton!.getLastWidth(); if (JThrowable.pending !== null) return;
-        let topScoresWidth: i32 = (graphics!.getFont()!.stringWidth(this.INSTRUCTIONS) >> 1); if (JThrowable.pending !== null) return;
+        let topScoresWidth: i32 = (jnp<Font | null>(graphics!.getFont()).stringWidth(this.INSTRUCTIONS) >> 1); if (JThrowable.pending !== null) return;
         graphics!.drawString(this.INSTRUCTIONS, (width >> 1) - topScoresWidth, this.fontHeight * 2, this.anchor); if (JThrowable.pending !== null) return;
     }
 }

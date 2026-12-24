@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (PlatformKeyFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformKeyFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformKeyFactory.jclinitDone = true;
         PlatformKeyFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         PlatformKeyFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        PlatformKeyFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        PlatformKeyFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
 
     jinit_PlatformKeyFactory_0(): PlatformKeyFactory {
@@ -49,55 +52,65 @@
     
 
     static getInstance(): PlatformKeyFactory | null {
-        if (PlatformKeyFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            PlatformKeyFactory.instance = new PlatformKeyFactory().jinit_PlatformKeyFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (PlatformKeyFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new PlatformKeyFactory().jinit_PlatformKeyFactory_0(); if (JThrowable.pending !== null) return null; PlatformKeyFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<PlatformKeyFactory | null>(PlatformKeyFactory.instance);
     }
     
 
     getString(keyCode: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         return J2MEGameKey.getString(keyCode);
     }
     
 
     isSubmission(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isSubmission(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isSubmission(input);
     }
     
 
     isDelete(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isDelete(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isDelete(input);
     }
     
 
     isBackSpace(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isBackSpace(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isBackSpace(input);
     }
     
 
     isLeft(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isLeft(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isLeft(input);
     }
     
 
     isRight(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isRight(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isRight(input);
     }
     
 
     isUp(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isUp(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isUp(input);
     }
     
 
     isDown(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isDown(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isDown(input);
     }
     
 
     isEnter(input: Input | null): bool {
-        return J2MEKeyFactory.getInstance()!.isEnter(input);
+        if (JThrowable.pending !== null) return false;
+        return jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).isEnter(input);
     }
 }
 

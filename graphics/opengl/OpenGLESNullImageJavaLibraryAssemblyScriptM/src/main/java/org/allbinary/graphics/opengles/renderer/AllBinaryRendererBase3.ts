@@ -39,7 +39,8 @@
     
 
     update(gl: GL10 | null): void {
-        while (this.list!.size() > 0) {
+        if (JThrowable.pending !== null) return;
+        while ((this.list!.size() > 0) && JThrowable.pending === null) {
             let openGLESImage: OpenGLESImage | null = changetype<OpenGLESImage | null>(this.list!.removeAt(0)); if (JThrowable.pending !== null) return;
             if (openGLESImage != null) {
                 openGLESImage!.set(gl); if (JThrowable.pending !== null) return;
@@ -49,6 +50,7 @@
     
 
     add(image: Image | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(image); if (JThrowable.pending !== null) return;
     }
 }

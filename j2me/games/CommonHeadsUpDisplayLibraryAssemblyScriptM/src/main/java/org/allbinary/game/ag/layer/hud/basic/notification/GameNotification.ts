@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (GameNotification.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameNotification.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameNotification.jclinitDone = true;
         GameNotification.jclinit_NULL_GAME_NOTIFICATION_EVENT(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
         GameNotification.jv_NULL_GAME_NOTIFICATION_EVENT = value;
     }
     static jclinit_NULL_GAME_NOTIFICATION_EVENT(): void {
-        GameNotification.jv_NULL_GAME_NOTIFICATION_EVENT = new GameNotificationEvent().jinit_GameNotificationEvent_5(NullUtil.getInstance()!.NULL_OBJECT, StringUtil.getInstance()!.EMPTY_STRING, new JInteger().jinit_JInteger_1(0), BasicColorFactory.getInstance()!.RED, BooleanFactory.getInstance()!.FALSE);
+        GameNotification.jv_NULL_GAME_NOTIFICATION_EVENT = new GameNotificationEvent().jinit_GameNotificationEvent_5(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, new JInteger().jinit_JInteger_1(0), jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE);
     }
     stringList: BasicArrayList | null = null;
     timeList: BasicArrayList | null = null;
@@ -66,7 +69,8 @@
     
 
     add(string: string | null, seconds: JInteger | null, basicColor: BasicColor | null): void {
-        if (!this.stringList!.contains(string)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.stringList!.contains(string)) { if (JThrowable.pending !== null) return;
             this.stringList!.add(string); if (JThrowable.pending !== null) return;
             this.timeList!.add(seconds); if (JThrowable.pending !== null) return;
             this.colorList!.add(basicColor); if (JThrowable.pending !== null) return;
@@ -75,6 +79,7 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.stringList!.clear(); if (JThrowable.pending !== null) return;
         this.timeList!.clear(); if (JThrowable.pending !== null) return;
         this.colorList!.clear(); if (JThrowable.pending !== null) return;
@@ -82,6 +87,7 @@
     
 
     getSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.stringList!.size();
     }
 }

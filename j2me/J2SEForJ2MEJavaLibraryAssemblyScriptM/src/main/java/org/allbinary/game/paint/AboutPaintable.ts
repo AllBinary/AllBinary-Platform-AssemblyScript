@@ -44,7 +44,7 @@
 
     jfields_AboutPaintable(): void {
     this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
-    this.ABOUT = CanvasStrings.getInstance()!.ABOUT;
+    this.ABOUT = jnp<CanvasStrings | null>(CanvasStrings.getInstance()).ABOUT;
     
     
     this.paintableArray = StaticArray.fromArray<Paintable | null>([this]);
@@ -58,11 +58,13 @@
     
 
     static getInstance2(info: StaticArray<string | null> | null, developers: StaticArray<string | null> | null): AboutPaintable | null {
+        if (JThrowable.pending !== null) return null;
         return new AboutPaintable().jinit_AboutPaintable_2(info, developers);
     }
     
 
     jinit_AboutPaintable_2(info: StaticArray<string | null> | null, developers: StaticArray<string | null> | null): AboutPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_AboutPaintable();
         this.info = info;
@@ -74,18 +76,19 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.charHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.aboutBeginWidth = (font!.stringWidth(this.ABOUT) >> 1); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.charHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (font!.stringWidth(this.ABOUT) >> 1); if (JThrowable.pending !== null) return; this.aboutBeginWidth = jt; }; if (JThrowable.pending !== null) return;
         let infoSize: i32 = this.info!.length;
         for (let index: i32 = 0; index < infoSize; index++) {
-            this.infoBeginWidth![index] = (font!.stringWidth(this.info![index]) >> 1); if (JThrowable.pending !== null) return;
+            JArrays.put(this.infoBeginWidth, index, (font!.stringWidth(JArrays.get(this.info, index)) >> 1)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let size: i32 = this.developers!.length;
         for (let index: i32 = 0; index < size; index++) {
-            this.developersBeginWidth![index] = (font!.stringWidth(this.developers![index]) >> 1); if (JThrowable.pending !== null) return;
+            JArrays.put(this.developersBeginWidth, index, (font!.stringWidth(JArrays.get(this.developers, index)) >> 1)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -95,16 +98,17 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         let halfWidth: i32 = this.displayInfoSingleton!.getLastHalfWidth(); if (JThrowable.pending !== null) return;
         graphics!.drawString(this.ABOUT, halfWidth - this.aboutBeginWidth, 2 * this.charHeight, this.anchor); if (JThrowable.pending !== null) return;
         let infoSize: i32 = this.info!.length;
         for (let index: i32 = 0; index < infoSize; index++) {
-            graphics!.drawString(this.info![index], halfWidth - this.infoBeginWidth![index], (4 + index) * this.charHeight, this.anchor); if (JThrowable.pending !== null) return;
+            graphics!.drawString(JArrays.get(this.info, index), halfWidth - JArrays.get(this.infoBeginWidth, index), (4 + index) * this.charHeight, this.anchor); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let size: i32 = this.developers!.length;
         for (let index: i32 = 0; index < size; index++) {
-            graphics!.drawString(this.developers![index], halfWidth - this.developersBeginWidth![index], (5 + infoSize + index) * this.charHeight, this.anchor); if (JThrowable.pending !== null) return;
+            graphics!.drawString(JArrays.get(this.developers, index), halfWidth - JArrays.get(this.developersBeginWidth, index), (5 + infoSize + index) * this.charHeight, this.anchor); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

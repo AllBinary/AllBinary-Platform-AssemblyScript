@@ -28,7 +28,8 @@
     
 
     jinit_MotionJ2MEDefaultGameInputMapping_0(): MotionJ2MEDefaultGameInputMapping {
-        super.jinit_PersistentInputMapping_1(GamePersistanceStrings.getInstance()!.DEFAULT_INPUT_MAPPING_RECORD_ID);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_PersistentInputMapping_1(jnp<GamePersistanceStrings | null>(GamePersistanceStrings.getInstance()).DEFAULT_INPUT_MAPPING_RECORD_ID); if (JThrowable.pending !== null) return this;
         let inputToGameKeyMapping: InputToGameKeyMapping | null = this.getInputMapping(); if (JThrowable.pending !== null) return this;
         let gameKeyFactory: GameKeyFactory | null = GameKeyFactory.getInstance(); if (JThrowable.pending !== null) return this;
         inputToGameKeyMapping!.add(gameKeyFactory!.UP, gameKeyFactory!.KEY_NUM2); if (JThrowable.pending !== null) return this;
@@ -54,10 +55,10 @@
         inputToGameKeyMapping!.add(gameKeyFactory!.KEY_NUM9, gameKeyFactory!.KEY_NUM9); if (JThrowable.pending !== null) return this;
         inputToGameKeyMapping!.add(gameKeyFactory!.KEY_NUM0, gameKeyFactory!.KEY_NUM0); if (JThrowable.pending !== null) return this;
         inputToGameKeyMapping!.add(gameKeyFactory!.KEY_NUM1, gameKeyFactory!.FIRE); if (JThrowable.pending !== null) return this;
-        inputToGameKeyMapping!.add(gameKeyFactory!.UP, TouchMotionGestureFactory.getInstance()!.UP); if (JThrowable.pending !== null) return this;
-        inputToGameKeyMapping!.add(gameKeyFactory!.DOWN, TouchMotionGestureFactory.getInstance()!.DOWN); if (JThrowable.pending !== null) return this;
-        inputToGameKeyMapping!.add(gameKeyFactory!.LEFT, TouchMotionGestureFactory.getInstance()!.LEFT); if (JThrowable.pending !== null) return this;
-        inputToGameKeyMapping!.add(gameKeyFactory!.RIGHT, TouchMotionGestureFactory.getInstance()!.RIGHT); if (JThrowable.pending !== null) return this;
+        inputToGameKeyMapping!.add(gameKeyFactory!.UP, jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).UP); if (JThrowable.pending !== null) return this;
+        inputToGameKeyMapping!.add(gameKeyFactory!.DOWN, jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).DOWN); if (JThrowable.pending !== null) return this;
+        inputToGameKeyMapping!.add(gameKeyFactory!.LEFT, jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).LEFT); if (JThrowable.pending !== null) return this;
+        inputToGameKeyMapping!.add(gameKeyFactory!.RIGHT, jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).RIGHT); if (JThrowable.pending !== null) return this;
         let basicTouchInputFactory: BasicTouchInputFactory | null = BasicTouchInputFactory.getInstance(); if (JThrowable.pending !== null) return this;
         inputToGameKeyMapping!.add(gameKeyFactory!.UP, basicTouchInputFactory!.UP); if (JThrowable.pending !== null) return this;
         inputToGameKeyMapping!.add(gameKeyFactory!.LEFT, basicTouchInputFactory!.LEFT); if (JThrowable.pending !== null) return this;

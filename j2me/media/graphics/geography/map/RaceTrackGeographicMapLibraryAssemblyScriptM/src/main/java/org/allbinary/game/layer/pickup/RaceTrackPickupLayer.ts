@@ -39,13 +39,15 @@
     
 
     jinit_RaceTrackPickupLayer_0(): RaceTrackPickupLayer {
-        super.jinit_PickupLayer_7(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory.getFactoryInstance()!.getInstance1(0), new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition().jinit_TileLayerPositionIntoViewPosition_0());
-        this.jfields_RaceTrackPickupLayer();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_PickupLayer_7(RaceTrackPickupLayer.NAME, RemoteInfo.REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY, jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0), new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition().jinit_TileLayerPositionIntoViewPosition_0());
+        this.jfields_RaceTrackPickupLayer(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setTiledLayer(tiledLayer: AllBinaryTiledLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let viewPosition: TileLayerPositionIntoViewPosition | null = changetype<TileLayerPositionIntoViewPosition | null>(this.getViewPosition()); if (JThrowable.pending !== null) return;
         viewPosition!.setTiledLayer(tiledLayer); if (JThrowable.pending !== null) return;
         this.viewPositionEventHandler!.addListener(changetype<AllBinaryLayer | null>(this)); if (JThrowable.pending !== null) return;
@@ -53,8 +55,9 @@
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setDestroyed(destroyed); if (JThrowable.pending !== null) return;
-        if (this.isDestroyed()) {
+        if (this.isDestroyed()) { if (JThrowable.pending !== null) return;
             this.viewPositionEventHandler!.removeListener(this); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

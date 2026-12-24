@@ -25,12 +25,14 @@
     
 
     jinit_RTSPlayerFireGameInputProcessor_1(rtsPlayerGameInput: RTSPlayerGameInput | null): RTSPlayerFireGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RTSPlayerGameInputProcessor_1(rtsPlayerGameInput);
         return this;
     }
     
 
     processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.rtsPlayerGameInput!.addForRemoval(gameKeyEvent); if (JThrowable.pending !== null) return;
     }
 }

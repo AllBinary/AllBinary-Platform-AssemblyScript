@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NullInitUpdatePaintable.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullInitUpdatePaintable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullInitUpdatePaintable.jclinitDone = true;
         NullInitUpdatePaintable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_NullInitUpdatePaintable_0(): NullInitUpdatePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitUpdatePaintable_0();
         return this;
     }

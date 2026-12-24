@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AdvancedRTSLayerUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AdvancedRTSLayerUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AdvancedRTSLayerUtil.jclinitDone = true;
         AdvancedRTSLayerUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,8 +59,9 @@
     
 
     createFakeRTSLayerHashtable(baseRaceTrackGeographicMap: BaseRaceTrackGeographicMap | null): ABHashtable | null {
-        let hashtable: ABHashtable | null = RTSLayerUtil.getInstance()!.createFakeRTSLayerHashtable(baseRaceTrackGeographicMap); if (JThrowable.pending !== null) return null;
-        hashtable!.put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance()!.getAt(50)); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let hashtable: ABHashtable | null = jnp<RTSLayerUtil | null>(RTSLayerUtil.getInstance()).createFakeRTSLayerHashtable(baseRaceTrackGeographicMap); if (JThrowable.pending !== null) return null;
+        hashtable!.put(WorkWaypoint.ID, jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(50)); if (JThrowable.pending !== null) return null;
         return hashtable;
     }
 }

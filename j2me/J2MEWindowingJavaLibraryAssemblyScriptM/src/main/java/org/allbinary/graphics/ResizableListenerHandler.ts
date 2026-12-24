@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ResizableListenerHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); ResizableListenerHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ResizableListenerHandler.jclinitDone = true;
         ResizableListenerHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

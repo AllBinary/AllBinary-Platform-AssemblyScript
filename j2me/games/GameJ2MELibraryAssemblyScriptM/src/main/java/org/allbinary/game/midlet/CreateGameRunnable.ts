@@ -42,27 +42,29 @@
     
 
     jinit_CreateGameRunnable_2(demoGameMidlet: DemoGameMidlet | null, hashtable: ABHashtable | null): CreateGameRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CreateGameRunnable();
         this.demoGameMidlet = demoGameMidlet;
         this.hashtable = hashtable;
-        this.startGameMidletEvent = new DemoGameMidletEvent().jinit_DemoGameMidletEvent_2(this, DemoGameMidletStateFactory.getInstance()!.START_GAME); if (JThrowable.pending !== null) return this;
+        { const jt = new DemoGameMidletEvent().jinit_DemoGameMidletEvent_2(this, jnp<DemoGameMidletStateFactory | null>(DemoGameMidletStateFactory.getInstance()).START_GAME); if (JThrowable.pending !== null) return this; this.startGameMidletEvent = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF(this.commonStrings!.START_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
             let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.commandAction(MyCommandsFactory.getInstance()!.SET_DISPLAYABLE, progressCanvas); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.stopGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.setGameCanvasRunnableInterface(this.demoGameMidlet!.createGameCanvasRunnableInterface()); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.getGameCanvasRunnableInterface()!.setLoadStateHashtable(this.hashtable); if (JThrowable.pending !== null) break;
-            this.demoGameMidlet!.startGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break;
-            DemoGameMidletEventHandler.getInstance()!.fireEvent(this.startGameMidletEvent); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jarg1 = jnn(MyCommandsFactory.getInstance()).SET_DISPLAYABLE; if (JThrowable.pending !== null) break; jnn(this.demoGameMidlet).commandAction(jarg1, progressCanvas); } if (JThrowable.pending !== null) break;
+            jnn(this.demoGameMidlet).stopGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(this.demoGameMidlet).createGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break; jnn(this.demoGameMidlet).setGameCanvasRunnableInterface(jarg1); } if (JThrowable.pending !== null) break;
+            jnn(jnn(this.demoGameMidlet).getGameCanvasRunnableInterface()).setLoadStateHashtable(this.hashtable); if (JThrowable.pending !== null) break;
+            jnn(this.demoGameMidlet).startGameCanvasRunnableInterface(); if (JThrowable.pending !== null) break;
+            jnn(DemoGameMidletEventHandler.getInstance()).fireEvent(this.startGameMidletEvent); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).END_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

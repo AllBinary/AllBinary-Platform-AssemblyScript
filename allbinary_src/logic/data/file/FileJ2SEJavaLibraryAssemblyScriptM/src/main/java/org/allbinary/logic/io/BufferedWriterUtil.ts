@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (BufferedWriterUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); BufferedWriterUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BufferedWriterUtil.jclinitDone = true;
         BufferedWriterUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -74,20 +77,21 @@
     
 
     overwrite_2_StringString(path: string | null, data: string | null): void {
+        if (JThrowable.pending !== null) return;
         let abFile: AbFile | null = AbFile.createAbFile(path); if (JThrowable.pending !== null) return;
-        if (abFile!.exists()) {
+        if (abFile!.exists()) { if (JThrowable.pending !== null) return;
             this.logUtil!.putF(jstr(this.REMOVING_OLD) + jstr(path), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
             abFile!.delete_(); if (JThrowable.pending !== null) return;
-        } else {
-            let name: string | null = AbPathData.getInstance()!.removeNameFromPath(path); if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            let name: string | null = jnp<AbPathData | null>(AbPathData.getInstance()).removeNameFromPath(path); if (JThrowable.pending !== null) return;
             let abFileDirectory: AbFile | null = AbFile.createAbFile(name); if (JThrowable.pending !== null) return;
-            if (abFileDirectory!.exists()) {
-            } else {
+            if (abFileDirectory!.exists()) { if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return;
                 let stringBuilder: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
-                this.logUtil!.putF(JObject.jtoString(stringBuilder!.append(this.commonStrings!.CREATE)!.append(this.commonLabels!.COLON_SEP)!.append(name)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
+                this.logUtil!.putF(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringBuilder!.append(this.commonStrings!.CREATE)).append(this.commonLabels!.COLON_SEP)).append(name)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
                 let result: bool = abFileDirectory!.mkdirs(); if (JThrowable.pending !== null) return;
                 stringBuilder!.delete_(0, stringBuilder!.length()); if (JThrowable.pending !== null) return;
-                this.logUtil!.putF(JObject.jtoString(stringBuilder!.append(this.commonLabels!.RESULT_)!.appendboolean(result)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
+                this.logUtil!.putF(JObject.jtoString(jnp<StringMaker | null>(stringBuilder!.append(this.commonLabels!.RESULT_)).appendboolean(result)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.write(abFile, data); if (JThrowable.pending !== null) return;
@@ -95,19 +99,20 @@
     
 
     overwrite_2_AbFileString(abFile: AbFile | null, data: string | null): void {
-        if (abFile!.exists()) {
+        if (JThrowable.pending !== null) return;
+        if (abFile!.exists()) { if (JThrowable.pending !== null) return;
             this.logUtil!.putF(jstr(this.REMOVING_OLD) + jstr(abFile!.getPath()), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
             abFile!.delete_(); if (JThrowable.pending !== null) return;
-        } else {
-            let name: string | null = AbPathData.getInstance()!.removeNameFromPath(abFile!.getAbsolutePath()); if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            let name: string | null = jnp<AbPathData | null>(AbPathData.getInstance()).removeNameFromPath(abFile!.getAbsolutePath()); if (JThrowable.pending !== null) return;
             let abFileDirectory: AbFile | null = AbFile.createAbFile(name); if (JThrowable.pending !== null) return;
-            if (abFileDirectory!.exists()) {
-            } else {
+            if (abFileDirectory!.exists()) { if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return;
                 let stringBuilder: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
-                this.logUtil!.putF(JObject.jtoString(stringBuilder!.append(this.commonStrings!.CREATE)!.append(this.commonLabels!.COLON_SEP)!.append(name)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
+                this.logUtil!.putF(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringBuilder!.append(this.commonStrings!.CREATE)).append(this.commonLabels!.COLON_SEP)).append(name)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
                 let result: bool = abFileDirectory!.mkdirs(); if (JThrowable.pending !== null) return;
                 stringBuilder!.delete_(0, stringBuilder!.length()); if (JThrowable.pending !== null) return;
-                this.logUtil!.putF(JObject.jtoString(stringBuilder!.append(this.commonLabels!.RESULT_)!.appendboolean(result)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
+                this.logUtil!.putF(JObject.jtoString(jnp<StringMaker | null>(stringBuilder!.append(this.commonLabels!.RESULT_)).appendboolean(result)), this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.write(abFile, data); if (JThrowable.pending !== null) return;
@@ -115,6 +120,7 @@
     
 
     write(abFile: AbFile | null, data: string | null): void {
+        if (JThrowable.pending !== null) return;
         let fileOut: JBufferedWriter | null = new JBufferedWriter().jinit_JBufferedWriter_1(new JFileWriter().jinit_JFileWriter_1(AbFileNativeUtil.get(abFile))); if (JThrowable.pending !== null) return;
         fileOut!.write3(data, 0, JString.length0(data)); if (JThrowable.pending !== null) return;
         fileOut!.newLine(); if (JThrowable.pending !== null) return;

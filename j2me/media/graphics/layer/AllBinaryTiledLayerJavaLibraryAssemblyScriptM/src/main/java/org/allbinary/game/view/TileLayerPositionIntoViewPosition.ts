@@ -32,6 +32,7 @@
     
 
     jinit_TileLayerPositionIntoViewPosition_0(): TileLayerPositionIntoViewPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ViewPosition_3(0, 0, 0);
         this.jfields_TileLayerPositionIntoViewPosition();
         return this;
@@ -39,21 +40,25 @@
     
 
     getX(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getX() - this.tiledLayer!.getXP();
     }
     
 
     getY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getY() - this.tiledLayer!.getYP();
     }
     
 
     getZ(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getZ() - this.tiledLayer!.getZP();
     }
     
 
     setTiledLayer(tiledLayer: AllBinaryTiledLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.tiledLayer = tiledLayer;
     }
 }

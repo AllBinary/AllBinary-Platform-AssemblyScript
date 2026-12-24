@@ -46,6 +46,7 @@
     
 
     jinit_SearchData_0(): SearchData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

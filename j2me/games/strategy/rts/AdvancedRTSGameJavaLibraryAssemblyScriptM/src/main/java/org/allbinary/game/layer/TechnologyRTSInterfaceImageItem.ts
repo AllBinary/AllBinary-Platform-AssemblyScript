@@ -54,9 +54,9 @@
     this.COST = "Cost";
     this.DOLLAR = "$";
     this.myFontProcessor_TechnologyRTSInterfaceImageItem = new UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-    this.costString = CharArrayFactory.getInstance()!.getZeroCharArray();
+    this.costString = jnp<CharArrayFactory | null>(CharArrayFactory.getInstance()).getZeroCharArray();
     this.costLength = 0;
-    this.levelString = CharArrayFactory.getInstance()!.getZeroCharArray();
+    this.levelString = jnp<CharArrayFactory | null>(CharArrayFactory.getInstance()).getZeroCharArray();
     this.levelLength = 0;
     this.adjustedCostLabelY = 0;
     this.adjustedCostX = 0;
@@ -67,6 +67,7 @@
     
 
     jinit_TechnologyRTSInterfaceImageItem_6(label: string | null, img: Image | null, layout: i32, altText: string | null, basicColor: BasicColor | null, rtsInterface: RTSInterface | null): TechnologyRTSInterfaceImageItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABCustomImageItem_6(label, img, layout, altText, basicColor, 0);
         this.jfields_TechnologyRTSInterfaceImageItem();
         this.rtsInterface = rtsInterface;
@@ -76,19 +77,20 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         let fontHeight: i32 = font!.getHeight(); if (JThrowable.pending !== null) return;
         let imageHeight: i32 = 0;
         let image: Image | null = this.getImage(); if (JThrowable.pending !== null) return;
         if (image != NullImage.NULL_IMAGE) {
-            imageHeight = image!.getHeight(); if (JThrowable.pending !== null) return;
+            { const jt = image!.getHeight(); if (JThrowable.pending !== null) return; imageHeight = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.adjustedCostLabelY = -this.yOffset + imageHeight - (3 * fontHeight);
         this.adjustedCostY = -this.yOffset + imageHeight - (2 * fontHeight);
-        this.adjustedCostX = 2 + (JString.length0(this.DOLLAR) * (fontHeight - 1)); if (JThrowable.pending !== null) return;
+        { const jt = 2 + (JString.length0(this.DOLLAR) * (fontHeight - 1)); if (JThrowable.pending !== null) return; this.adjustedCostX = jt; }; if (JThrowable.pending !== null) return;
         this.adjustedLevelY = -this.yOffset + imageHeight - fontHeight;
-        this.adjustedLevelX = 2 + (JString.length0(this.LEVEL) * (fontHeight - 1)); if (JThrowable.pending !== null) return;
-        this.myFontProcessor_TechnologyRTSInterfaceImageItem = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = 2 + (JString.length0(this.LEVEL) * (fontHeight - 1)); if (JThrowable.pending !== null) return; this.adjustedLevelX = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor_TechnologyRTSInterfaceImageItem = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -98,12 +100,14 @@
     
 
     update(): void {
-        this.costString = this.primitiveLongUtil!.getCharArray(this.getRtsInterface()!.getUpgradeCost()); if (JThrowable.pending !== null) return;
-        this.levelString = this.primitiveLongUtil!.getCharArray(this.getRtsInterface()!.getLevel()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCharArray(jnp(this.getRtsInterface()).getUpgradeCost()); if (JThrowable.pending !== null) return; this.costString = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCharArray(jnp(this.getRtsInterface()).getLevel()); if (JThrowable.pending !== null) return; this.levelString = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor_TechnologyRTSInterfaceImageItem!.process(graphics); if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         let xa: i32 = x + 2;

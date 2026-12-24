@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullHighScoresSingletonFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullHighScoresSingletonFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullHighScoresSingletonFactory.jclinitDone = true;
         NullHighScoresSingletonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         NullHighScoresSingletonFactory.jv_SINGLETON = value;
     }
     static jclinit_SINGLETON(): void {
-        NullHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(CommonStrings.getInstance()!.LOADING, "High Scores Not Loaded", CommonStrings.getInstance()!.PERIODS);
+        NullHighScoresSingletonFactory.jv_SINGLETON = new HighScores().jinit_HighScores_3(jnp<CommonStrings | null>(CommonStrings.getInstance()).LOADING, "High Scores Not Loaded", jnp<CommonStrings | null>(CommonStrings.getInstance()).PERIODS);
     }
 
     jinit_NullHighScoresSingletonFactory_0(): NullHighScoresSingletonFactory {

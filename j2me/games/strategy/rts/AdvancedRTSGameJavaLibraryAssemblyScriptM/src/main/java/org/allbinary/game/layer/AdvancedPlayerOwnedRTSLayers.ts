@@ -51,18 +51,21 @@
     
 
     addUnit(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.unitsList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
     }
     
 
     addWaypoint(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.waypointsList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
     }
     
 
     addBase(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.baseList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.buildingList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
@@ -70,6 +73,7 @@
     
 
     addGarrison(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.garrisonList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.buildingList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
@@ -77,6 +81,7 @@
     
 
     addHouse(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.houseList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.buildingList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
@@ -84,6 +89,7 @@
     
 
     addLab(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.labList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.buildingList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
@@ -91,6 +97,7 @@
     
 
     addFactory(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.factoryList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.buildingList!.add(rtsLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.add(rtsLayer); if (JThrowable.pending !== null) return;
@@ -98,12 +105,14 @@
     
 
     removeUnit(gameLayer: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.unitsList!.remove(gameLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.remove(gameLayer); if (JThrowable.pending !== null) return;
     }
     
 
     removeWaypoint(gameLayer: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.waypointsList!.remove(gameLayer); if (JThrowable.pending !== null) return;
         this.rtsLayerList!.remove(gameLayer); if (JThrowable.pending !== null) return;
     }
@@ -145,43 +154,46 @@
     
 
     getTotalBuildings(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.baseList!.size() + this.garrisonList!.size() + this.houseList!.size() + this.labList!.size() + this.factoryList!.size();
     }
     
 
     removeBuilding(layerInterface: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.buildingList!.add(layerInterface); if (JThrowable.pending !== null) return;
-        if (this.getBaseList()!.remove(layerInterface)) {
+        if (jnp(this.getBaseList()).remove(layerInterface)) { if (JThrowable.pending !== null) return;
             this.rtsLayerList!.remove(layerInterface); if (JThrowable.pending !== null) return;
-        } else if (this.getFactoryList()!.remove(layerInterface)) {
+        } else { if (JThrowable.pending !== null) return; if (jnp(this.getFactoryList()).remove(layerInterface)) { if (JThrowable.pending !== null) return;
             this.rtsLayerList!.remove(layerInterface); if (JThrowable.pending !== null) return;
-        } else if (this.getGarrisonList()!.remove(layerInterface)) {
+        } else { if (JThrowable.pending !== null) return; if (jnp(this.getGarrisonList()).remove(layerInterface)) { if (JThrowable.pending !== null) return;
             this.rtsLayerList!.remove(layerInterface); if (JThrowable.pending !== null) return;
-        } else if (this.getLabList()!.remove(layerInterface)) {
+        } else { if (JThrowable.pending !== null) return; if (jnp(this.getLabList()).remove(layerInterface)) { if (JThrowable.pending !== null) return;
             this.rtsLayerList!.remove(layerInterface); if (JThrowable.pending !== null) return;
-        } else if (this.getHouseList()!.remove(layerInterface)) {
+        } else { if (JThrowable.pending !== null) return; if (jnp(this.getHouseList()).remove(layerInterface)) { if (JThrowable.pending !== null) return;
             this.rtsLayerList!.remove(layerInterface); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } } } } } if (JThrowable.pending !== null) return;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(super.toString()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Bases: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getBaseList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getBaseList()).size()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Factory: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getFactoryList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getFactoryList()).size()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Garrison: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getGarrisonList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getGarrisonList()).size()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Labs: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getLabList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getLabList()).size()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Houses: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getHouseList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getHouseList()).size()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Waypoints: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getWaypointsList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getWaypointsList()).size()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" Units: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.appendint(this.getUnitsList()!.size()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.appendint(jnp(this.getUnitsList()).size()); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
     

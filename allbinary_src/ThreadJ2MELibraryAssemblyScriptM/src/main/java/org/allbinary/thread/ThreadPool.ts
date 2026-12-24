@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (ThreadPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreadPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreadPool.jclinitDone = true;
         ThreadPool.jclinit_NORMAL_PRIORITY(); if (JThrowable.pending !== null) return;
     }
@@ -69,7 +72,7 @@
     
     
     this.isAlive = false;
-    this.taskQueue = BasicArrayListUtil.getInstance()!.getImmutableInstance();
+    this.taskQueue = jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
     this.threadID = 0;
     
     this.runningTask = false;
@@ -77,6 +80,7 @@
     
 
     jinit_ThreadPool_3(poolName: string | null, numThreads: i32, priority: i32): ThreadPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ThreadPool();
         this.poolName = poolName;
@@ -87,12 +91,13 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         if (!this.isAlive) {
             this.isAlive = true;
-            this.taskQueue = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return; this.taskQueue = jt; }; if (JThrowable.pending !== null) return;
             let pooledThread: PooledThread | null = null;
             for (let i: i32 = 0; i < this.numThreads; i++) {
-                pooledThread = new PooledThread().jinit_PooledThread_1(this); if (JThrowable.pending !== null) return;
+                { const jt = new PooledThread().jinit_PooledThread_1(this); if (JThrowable.pending !== null) return; pooledThread = jt; }; if (JThrowable.pending !== null) return;
                 pooledThread!.setPriority(this.priority); if (JThrowable.pending !== null) return;
                 pooledThread!.start(); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -101,11 +106,13 @@
     
 
     runAPriorityTask(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     runTaskWithPriority(task: PriorityRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         {
             if (!this.isAlive) {
                 this.init(); if (JThrowable.pending !== null) return;
@@ -115,8 +122,8 @@
                 let runnable: PriorityRunnable | null = null;
                 let lowerPriorityRunnable: PriorityRunnable | null = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
                 for (let index: i32 = 0; index < size; index++) {
-                    runnable = changetype<PriorityRunnable | null>(this.taskQueue!.get(index)); if (JThrowable.pending !== null) return;
-                    if (runnable!.getPriority() > task!.getPriority()) {
+                    { const jt = changetype<PriorityRunnable | null>(this.taskQueue!.get(index)); if (JThrowable.pending !== null) return; runnable = jt; }; if (JThrowable.pending !== null) return;
+                    if (runnable!.getPriority() > task!.getPriority()) { if (JThrowable.pending !== null) return;
                         lowerPriorityRunnable = runnable;
                         break;
                     } if (JThrowable.pending !== null) return;
@@ -134,6 +141,7 @@
     
 
     runTask(task: JRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         {
             if (!this.isAlive) {
                 this.init(); if (JThrowable.pending !== null) return;
@@ -147,8 +155,9 @@
     
 
     getTask(): JRunnable | null {
+        if (JThrowable.pending !== null) return null;
         {
-            while (this.taskQueue!.size() == 0) {
+            while ((this.taskQueue!.size() == 0) && JThrowable.pending === null) {
                 if (!this.isAlive) {
                     return this.NULL_RUNNABLE;
                 }
@@ -162,6 +171,7 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         {
             if (this.isAlive) {
                 this.taskQueue!.clear(); if (JThrowable.pending !== null) return;
@@ -171,6 +181,7 @@
     
 
     close(): void {
+        if (JThrowable.pending !== null) return;
         {
             if (this.isAlive) {
                 this.isAlive = false;
@@ -181,6 +192,7 @@
     
 
     join(): void {
+        if (JThrowable.pending !== null) return;
         {
             this.isAlive = false;
             this.taskQueue!.clear(); if (JThrowable.pending !== null) return;
@@ -190,10 +202,11 @@
     
 
     isBusy(): bool {
+        if (JThrowable.pending !== null) return false;
         if (!this.isAlive) {
             return false;
         }
-        if (this.taskQueue!.size() > 0) {
+        if (this.taskQueue!.size() > 0) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         if (this.runningTask) {
@@ -208,6 +221,7 @@
     
 
     threadStopped(): void {
+        if (JThrowable.pending !== null) return;
         if (this.numThreads == 1) {
             this.isAlive = false;
             this.taskQueue!.clear(); if (JThrowable.pending !== null) return;
@@ -224,7 +238,8 @@
     
 
     createName(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.poolName)!.append(ThreadPool.ROOT_NAME)!.appendint(this.threadID++));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.poolName)).append(ThreadPool.ROOT_NAME)).appendint(this.threadID++));
     }
 }
 

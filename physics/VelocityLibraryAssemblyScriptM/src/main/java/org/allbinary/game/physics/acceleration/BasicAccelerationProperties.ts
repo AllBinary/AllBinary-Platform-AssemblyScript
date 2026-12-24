@@ -30,6 +30,7 @@
     
 
     jinit_BasicAccelerationProperties_2(forward: i32, reverse: i32): BasicAccelerationProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicAccelerationProperties();
         this.setForward(forward); if (JThrowable.pending !== null) return this;
@@ -39,6 +40,7 @@
     
 
     setReverse(reverse: i32): void {
+        if (JThrowable.pending !== null) return;
         this.reverse = reverse;
     }
     
@@ -49,6 +51,7 @@
     
 
     setForward(forward: i32): void {
+        if (JThrowable.pending !== null) return;
         this.forward = forward;
     }
     

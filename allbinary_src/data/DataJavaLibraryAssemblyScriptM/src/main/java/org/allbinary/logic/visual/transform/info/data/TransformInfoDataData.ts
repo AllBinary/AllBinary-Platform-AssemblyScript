@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (TransformInfoDataData.jclinitDone) return;
+        const jsaved = JThrowable.take(); TransformInfoDataData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TransformInfoDataData.jclinitDone = true;
         TransformInfoDataData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -45,8 +48,8 @@
     ENCRYPTED_EXTENSION: string | null = null;
 
     jfields_TransformInfoDataData(): void {
-    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.UNCRYPTED_EXTENSION;
-    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.ENCRYPTED_EXTENSION;
+    this.UNCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).UNCRYPTED_EXTENSION;
+    this.ENCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).ENCRYPTED_EXTENSION;
     }
     
 
@@ -56,6 +59,7 @@
     
 
     jinit_TransformInfoDataData_0(): TransformInfoDataData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TransformInfoDataData();
         return this;

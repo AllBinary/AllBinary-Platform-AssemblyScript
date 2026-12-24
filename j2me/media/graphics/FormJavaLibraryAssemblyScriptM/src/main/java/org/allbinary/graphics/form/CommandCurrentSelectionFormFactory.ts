@@ -33,11 +33,12 @@
     
 
     static getInstance8(title: string | null, items: StaticArray<ABCustomItem | null> | null, rectangle: Rectangle | null, formType: FormType | null, border: i32, moveForSmallScreen: bool, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ScrollSelectionForm | null {
-        if (Features.getInstance()!.isFeature(TouchFeatureFactory.getInstance()!.TOUCH_ENABLED)) {
+        if (JThrowable.pending !== null) return null;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<TouchFeatureFactory | null>(TouchFeatureFactory.getInstance()).TOUCH_ENABLED)) { if (JThrowable.pending !== null) return null;
             let scrollSelectionForm: ScrollSelectionForm | null = new CommandCurrentSelectionForm().jinit_CommandCurrentSelectionForm_6(title, items, border, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor); if (JThrowable.pending !== null) return null;
             scrollSelectionForm!.init(rectangle, formType); if (JThrowable.pending !== null) return null;
             return scrollSelectionForm;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return ScrollSelectionFormNoneFactory.getInstance();
         } if (JThrowable.pending !== null) return null;
         return null;

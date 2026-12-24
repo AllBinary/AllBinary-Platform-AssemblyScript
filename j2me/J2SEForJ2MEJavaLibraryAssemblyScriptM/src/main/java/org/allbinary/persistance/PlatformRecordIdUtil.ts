@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PlatformRecordIdUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformRecordIdUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformRecordIdUtil.jclinitDone = true;
         PlatformRecordIdUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,7 +65,8 @@
     
 
     getRecordId(abeClientInformation: AbeClientInformationInterface | null, baseRecordId: string | null): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(abeClientInformation!.toShortString())!.append(CommonSeps.getInstance()!.UNDERSCORE)!.append(this.PLATFORM_SHORT_NAME)!.append(baseRecordId));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(abeClientInformation!.toShortString())).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).UNDERSCORE)).append(this.PLATFORM_SHORT_NAME)).append(baseRecordId));
     }
 }
 

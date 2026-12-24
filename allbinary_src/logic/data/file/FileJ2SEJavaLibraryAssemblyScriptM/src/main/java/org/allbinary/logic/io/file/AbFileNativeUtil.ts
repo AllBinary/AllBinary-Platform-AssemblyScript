@@ -29,6 +29,7 @@
     
 
     static get(file: AbFile | null): JFile | null {
+        if (JThrowable.pending !== null) return null;
         return file!.getFile();
     }
 }

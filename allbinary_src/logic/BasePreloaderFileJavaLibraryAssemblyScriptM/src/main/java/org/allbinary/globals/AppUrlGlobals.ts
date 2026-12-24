@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (AppUrlGlobals.jclinitDone) return;
+        const jsaved = JThrowable.take(); AppUrlGlobals.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AppUrlGlobals.jclinitDone = true;
         AppUrlGlobals.jclinit_NULL_APP_URL_GLOBALS(); if (JThrowable.pending !== null) return;
     }
@@ -45,7 +48,7 @@
     path: string | null = null;
 
     jfields_AppUrlGlobals(): void {
-    this.path = StringUtil.getInstance()!.EMPTY_STRING;
+    this.path = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
 
     jinit_AppUrlGlobals_0(): AppUrlGlobals {
@@ -66,15 +69,17 @@
     
 
     setWebappPath(path: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.path = path;
-        if (!(JString.endsWith1(this.path, "\\") || JString.endsWith1(this.path, "/"))) {
+        if (!(JString.endsWith1(this.path, "\\") || JString.endsWith1(this.path, "/"))) { if (JThrowable.pending !== null) return;
             this.path = jstr(this.path) + jstr("\\");
         } if (JThrowable.pending !== null) return;
     }
     
 
     getTestHtmlPath(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 

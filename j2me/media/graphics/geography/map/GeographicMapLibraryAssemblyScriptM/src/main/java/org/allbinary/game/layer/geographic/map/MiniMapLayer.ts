@@ -61,31 +61,35 @@
     
 
     jinit_MiniMapLayer_2(geographicMapInterface: BasicGeographicMap | null, viewPosition: ViewPositionBase | null): MiniMapLayer {
-        super.jinit_AllBinaryLayer_3(StringUtil.getInstance()!.EMPTY_STRING, new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.createXY(0, viewPosition!.getY()), geographicMapInterface!.getAllBinaryTiledLayer()!.getWidth(), geographicMapInterface!.getAllBinaryTiledLayer()!.getHeight()), viewPosition);
-        this.jfields_MiniMapLayer();
-        this.allBinaryTiledLayer = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return this;
-        this.geographicMapCellPositionFactory = geographicMapInterface!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return this;
-        this.animationInterface = new CircleFilledAnimation().jinit_CircleFilledAnimation_3(this.allBinaryTiledLayer!.getCellWidth(), this.allBinaryTiledLayer!.getCellHeight(), BasicColorFactory.getInstance()!.WHITE); if (JThrowable.pending !== null) return this;
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
-        this.basicColorList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
-        this.positionList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
-        GeographicMapCellPositionEventHandler.getInstance()!.addListener(this); if (JThrowable.pending !== null) return this;
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AllBinaryLayer_3(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).createXY(0, viewPosition!.getY()), jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getWidth(), jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getHeight()), viewPosition);
+        this.jfields_MiniMapLayer(); if (JThrowable.pending !== null) return this;
+        { const jt = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return this; this.allBinaryTiledLayer = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = geographicMapInterface!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return this; this.geographicMapCellPositionFactory = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new CircleFilledAnimation().jinit_CircleFilledAnimation_3(this.allBinaryTiledLayer!.getCellWidth(), this.allBinaryTiledLayer!.getCellHeight(), jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE); if (JThrowable.pending !== null) return this; this.animationInterface = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.list = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.basicColorList = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.positionList = jt; }; if (JThrowable.pending !== null) return this;
+        jnp<GeographicMapCellPositionEventHandler | null>(GeographicMapCellPositionEventHandler.getInstance()).addListener(this); if (JThrowable.pending !== null) return this;
         this.init(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.allBinaryTiledLayer!.setPosition(this.x, this.y, this.z); if (JThrowable.pending !== null) return;
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent: GeographicMapCellPositionEvent | null): void {
+        if (JThrowable.pending !== null) return;
         let colorCompositeInterface: ColorCompositeInterface | null = changetype<ColorCompositeInterface | null>(geographicMapCellPositionEvent!.getSource()); if (JThrowable.pending !== null) return;
         let index: i32 = this.list!.indexOf(colorCompositeInterface); if (JThrowable.pending !== null) return;
         if (index >= 0) {
@@ -97,12 +101,13 @@
     
 
     onGeographicMapCellPositionEvent(geographicMapCellPositionEvent: GeographicMapCellPositionEvent | null): void {
+        if (JThrowable.pending !== null) return;
         let colorCompositeInterface: ColorCompositeInterface | null = changetype<ColorCompositeInterface | null>(geographicMapCellPositionEvent!.getSource()); if (JThrowable.pending !== null) return;
         let layerIndex: i32 = -1;
         let size: i32 = this.list!.size(); if (JThrowable.pending !== null) return;
         let nextColorCompositeInterface: ColorCompositeInterface | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            nextColorCompositeInterface = changetype<ColorCompositeInterface | null>(this.list!.get(index)); if (JThrowable.pending !== null) return;
+            { const jt = changetype<ColorCompositeInterface | null>(this.list!.get(index)); if (JThrowable.pending !== null) return; nextColorCompositeInterface = jt; }; if (JThrowable.pending !== null) return;
             if (nextColorCompositeInterface == colorCompositeInterface) {
                 layerIndex = index;
                 break;
@@ -115,7 +120,7 @@
             let basicColor: BasicColor | null = colorCompositeInterface!.getBasicColorP(); if (JThrowable.pending !== null) return;
             this.basicColorList!.add(basicColor); if (JThrowable.pending !== null) return;
             this.positionList!.add(point); if (JThrowable.pending !== null) return;
-            layerIndex = this.basicColorList!.size() - 1; if (JThrowable.pending !== null) return;
+            { const jt = this.basicColorList!.size() - 1; if (JThrowable.pending !== null) return; layerIndex = jt; }; if (JThrowable.pending !== null) return;
         } else {
             this.positionList!.set(layerIndex, point); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -123,14 +128,15 @@
     
 
     paintDots(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let localPositionList: BasicArrayList | null = this.positionList;
         let localBasicColorList: BasicArrayList | null = this.basicColorList;
         let length: i32 = localPositionList!.size(); if (JThrowable.pending !== null) return;
         let point: GPoint | null = null;
         let basicColor: BasicColor | null = null;
         for (let index: i32 = length; --index >= 0; ) {
-            point = changetype<GPoint | null>(localPositionList!.get(index)); if (JThrowable.pending !== null) return;
-            basicColor = changetype<BasicColor | null>(localBasicColorList!.get(index)); if (JThrowable.pending !== null) return;
+            { const jt = changetype<GPoint | null>(localPositionList!.get(index)); if (JThrowable.pending !== null) return; point = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = changetype<BasicColor | null>(localBasicColorList!.get(index)); if (JThrowable.pending !== null) return; basicColor = jt; }; if (JThrowable.pending !== null) return;
             graphics!.setColor(basicColor!.intValue()); if (JThrowable.pending !== null) return;
             this.animationInterface!.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
             this.animationInterface!.paintXY(graphics, point!.getX() + this.x, point!.getY() + this.y); if (JThrowable.pending !== null) return;
@@ -139,6 +145,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.allBinaryTiledLayer!.paint(graphics); if (JThrowable.pending !== null) return;
         this.paintDots(graphics); if (JThrowable.pending !== null) return;
     }

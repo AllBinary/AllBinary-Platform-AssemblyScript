@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullThread.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullThread.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullThread.jclinitDone = true;
         NullThread.jclinit_NULL_THREAD(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         NullThread.jv_NULL_THREAD = value;
     }
     static jclinit_NULL_THREAD(): void {
-        NullThread.jv_NULL_THREAD = new JThread().jinit_JThread_2(NullRunnable.getInstance(), StringUtil.getInstance()!.EMPTY_STRING);
+        NullThread.jv_NULL_THREAD = new JThread().jinit_JThread_2(NullRunnable.getInstance(), jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     }
 
     jinit_NullThread_0(): NullThread {

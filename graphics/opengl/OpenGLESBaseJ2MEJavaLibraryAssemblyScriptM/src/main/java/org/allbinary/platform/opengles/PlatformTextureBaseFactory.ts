@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PlatformTextureBaseFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformTextureBaseFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformTextureBaseFactory.jclinitDone = true;
         PlatformTextureBaseFactory.jclinit_NULL_PLATFORM_TEXTURE_BASE_FACTORY(); if (JThrowable.pending !== null) return;
     }

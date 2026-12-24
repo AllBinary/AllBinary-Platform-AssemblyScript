@@ -60,43 +60,46 @@
     
 
     jinit_MapSelectionGameInputProcessor_4(gameCanvas: AllBinaryGameCanvas | null, raceTrackGeographicMapInterfaceFactoryInterface: MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface | null, mapSelectorPaintable: PreGameSelectorPaintable | null, lockedIndex: i32): MapSelectionGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_MapSelectionGameInputProcessor();
         this.gameCanvas = gameCanvas;
         this.raceTrackGeographicMapInterfaceFactoryInterface = raceTrackGeographicMapInterfaceFactoryInterface;
         this.preGameSelectorPaintable = mapSelectorPaintable;
-        this.playerGameInput = new GameInputProcessorComposite().jinit_GameInputProcessorComposite_2("Map Selection", this); if (JThrowable.pending !== null) return this;
+        { const jt = new GameInputProcessorComposite().jinit_GameInputProcessorComposite_2("Map Selection", this); if (JThrowable.pending !== null) return this; this.playerGameInput = jt; }; if (JThrowable.pending !== null) return this;
         this.lockedIndex = lockedIndex;
         return this;
     }
     
 
     process(): void {
-        this.getPlayerGameInput()!.update(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(this.getPlayerGameInput()).update(); if (JThrowable.pending !== null) return;
     }
     
 
     onInput(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             let anyType: Object | null = list!.get(index); if (JThrowable.pending !== null) return;
             let key: i32 = GameKeyEventUtil.getKey(anyType); if (JThrowable.pending !== null) return;
             if (key == Canvas.LEFT || key == Canvas.RIGHT || key == Canvas.UP || key == Canvas.DOWN) {
-                if (this.inputTimeHelper!.isTimeTNT()) {
-                    SecondaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance()); if (JThrowable.pending !== null) return;
-                    this.preGameSelectorPaintable!.getPreGameSelectionForm()!.processInputKey(key); if (JThrowable.pending !== null) return;
+                if (this.inputTimeHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
+                    jnp<PlayerQueue | null>(SecondaryPlayerQueueFactory.getInstance()).add(SelectSound.getInstance()); if (JThrowable.pending !== null) return;
+                    jnp<PreGameScrollSelectionForm | null>(this.preGameSelectorPaintable!.getPreGameSelectionForm()).processInputKey(key); if (JThrowable.pending !== null) return;
                     break;
                 } if (JThrowable.pending !== null) return;
             } else if (key == Canvas.KEY_NUM0) {
-                let selectedIndex: i32 = this.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex(); if (JThrowable.pending !== null) return;
-                if (selectedIndex < this.lockedIndex || !LockedUtil.getInstance()!.isLocked()) {
-                    if (!this.abRunnable!.isRunning()) {
+                let selectedIndex: i32 = jnp<PreGameScrollSelectionForm | null>(this.preGameSelectorPaintable!.getPreGameSelectionForm()).getSelectedIndex(); if (JThrowable.pending !== null) return;
+                if (selectedIndex < this.lockedIndex || !jnp<LockedUtil | null>(LockedUtil.getInstance()).isLocked()) { if (JThrowable.pending !== null) return;
+                    if (!this.abRunnable!.isRunning()) { if (JThrowable.pending !== null) return;
                         this.abRunnable!.setRunning(true); if (JThrowable.pending !== null) return;
-                        ThreadObjectUtil.getInstance()!.processThread(this.abRunnable); if (JThrowable.pending !== null) return;
+                        jnp<ThreadObjectUtil | null>(ThreadObjectUtil.getInstance()).processThread(this.abRunnable); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                     break;
-                } else {
-                    LockedFeatureNotificationUtil.getInstance()!.fire(); if (JThrowable.pending !== null) return;
+                } else { if (JThrowable.pending !== null) return;
+                    jnp<LockedFeatureNotificationUtil | null>(LockedFeatureNotificationUtil.getInstance()).fire(); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             list!.clear(); if (JThrowable.pending !== null) return;
@@ -113,6 +116,7 @@
     
 
     getName(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.toString();
     }
     
@@ -140,6 +144,7 @@
         
 
         jinit_MapSelectionRunnable_1(inputProcessor: MapSelectionGameInputProcessor | null): MapSelectionRunnable {
+            if (JThrowable.pending !== null) return this;
             super.jinit_ABRunnable_0();
             this.jfields_MapSelectionRunnable();
             this.inputProcessor = inputProcessor;
@@ -148,16 +153,17 @@
         
 
         run(): void {
+            if (JThrowable.pending !== null) return;
             do {
                 this.setRunning(true); if (JThrowable.pending !== null) break;
-                SecondaryPlayerQueueFactory.getInstance()!.add(SelectSound.getInstance()); if (JThrowable.pending !== null) break;
-                let track: i32 = this.inputProcessor!.preGameSelectorPaintable!.getPreGameSelectionForm()!.getSelectedIndex() + 1; if (JThrowable.pending !== null) break;
-                let wave: i32 = this.inputProcessor!.raceTrackGeographicMapInterfaceFactoryInterface!.getFirstWaveWithTrack(track); if (JThrowable.pending !== null) break;
-                this.inputProcessor!.gameCanvas!.getLayerManager()!.getGameInfo()!.setCurrentLevel(wave); if (JThrowable.pending !== null) break;
-                this.inputProcessor!.gameCanvas!.buildGameInit(false); if (JThrowable.pending !== null) break;
-                GameKeyEventHandler.getInstance()!.removeListener(this.inputProcessor!.getPlayerGameInput()); if (JThrowable.pending !== null) break;
+                jnn(SecondaryPlayerQueueFactory.getInstance()).add(SelectSound.getInstance()); if (JThrowable.pending !== null) break;
+                let track: i32 = jnn(jnn(jnn(this.inputProcessor).preGameSelectorPaintable).getPreGameSelectionForm()).getSelectedIndex() + 1; if (JThrowable.pending !== null) break;
+                let wave: i32 = jnn(jnn(this.inputProcessor).raceTrackGeographicMapInterfaceFactoryInterface).getFirstWaveWithTrack(track); if (JThrowable.pending !== null) break;
+                jnn(jnn(jnn(jnn(this.inputProcessor).gameCanvas).getLayerManager()).getGameInfo()).setCurrentLevel(wave); if (JThrowable.pending !== null) break;
+                jnn(jnn(this.inputProcessor).gameCanvas).buildGameInit(false); if (JThrowable.pending !== null) break;
+                jnn(GameKeyEventHandler.getInstance()).removeListener(jnn(this.inputProcessor).getPlayerGameInput()); if (JThrowable.pending !== null) break;
                 this.setRunning(false); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 this.setRunning(false); if (JThrowable.pending !== null) return;
                 let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;

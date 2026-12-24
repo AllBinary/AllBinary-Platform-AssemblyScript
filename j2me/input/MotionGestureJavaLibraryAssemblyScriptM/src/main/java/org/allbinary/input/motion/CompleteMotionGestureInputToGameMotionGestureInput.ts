@@ -42,6 +42,9 @@
 
     static jclinit(): void {
         if (CompleteMotionGestureInputToGameMotionGestureInput.jclinitDone) return;
+        const jsaved = JThrowable.take(); CompleteMotionGestureInputToGameMotionGestureInput.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CompleteMotionGestureInputToGameMotionGestureInput.jclinitDone = true;
         CompleteMotionGestureInputToGameMotionGestureInput.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -76,39 +79,40 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         do {
-            PreLogUtil.put("Compound Motion Gestures", this, commonStrings!.INIT); if (JThrowable.pending !== null) break;
+            PreLogUtil.put("Compound Motion Gestures", this, jnn(commonStrings).INIT); if (JThrowable.pending !== null) break;
             let motionGestureConfiguration: MotionGestureConfiguration | null = MotionGestureConfigurationFactory.getInstance(); if (JThrowable.pending !== null) break;
             let touchMotionGestureFactory: TouchMotionGestureFactory | null = TouchMotionGestureFactory.getInstance(); if (JThrowable.pending !== null) break;
             let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.DIAGONAL_DOWN_LEFT); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, DiagonalDownLeftTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.DIAGONAL_DOWN_RIGHT); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, DiagonalDownRightTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.DIAGONAL_UP_LEFT); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, DiagonalUpLeftTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.DIAGONAL_UP_RIGHT); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, DiagonalUpRightTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.LEFT); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, LeftTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.RIGHT); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, RightTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.DOWN); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, DownTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.UP); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, UpTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-            list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break;
-            list!.add(touchMotionGestureFactory!.RELEASED); if (JThrowable.pending !== null) break;
-            motionGestureConfiguration!.addMotionGestureAction(list, ReleaseTouchInputToGameKeyEventAction.getInstance()); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(list).add(jnn(touchMotionGestureFactory).DIAGONAL_DOWN_LEFT); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = DiagonalDownLeftTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).DIAGONAL_DOWN_RIGHT); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = DiagonalDownRightTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).DIAGONAL_UP_LEFT); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = DiagonalUpLeftTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).DIAGONAL_UP_RIGHT); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = DiagonalUpRightTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).LEFT); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = LeftTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).RIGHT); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = RightTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).DOWN); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = DownTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).UP); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = UpTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) break; list = jt; }; if (JThrowable.pending !== null) break;
+            jnn(list).add(jnn(touchMotionGestureFactory).RELEASED); if (JThrowable.pending !== null) break;
+            { const jarg1 = list; const jarg2 = ReleaseTouchInputToGameKeyEventAction.getInstance(); if (JThrowable.pending !== null) break; jnn(motionGestureConfiguration).addMotionGestureAction(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

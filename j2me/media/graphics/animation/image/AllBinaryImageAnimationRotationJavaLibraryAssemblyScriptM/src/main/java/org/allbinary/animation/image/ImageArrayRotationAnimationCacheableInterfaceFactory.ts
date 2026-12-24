@@ -31,6 +31,7 @@
     
 
     getInstance1(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new ImageArrayRotationAnimationCacheable().jinit_ImageArrayRotationAnimationCacheable_2(key, AnimationBehavior.getInstance());
     }
 }

@@ -30,11 +30,12 @@
     
 
     static log(message: string | null, anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             { JThrowable.raise(new JException().jinit_JException_1(message)); break; }
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            PreLogUtil.putOE(CommonStrings.getInstance()!.EXCEPTION, anyType, "log", e); if (JThrowable.pending !== null) return;
+            PreLogUtil.putOE(jnp<CommonStrings | null>(CommonStrings.getInstance()).EXCEPTION, anyType, "log", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

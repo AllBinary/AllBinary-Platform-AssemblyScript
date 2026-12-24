@@ -32,6 +32,7 @@
     
 
     jinit_AdjustedVectorAnimation_5(currentPoints: StaticArray<StaticArray<StaticArray<i32> | null> | null> | null, basicColor: BasicColor | null, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustedVectorAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_VectorAnimation_3(currentPoints, basicColor, animationBehavior);
         this.jfields_AdjustedVectorAnimation();
         this.dx = dx;
@@ -41,6 +42,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
 }

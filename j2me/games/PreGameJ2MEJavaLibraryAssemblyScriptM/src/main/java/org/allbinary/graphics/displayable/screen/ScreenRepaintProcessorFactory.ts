@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ScreenRepaintProcessorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScreenRepaintProcessorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScreenRepaintProcessorFactory.jclinitDone = true;
         ScreenRepaintProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,15 +54,17 @@
     
 
     jinit_ScreenRepaintProcessorFactory_0(): ScreenRepaintProcessorFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     create(displayable: Displayable | null): Processor | null {
-        if (!J2MEUtil.isJ2ME()) {
+        if (JThrowable.pending !== null) return null;
+        if (!J2MEUtil.isJ2ME()) { if (JThrowable.pending !== null) return null;
             return new ScreenRepaintProcessor().jinit_ScreenRepaintProcessor_1(displayable);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return Processor.getInstance();
         } if (JThrowable.pending !== null) return null;
         return null;

@@ -43,6 +43,7 @@
     
 
     jinit_AbCrypt_1(algorithm: string | null): AbCrypt {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbCrypt();
         this.algorithm = algorithm;
@@ -51,21 +52,22 @@
     
 
     init(keyAsString: string | null): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         do {
             do {
                 Security.addProvider(new BouncyCastleProvider().jinit_BouncyCastleProvider_0()); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                PreLogUtil.putOE(commonStrings!.EXCEPTION, this, commonStrings!.INIT, e); if (JThrowable.pending !== null) break;
+                PreLogUtil.putOE(jnn(commonStrings).EXCEPTION, this, jnn(commonStrings).INIT, e); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            let key: StaticArray<i8> | null = this.tsUtil!.getByteArray(keyAsString); if (JThrowable.pending !== null) break;
-            let keySpec: KeySpec | null = KeySpecFactory.getInstance()!.getInstance2(this.algorithm, key); if (JThrowable.pending !== null) break;
+            let key: StaticArray<i8> | null = jnn(this.tsUtil).getByteArray(keyAsString); if (JThrowable.pending !== null) break;
+            let keySpec: KeySpec | null = jnn(KeySpecFactory.getInstance()).getInstance2(this.algorithm, key); if (JThrowable.pending !== null) break;
             let keyFactory: SecretKeyFactory | null = SecretKeyFactory.getInstance1(this.algorithm); if (JThrowable.pending !== null) break;
-            let secretKey: SecretKey | null = keyFactory!.generateSecret(keySpec); if (JThrowable.pending !== null) break;
+            let secretKey: SecretKey | null = jnn(keyFactory).generateSecret(keySpec); if (JThrowable.pending !== null) break;
             let cipher: Cipher | null = Cipher.getInstance1(this.algorithm); if (JThrowable.pending !== null) break;
-            this.secretComposite = new SecretComposite().jinit_SecretComposite_3(secretKey, cipher, key); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = new SecretComposite().jinit_SecretComposite_3(secretKey, cipher, key); if (JThrowable.pending !== null) break; this.secretComposite = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("init Failed", this, commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -73,24 +75,26 @@
     
 
     encrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return this.secretComposite!.encrypt(array);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = jnn(this.secretComposite).encrypt(array); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e); if (JThrowable.pending !== null) return null;
-            return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+            return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     decrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return this.secretComposite!.decrypt(array);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = jnn(this.secretComposite).decrypt(array); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("decrypt Failed", this, "decrypt", e); if (JThrowable.pending !== null) return null;
-            return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+            return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

@@ -26,6 +26,7 @@
     
 
     jinit_CollidableWaypointBehavior_1(collidable: bool): CollidableWaypointBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableRTSBehavior_1(collidable);
         return this;
     }

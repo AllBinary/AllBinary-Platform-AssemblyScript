@@ -32,10 +32,11 @@
     
 
     process(allbinaryLayerManager: AllBinaryLayerManager | null, analogLocationInputProcessor: AnalogLocationInputProcessor | null): void {
-        let analogLocationInputList: BasicArrayList | null = AnalogLocationInputFactory.getInstance()!.getList(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let analogLocationInputList: BasicArrayList | null = jnp<AnalogLocationInputFactory | null>(AnalogLocationInputFactory.getInstance()).getList(); if (JThrowable.pending !== null) return;
         let analogLocationInput: AnalogLocationInput | null = null;
-        for (let index: i32 = analogLocationInputList!.size() - 1; index >= 0; index--) {
-            analogLocationInput = changetype<AnalogLocationInput | null>(analogLocationInputList!.get(index)); if (JThrowable.pending !== null) return;
+        for (let index: i32 = analogLocationInputList!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            { const jt = changetype<AnalogLocationInput | null>(analogLocationInputList!.get(index)); if (JThrowable.pending !== null) return; analogLocationInput = jt; }; if (JThrowable.pending !== null) return;
             analogLocationInputProcessor!.process(allbinaryLayerManager, analogLocationInput); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

@@ -31,11 +31,12 @@
 
     jfields_ThrustAIVisitor(): void {
     this.logUtil = LogUtil.getInstance();
-    this.TRUE = BooleanFactory.getInstance()!.TRUE;
+    this.TRUE = jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
     }
     
 
     jinit_ThrustAIVisitor_0(): ThrustAIVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         this.jfields_ThrustAIVisitor();
         return this;
@@ -43,10 +44,11 @@
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let basicAI: BasicAI | null = changetype<BasicAI | null>(anyType);
-            basicAI!.processKeyAI(Canvas.UP); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(basicAI).processKeyAI(Canvas.UP); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.VISIT, e); if (JThrowable.pending !== null) return null;

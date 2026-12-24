@@ -36,13 +36,14 @@
 
     jfields_BasicInputMappingHelpPaintable(): void {
     
-    this.NONE = GameKeyFactory.getInstance()!.NONE;
+    this.NONE = jnp<GameKeyFactory | null>(GameKeyFactory.getInstance()).NONE;
     }
     
 
     jinit_BasicInputMappingHelpPaintable_2(gameInputMappingArray: StaticArray<GameInputMapping | null> | null, basicColor: BasicColor | null): BasicInputMappingHelpPaintable {
-        super.jinit_HelpPaintable_3("Help Screen", BasicColorFactory.getInstance()!.BLACK, basicColor);
-        this.jfields_BasicInputMappingHelpPaintable();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_HelpPaintable_3("Help Screen", jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK, basicColor);
+        this.jfields_BasicInputMappingHelpPaintable(); if (JThrowable.pending !== null) return this;
         this.gameInputMappingArray = gameInputMappingArray;
         this.update(this.NONE, this.NONE); if (JThrowable.pending !== null) return this;
         return this;
@@ -50,7 +51,8 @@
     
 
     update(selectedGameKey: GameKey | null, selectedInput: Input | null): void {
-        let gameKeyMapping: PersistentInputMapping | null = PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let gameKeyMapping: PersistentInputMapping | null = jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance(); if (JThrowable.pending !== null) return;
         let EQUAL: string | null = " = ";
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let size: i32 = this.gameInputMappingArray!.length;
@@ -59,33 +61,34 @@
         let gameKey: GameKey | null = null;
         let list: BasicArrayList | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            gameInputMapping = this.gameInputMappingArray![index];
-            gameKey = gameInputMapping!.getGameKey(); if (JThrowable.pending !== null) return;
-            list = gameKeyMapping!.getInputMapping()!.getMappedInput(gameKey); if (JThrowable.pending !== null) return;
+            gameInputMapping = JArrays.get(this.gameInputMappingArray, index); if (JThrowable.pending !== null) return;
+            { const jt = gameInputMapping!.getGameKey(); if (JThrowable.pending !== null) return; gameKey = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = jnp<InputToGameKeyMapping | null>(gameKeyMapping!.getInputMapping()).getMappedInput(gameKey); if (JThrowable.pending !== null) return; list = jt; }; if (JThrowable.pending !== null) return;
             stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return;
-            keyInfo![index] = JObject.jtoString(stringMaker!.append(gameInputMapping!.getName())!.append(EQUAL)!.append(this.get(list))); if (JThrowable.pending !== null) return;
+            JArrays.put(keyInfo, index, JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(gameInputMapping!.getName())).append(EQUAL)).append(this.get(list)))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.setInputInfoP(keyInfo); if (JThrowable.pending !== null) return;
     }
     
 
     get(keyList: BasicArrayList | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let AND: string | null = "and ";
         let key: Input | null = null;
         let size: i32 = keyList!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
-            key = changetype<Input | null>(keyList!.objectArray![index]);
+            key = changetype<Input | null>(JArrays.get(keyList!.objectArray, index)); if (JThrowable.pending !== null) return null;
             stringBuffer!.append(key!.getName()); if (JThrowable.pending !== null) return null;
-            if (index + 1 < keyList!.size()) {
-                if (keyList!.size() == 2) {
-                    stringBuffer!.append(commonSeps!.SPACE)!.append(AND); if (JThrowable.pending !== null) return null;
-                } else {
-                    if (index + 2 == keyList!.size()) {
+            if (index + 1 < keyList!.size()) { if (JThrowable.pending !== null) return null;
+                if (keyList!.size() == 2) { if (JThrowable.pending !== null) return null;
+                    jnp<StringMaker | null>(stringBuffer!.append(commonSeps!.SPACE)).append(AND); if (JThrowable.pending !== null) return null;
+                } else { if (JThrowable.pending !== null) return null;
+                    if (index + 2 == keyList!.size()) { if (JThrowable.pending !== null) return null;
                         stringBuffer!.append(commonSeps!.COMMA_SEP); if (JThrowable.pending !== null) return null;
                         stringBuffer!.append(AND); if (JThrowable.pending !== null) return null;
-                    } else {
+                    } else { if (JThrowable.pending !== null) return null;
                         stringBuffer!.append(commonSeps!.COMMA_SEP); if (JThrowable.pending !== null) return null;
                     } if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;

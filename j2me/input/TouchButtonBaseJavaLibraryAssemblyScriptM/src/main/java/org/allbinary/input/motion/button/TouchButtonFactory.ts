@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (TouchButtonFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonFactory.jclinitDone = true;
         TouchButtonFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -48,7 +51,7 @@
     saved: bool = false;
 
     jfields_TouchButtonFactory(): void {
-    this.LIST = BasicArrayListUtil.getInstance()!.getImmutableInstance();
+    this.LIST = jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
     this.list = this.LIST;
     this.savedList = this.LIST;
     this.saved = false;
@@ -61,6 +64,7 @@
     
 
     jinit_TouchButtonFactory_0(): TouchButtonFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchButtonFactory();
         return this;
@@ -68,18 +72,20 @@
     
 
     defaultList(): void {
+        if (JThrowable.pending !== null) return;
         this.list = this.LIST;
         this.toggle(false, this.LIST); if (JThrowable.pending !== null) return;
     }
     
 
     toggle(save: bool, list: BasicArrayList | null): void {
-        if (list != BasicArrayListUtil.getInstance()!.getImmutableInstance()) {
+        if (JThrowable.pending !== null) return;
+        if (list != jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance()) { if (JThrowable.pending !== null) return;
             this.savedList = list;
             if (!this.saved) {
                 this.list = this.savedList;
             }
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             if (save) {
                 if (!this.saved) {
                     this.saved = true;
@@ -96,6 +102,7 @@
     
 
     setList(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         if (list == null) {
             { JThrowable.raise(new JException().jinit_JException_1("Null List")); return; }
         } if (JThrowable.pending !== null) return;

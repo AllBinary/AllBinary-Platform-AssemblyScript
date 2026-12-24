@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LastFetchHighScoresFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LastFetchHighScoresFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LastFetchHighScoresFactory.jclinitDone = true;
         LastFetchHighScoresFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -39,12 +42,12 @@
         LastFetchHighScoresFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        LastFetchHighScoresFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        LastFetchHighScoresFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     highScoresArray: StaticArray<HighScores | null> | null = null;
 
     jfields_LastFetchHighScoresFactory(): void {
-    this.highScoresArray = NoHighScoresFactory.getInstance()!.NO_HIGH_SCORES;
+    this.highScoresArray = jnp<NoHighScoresFactory | null>(NoHighScoresFactory.getInstance()).NO_HIGH_SCORES;
     }
 
     jinit_LastFetchHighScoresFactory_0(): LastFetchHighScoresFactory {
@@ -55,8 +58,9 @@
     
 
     static getInstance(): LastFetchHighScoresFactory | null {
-        if (LastFetchHighScoresFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            LastFetchHighScoresFactory.instance = new LastFetchHighScoresFactory().jinit_LastFetchHighScoresFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (LastFetchHighScoresFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new LastFetchHighScoresFactory().jinit_LastFetchHighScoresFactory_0(); if (JThrowable.pending !== null) return null; LastFetchHighScoresFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<LastFetchHighScoresFactory | null>(LastFetchHighScoresFactory.instance);
     }

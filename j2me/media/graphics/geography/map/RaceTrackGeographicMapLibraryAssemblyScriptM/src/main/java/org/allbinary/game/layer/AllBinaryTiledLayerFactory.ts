@@ -35,18 +35,20 @@
     
 
     getInstance2(raceTrackInfo: RaceTrackInfo | null, raceTrackData: RaceTrackData | null): AllBinaryTiledLayer | null {
+        if (JThrowable.pending !== null) return null;
         let allbinaryTiledLayer: AllBinaryTiledLayer | null = null;
         let tiledLayer: TiledLayer | null = new TiledLayerFactory().jinit_TiledLayerFactory_0()!.getInstance1(raceTrackData); if (JThrowable.pending !== null) return null;
-        allbinaryTiledLayer = new AllBinaryJ2METiledLayer().jinit_AllBinaryJ2METiledLayer_4(raceTrackData!.getId(), tiledLayer, raceTrackData!.getMapArray(), BasicColorFactory.getInstance()!.RED!.intValue()); if (JThrowable.pending !== null) return null;
+        { const jt = new AllBinaryJ2METiledLayer().jinit_AllBinaryJ2METiledLayer_4(raceTrackData!.getId(), tiledLayer, raceTrackData!.getMapArray(), jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED!.intValue()); if (JThrowable.pending !== null) return null; allbinaryTiledLayer = jt; }; if (JThrowable.pending !== null) return null;
         allbinaryTiledLayer!.setCells(raceTrackData!.getMapArray()); if (JThrowable.pending !== null) return null;
         return allbinaryTiledLayer;
     }
     
 
     getMiniInstance(raceTrackData: RaceTrackData | null): AllBinaryTiledLayer | null {
+        if (JThrowable.pending !== null) return null;
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let tiledLayer: TiledLayer | null = new TiledLayerFactory().jinit_TiledLayerFactory_0()!.getMiniInstance(raceTrackData); if (JThrowable.pending !== null) return null;
-        let allbinaryTiledLayer: AllBinaryTiledLayer | null = new AllBinaryJ2METiledLayer().jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory!.getAt(raceTrackData!.getId()!.intValue() + 100 + 1), tiledLayer, raceTrackData!.getMapArray(), BasicColorFactory.getInstance()!.RED!.intValue()); if (JThrowable.pending !== null) return null;
+        let allbinaryTiledLayer: AllBinaryTiledLayer | null = new AllBinaryJ2METiledLayer().jinit_AllBinaryJ2METiledLayer_4(smallIntegerSingletonFactory!.getAt(jnp(raceTrackData!.getId()).intValue() + 100 + 1), tiledLayer, raceTrackData!.getMapArray(), jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED!.intValue()); if (JThrowable.pending !== null) return null;
         allbinaryTiledLayer!.setCells(raceTrackData!.getMapArray()); if (JThrowable.pending !== null) return null;
         return allbinaryTiledLayer;
     }

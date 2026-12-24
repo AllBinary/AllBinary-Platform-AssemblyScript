@@ -39,24 +39,26 @@
     
 
     jinit_TouchButtonsPaintable_1(basicColor: BasicColor | null): TouchButtonsPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_TouchButtonsPaintable();
         this.foregroundBasicColor = basicColor;
-        this.foregroundColor = basicColor!.intValue(); if (JThrowable.pending !== null) return this;
+        { const jt = basicColor!.intValue(); if (JThrowable.pending !== null) return this; this.foregroundColor = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.touchButtonFactory!.getList(); if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.foregroundBasicColor, this.foregroundColor); if (JThrowable.pending !== null) return;
         let touchButton: TouchButton | null = null;
-        for (let index: i32 = list!.size(); --index >= 0; ) {
-            touchButton = changetype<TouchButton | null>(list!.objectArray![index]);
+        for (let index: i32 = list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            touchButton = changetype<TouchButton | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return;
             touchButton!.paint(graphics); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        for (let index: i32 = list!.size(); --index >= 0; ) {
-            touchButton = changetype<TouchButton | null>(list!.objectArray![index]);
+        for (let index: i32 = list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            touchButton = changetype<TouchButton | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return;
             touchButton!.paintHint(graphics); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

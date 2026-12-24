@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (NullAIFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullAIFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullAIFactory.jclinitDone = true;
         NullAIFactory.jclinit_NULL_AI(); if (JThrowable.pending !== null) return;
     }

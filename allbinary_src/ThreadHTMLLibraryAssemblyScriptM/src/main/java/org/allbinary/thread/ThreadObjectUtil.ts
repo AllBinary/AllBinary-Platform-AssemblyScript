@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (ThreadObjectUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreadObjectUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreadObjectUtil.jclinitDone = true;
         ThreadObjectUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     processThread(runnable: JRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         runnable!.run(); if (JThrowable.pending !== null) return;
     }
 }

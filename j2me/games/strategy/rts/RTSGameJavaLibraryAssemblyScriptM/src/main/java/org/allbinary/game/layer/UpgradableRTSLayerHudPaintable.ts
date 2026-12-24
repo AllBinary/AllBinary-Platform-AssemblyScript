@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (UpgradableRTSLayerHudPaintable.jclinitDone) return;
+        const jsaved = JThrowable.take(); UpgradableRTSLayerHudPaintable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UpgradableRTSLayerHudPaintable.jclinitDone = true;
         UpgradableRTSLayerHudPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -71,7 +74,7 @@
     this.charWidth = 0;
     this.percentComplete = 0;
     this.percentCompleteX = 0;
-    this.percentCompleteArray = CharArrayFactory.getInstance()!.getZeroCharArray();
+    this.percentCompleteArray = jnp<CharArrayFactory | null>(CharArrayFactory.getInstance()).getZeroCharArray();
     this.currentTotalDigits = 0;
     }
     
@@ -82,6 +85,7 @@
     
 
     jinit_UpgradableRTSLayerHudPaintable_0(): UpgradableRTSLayerHudPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SelectionHudPaintable_0();
         this.jfields_UpgradableRTSLayerHudPaintable();
         return this;
@@ -89,29 +93,32 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.charHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.charWidth = MyFontProcessor.defaultCharWidth(font); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.charHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.defaultCharWidth(font); if (JThrowable.pending !== null) return; this.charWidth = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         super.update(); if (JThrowable.pending !== null) return;
         let commonButtons: CommonButtons | null = CommonButtons.getInstance(); if (JThrowable.pending !== null) return;
         this.costY = (this.y + commonButtons!.STANDARD_BUTTON_SIZE);
         this.costY1 = (this.y + commonButtons!.STANDARD_BUTTON_SIZE - this.charHeight);
         this.percentCompleteX2 = this.imageX + commonButtons!.STANDARD_BUTTON_SIZE - this.charWidth;
         let displayInfoSingleton: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
-        if (displayInfoSingleton!.getLastWidth() > 320) {
-            this.rtsLayerCompositePaintableLateInit = new UpgradableWideRTSLayerPaintable().jinit_UpgradableWideRTSLayerPaintable_1(this); if (JThrowable.pending !== null) return;
-        } else {
-            this.rtsLayerCompositePaintableLateInit = new RTSLayerCompositePaintable().jinit_RTSLayerCompositePaintable_1(this); if (JThrowable.pending !== null) return;
+        if (displayInfoSingleton!.getLastWidth() > 320) { if (JThrowable.pending !== null) return;
+            { const jt = new UpgradableWideRTSLayerPaintable().jinit_UpgradableWideRTSLayerPaintable_1(this); if (JThrowable.pending !== null) return; this.rtsLayerCompositePaintableLateInit = jt; }; if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            { const jt = new RTSLayerCompositePaintable().jinit_RTSLayerCompositePaintable_1(this); if (JThrowable.pending !== null) return; this.rtsLayerCompositePaintableLateInit = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     updateSelectionInfo(): void {
+        if (JThrowable.pending !== null) return;
         let rtsLayer: RTSLayer | null = changetype<RTSLayer | null>(this.getRtsLayer()); if (JThrowable.pending !== null) return;
         this.rtsLayerCompositePaintableLateInit!.update(rtsLayer); if (JThrowable.pending !== null) return;
         this.setAnimationInterface(rtsLayer!.getVerticleBuildAnimationInterface()); if (JThrowable.pending !== null) return;
@@ -120,8 +127,9 @@
     
 
     updateInfo(): void {
+        if (JThrowable.pending !== null) return;
         let rtsLayer: RTSLayer | null = changetype<RTSLayer | null>(this.getRtsLayer()); if (JThrowable.pending !== null) return;
-        this.percentComplete = rtsLayer!.getPercentComplete(); if (JThrowable.pending !== null) return;
+        { const jt = rtsLayer!.getPercentComplete(); if (JThrowable.pending !== null) return; this.percentComplete = jt; }; if (JThrowable.pending !== null) return;
         if (this.percentComplete < 10) {
             this.percentCompleteX = 32;
         } else if (this.percentComplete < 100) {
@@ -129,21 +137,23 @@
         } else {
             this.percentCompleteX = 16;
         }
-        this.percentCompleteArray = this.getPrimitiveLongUtil()!.getCharArray(this.percentComplete); if (JThrowable.pending !== null) return;
-        this.currentTotalDigits = this.getPrimitiveLongUtil()!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+        { const jt = jnp(this.getPrimitiveLongUtil()).getCharArray(this.percentComplete); if (JThrowable.pending !== null) return; this.percentCompleteArray = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = jnp(this.getPrimitiveLongUtil()).getCurrentTotalDigits(); if (JThrowable.pending !== null) return; this.currentTotalDigits = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
         this.rtsLayerCompositePaintableLateInit!.paint(graphics); if (JThrowable.pending !== null) return;
         graphics!.drawChars(this.percentCompleteArray, 0, this.currentTotalDigits, this.imageX + this.percentCompleteX, this.costY, 0); if (JThrowable.pending !== null) return;
         graphics!.drawString(this.PERCENT, this.percentCompleteX2, this.costY, 0); if (JThrowable.pending !== null) return;
-        this.getAnimationInterface()!.paintXY(graphics, this.imageX, this.y); if (JThrowable.pending !== null) return;
+        jnp(this.getAnimationInterface()).paintXY(graphics, this.imageX, this.y); if (JThrowable.pending !== null) return;
     }
     
 
     setRtsLayer(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.rtsLayer = rtsLayer;
     }
     

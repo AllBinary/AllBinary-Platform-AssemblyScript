@@ -31,59 +31,70 @@
     
 
     set(gl: GL10 | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     initFont(gl: GL10 | null, width: i32, height: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     update(gl: GL10 | null, width: i32, height: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     drawChar(gl: GL10 | null, graphics: Graphics | null, character: u16, x: i32, y: i32, anchor: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     drawChars(gl: GL10 | null, graphics: Graphics | null, data: StaticArray<u16> | null, offset: i32, length: i32, x: i32, y: i32, anchor: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     drawString(gl: GL10 | null, graphics: Graphics | null, string: string | null, x: i32, y: i32, anchor: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     drawSubstring(gl: GL10 | null, graphics: Graphics | null, string: string | null, offset: i32, len: i32, x: i32, y: i32, anchor: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     charWidth(ch: u16): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     charsWidth(ch: StaticArray<u16> | null, offset: i32, length: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     stringWidth_1(string: string | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     stringWidth_3(string: string | null, offset: i32, len: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }

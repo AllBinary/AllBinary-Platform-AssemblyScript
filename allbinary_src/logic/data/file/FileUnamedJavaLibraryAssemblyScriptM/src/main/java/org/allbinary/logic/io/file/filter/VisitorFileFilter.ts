@@ -33,6 +33,7 @@
     
 
     jinit_VisitorFileFilter_1(booleanVisitorInterface: VisitorInterface | null): VisitorFileFilter {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_VisitorFileFilter();
         this.booleanVisitorInterface = booleanVisitorInterface;
@@ -41,14 +42,16 @@
     
 
     accept_1_File(file: JFile | null): bool {
+        if (JThrowable.pending !== null) return false;
         let abFile: AbFile | null = FileWrapperUtil.wrapFile(file); if (JThrowable.pending !== null) return false;
-        let isFileAcceptable: bool = (changetype<JBoolean | null>(this.booleanVisitorInterface!.visit_1_Object(abFile)))!.booleanValue(); if (JThrowable.pending !== null) return false;
+        let isFileAcceptable: bool = jnp((changetype<JBoolean | null>(this.booleanVisitorInterface!.visit_1_Object(abFile)))).booleanValue(); if (JThrowable.pending !== null) return false;
         return isFileAcceptable || file!.isDirectory();
     }
     
 
     accept_1_AbFile(file: AbFile | null): bool {
-        let isFileAcceptable: bool = (changetype<JBoolean | null>(this.booleanVisitorInterface!.visit_1_Object(file)))!.booleanValue(); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let isFileAcceptable: bool = jnp((changetype<JBoolean | null>(this.booleanVisitorInterface!.visit_1_Object(file)))).booleanValue(); if (JThrowable.pending !== null) return false;
         return isFileAcceptable || file!.isDirectory();
     }
 

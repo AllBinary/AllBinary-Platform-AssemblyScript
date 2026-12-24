@@ -43,8 +43,8 @@
     this.cellHeight = 0;
     this.miniCellWidth = 0;
     this.miniCellHeight = 0;
-    this.mapArray = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
-    this.cellTypeIdToGeographicMapCellTypeArray = NullUtil.getInstance()!.NULL_INT_ARRAY;
+    this.mapArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY_ARRAY;
+    this.cellTypeIdToGeographicMapCellTypeArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY;
     this.NO_OVER_PASSES_ARRAY = new StaticArray<CellPosition | null>(0);
     this.overPassGeographicMapCellPositionArray = this.NO_OVER_PASSES_ARRAY;
     
@@ -52,6 +52,7 @@
     
 
     jinit_RaceTrackData_7(id: JInteger | null, cellWidth: i32, cellHeight: i32, miniCellWidth: i32, miniCellHeight: i32, cellTypeIdToGeographicMapCellTypeArray: StaticArray<i32> | null, mapArray: StaticArray<StaticArray<i32> | null> | null): RaceTrackData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RaceTrackData();
         this.id = id;
@@ -66,6 +67,7 @@
     
 
     setMapArray(mapArray: StaticArray<StaticArray<i32> | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.mapArray = mapArray;
     }
     
@@ -76,6 +78,7 @@
     
 
     setCellTypeIdToGeographicMapCellTypeArray(cellTypeIdToGeographicMapCellTypeArray: StaticArray<i32> | null): void {
+        if (JThrowable.pending !== null) return;
         this.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray;
     }
     
@@ -86,6 +89,7 @@
     
 
     setCellWidth(cellWidth: i32): void {
+        if (JThrowable.pending !== null) return;
         this.cellWidth = cellWidth;
     }
     
@@ -96,6 +100,7 @@
     
 
     setCellHeight(cellHeight: i32): void {
+        if (JThrowable.pending !== null) return;
         this.cellHeight = cellHeight;
     }
     
@@ -111,6 +116,7 @@
     
 
     setOverPassGeographicMapCellPositionArray(overPassGeographicMapCellPositionArray: StaticArray<CellPosition | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray;
     }
     
@@ -121,6 +127,7 @@
     
 
     setTileSetImage(tileSetImage: Image | null): void {
+        if (JThrowable.pending !== null) return;
         this.tileSetImage = tileSetImage;
     }
     
@@ -131,6 +138,7 @@
     
 
     setMiniTileSetImage(miniTileSetImage: Image | null): void {
+        if (JThrowable.pending !== null) return;
         this.miniTileSetImage = miniTileSetImage;
     }
     
@@ -141,6 +149,7 @@
     
 
     setMiniCellWidth(miniCellWidth: i32): void {
+        if (JThrowable.pending !== null) return;
         this.miniCellWidth = miniCellWidth;
     }
     
@@ -151,11 +160,13 @@
     
 
     setMiniCellHeight(miniCellHeight: i32): void {
+        if (JThrowable.pending !== null) return;
         this.miniCellHeight = miniCellHeight;
     }
     
 
     setId(id: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.id = id;
     }
     

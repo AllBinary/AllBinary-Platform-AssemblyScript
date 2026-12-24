@@ -33,13 +33,14 @@
     
 
     jinit_GeographicMapCellPosition_6(column: i32, row: i32, columns: i32, rows: i32, width: i32, height: i32): GeographicMapCellPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CellPosition_4(column, row, columns, rows);
         this.jfields_GeographicMapCellPosition();
         let x: i32 = this.getColumn() * width; if (JThrowable.pending !== null) return this;
         let y: i32 = this.getRow() * height; if (JThrowable.pending !== null) return this;
         let pointFactory: PointFactory | null = PointFactory.getInstance(); if (JThrowable.pending !== null) return this;
-        this.point = pointFactory!.createXY(x, y); if (JThrowable.pending !== null) return this;
-        this.midPoint = pointFactory!.createXY(x + (width >> 1), y + (height >> 1)); if (JThrowable.pending !== null) return this;
+        { const jt = pointFactory!.createXY(x, y); if (JThrowable.pending !== null) return this; this.point = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = pointFactory!.createXY(x + (width >> 1), y + (height >> 1)); if (JThrowable.pending !== null) return this; this.midPoint = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -55,6 +56,7 @@
     
 
     setMidPoint(midPoint: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.midPoint = midPoint;
     }
 }

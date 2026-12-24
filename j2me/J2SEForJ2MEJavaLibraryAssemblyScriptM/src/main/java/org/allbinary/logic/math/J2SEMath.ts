@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (J2SEMath.jclinitDone) return;
+        const jsaved = JThrowable.take(); J2SEMath.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         J2SEMath.jclinitDone = true;
         J2SEMath.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,16 +56,19 @@
     
 
     round(value: f32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return JMath.roundf(value);
     }
     
 
     abs(value: f32): f32 {
+        if (JThrowable.pending !== null) return 0.0;
         return ((value < (<f32>0.0)) ? -value : value);
     }
     
 
     absdouble(value: f64): f64 {
+        if (JThrowable.pending !== null) return 0.0;
         return ((value < 0.0) ? -value : value);
     }
 }

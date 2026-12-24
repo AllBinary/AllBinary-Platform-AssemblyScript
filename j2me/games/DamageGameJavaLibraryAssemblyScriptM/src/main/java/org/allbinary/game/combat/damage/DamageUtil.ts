@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (DamageUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); DamageUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DamageUtil.jclinitDone = true;
         DamageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     jinit_DamageUtil_0(): DamageUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DamageUtil();
         return this;
@@ -66,11 +70,13 @@
     
 
     process(damageableInterface: DamageableInterface | null, damageableInterface2: DamageableInterface | null): void {
+        if (JThrowable.pending !== null) return;
         damageableInterface!.damage(damageableInterface2!.getDamage(0), 0); if (JThrowable.pending !== null) return;
     }
     
 
     debugDamage(collidableInterfaceCompositeInterface1: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableCompositeLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(collidableInterfaceCompositeInterface);
         let damage: i32 = collidableDestroyableDamageableLayer!.getDamage(0); if (JThrowable.pending !== null) return;
         if (damage > 20000) {

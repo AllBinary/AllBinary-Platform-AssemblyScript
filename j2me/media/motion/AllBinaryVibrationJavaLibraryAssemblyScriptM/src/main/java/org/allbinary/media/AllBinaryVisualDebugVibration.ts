@@ -52,19 +52,22 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.width = font!.stringWidth(this.VIBRATING); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.stringWidth(this.VIBRATING); if (JThrowable.pending !== null) return; this.width = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     vibrate(duration: i32, type: i32, volume: i32): void {
+        if (JThrowable.pending !== null) return;
         this.timeDelayHelper!.delay = duration;
     }
     
 
     paint(graphics: Graphics | null): void {
-        if (this.timeDelayHelper!.isTimeTNT()) {
+        if (JThrowable.pending !== null) return;
+        if (this.timeDelayHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             this.timeDelayHelper!.delay = JInteger.MAX_VALUE;
             this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
             graphics!.drawString(this.VIBRATING, this.displayInfoSingleton!.getLastHalfWidth() - (this.width >> 1), 0, this.anchor); if (JThrowable.pending !== null) return;

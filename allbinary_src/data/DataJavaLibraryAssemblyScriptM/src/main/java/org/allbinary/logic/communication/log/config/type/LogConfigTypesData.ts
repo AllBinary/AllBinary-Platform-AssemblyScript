@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LogConfigTypesData.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogConfigTypesData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogConfigTypesData.jclinitDone = true;
         LogConfigTypesData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

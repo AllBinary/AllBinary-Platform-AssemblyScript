@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (FileStreamFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileStreamFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileStreamFactory.jclinitDone = true;
         FileStreamFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -41,25 +44,28 @@
         FileStreamFactory.jv_SINGLETON = value;
     }
     static jclinit_SINGLETON(): void {
-        FileStreamFactory.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
+        FileStreamFactory.jv_SINGLETON = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): FileStreamFactory | null {
-        if (FileStreamFactory.SINGLETON == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            FileStreamFactory.SINGLETON = new FileStreamFactory().jinit_FileStreamFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (FileStreamFactory.SINGLETON == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new FileStreamFactory().jinit_FileStreamFactory_0(); if (JThrowable.pending !== null) return null; FileStreamFactory.SINGLETON = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<FileStreamFactory | null>(FileStreamFactory.SINGLETON);
     }
     
 
     jinit_FileStreamFactory_0(): FileStreamFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getFileInputStreamInstance(path: string | null, fileName: string | null): AbFileInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let FILEABPATH: AbPath | null = new AbPath().jinit_AbPath_2(path, fileName); if (JThrowable.pending !== null) return null;
         let file: AbFile | null = AbFile.createAbFileFromAbPath(FILEABPATH); if (JThrowable.pending !== null) return null;
         return AbFileInputStream.createFromAbFile(file);
@@ -67,9 +73,10 @@
     
 
     getFileOutputStreamInstance(path: string | null, fileName: string | null): AbFileOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         let FILEABPATH: AbPath | null = new AbPath().jinit_AbPath_2(path, fileName); if (JThrowable.pending !== null) return null;
         let file: AbFile | null = AbFile.createAbFileFromAbPath(FILEABPATH); if (JThrowable.pending !== null) return null;
-        if (file!.exists()) {
+        if (file!.exists()) { if (JThrowable.pending !== null) return null;
             file!.delete_(); if (JThrowable.pending !== null) return null;
             file!.createNewFile(); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -78,6 +85,7 @@
     
 
     delete_(path: string | null, fileName: string | null): void {
+        if (JThrowable.pending !== null) return;
         let FILEABPATH: AbPath | null = new AbPath().jinit_AbPath_2(path, fileName); if (JThrowable.pending !== null) return;
         let file: AbFile | null = AbFile.createAbFileFromAbPath(FILEABPATH); if (JThrowable.pending !== null) return;
         file!.delete_(); if (JThrowable.pending !== null) return;

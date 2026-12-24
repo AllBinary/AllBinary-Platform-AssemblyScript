@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (OrientationData.jclinitDone) return;
+        const jsaved = JThrowable.take(); OrientationData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OrientationData.jclinitDone = true;
         OrientationData.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -50,6 +53,7 @@
     
 
     jinit_OrientationData_0(): OrientationData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OrientationData();
         return this;

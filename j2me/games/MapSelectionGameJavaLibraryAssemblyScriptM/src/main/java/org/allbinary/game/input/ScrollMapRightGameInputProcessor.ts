@@ -25,12 +25,14 @@
     
 
     jinit_ScrollMapRightGameInputProcessor_1(scrollMapPlayerGameInput: ScrollMapPlayerGameInput | null): ScrollMapRightGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ScrollMapGameInputProcessor_1(scrollMapPlayerGameInput);
         return this;
     }
     
 
     processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.scrollMapPlayerGameInput!.right(); if (JThrowable.pending !== null) return;
     }
 }

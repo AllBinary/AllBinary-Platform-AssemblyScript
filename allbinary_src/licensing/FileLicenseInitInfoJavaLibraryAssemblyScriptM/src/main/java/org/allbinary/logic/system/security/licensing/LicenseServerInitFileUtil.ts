@@ -49,15 +49,16 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let filePath: string | null = LicenseInitInfoUtil.getInstance()!.INITFILENAME; if (JThrowable.pending !== null) break;
-            LicenseInitInfoUtil.getInstance()!.setFilePath(StringUtil.getInstance()!.EMPTY_STRING); if (JThrowable.pending !== null) break;
-            if (FileFactory.getInstance()!.isFile(filePath)) {
-                this.logUtil!.putF("Using Existing License File", this, this.commonStrings!.INIT); if (JThrowable.pending !== null) break;
-            } else {
+            let filePath: string | null = jnn(LicenseInitInfoUtil.getInstance()).INITFILENAME; if (JThrowable.pending !== null) break;
+            jnn(LicenseInitInfoUtil.getInstance()).setFilePath(jnn(StringUtil.getInstance()).EMPTY_STRING); if (JThrowable.pending !== null) break;
+            if (jnn(FileFactory.getInstance()).isFile(filePath)) { if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).putF("Using Existing License File", this, jnn(this.commonStrings).INIT); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
                 this.write(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -65,33 +66,34 @@
     
 
     write(): void {
+        if (JThrowable.pending !== null) return;
         let fileOutputStream: JOutputStream | null = this.NULL_OUTPUT_STREAM;
-        do {
+        { do {
             let resourceUtil: ResourceUtil | null = ResourceUtil.getInstance(); if (JThrowable.pending !== null) break;
-            let filePath: string | null = LicenseInitInfoUtil.getInstance()!.INITFILENAME; if (JThrowable.pending !== null) break;
-            let inputStream: JInputStream | null = resourceUtil!.getResourceAsStream(filePath); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF("Writing Default License File", this, this.commonStrings!.INIT); if (JThrowable.pending !== null) break;
+            let filePath: string | null = jnn(LicenseInitInfoUtil.getInstance()).INITFILENAME; if (JThrowable.pending !== null) break;
+            let inputStream: JInputStream | null = jnn(resourceUtil).getResourceAsStream(filePath); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF("Writing Default License File", this, jnn(this.commonStrings).INIT); if (JThrowable.pending !== null) break;
             let fileStreamFactory: FileStreamFactory | null = FileStreamFactory.getInstance(); if (JThrowable.pending !== null) break;
-            fileOutputStream = fileStreamFactory!.getFileOutputStreamInstance(StringUtil.getInstance()!.EMPTY_STRING, filePath); if (JThrowable.pending !== null) break;
+            { const jt = jnn(fileStreamFactory).getFileOutputStreamInstance(jnn(StringUtil.getInstance()).EMPTY_STRING, filePath); if (JThrowable.pending !== null) break; fileOutputStream = jt; }; if (JThrowable.pending !== null) break;
             let b: i32 = 0;
             let index: i32 = 0;
             while (true) {
-                b = inputStream!.read0(); if (JThrowable.pending !== null) break;
+                { const jt = jnn(inputStream).read0(); if (JThrowable.pending !== null) break; b = jt; }; if (JThrowable.pending !== null) break;
                 if (b == -1) {
                     break;
                 }
-                fileOutputStream!.write1(b); if (JThrowable.pending !== null) break;
+                jnn(fileOutputStream).write1(b); if (JThrowable.pending !== null) break;
                 index++;
             } if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(jstr("Wrote Bytes: ") + jstr(index), this, this.commonStrings!.INIT); if (JThrowable.pending !== null) break;
-            fileOutputStream!.flush(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.logUtil).putF(jstr("Wrote Bytes: ") + jstr(index), this, jnn(this.commonStrings).INIT); if (JThrowable.pending !== null) break;
+            jnn(fileOutputStream).flush(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) { do {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
+            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT, e); if (JThrowable.pending !== null) break; } while (false);
         }
-        {
-            StreamUtil.getInstance()!.close(fileOutputStream); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        { const jfin_N69545 = JThrowable.take();
+            jnp<StreamUtil | null>(StreamUtil.getInstance()).close(fileOutputStream); if (JThrowable.pending !== null) return; if (JThrowable.pending === null) JThrowable.pending = jfin_N69545;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return; } if (JThrowable.pending !== null) return; }
     }
 }
 

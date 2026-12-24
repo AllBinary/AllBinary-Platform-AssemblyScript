@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (SystemHardwareFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SystemHardwareFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SystemHardwareFactory.jclinitDone = true;
         SystemHardwareFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,6 +65,7 @@
     
 
     jinit_SystemHardwareFactory_0(): SystemHardwareFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SystemHardwareFactory();
         return this;
@@ -69,12 +73,13 @@
     
 
     getInstance1(operatingSystemInterface: GenericOperatingSystem | null): HardwareInterface | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            if (this.hardwareInterface == NoHardware.getInstance()) {
-                this.hardwareInterface = HardwareFactory.getInstance()!.getInstance1(operatingSystemInterface); if (JThrowable.pending !== null) break;
+            if (this.hardwareInterface == NoHardware.getInstance()) { if (JThrowable.pending !== null) break;
+                { const jt = jnn(HardwareFactory.getInstance()).getInstance1(operatingSystemInterface); if (JThrowable.pending !== null) break; this.hardwareInterface = jt; }; if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            this.logUtil!.putF("Found Hardware", this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.logUtil).putF("Found Hardware", this, jnn(this.commonStrings).CONSTRUCTOR); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -83,13 +88,14 @@
     
 
     static static_toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let systemHardwareFactory: SystemHardwareFactory | null = SystemHardwareFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let osBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         osBuffer!.append("Hardware Info: \n"); if (JThrowable.pending !== null) return null;
         if (systemHardwareFactory!.hardwareInterface != null) {
             osBuffer!.append(JObject.jtoString(systemHardwareFactory!.hardwareInterface)); if (JThrowable.pending !== null) return null;
         } else {
-            osBuffer!.append(StringUtil.getInstance()!.NULL_STRING); if (JThrowable.pending !== null) return null;
+            osBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(osBuffer);
     }

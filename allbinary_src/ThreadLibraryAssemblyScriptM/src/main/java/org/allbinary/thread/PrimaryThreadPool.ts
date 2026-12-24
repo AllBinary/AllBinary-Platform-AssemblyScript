@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (PrimaryThreadPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); PrimaryThreadPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PrimaryThreadPool.jclinitDone = true;
         PrimaryThreadPool.jclinit_THREAD_POOL(); if (JThrowable.pending !== null) return;
     }
@@ -50,24 +53,28 @@
     
 
     jinit_PrimaryThreadPool_3(poolName: string | null, numThreads: i32, priority: i32): PrimaryThreadPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ThreadPool_3(poolName, numThreads, priority);
         return this;
     }
     
 
     runTask(task: JRunnable | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(StringUtil.getInstance()!.toString1(task))!.appendlong(JSystem.currentTimeMillis())), this, this.threadPoolStrings!.ADD_TASK); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(task))).appendlong(JSystem.currentTimeMillis())), this, this.threadPoolStrings!.ADD_TASK); if (JThrowable.pending !== null) return;
         super.runTask(task); if (JThrowable.pending !== null) return;
     }
     
 
     startTask(task: JRunnable | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.threadPoolStrings!.START_TASK)!.append(StringUtil.getInstance()!.toString1(task))), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.threadPoolStrings!.START_TASK)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(task))), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
     }
     
 
     completedTask(task: JRunnable | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.threadPoolStrings!.COMPLETE_TASK)!.append(StringUtil.getInstance()!.toString1(task))), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.threadPoolStrings!.COMPLETE_TASK)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(task))), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
     }
 }
 

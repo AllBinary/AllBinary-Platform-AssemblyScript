@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (NoCompleteMotionGestureInputEventListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoCompleteMotionGestureInputEventListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoCompleteMotionGestureInputEventListener.jclinitDone = true;
         NoCompleteMotionGestureInputEventListener.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,13 +51,15 @@
     
 
     jinit_NoCompleteMotionGestureInputEventListener_0(): NoCompleteMotionGestureInputEventListener {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompleteMotionGestureInputEventListener_0();
         return this;
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 

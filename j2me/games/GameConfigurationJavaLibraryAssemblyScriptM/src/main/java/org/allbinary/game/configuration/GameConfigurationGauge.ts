@@ -24,7 +24,8 @@
     
 
     jinit_GameConfigurationGauge_1(gameConfiguration: GameConfiguration | null): GameConfigurationGauge {
-        super.jinit_Gauge_4(gameConfiguration!.getName(), gameConfiguration!.isModifiable()!.booleanValue(), gameConfiguration!.getMaxValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue(), gameConfiguration!.getValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_Gauge_4(gameConfiguration!.getName(), jnp(gameConfiguration!.isModifiable()).booleanValue(), jnp(gameConfiguration!.getMaxValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue(), jnp(gameConfiguration!.getValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

@@ -29,23 +29,26 @@
     
 
     jinit_CollidableCharacterNoDamageBehavior_1(collidable: bool): CollidableCharacterNoDamageBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableDestroyableDamageableBehavior_1(collidable);
         return this;
     }
     
 
     collide(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableCompositeLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let collisionTypeFactory: CollisionTypeFactory | null = CollisionTypeFactory.getInstance(); if (JThrowable.pending !== null) return;
-        let collisionType: CollisionType | null = collidableInterfaceCompositeInterface!.getCollidableInferface()!.getCollisionTypeWith(ownerLayer); if (JThrowable.pending !== null) return;
+        let collisionType: CollisionType | null = jnp<CollidableBaseBehavior | null>(collidableInterfaceCompositeInterface!.getCollidableInferface()).getCollisionTypeWith(ownerLayer); if (JThrowable.pending !== null) return;
         if (collisionType == collisionTypeFactory!.PICKUP) {
             let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(ownerLayer);
-            collidableDestroyableDamageableLayer!.getPickupBehavior()!.doPickupLayer(changetype<PickedUpLayerInterface | null>(collidableInterfaceCompositeInterface)); if (JThrowable.pending !== null) return;
+            jnp<PickupBehavior | null>(collidableDestroyableDamageableLayer!.getPickupBehavior()).doPickupLayer(changetype<PickedUpLayerInterface | null>(collidableInterfaceCompositeInterface)); if (JThrowable.pending !== null) return;
         } else {
         } if (JThrowable.pending !== null) return;
     }
     
 
     collideInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): void {
+        if (JThrowable.pending !== null) return;
         ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return;
     }
 }

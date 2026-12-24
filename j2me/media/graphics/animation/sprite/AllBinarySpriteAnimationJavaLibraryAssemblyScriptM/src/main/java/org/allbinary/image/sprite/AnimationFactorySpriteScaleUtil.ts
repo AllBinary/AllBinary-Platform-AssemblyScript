@@ -38,6 +38,9 @@
 
     static jclinit(): void {
         if (AnimationFactorySpriteScaleUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnimationFactorySpriteScaleUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnimationFactorySpriteScaleUtil.jclinitDone = true;
         AnimationFactorySpriteScaleUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -80,25 +83,26 @@
     
 
     createImage(image: Image | null, width: i32, height: i32, scaleWidth: i32, scaleHeight: i32): Sprite | null {
+        if (JThrowable.pending !== null) return null;
         let spriteFactory: SpriteFactory | null = SpriteFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let sprite: Sprite | null = null;
         let scaledImage: Image | null = null;
         if (scaleWidth != 0 && scaleHeight != 0) {
-            let scaleX: f32 = ((<f32>(scaleWidth))) / ((<f32>(width)));
-            let scaleY: f32 = ((<f32>(scaleHeight))) / ((<f32>(height)));
+            let scaleX: f32 = ((<f32>(scaleWidth))) / ((<f32>(width))); if (JThrowable.pending !== null) return null;
+            let scaleY: f32 = ((<f32>(scaleHeight))) / ((<f32>(height))); if (JThrowable.pending !== null) return null;
             if ((scaleX == (<f32>1.0) && scaleY == (<f32>1.0)) || (scaleX == (<f32>0.0) || scaleY == (<f32>0.0))) {
-                scaledImage = this.openGLUtil!.addImage(image); if (JThrowable.pending !== null) return null;
-                sprite = spriteFactory!.createSprite(scaledImage, width, height); if (JThrowable.pending !== null) return null;
+                { const jt = this.openGLUtil!.addImage(image); if (JThrowable.pending !== null) return null; scaledImage = jt; }; if (JThrowable.pending !== null) return null;
+                { const jt = spriteFactory!.createSprite(scaledImage, width, height); if (JThrowable.pending !== null) return null; sprite = jt; }; if (JThrowable.pending !== null) return null;
             } else {
-                if (this.openGLESImageExclusionUtil!.isCustomScaling(image)) {
+                if (this.openGLESImageExclusionUtil!.isCustomScaling(image)) { if (JThrowable.pending !== null) return null;
                     let width2: i32 = this.j2seMath!.round((<f32>((scaleWidth))) - (<f32>0.5)); if (JThrowable.pending !== null) return null;
                     let height2: i32 = this.j2seMath!.round((<f32>((scaleHeight))) - (<f32>0.5)); if (JThrowable.pending !== null) return null;
-                    let multiplesOf16Width: i32 = width2 / 16;
+                    let multiplesOf16Width: i32 = width2 / 16; if (JThrowable.pending !== null) return null;
                     let by16Width: i32 = multiplesOf16Width * 16;
-                    scaleX = ((<f32>(by16Width))) / (<f32>(width));
-                    let multiplesOf16Height: i32 = height2 / 16;
+                    { const jt = ((<f32>(by16Width))) / (<f32>(width)); if (JThrowable.pending !== null) return null; scaleX = jt; }; if (JThrowable.pending !== null) return null;
+                    let multiplesOf16Height: i32 = height2 / 16; if (JThrowable.pending !== null) return null;
                     let by16Height: i32 = multiplesOf16Height * 16;
-                    scaleY = ((<f32>(by16Height))) / (<f32>(height));
+                    { const jt = ((<f32>(by16Height))) / (<f32>(height)); if (JThrowable.pending !== null) return null; scaleY = jt; }; if (JThrowable.pending !== null) return null;
                     if (scaleWidth < width) {
                         scaleX = scaleX * (<f32>2.35);
                     }
@@ -106,12 +110,12 @@
                         scaleY = scaleY * (<f32>2.35);
                     }
                 } if (JThrowable.pending !== null) return null;
-                scaledImage = this.imageScaleUtil!.createImage2(this.imageCache, image, scaleX, (<f32>1.0), scaleY, (<f32>1.0), true); if (JThrowable.pending !== null) return null;
-                sprite = spriteFactory!.createSprite(scaledImage, JMath.toInt(((<f32>(width)) * scaleX)), JMath.toInt(((<f32>(height)) * scaleY))); if (JThrowable.pending !== null) return null;
+                { const jt = this.imageScaleUtil!.createImage2(this.imageCache, image, scaleX, (<f32>1.0), scaleY, (<f32>1.0), true); if (JThrowable.pending !== null) return null; scaledImage = jt; }; if (JThrowable.pending !== null) return null;
+                { const jt = spriteFactory!.createSprite(scaledImage, JMath.toInt(((<f32>(width)) * scaleX)), JMath.toInt(((<f32>(height)) * scaleY))); if (JThrowable.pending !== null) return null; sprite = jt; }; if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } else {
-            scaledImage = this.openGLUtil!.addImage(image); if (JThrowable.pending !== null) return null;
-            sprite = spriteFactory!.createSprite(scaledImage, width, height); if (JThrowable.pending !== null) return null;
+            { const jt = this.openGLUtil!.addImage(image); if (JThrowable.pending !== null) return null; scaledImage = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = spriteFactory!.createSprite(scaledImage, width, height); if (JThrowable.pending !== null) return null; sprite = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return sprite;
     }

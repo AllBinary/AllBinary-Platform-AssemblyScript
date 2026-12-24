@@ -168,12 +168,12 @@
     this.defaultPaintableInterface = NullPaintable.getInstance();
     this.paintableInterface = NullPaintable.getInstance();
     
-    this.tempWait = NullWaitGameRunnable.getInstance()!.WAIT;
-    this.inputToGameKeyMapping = PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping();
+    this.tempWait = jnp<GameRunnable | null>(NullWaitGameRunnable.getInstance()).WAIT;
+    this.inputToGameKeyMapping = jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping();
     this.gameRunnable = NullWaitGameRunnable.getInstance();
     this.progressPaintable = ProgressCanvasFactory.getLazyInstance();
-    this.isSingleKeyRepeatableProcessing = this.features!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS);
-    this.NONE = GameKeyFactory.getInstance()!.NONE;
+    this.isSingleKeyRepeatableProcessing = this.features!.isFeature(jnp<InputFeatureFactory | null>(InputFeatureFactory.getInstance()).SINGLE_KEY_REPEAT_PRESS);
+    this.NONE = jnp<GameKeyFactory | null>(GameKeyFactory.getInstance()).NONE;
     this.gameKeyEventFactory = GameKeyEventFactory.getInstance();
     this.SET_STATE = "setState";
     this.baseGameStatistics = GameStatisticsFactory.getInstance();
@@ -181,42 +181,45 @@
     
 
     jinit_StartCanvas_7(abeClientInformation: AbeClientInformationInterface | null, commandListener: CommandListener | null, highScoresFactoryInterface: HighScoresFactoryInterface | null, paintable: Paintable | null, overlayPaintable: InitUpdatePaintable | null, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory | null, isContinue: bool): StartCanvas {
-        super.jinit_RunnableCanvas_3(commandListener, CurrentDisplayableFactory.getInstance()!.DEFAULT_CHILD_NAME_LIST, true);
-        this.jfields_StartCanvas();
-        this.setWait(NullWaitGameRunnable.getInstance()!.WAIT); if (JThrowable.pending !== null) return this;
+        if (JThrowable.pending !== null) return this;
+        super.jinit_RunnableCanvas_3(commandListener, jnp<CurrentDisplayableFactory | null>(CurrentDisplayableFactory.getInstance()).DEFAULT_CHILD_NAME_LIST, true);
+        this.jfields_StartCanvas(); if (JThrowable.pending !== null) return this;
+        this.setWait(jnp<GameRunnable | null>(NullWaitGameRunnable.getInstance()).WAIT); if (JThrowable.pending !== null) return this;
         this.gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface;
-        GameInitializationUtil.getInstance()!.initDemo(abeClientInformation, this, gameInitializationInterfaceFactoryInterface); if (JThrowable.pending !== null) return this;
-        ResizableListenerHandler.getInstance()!.fireEvent(false); if (JThrowable.pending !== null) return this;
+        jnp<GameInitializationUtil | null>(GameInitializationUtil.getInstance()).initDemo(abeClientInformation, this, gameInitializationInterfaceFactoryInterface); if (JThrowable.pending !== null) return this;
+        jnp<ResizableListenerHandler | null>(ResizableListenerHandler.getInstance()).fireEvent(false); if (JThrowable.pending !== null) return this;
         this.overlayPaintable = overlayPaintable;
         this.highScoresFactoryInterface = highScoresFactoryInterface;
         this.setDefaultPaintableInterface(paintable); if (JThrowable.pending !== null) return this;
         this.setPaintableInterface(this.getDefaultPaintableInterface()); if (JThrowable.pending !== null) return this;
         if (isContinue) {
-            this.addCommand(GameCommandsFactory.getInstance()!.CONTINUE_COMMAND); if (JThrowable.pending !== null) return this;
+            this.addCommand(jnp<GameCommandsFactory | null>(GameCommandsFactory.getInstance()).CONTINUE_COMMAND); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        if (ChangedGameFeatureListener.getInstance()!.isChangedFeature(GameFeatureFactory.getInstance()!.SOUND)) {
+        if (jnp<ChangedGameFeatureListener | null>(ChangedGameFeatureListener.getInstance()).isChangedFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).SOUND)) { if (JThrowable.pending !== null) return this;
             this.mediaInit(); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        DisplayChangeEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        jnp<DisplayChangeEventHandler | null>(DisplayChangeEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             let scrollSelectionForm: ScrollSelectionForm | null = this.getMenuForm(); if (JThrowable.pending !== null) break;
             if (scrollSelectionForm != null) {
-                let formType: FormType | null = FormTypeFactory.getInstance()!.getFormType(); if (JThrowable.pending !== null) break;
-                let rectangle: Rectangle | null = this.formUtil!.createFormRectangle(); if (JThrowable.pending !== null) break;
-                scrollSelectionForm!.init(rectangle, formType); if (JThrowable.pending !== null) break;
+                let formType: FormType | null = jnn(FormTypeFactory.getInstance()).getFormType(); if (JThrowable.pending !== null) break;
+                let rectangle: Rectangle | null = jnn(this.formUtil).createFormRectangle(); if (JThrowable.pending !== null) break;
+                jnn(scrollSelectionForm).init(rectangle, formType); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            this.overlayPaintable!.init(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.overlayPaintable).init(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.canvasStrings!.ON_DISPLAY_CHANGE_EVENT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -224,31 +227,32 @@
     
 
     getCustomCommands(): StaticArray<Object | null> | null {
+        if (JThrowable.pending !== null) return null;
         let gameCommandsFactory: GameCommandsFactory | null = GameCommandsFactory.getInstance(); if (JThrowable.pending !== null) return null;
-        if (J2MEUtil.isHTML()) {
-            let commandArray: StaticArray<Object | null> | null = StaticArray.fromArray<Object | null>([gameCommandsFactory!.START_COMMAND, HighScoreCommands.getInstance()!.DISPLAY, GameInputMappingCanvas.DISPLAY, gameCommandsFactory!.DISPLAY_ABOUT]); if (JThrowable.pending !== null) return null;
+        if (J2MEUtil.isHTML()) { if (JThrowable.pending !== null) return null;
+            let commandArray: StaticArray<Object | null> | null = StaticArray.fromArray<Object | null>([gameCommandsFactory!.START_COMMAND, jnp<HighScoreCommands | null>(HighScoreCommands.getInstance()).DISPLAY, GameInputMappingCanvas.DISPLAY, gameCommandsFactory!.DISPLAY_ABOUT]); if (JThrowable.pending !== null) return null;
             return commandArray;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             let commandList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
             commandList!.add(gameCommandsFactory!.START_COMMAND); if (JThrowable.pending !== null) return null;
             let inApplicationPurchaseFactory: InApplicationPurchaseFactory | null = InApplicationPurchaseFactory.getInstance(); if (JThrowable.pending !== null) return null;
-            if (inApplicationPurchaseFactory!.isEnabled()) {
-                let list: BasicArrayList | null = LockableFeatureFactory.getInstance()!.getList(); if (JThrowable.pending !== null) return null;
-                if (list!.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(changetype<LockableFeature | null>(list!.get(0)))) {
+            if (inApplicationPurchaseFactory!.isEnabled()) { if (JThrowable.pending !== null) return null;
+                let list: BasicArrayList | null = jnp<LockableFeatureFactory | null>(LockableFeatureFactory.getInstance()).getList(); if (JThrowable.pending !== null) return null;
+                if (list!.size() > 0 && !inApplicationPurchaseFactory!.isPurchased(changetype<LockableFeature | null>(list!.get(0)))) { if (JThrowable.pending !== null) return null;
                     commandList!.add(gameCommandsFactory!.BUY_COMMAND); if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
-            commandList!.add(HighScoreCommands.getInstance()!.DISPLAY); if (JThrowable.pending !== null) return null;
+            commandList!.add(jnp<HighScoreCommands | null>(HighScoreCommands.getInstance()).DISPLAY); if (JThrowable.pending !== null) return null;
             do {
-                let isOverScan: bool = OperatingSystemFactory.getInstance()!.getOperatingSystemInstance()!.isOverScan(); if (JThrowable.pending !== null) break;
-                if (SWTUtil.isSWT) {
-                    commandList!.add(GameInputMappingCanvas.DISPLAY); if (JThrowable.pending !== null) break;
-                } else if (!isOverScan) {
-                    commandList!.add(gameCommandsFactory!.DISPLAY_OPTIONS); if (JThrowable.pending !== null) break;
-                    commandList!.add(gameCommandsFactory!.DISPLAY_LOAD_FORM); if (JThrowable.pending !== null) break;
-                    commandList!.add(GameInputMappingCanvas.DISPLAY); if (JThrowable.pending !== null) break;
-                } if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let isOverScan: bool = jnn(jnn(OperatingSystemFactory.getInstance()).getOperatingSystemInstance()).isOverScan(); if (JThrowable.pending !== null) break;
+                if (SWTUtil.isSWT) { if (JThrowable.pending !== null) break;
+                    jnn(commandList).add(GameInputMappingCanvas.DISPLAY); if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break; if (!isOverScan) {
+                    jnn(commandList).add(jnn(gameCommandsFactory).DISPLAY_OPTIONS); if (JThrowable.pending !== null) break;
+                    jnn(commandList).add(jnn(gameCommandsFactory).DISPLAY_LOAD_FORM); if (JThrowable.pending !== null) break;
+                    jnn(commandList).add(GameInputMappingCanvas.DISPLAY); if (JThrowable.pending !== null) break;
+                } } if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
             } if (JThrowable.pending !== null) return null;
             commandList!.add(gameCommandsFactory!.DISPLAY_ABOUT); if (JThrowable.pending !== null) return null;
@@ -260,11 +264,12 @@
     
 
     initCommands(cmdListener: CommandListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.removeAllCommands(); if (JThrowable.pending !== null) return;
         let commandArray: StaticArray<Object | null> | null = this.getCustomCommands(); if (JThrowable.pending !== null) return;
         let size: i32 = commandArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            this.addCommand(changetype<Command | null>(commandArray![index])); if (JThrowable.pending !== null) return;
+            this.addCommand(changetype<Command | null>(JArrays.get(commandArray, index))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         CustomGameMenuUtil.add(this); if (JThrowable.pending !== null) return;
         this.setCommandListener(cmdListener); if (JThrowable.pending !== null) return;
@@ -276,30 +281,35 @@
     
 
     mediaInit(): void {
+        if (JThrowable.pending !== null) return;
         AllBinaryMediaManager.init(EarlySoundsFactory.getInstance()); if (JThrowable.pending !== null) return;
     }
     
 
     itemStateChanged(item: LcduiItem | null): void {
+        if (JThrowable.pending !== null) return;
         ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return;
     }
     
 
     initMenu(): void {
+        if (JThrowable.pending !== null) return;
         this.close(); if (JThrowable.pending !== null) return;
         this.open(); if (JThrowable.pending !== null) return;
     }
     
 
     open(): void {
-        BasicMotionGesturesHandler.getInstance()!.addListenerInterface(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
-        GameKeyEventHandler.getInstance()!.addListener(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<BasicMotionGesturesHandler | null>(BasicMotionGesturesHandler.getInstance()).addListenerInterface(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
+        jnp<GameKeyEventHandler | null>(GameKeyEventHandler.getInstance()).addListener(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
     }
     
 
     close(): void {
-        BasicMotionGesturesHandler.getInstance()!.removeListener(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
-        GameKeyEventHandler.getInstance()!.removeListener(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<BasicMotionGesturesHandler | null>(BasicMotionGesturesHandler.getInstance()).removeListener(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
+        jnp<GameKeyEventHandler | null>(GameKeyEventHandler.getInstance()).removeListener(this.getMenuInputProcessor()); if (JThrowable.pending !== null) return;
     }
     
 
@@ -309,31 +319,37 @@
     
 
     keyPressed(keyCode: i32): void {
+        if (JThrowable.pending !== null) return;
         this.keyPressedByDevice(keyCode, 0); if (JThrowable.pending !== null) return;
     }
     
 
     keyReleased(keyCode: i32): void {
+        if (JThrowable.pending !== null) return;
         this.keyReleasedByDevice(keyCode, 0); if (JThrowable.pending !== null) return;
     }
     
 
     keyRepeated(keyCode: i32): void {
+        if (JThrowable.pending !== null) return;
         this.keyRepeatedByDevice(keyCode, 0); if (JThrowable.pending !== null) return;
     }
     
 
     keyPressedByDevice(keyCode: i32, deviceId: i32): void {
+        if (JThrowable.pending !== null) return;
         this.addGameKeyEvent(keyCode, false); if (JThrowable.pending !== null) return;
     }
     
 
     keyReleasedByDevice(keyCode: i32, deviceId: i32): void {
+        if (JThrowable.pending !== null) return;
         this.removeGameKeyEvent(keyCode, false); if (JThrowable.pending !== null) return;
     }
     
 
     keyRepeatedByDevice(keyCode: i32, deviceId: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.isSingleKeyRepeatableProcessing) {
             this.addGameKeyEvent(keyCode, true); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -341,15 +357,16 @@
     
 
     addGameKeyEvent(keyCode: i32, repeated: bool): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let gameKey: GameKey | null = this.inputToGameKeyMapping!.getInstanceForCanvas(this, keyCode); if (JThrowable.pending !== null) break;
+            let gameKey: GameKey | null = jnn(this.inputToGameKeyMapping).getInstanceForCanvas(this, keyCode); if (JThrowable.pending !== null) break;
             if (gameKey != this.NONE) {
-                let gameKeyEvent: GameKeyEvent | null = this.gameKeyEventFactory!.getInstanceForInput(this, gameKey); if (JThrowable.pending !== null) break;
-                DownGameKeyEventHandler.getInstance()!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
+                let gameKeyEvent: GameKeyEvent | null = jnn(this.gameKeyEventFactory).getInstanceForInput(this, gameKey); if (JThrowable.pending !== null) break;
+                jnn(DownGameKeyEventHandler.getInstance()).fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
             } else {
-                this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.gameInputStrings!.NO_KEY)!.appendint(keyCode)), this, this.gameInputStrings!.ADD_KEY_EVENT); if (JThrowable.pending !== null) break;
+                { const jarg1 = JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(this.gameInputStrings).NO_KEY)).appendint(keyCode)); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, jnn(this.gameInputStrings).ADD_KEY_EVENT); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put("Key Event Error", this, this.gameInputStrings!.ADD_KEY_EVENT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -357,15 +374,16 @@
     
 
     removeGameKeyEvent(keyCode: i32, repeated: bool): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let gameKey: GameKey | null = this.inputToGameKeyMapping!.getInstanceForCanvas(this, keyCode); if (JThrowable.pending !== null) break;
+            let gameKey: GameKey | null = jnn(this.inputToGameKeyMapping).getInstanceForCanvas(this, keyCode); if (JThrowable.pending !== null) break;
             if (gameKey != this.NONE) {
-                let gameKeyEvent: GameKeyEvent | null = this.gameKeyEventFactory!.getInstanceForInput(this, gameKey); if (JThrowable.pending !== null) break;
-                UpGameKeyEventHandler.getInstance()!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
+                let gameKeyEvent: GameKeyEvent | null = jnn(this.gameKeyEventFactory).getInstanceForInput(this, gameKey); if (JThrowable.pending !== null) break;
+                jnn(UpGameKeyEventHandler.getInstance()).fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
             } else {
-                this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.gameInputStrings!.NO_KEY)!.appendint(keyCode)), this, this.gameInputStrings!.REMOVE_KEY_EVENT); if (JThrowable.pending !== null) break;
+                { const jarg1 = JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(this.gameInputStrings).NO_KEY)).appendint(keyCode)); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, jnn(this.gameInputStrings).REMOVE_KEY_EVENT); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put("Key Event Error", this, this.gameInputStrings!.REMOVE_KEY_EVENT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -373,21 +391,24 @@
     
 
     pause(): void {
+        if (JThrowable.pending !== null) return;
         this.close(); if (JThrowable.pending !== null) return;
         this.setPaused(true); if (JThrowable.pending !== null) return;
     }
     
 
     unPause(): void {
+        if (JThrowable.pending !== null) return;
         this.open(); if (JThrowable.pending !== null) return;
         this.setPaused(false); if (JThrowable.pending !== null) return;
     }
     
 
     isPausable(): bool {
-        if (CurrentDisplayableFactory.getInstance()!.getUsedRunnable() == NullWaitGameRunnable.getInstance()) {
+        if (JThrowable.pending !== null) return false;
+        if (jnp<CurrentDisplayableFactory | null>(CurrentDisplayableFactory.getInstance()).getUsedRunnable() == NullWaitGameRunnable.getInstance()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -395,23 +416,27 @@
     
 
     isGameOver(): bool {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.commonStrings!.NOT_IMPLEMENTED)!.append(" since not a game")), this, "isGameOver"); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.commonStrings!.NOT_IMPLEMENTED)).append(" since not a game")), this, "isGameOver"); if (JThrowable.pending !== null) return false;
         return false;
     }
     
 
     setLoadStateHashtable(hashtable: ABHashtable | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Trying to continue a demo lol - only continue a game canvas not the demo", this, "setLoadStateHashtable"); if (JThrowable.pending !== null) return;
     }
     
 
     getLoadStateHashtable(): ABHashtable | null {
+        if (JThrowable.pending !== null) return null;
         this.logUtil!.putF("Trying to continue a demo lol - only continue a game canvas not the demo", this, "getLoadStateHashtable"); if (JThrowable.pending !== null) return null;
         return this.stdUtil!.NULL_TABLE;
     }
     
 
     getCurrentStateHashtable(): ABHashtable | null {
+        if (JThrowable.pending !== null) return null;
         this.logUtil!.putF("Trying to save the AI lol", this, "getCurrentStateHashtable"); if (JThrowable.pending !== null) return null;
         return this.stdUtil!.NULL_TABLE;
     }
@@ -422,39 +447,43 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintableInterface!.paint(graphics); if (JThrowable.pending !== null) return;
         this.paintedSpecialAnimationInterface!.paintXY(graphics, 0, 0); if (JThrowable.pending !== null) return;
         this.highScoresPaintable!.paint(graphics); if (JThrowable.pending !== null) return;
-        this.getBasicGameDemoPaintable()!.paint(graphics); if (JThrowable.pending !== null) return;
+        jnp(this.getBasicGameDemoPaintable()).paint(graphics); if (JThrowable.pending !== null) return;
         this.overlayPaintable!.paint(graphics); if (JThrowable.pending !== null) return;
         this.progressPaintable!.paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintableInterface!.paintThreed(graphics); if (JThrowable.pending !== null) return;
         this.paintedSpecialAnimationInterface!.paintThreedXYZ(graphics, 0, 0, 0); if (JThrowable.pending !== null) return;
     }
     
 
     processGameOver(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Not Implemented since not a game", this, "setGameOver"); if (JThrowable.pending !== null) return;
     }
     
 
     demoStateChange(): void {
+        if (JThrowable.pending !== null) return;
         let newState: i32 = this.state + 1;
         if (newState > 2) {
             newState = 0;
         } else if (newState == 2) {
-            if (!this.highScoresHelper!.isAnyHighScores()) {
+            if (!this.highScoresHelper!.isAnyHighScores()) { if (JThrowable.pending !== null) return;
                 newState = 0;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 let highScores: HighScores | null = this.highScoresHelper!.getNextHighScores(); if (JThrowable.pending !== null) return;
-                if (highScores == NullHighScoresSingletonFactory.getInstance()) {
+                if (highScores == NullHighScoresSingletonFactory.getInstance()) { if (JThrowable.pending !== null) return;
                     newState = 0;
-                } else {
-                    this.getRealHighScoresPaintable()!.setHighScores(highScores); if (JThrowable.pending !== null) return;
+                } else { if (JThrowable.pending !== null) return;
+                    jnp(this.getRealHighScoresPaintable()).setHighScores(highScores); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -464,16 +493,17 @@
     
 
     updateDemoState(): void {
-        PreLogUtil.put(JObject.jtoString(SmallIntegerSingletonFactory.getInstance()!.createInstance(this.state)), this, this.SET_STATE); if (JThrowable.pending !== null) return;
-        this.getBasicGameDemoPaintable()!.setState(this.state); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).createInstance(this.state)), this, this.SET_STATE); if (JThrowable.pending !== null) return;
+        jnp(this.getBasicGameDemoPaintable()).setState(this.state); if (JThrowable.pending !== null) return;
         if (this.state == 0) {
-            this.highScoresPaintable = NullPaintable.getInstance(); if (JThrowable.pending !== null) return;
-            this.paintedSpecialAnimationInterface = this.getSpecialAnimationInterface(); if (JThrowable.pending !== null) return;
-            this.getSpecialAnimationInterface()!.reset(); if (JThrowable.pending !== null) return;
+            { const jt = NullPaintable.getInstance(); if (JThrowable.pending !== null) return; this.highScoresPaintable = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = this.getSpecialAnimationInterface(); if (JThrowable.pending !== null) return; this.paintedSpecialAnimationInterface = jt; }; if (JThrowable.pending !== null) return;
+            jnp(this.getSpecialAnimationInterface()).reset(); if (JThrowable.pending !== null) return;
         } else if (this.state == 1) {
-            this.paintedSpecialAnimationInterface = SpecialAnimation.getInstance(); if (JThrowable.pending !== null) return;
+            { const jt = SpecialAnimation.getInstance(); if (JThrowable.pending !== null) return; this.paintedSpecialAnimationInterface = jt; }; if (JThrowable.pending !== null) return;
         } else if (this.state == 2) {
-            this.highScoresPaintable = this.getRealHighScoresPaintable(); if (JThrowable.pending !== null) return;
+            { const jt = this.getRealHighScoresPaintable(); if (JThrowable.pending !== null) return; this.highScoresPaintable = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let gameAdState: GameAdState | null = this.gameAdStateFactory!.getCurrentInstance(); if (JThrowable.pending !== null) return;
         gameAdState!.processPageAdState(); if (JThrowable.pending !== null) return;
@@ -481,25 +511,29 @@
     
 
     getNextRandom(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return 0; }
         return 0;
     }
     
 
     createGameLayerManager(randomValue: i32): AllBinaryGameLayerManager | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return null; }
         return null;
     }
     
 
     createRunnable(randomLevel: i32): GameCanvasRunnableInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return null; }
         return null;
     }
     
 
     createCanvas(): void {
-        this.highScoresPaintable = NullPaintable.getInstance(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = NullPaintable.getInstance(); if (JThrowable.pending !== null) return; this.highScoresPaintable = jt; }; if (JThrowable.pending !== null) return;
         let randomLevel: i32 = this.getNextRandom(); if (JThrowable.pending !== null) return;
     }
     
@@ -509,15 +543,17 @@
     
 
     preDemoProcess(): void {
+        if (JThrowable.pending !== null) return;
         this.overlayPaintable!.update(); if (JThrowable.pending !== null) return;
     }
     
 
     process(): void {
-        this.getMenuInputProcessor()!.processInputList(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(this.getMenuInputProcessor()).processInputList(); if (JThrowable.pending !== null) return;
         this.preDemoProcess(); if (JThrowable.pending !== null) return;
         if (this.state == 0) {
-            let indexedAnimationBehavior: IndexedAnimationBehavior | null = changetype<IndexedAnimationBehavior | null>(this.getSpecialAnimationInterface()!.getAnimationBehavior()); if (JThrowable.pending !== null) return;
+            let indexedAnimationBehavior: IndexedAnimationBehavior | null = changetype<IndexedAnimationBehavior | null>(jnp(this.getSpecialAnimationInterface()).getAnimationBehavior()); if (JThrowable.pending !== null) return;
             if (indexedAnimationBehavior!.loopIndex < 1) {
                 this.timeDelayHelper!.setStartTimeTNT(); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -531,6 +567,7 @@
     
 
     processGame(): void {
+        if (JThrowable.pending !== null) return;
         this.gameRunnable!.run(); if (JThrowable.pending !== null) return;
         this.specialAnimationInterface!.nextFrame(); if (JThrowable.pending !== null) return;
         this.process(); if (JThrowable.pending !== null) return;
@@ -538,34 +575,35 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
         do {
             let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) break;
-            progressCanvas!.addNormalPortion(50, "Demo Thread"); if (JThrowable.pending !== null) break;
+            jnn(progressCanvas).addNormalPortion(50, "Demo Thread"); if (JThrowable.pending !== null) break;
             this.setCurrentThread(); if (JThrowable.pending !== null) break;
             this.setRunning(true); if (JThrowable.pending !== null) break;
-            if (this.features!.isFeature(MainFeatureFactory.getInstance()!.LOAD_ONDEMAND)) {
-                progressCanvas!.end(); if (JThrowable.pending !== null) break;
-            } else {
-                progressCanvas!.addNormalPortion(50, "Demo Thread Running"); if (JThrowable.pending !== null) break;
+            if (jnn(this.features).isFeature(jnn(MainFeatureFactory.getInstance()).LOAD_ONDEMAND)) { if (JThrowable.pending !== null) break;
+                jnn(progressCanvas).end(); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                jnn(progressCanvas).addNormalPortion(50, "Demo Thread Running"); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            this.fullScreenUtil!.initOnRun(this, this.getCustomCommandListener()); if (JThrowable.pending !== null) break;
+            { const jarg1 = this; const jarg2 = this.getCustomCommandListener(); if (JThrowable.pending !== null) break; jnn(this.fullScreenUtil).initOnRun(jarg1, jarg2); } if (JThrowable.pending !== null) break;
             this.initMenu(); if (JThrowable.pending !== null) break;
             this.initPostPaint(); if (JThrowable.pending !== null) break;
             this.updateDemoState(); if (JThrowable.pending !== null) break;
-            if (this.features!.isDefault(this.openGLFeatureFactory!.OPENGL_AS_GAME_THREAD)) {
-                OpenGLThreadUtil.getInstance()!.onResume(); if (JThrowable.pending !== null) break;
+            if (jnn(this.features).isDefault(jnn(this.openGLFeatureFactory).OPENGL_AS_GAME_THREAD)) { if (JThrowable.pending !== null) break;
+                jnn(OpenGLThreadUtil.getInstance()).onResume(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            if (this.features!.isDefault(this.openGLFeatureFactory!.OPENGL_AS_GAME_THREAD) || J2MEUtil.isHTML()) {
-            } else {
-                while (this.isRunning()) {
-                    this.loopTimeHelper!.setStartTimeTNT(); if (JThrowable.pending !== null) break;
+            if (jnn(this.features).isDefault(jnn(this.openGLFeatureFactory).OPENGL_AS_GAME_THREAD) || J2MEUtil.isHTML()) { if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                while ((this.isRunning()) && JThrowable.pending === null) {
+                    jnn(this.loopTimeHelper).setStartTimeTNT(); if (JThrowable.pending !== null) break;
                     this.processGame(); if (JThrowable.pending !== null) break;
                     this.processLoopSleep(); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
                 this.end(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -574,14 +612,15 @@
     
 
     setRunning(running: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setRunning(running); if (JThrowable.pending !== null) return;
         do {
-            if ((this.features!.isDefault(this.openGLFeatureFactory!.OPENGL) || J2MEUtil.isHTML()) && !running) {
+            if ((jnn(this.features).isDefault(jnn(this.openGLFeatureFactory).OPENGL) || J2MEUtil.isHTML()) && !running) { if (JThrowable.pending !== null) break;
                 let currentDisplayableFactory: CurrentDisplayableFactory | null = CurrentDisplayableFactory.getInstance(); if (JThrowable.pending !== null) break;
-                currentDisplayableFactory!.clearRunnable(); if (JThrowable.pending !== null) break;
+                jnn(currentDisplayableFactory).clearRunnable(); if (JThrowable.pending !== null) break;
                 this.end(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.SET_RUNNING, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -589,15 +628,16 @@
     
 
     end(): void {
+        if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
-        this.baseGameStatistics!.add(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(StartCanvas.BOT_GAME_STATS)!.append(JObject.jtoString(this.baseGameStatistics))!.append(CommonSeps.getInstance()!.NEW_LINE))); if (JThrowable.pending !== null) return;
+        this.baseGameStatistics!.add(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(StartCanvas.BOT_GAME_STATS)).append(JObject.jtoString(this.baseGameStatistics))).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE))); if (JThrowable.pending !== null) return;
         this.baseGameStatistics!.init(); if (JThrowable.pending !== null) return;
-        if (this.features!.isFeature(MainFeatureFactory.getInstance()!.LOAD_ONDEMAND)) {
+        if (this.features!.isFeature(jnp<MainFeatureFactory | null>(MainFeatureFactory.getInstance()).LOAD_ONDEMAND)) { if (JThrowable.pending !== null) return;
             progressCanvas!.start(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Demo End", this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
         this.close(); if (JThrowable.pending !== null) return;
-        DisplayChangeEventHandler.getInstance()!.removeListener(this); if (JThrowable.pending !== null) return;
+        jnp<DisplayChangeEventHandler | null>(DisplayChangeEventHandler.getInstance()).removeListener(this); if (JThrowable.pending !== null) return;
     }
     
 
@@ -616,11 +656,13 @@
     
 
     setState(state: i32): void {
+        if (JThrowable.pending !== null) return;
         this.state = state;
     }
     
 
     isHighScoreSubmitted(): bool {
+        if (JThrowable.pending !== null) return false;
         this.logUtil!.putF("Wow the AI got a high score!", this, "isHighScoreSubmitted"); if (JThrowable.pending !== null) return false;
         return false;
     }
@@ -632,6 +674,7 @@
     
 
     setSpecialAnimationInterface(specialAnimationInterface: SpecialAnimation | null): void {
+        if (JThrowable.pending !== null) return;
         specialAnimationInterface!.setFrame(0); if (JThrowable.pending !== null) return;
         this.specialAnimationInterface = specialAnimationInterface;
     }
@@ -643,6 +686,7 @@
     
 
     setPaintableInterface(paintableInterface: PaintableInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.paintableInterface = paintableInterface;
     }
     
@@ -653,6 +697,7 @@
     
 
     setDefaultPaintableInterface(defaultPaintableInterface: Paintable | null): void {
+        if (JThrowable.pending !== null) return;
         this.defaultPaintableInterface = defaultPaintableInterface;
     }
     
@@ -668,6 +713,7 @@
     
 
     setMenuInputProcessor(menuInputProcessor: BasicMenuInputProcessor | null): void {
+        if (JThrowable.pending !== null) return;
         this.menuInputProcessor = menuInputProcessor;
     }
     
@@ -683,6 +729,7 @@
     
 
     setMenuForm(menuForm: ScrollSelectionForm | null): void {
+        if (JThrowable.pending !== null) return;
         this.menuForm = menuForm;
     }
     
@@ -698,6 +745,7 @@
     
 
     setBasicGameDemoPaintable(basicGameDemoPaintable: StatePaintable | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicGameDemoPaintable = basicGameDemoPaintable;
     }
     
@@ -708,6 +756,7 @@
     
 
     setTempWait(tempWait: i32): void {
+        if (JThrowable.pending !== null) return;
         this.tempWait = tempWait;
     }
     
@@ -718,16 +767,18 @@
     
 
     isSingleThread(): bool {
-        return OpenGLFeatureUtil.getInstance()!.isAnyThreed() || SWTUtil.isSWT;
+        if (JThrowable.pending !== null) return false;
+        return jnp<OpenGLFeatureUtil | null>(OpenGLFeatureUtil.getInstance()).isAnyThreed() || SWTUtil.isSWT;
     }
     
 
     isRunningInAnotherThread(): bool {
+        if (JThrowable.pending !== null) return false;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return false;
         let openGLFeatureFactory: OpenGLFeatureFactory | null = OpenGLFeatureFactory.getInstance(); if (JThrowable.pending !== null) return false;
-        if (features!.isDefault(openGLFeatureFactory!.OPENGL_AS_GAME_THREAD)) {
+        if (features!.isDefault(openGLFeatureFactory!.OPENGL_AS_GAME_THREAD)) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return this.isRunning();
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -740,16 +791,19 @@
     
 
     getTitle(): string | null {
+        if (JThrowable.pending !== null) return null;
         return super.getTitle();
     }
     
 
     isPaused(): bool {
+        if (JThrowable.pending !== null) return false;
         return super.isPaused();
     }
     
 
     getType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getType();
     }
 }

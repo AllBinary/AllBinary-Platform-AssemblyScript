@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (LastDisplayChangeEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); LastDisplayChangeEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LastDisplayChangeEventHandler.jclinitDone = true;
         LastDisplayChangeEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -51,12 +54,14 @@
     
 
     jinit_LastDisplayChangeEventHandler_0(): LastDisplayChangeEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let displayChangeEventListener: DisplayChangeEventListener | null = (changetype<DisplayChangeEventListener | null>(eventListenerInterface));
         displayChangeEventListener!.onDisplayChangeEvent(changetype<DisplayChangeEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

@@ -21,9 +21,10 @@
     
 
     jinit_XmlRpcClient_1(url: string | null): XmlRpcClient {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_XmlRpcClient();
-        this.url = new JURL().jinit_JURL_1(url); if (JThrowable.pending !== null) return this;
+        { const jt = new JURL().jinit_JURL_1(url); if (JThrowable.pending !== null) return this; this.url = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -38,12 +39,14 @@
     
 
     execute(method: string | null, params: BasicArrayList | null): Object | null {
-        return NullUtil.getInstance()!.NULL_OBJECT;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     executeWithCrypt(method: string | null, params: BasicArrayList | null, cryptInterface: CryptInterface | null): Object | null {
-        return NullUtil.getInstance()!.NULL_OBJECT;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
 }
 

@@ -29,12 +29,13 @@
     serverVector: BasicArrayList | null = null;
 
     jfields_LicenseInitInfo(): void {
-    this.id = StringUtil.getInstance()!.EMPTY_STRING;
+    this.id = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.serverVector = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     
 
     jinit_LicenseInitInfo_0(): LicenseInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LicenseInitInfo();
         return this;
@@ -47,31 +48,36 @@
     
 
     getServer(index: i32): string | null {
-        return changetype<string | null>(this.serverVector!.objectArray![index]);
+        return changetype<string | null>(JArrays.get(this.serverVector!.objectArray, index));
     }
     
 
     getNumberOfServers(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.serverVector!.size();
     }
     
 
     setLicenseId(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.id = value;
     }
     
 
     clearServers(): void {
-        this.serverVector = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return; this.serverVector = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setServer(value: string | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.serverVector!.addAt(index, value); if (JThrowable.pending !== null) return;
     }
     
 
     addServer(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.serverVector!.add(value); if (JThrowable.pending !== null) return;
     }
     
@@ -82,7 +88,8 @@
     
 
     setServerList(servers: BasicArrayList | null): void {
-        if (DebugFactory.getInstance() == NoDebug.getInstance()) {
+        if (JThrowable.pending !== null) return;
+        if (DebugFactory.getInstance() == NoDebug.getInstance()) { if (JThrowable.pending !== null) return;
             this.serverVector = servers;
         } if (JThrowable.pending !== null) return;
     }

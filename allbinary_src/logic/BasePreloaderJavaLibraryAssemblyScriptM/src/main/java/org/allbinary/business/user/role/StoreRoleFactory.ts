@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (StoreRoleFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); StoreRoleFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StoreRoleFactory.jclinitDone = true;
         StoreRoleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     jinit_StoreRoleFactory_0(): StoreRoleFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StoreRoleFactory();
         let basicUserRoleFactory: BasicUserRoleFactory | null = BasicUserRoleFactory.getInstance(); if (JThrowable.pending !== null) return this;

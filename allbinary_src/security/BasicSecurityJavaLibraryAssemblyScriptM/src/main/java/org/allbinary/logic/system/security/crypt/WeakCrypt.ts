@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (WeakCrypt.jclinitDone) return;
+        const jsaved = JThrowable.take(); WeakCrypt.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WeakCrypt.jclinitDone = true;
         WeakCrypt.jclinit_keys(); if (JThrowable.pending !== null) return;
         WeakCrypt.jclinit_KEYMAX(); if (JThrowable.pending !== null) return;
@@ -64,16 +67,17 @@
 
     jfields_WeakCrypt(): void {
     this.tsUtil = TsUtil.getInstance();
-    this.abCrypt = new AbCrypt().jinit_AbCrypt_1(KeySpecFactory.getInstance()!.DES);
+    this.abCrypt = new AbCrypt().jinit_AbCrypt_1(jnp<KeySpecFactory | null>(KeySpecFactory.getInstance()).DES);
     }
     
 
     jinit_WeakCrypt_1(key: i32): WeakCrypt {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_WeakCrypt();
         do {
-            this.abCrypt!.init(WeakCrypt.keys![key]); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.abCrypt).init(JArrays.getn(WeakCrypt.keys, key)); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "SuperCrypt(key)", e); if (JThrowable.pending !== null) return this;
@@ -83,26 +87,28 @@
     
 
     encrypt(value: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let crypted: StaticArray<i8> | null = this.abCrypt!.encrypt(this.tsUtil!.getByteArray(value)); if (JThrowable.pending !== null) break;
-            return DatabaseEncoder.encode(crypted);
-        } while (false); if (JThrowable.pending != null) {
+            let crypted: StaticArray<i8> | null = jnn(this.abCrypt).encrypt(jnn(this.tsUtil).getByteArray(value)); if (JThrowable.pending !== null) break;
+            { const jrv = DatabaseEncoder.encode(crypted); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("Encrypt Failed", this, "encrypt", e); if (JThrowable.pending !== null) return null;
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     decrypt(value: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let decrypted: StaticArray<i8> | null = this.abCrypt!.decrypt(DatabaseEncoder.decode(value)); if (JThrowable.pending !== null) break;
-            return JString.new1(decrypted);
-        } while (false); if (JThrowable.pending != null) {
+            let decrypted: StaticArray<i8> | null = jnn(this.abCrypt).decrypt(DatabaseEncoder.decode(value)); if (JThrowable.pending !== null) break;
+            { const jrv = JString.new1(decrypted); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE("decrypt Failed", this, "decrypt", e); if (JThrowable.pending !== null) return null;
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

@@ -34,37 +34,41 @@
     animationBehaviorFactory: AnimationBehaviorFactory | null = null;
 
     jfields_PooledImageArrayRotationAnimationFactory(): void {
-    this.allBinaryImageRotationAnimationInfo = NullUtil.getInstance()!.NULL_OBJECT;
+    this.allBinaryImageRotationAnimationInfo = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     
     }
     
 
     static createFactory(image: Image | null, animationBehaviorFactory: AnimationBehaviorFactory | null): PooledImageArrayRotationAnimationFactory | null {
-        let totalAngle: i32 = (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE)); if (JThrowable.pending !== null) return null;
-        let angleIncrement: i32 = (totalAngle / GameConfigurationCentral.getInstance()!.getGameControlFidelity()); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let totalAngle: i32 = (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE)); if (JThrowable.pending !== null) return null;
+        let angleIncrement: i32 = (jidiv(<i32>(totalAngle), <i32>(jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).getGameControlFidelity()))); if (JThrowable.pending !== null) return null;
         return new PooledImageArrayRotationAnimationFactory().jinit_PooledImageArrayRotationAnimationFactory_7(image, image!.getWidth(), image!.getHeight(), -(image!.getWidth() >> 2), -(image!.getHeight() >> 2), angleIncrement, animationBehaviorFactory);
     }
     
 
     static createDXY(image: Image | null, dx: i32, dy: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): PooledImageArrayRotationAnimationFactory | null {
-        let totalAngle: i32 = (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE)); if (JThrowable.pending !== null) return null;
-        let angleIncrement: i32 = (totalAngle / GameConfigurationCentral.getInstance()!.getGameControlFidelity()); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let totalAngle: i32 = (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE)); if (JThrowable.pending !== null) return null;
+        let angleIncrement: i32 = (jidiv(<i32>(totalAngle), <i32>(jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).getGameControlFidelity()))); if (JThrowable.pending !== null) return null;
         return new PooledImageArrayRotationAnimationFactory().jinit_PooledImageArrayRotationAnimationFactory_7(image, image!.getWidth(), image!.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory);
     }
     
 
     jinit_PooledImageArrayRotationAnimationFactory_7(image: Image | null, width: i32, height: i32, dx: i32, dy: i32, angleIncrement: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): PooledImageArrayRotationAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PooledImageArrayRotationAnimationFactory();
         this.animationBehaviorFactory = animationBehaviorFactory;
-        let totalAngle: i32 = (<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE)); if (JThrowable.pending !== null) return this;
-        let imageArray: StaticArray<Image | null> | null = ImageToRotationImageArrayUtil.getInstance()!.generate(image, angleIncrement, totalAngle); if (JThrowable.pending !== null) return this;
-        this.allBinaryImageRotationAnimationInfo = new ImageArrayRotationAnimationInfo().jinit_ImageArrayRotationAnimationInfo_5(imageArray, angleIncrement, totalAngle, dx, dy); if (JThrowable.pending !== null) return this;
+        let totalAngle: i32 = (<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE)); if (JThrowable.pending !== null) return this;
+        let imageArray: StaticArray<Image | null> | null = jnp<ImageToRotationImageArrayUtil | null>(ImageToRotationImageArrayUtil.getInstance()).generate(image, angleIncrement, totalAngle); if (JThrowable.pending !== null) return this;
+        { const jt = new ImageArrayRotationAnimationInfo().jinit_ImageArrayRotationAnimationInfo_5(imageArray, angleIncrement, totalAngle, dx, dy); if (JThrowable.pending !== null) return this; this.allBinaryImageRotationAnimationInfo = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return AdjustedImageArrayRotationAnimation.createAdjustedImageArrayRotationAnimationInfo(this.allBinaryImageRotationAnimationInfo, this.animationBehaviorFactory!.getOrCreateInstance());
     }
     

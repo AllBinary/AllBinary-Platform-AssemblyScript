@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DragVelocityBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); DragVelocityBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DragVelocityBehavior.jclinitDone = true;
         DragVelocityBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,12 +52,13 @@
     
 
     reduce(velocityProperties: BasicVelocityProperties | null, nominator: i32, denominator: i32): void {
-        if (velocityProperties!.getVelocityXBasicDecimalP()!.getUnscaled() != (<i64>0)) {
+        if (JThrowable.pending !== null) return;
+        if (jnp<BasicDecimal | null>(velocityProperties!.getVelocityXBasicDecimalP()).getUnscaled() != (<i64>0)) { if (JThrowable.pending !== null) return;
             let basicDecimal: BasicDecimal | null = velocityProperties!.getVelocityXBasicDecimalP(); if (JThrowable.pending !== null) return;
             basicDecimal!.multiplyint(nominator); if (JThrowable.pending !== null) return;
             basicDecimal!.divideint(denominator); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (velocityProperties!.getVelocityYBasicDecimalP()!.getUnscaled() != (<i64>0)) {
+        if (jnp<BasicDecimal | null>(velocityProperties!.getVelocityYBasicDecimalP()).getUnscaled() != (<i64>0)) { if (JThrowable.pending !== null) return;
             let basicDecimal: BasicDecimal | null = velocityProperties!.getVelocityYBasicDecimalP(); if (JThrowable.pending !== null) return;
             basicDecimal!.multiplyint(nominator); if (JThrowable.pending !== null) return;
             basicDecimal!.divideint(denominator); if (JThrowable.pending !== null) return;
@@ -63,8 +67,9 @@
     
 
     reduceX(velocityProperties: BasicVelocityProperties | null, nominator: i32, denominator: i32): void {
+        if (JThrowable.pending !== null) return;
         let basicDecimal: BasicDecimal | null = velocityProperties!.getVelocityXBasicDecimalP(); if (JThrowable.pending !== null) return;
-        if (basicDecimal!.getUnscaled() != (<i64>0)) {
+        if (basicDecimal!.getUnscaled() != (<i64>0)) { if (JThrowable.pending !== null) return;
             basicDecimal!.multiplyint(nominator); if (JThrowable.pending !== null) return;
             basicDecimal!.divideint(denominator); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -72,7 +77,8 @@
     
 
     reduceY(velocityProperties: BasicVelocityProperties | null, nominator: i32, denominator: i32): void {
-        if (velocityProperties!.getVelocityYBasicDecimalP()!.getUnscaled() != (<i64>0)) {
+        if (JThrowable.pending !== null) return;
+        if (jnp<BasicDecimal | null>(velocityProperties!.getVelocityYBasicDecimalP()).getUnscaled() != (<i64>0)) { if (JThrowable.pending !== null) return;
             let basicDecimal: BasicDecimal | null = velocityProperties!.getVelocityYBasicDecimalP(); if (JThrowable.pending !== null) return;
             basicDecimal!.multiplyint(nominator); if (JThrowable.pending !== null) return;
             basicDecimal!.divideint(denominator); if (JThrowable.pending !== null) return;

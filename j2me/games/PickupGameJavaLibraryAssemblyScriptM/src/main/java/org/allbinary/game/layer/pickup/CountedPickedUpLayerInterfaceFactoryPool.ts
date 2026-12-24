@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (CountedPickedUpLayerInterfaceFactoryPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); CountedPickedUpLayerInterfaceFactoryPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CountedPickedUpLayerInterfaceFactoryPool.jclinitDone = true;
         CountedPickedUpLayerInterfaceFactoryPool.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -50,9 +53,10 @@
     
 
     jinit_CountedPickedUpLayerInterfaceFactoryPool_0(): CountedPickedUpLayerInterfaceFactoryPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CountedPickedUpLayerInterfaceFactoryPool();
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.list = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -68,7 +72,8 @@
     
 
     static init(): void {
-        CountedPickedUpLayerInterfaceFactoryPool.SINGLETON = new CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = new CountedPickedUpLayerInterfaceFactoryPool().jinit_CountedPickedUpLayerInterfaceFactoryPool_0(); if (JThrowable.pending !== null) return; CountedPickedUpLayerInterfaceFactoryPool.SINGLETON = jt; }; if (JThrowable.pending !== null) return;
     }
 }
 

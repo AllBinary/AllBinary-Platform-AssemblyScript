@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (FullScreenUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); FullScreenUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FullScreenUtil.jclinitDone = true;
         FullScreenUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     initOnRun(fullScreenInterface: Canvas | null, commandListener: CommandListener | null): void {
+        if (JThrowable.pending !== null) return;
         if (commandListener != null) {
             this.init(fullScreenInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -68,9 +72,10 @@
     
 
     isScreenChange(isFullScreen: bool): bool {
+        if (JThrowable.pending !== null) return false;
         let mainFeatureFactory: MainFeatureFactory | null = MainFeatureFactory.getInstance(); if (JThrowable.pending !== null) return false;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return false;
-        if (features!.isFeature(mainFeatureFactory!.FULL_SCREEN) != isFullScreen) {
+        if (features!.isFeature(mainFeatureFactory!.FULL_SCREEN) != isFullScreen) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -78,6 +83,7 @@
     
 
     isScreenChangeCanvas(fullScreenInterface: Canvas | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.isScreenChange(false);
     }
 }

@@ -55,6 +55,7 @@
     
 
     jinit_BasicHighScoresFactory_2(abeClientInformation: AbeClientInformationInterface | null, softwareInformation: SoftwareInformation | null): BasicHighScoresFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_HighScoresBase_0();
         this.jfields_BasicHighScoresFactory();
         this.abeClientInformation = abeClientInformation;
@@ -64,17 +65,20 @@
     
 
     fetchHighScores(gameInfo: GameInfo | null, highScoresResultsListener: HighScoresResultsListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Getting Remote/Local HighScores", this, this.FETCH); if (JThrowable.pending !== null) return;
         this.fetchHighScoresPreload(gameInfo, highScoresResultsListener, true); if (JThrowable.pending !== null) return;
     }
     
 
     fetchHighScoresPreload(gameInfo: GameInfo | null, highScoresResultsListener: HighScoresResultsListener | null, preload: bool): void {
-        SecondaryThreadPool.getInstance()!.runTask(new BasicHighScoresFactory_Anon_fetchHighScoresPreload_1().jinit_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1_4(gameInfo, preload, highScoresResultsListener, this)); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<ThreadPool | null>(SecondaryThreadPool.getInstance()).runTask(new BasicHighScoresFactory_Anon_fetchHighScoresPreload_1().jinit_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1_4(gameInfo, preload, highScoresResultsListener, this)); if (JThrowable.pending !== null) return;
     }
     
 
     createHighScoresHelper(): HighScoresHelperBaseInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new HighScoresHelper2().jinit_HighScoresHelper2_0();
     }
     
@@ -106,6 +110,7 @@
         
 
         jinit_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1_4(gameInfo: GameInfo | null, preload: bool, highScoresResultsListener: HighScoresResultsListener | null, jouter: BasicHighScoresFactory | null): BasicHighScoresFactory_Anon_fetchHighScoresPreload_1 {
+            if (JThrowable.pending !== null) return this;
             super.jinit_ARunnable_0();
             this.jfields_BasicHighScoresFactory_Anon_fetchHighScoresPreload_1();
             this.gameInfo = gameInfo;
@@ -117,23 +122,24 @@
         
 
         run(): void {
+            if (JThrowable.pending !== null) return;
             let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
             do {
-                logUtil!.putF(this.jouter!.commonStrings!.START, this, this.jouter!.FETCH); if (JThrowable.pending !== null) break;
-                this.jouter!.highScoresArray![0] = RecordStoreHighScores.getInstance6(this.jouter!.abeClientInformation, this.gameInfo, this.jouter!.TOP, this.jouter!.PERSONAL_HIGH_SCORES, this.jouter!.SCORES, new ScoreComparator().jinit_ScoreComparator_1(true)); if (JThrowable.pending !== null) break;
-                let gameType: GameType | null = this.gameInfo!.getGameType(); if (JThrowable.pending !== null) break;
+                jnn(logUtil).putF(jnn(jnn(this.jouter).commonStrings).START, this, jnn(this.jouter).FETCH); if (JThrowable.pending !== null) break;
+                JArrays.putn(jnn(this.jouter).highScoresArray, 0, RecordStoreHighScores.getInstance6(jnn(this.jouter).abeClientInformation, this.gameInfo, jnn(this.jouter).TOP, jnn(this.jouter).PERSONAL_HIGH_SCORES, jnn(this.jouter).SCORES, new ScoreComparator().jinit_ScoreComparator_1(true))); if (JThrowable.pending !== null) break;
+                let gameType: GameType | null = jnn(this.gameInfo).getGameType(); if (JThrowable.pending !== null) break;
                 let gameTypeFactory: GameTypeFactory | null = GameTypeFactory.getInstance(); if (JThrowable.pending !== null) break;
                 let gameInfo2: GameInfo | null = this.gameInfo;
-                if (gameType == gameTypeFactory!.SINGLE_PLAYER || gameType == gameTypeFactory!.BOT) {
-                    gameInfo2 = BasicHighScoresGameInfoFactory.getInstance()!.SINGLE_PLAYER_SERVER; if (JThrowable.pending !== null) break;
-                } else if (gameType == gameTypeFactory!.MULTI_PLAYER) {
-                    gameInfo2 = BasicHighScoresGameInfoFactory.getInstance()!.MULTI_PLAYER_SERVER; if (JThrowable.pending !== null) break;
-                } if (JThrowable.pending !== null) break;
-                this.jouter!.highScoresArray![1] = RemoteHighScores.getInstancePreload(this.jouter!.abeClientInformation, this.jouter!.softwareInformation, gameInfo2, this.jouter!.WORLD_TOP_SCORES, this.jouter!.SCORES, BooleanFactory.getInstance()!.FALSE, this.preload); if (JThrowable.pending !== null) break;
-                logUtil!.putF(this.jouter!.commonStrings!.END, this, this.jouter!.FETCH); if (JThrowable.pending !== null) break;
-                LastFetchHighScoresFactory.getInstance()!.highScoresArray = this.jouter!.highScoresArray; if (JThrowable.pending !== null) break;
-                this.highScoresResultsListener!.setHighScoresArray(this.jouter!.highScoresArray); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                if (gameType == jnn(gameTypeFactory).SINGLE_PLAYER || gameType == jnn(gameTypeFactory).BOT) { if (JThrowable.pending !== null) break;
+                    { const jt = jnn(BasicHighScoresGameInfoFactory.getInstance()).SINGLE_PLAYER_SERVER; if (JThrowable.pending !== null) break; gameInfo2 = jt; }; if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break; if (gameType == jnn(gameTypeFactory).MULTI_PLAYER) { if (JThrowable.pending !== null) break;
+                    { const jt = jnn(BasicHighScoresGameInfoFactory.getInstance()).MULTI_PLAYER_SERVER; if (JThrowable.pending !== null) break; gameInfo2 = jt; }; if (JThrowable.pending !== null) break;
+                } } if (JThrowable.pending !== null) break;
+                JArrays.putn(jnn(this.jouter).highScoresArray, 1, RemoteHighScores.getInstancePreload(jnn(this.jouter).abeClientInformation, jnn(this.jouter).softwareInformation, gameInfo2, jnn(this.jouter).WORLD_TOP_SCORES, jnn(this.jouter).SCORES, jnn(BooleanFactory.getInstance()).FALSE, this.preload)); if (JThrowable.pending !== null) break;
+                jnn(logUtil).putF(jnn(jnn(this.jouter).commonStrings).END, this, jnn(this.jouter).FETCH); if (JThrowable.pending !== null) break;
+                { const jo = LastFetchHighScoresFactory.getInstance(); const jt = jnn(this.jouter).highScoresArray; if (JThrowable.pending !== null) break; jnn(jo).highScoresArray = jt; }; if (JThrowable.pending !== null) break;
+                jnn(this.highScoresResultsListener).setHighScoresArray(jnn(this.jouter).highScoresArray); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 logUtil!.put(this.jouter!.commonStrings!.EXCEPTION, this, this.jouter!.FETCH, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;

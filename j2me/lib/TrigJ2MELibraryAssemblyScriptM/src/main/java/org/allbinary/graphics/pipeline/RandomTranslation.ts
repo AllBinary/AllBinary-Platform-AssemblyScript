@@ -30,6 +30,7 @@
     
 
     static getInstance2(vector: BasicArrayList | null, howMuch: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let myRandomFactory: MyRandomFactory | null = MyRandomFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let x: i32 = -myRandomFactory!.getNextInt(howMuch); if (JThrowable.pending !== null) return null;
         let y: i32 = myRandomFactory!.getNextInt(howMuch); if (JThrowable.pending !== null) return null;

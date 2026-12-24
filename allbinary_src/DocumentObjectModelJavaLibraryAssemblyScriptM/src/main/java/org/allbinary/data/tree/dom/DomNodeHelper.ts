@@ -27,18 +27,20 @@
     
 
     jinit_DomNodeHelper_0(): DomNodeHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getFirstChildElement(parentNode: Node | null): Node | null {
+        if (JThrowable.pending !== null) return null;
         let node: Node | null = parentNode!.getFirstChild(); if (JThrowable.pending !== null) return null;
-        if (node != null && node!.getNodeType() != Node_JStatics.ELEMENT_NODE) {
+        if (node != null && node!.getNodeType() != Node_JStatics.ELEMENT_NODE) { if (JThrowable.pending !== null) return null;
             let nodeList: NodeList | null = parentNode!.getChildNodes(); if (JThrowable.pending !== null) return null;
-            for (let index: i32 = 0; index < nodeList!.getLength(); index++) {
-                node = nodeList!.item(index); if (JThrowable.pending !== null) return null;
-                if (node!.getNodeType() == 1) {
+            for (let index: i32 = 0; (index < nodeList!.getLength()) && JThrowable.pending === null; index++) {
+                { const jt = nodeList!.item(index); if (JThrowable.pending !== null) return null; node = jt; }; if (JThrowable.pending !== null) return null;
+                if (node!.getNodeType() == 1) { if (JThrowable.pending !== null) return null;
                     break;
                 } if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
@@ -48,28 +50,31 @@
     
 
     static getTextNodeValue_1(node: Node | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let nodeTextNode: Node | null = node!.getFirstChild(); if (JThrowable.pending !== null) return null;
         if (nodeTextNode != null) {
             return nodeTextNode!.getNodeValue();
         } else {
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     static getTextNodeValue_2(nodeName: string | null, nodeList: NodeList | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let node: Node | null = DomSearchHelper.getNode(nodeName, nodeList); if (JThrowable.pending !== null) return null;
         return DomNodeHelper.getTextNodeValue_1(node);
     }
     
 
     static getTextNodesValue(node: Node | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let nodeList: NodeList | null = node!.getChildNodes(); if (JThrowable.pending !== null) return null;
-        for (let index: i32 = 0; index < nodeList!.getLength(); index++) {
+        for (let index: i32 = 0; (index < nodeList!.getLength()) && JThrowable.pending === null; index++) {
             let nodeTextNode: Node | null = nodeList!.item(index); if (JThrowable.pending !== null) return null;
-            if (nodeTextNode!.getNodeType() == Node_JStatics.TEXT_NODE) {
+            if (nodeTextNode!.getNodeType() == Node_JStatics.TEXT_NODE) { if (JThrowable.pending !== null) return null;
                 if (nodeTextNode != null) {
                     stringBuffer!.append(nodeTextNode!.getNodeValue()); if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;

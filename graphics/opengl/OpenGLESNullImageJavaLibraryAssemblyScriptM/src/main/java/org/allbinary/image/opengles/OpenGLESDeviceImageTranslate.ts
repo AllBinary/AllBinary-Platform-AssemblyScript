@@ -41,11 +41,13 @@
     
 
     translate(gl: GL10 | null, openGLESImage: OpenGLESImage | null, x: f32, y: f32): void {
+        if (JThrowable.pending !== null) return;
         openGLESImage!.imageProcessor!.translate(gl, this.translateX + (openGLESImage!.openGLESImageProperties!.scaleX * x), this.translateY + (openGLESImage!.openGLESImageProperties!.scaleY * y)); if (JThrowable.pending !== null) return;
     }
     
 
     translate2(gl: GL10 | null, openGLESImage: OpenGLESImage | null): void {
+        if (JThrowable.pending !== null) return;
         openGLESImage!.imageProcessor!.translate(gl, this.translateX2, this.translateY2); if (JThrowable.pending !== null) return;
     }
 }

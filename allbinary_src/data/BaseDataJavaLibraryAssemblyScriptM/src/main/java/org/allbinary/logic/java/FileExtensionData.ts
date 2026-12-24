@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FileExtensionData.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileExtensionData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileExtensionData.jclinitDone = true;
         FileExtensionData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_FileExtensionData_0(): FileExtensionData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FileExtensionData();
         return this;

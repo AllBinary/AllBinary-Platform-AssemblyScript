@@ -31,6 +31,7 @@
     
 
     jinit_CacheType_2(vendor: string | null, type: string | null): CacheType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CacheType();
         this.vendor = vendor;
@@ -50,6 +51,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("CacheType: Vendor: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getVendor()); if (JThrowable.pending !== null) return null;

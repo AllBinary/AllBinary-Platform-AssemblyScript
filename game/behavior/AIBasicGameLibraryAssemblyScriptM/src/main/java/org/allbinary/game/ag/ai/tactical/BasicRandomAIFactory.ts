@@ -36,6 +36,7 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         let visitor: Visitor | null = changetype<Visitor | null>(hashtable!.get(changetype<Object | null>(BasicAI.AI_VISITOR))); if (JThrowable.pending !== null) return null;
         if (visitor == null) {
             { JThrowable.raise(new JException().jinit_JException_1("No Visitor Provided")); return null; }

@@ -28,6 +28,7 @@
     
 
     jinit_RTSPlayerGameInputProcessor_1(rtsPlayerGameInput: RTSPlayerGameInput | null): RTSPlayerGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameInputProcessor_0();
         this.jfields_RTSPlayerGameInputProcessor();
         this.rtsPlayerGameInput = rtsPlayerGameInput;

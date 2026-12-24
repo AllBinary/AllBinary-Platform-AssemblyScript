@@ -34,6 +34,7 @@
     
 
     jinit_DemoGameStartupRunnable_1(demoCanvas: DemoCanvas | null): DemoGameStartupRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABRunnable_0();
         this.jfields_DemoGameStartupRunnable();
         this.demoCanvas = demoCanvas;
@@ -42,13 +43,14 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
             this.setRunning(true); if (JThrowable.pending !== null) break;
-            this.demoCanvas!.stopGameDemo(); if (JThrowable.pending !== null) break;
-            this.demoCanvas!.create(); if (JThrowable.pending !== null) break;
-            this.demoCanvas!.start(); if (JThrowable.pending !== null) break;
+            jnn(this.demoCanvas).stopGameDemo(); if (JThrowable.pending !== null) break;
+            jnn(this.demoCanvas).create(); if (JThrowable.pending !== null) break;
+            jnn(this.demoCanvas).start(); if (JThrowable.pending !== null) break;
             this.setRunning(false); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.setRunning(false); if (JThrowable.pending !== null) return;
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;

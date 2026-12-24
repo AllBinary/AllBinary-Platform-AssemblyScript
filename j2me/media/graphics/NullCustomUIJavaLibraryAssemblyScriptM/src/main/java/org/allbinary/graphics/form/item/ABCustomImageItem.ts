@@ -17,6 +17,7 @@
     
 
     jinit_ABCustomImageItem_6(label: string | null, image: Image | null, layout: i32, altText: string | null, basicColor: BasicColor | null, yOffset: i32): ABCustomImageItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABCustomItem_3(label, basicColor, basicColor);
         this.jfields_ABCustomImageItem();
         return this;

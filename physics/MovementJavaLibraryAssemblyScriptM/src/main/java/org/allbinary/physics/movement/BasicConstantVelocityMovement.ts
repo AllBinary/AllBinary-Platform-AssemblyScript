@@ -39,6 +39,7 @@
     
 
     jinit_BasicConstantVelocityMovement_2(basicDecimal: BasicDecimal | null, velocityProperties: BasicVelocityProperties | null): BasicConstantVelocityMovement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Movement_0();
         this.jfields_BasicConstantVelocityMovement();
         this.setSpeedBasicDecimal(basicDecimal); if (JThrowable.pending !== null) return this;
@@ -48,6 +49,7 @@
     
 
     init(speedBasicDecimal: BasicDecimal | null, angle: i32, otherAngle: i32): void {
+        if (JThrowable.pending !== null) return;
         this.speedBasicDecimal = speedBasicDecimal;
         let angleFactory: AngleFactory | null = AngleFactory.getInstance(); if (JThrowable.pending !== null) return;
         this.velocityProperties!.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory!.getAt(angle), angleFactory!.getAt(otherAngle)); if (JThrowable.pending !== null) return;
@@ -55,25 +57,29 @@
     
 
     moveOutsideRadius(layer: AllBinaryLayer | null, radius: i64, angle: i32, otherAngle: i32): void {
+        if (JThrowable.pending !== null) return;
         let scaleFactorValue: i32 = this.speedBasicDecimal!.getScaledFactorValue(); if (JThrowable.pending !== null) return;
-        let xVector: i32 = (<i32>((this.axisMathVectorUtil!.calculateX(radius, angle) / (<i64>(scaleFactorValue))))); if (JThrowable.pending !== null) return;
-        let yVector: i32 = (<i32>((this.axisMathVectorUtil!.calculateY(radius, angle) / (<i64>(scaleFactorValue))))); if (JThrowable.pending !== null) return;
-        let zVector: i32 = (<i32>((this.axisMathVectorUtil!.calculateZ(radius, otherAngle) / (<i64>(scaleFactorValue))))); if (JThrowable.pending !== null) return;
+        let xVector: i32 = (<i32>((jldiv(<i64>(this.axisMathVectorUtil!.calculateX(radius, angle)), <i64>((<i64>(scaleFactorValue))))))); if (JThrowable.pending !== null) return;
+        let yVector: i32 = (<i32>((jldiv(<i64>(this.axisMathVectorUtil!.calculateY(radius, angle)), <i64>((<i64>(scaleFactorValue))))))); if (JThrowable.pending !== null) return;
+        let zVector: i32 = (<i32>((jldiv(<i64>(this.axisMathVectorUtil!.calculateZ(radius, otherAngle)), <i64>((<i64>(scaleFactorValue))))))); if (JThrowable.pending !== null) return;
         layer!.moveDXYZ(xVector, yVector, zVector); if (JThrowable.pending !== null) return;
     }
     
 
     process(layer: AllBinaryGameLayer | null): void {
-        layer!.moveDXYZ(this.velocityProperties!.getVelocityXBasicDecimalP()!.getScaled(), this.velocityProperties!.getVelocityYBasicDecimalP()!.getScaled(), this.velocityProperties!.getVelocityZBasicDecimalP()!.getScaled()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        layer!.moveDXYZ(jnp<BasicDecimal | null>(this.velocityProperties!.getVelocityXBasicDecimalP()).getScaled(), jnp<BasicDecimal | null>(this.velocityProperties!.getVelocityYBasicDecimalP()).getScaled(), jnp<BasicDecimal | null>(this.velocityProperties!.getVelocityZBasicDecimalP()).getScaled()); if (JThrowable.pending !== null) return;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return JObject.jtoString(this.velocityProperties);
     }
     
 
     stop(): void {
+        if (JThrowable.pending !== null) return;
         this.velocityProperties!.zero(); if (JThrowable.pending !== null) return;
     }
     
@@ -84,11 +90,13 @@
     
 
     setVelocityProperties(velocityProperties: BasicVelocityProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.velocityProperties = velocityProperties;
     }
     
 
     setSpeedBasicDecimal(speedBasicDecimal: BasicDecimal | null): void {
+        if (JThrowable.pending !== null) return;
         this.speedBasicDecimal = speedBasicDecimal;
     }
     

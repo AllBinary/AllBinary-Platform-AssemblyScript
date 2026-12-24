@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (MathUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); MathUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MathUtil.jclinitDone = true;
         MathUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -46,30 +49,33 @@
     
 
     getTotalDigits(digits: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let total: i32 = 0;
         while (digits > 0) {
-            digits = digits / 10;
+            digits = digits / 10; if (JThrowable.pending !== null) return 0;
             total++;
-        }
+        } if (JThrowable.pending !== null) return 0;
         return total;
     }
     
 
     sqrt(value: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (value <= 1) {
             return value;
         }
         let accumulated: i32 = value >> 1;
-        let result: i32 = (accumulated + (value / accumulated)) >> 1;
+        let result: i32 = (accumulated + (jidiv(<i32>(value), <i32>(accumulated)))) >> 1; if (JThrowable.pending !== null) return 0;
         do {
             accumulated = result;
-            result = (accumulated + (value / accumulated)) >> 1;
-        } while (accumulated > result);
+            { const jt = (accumulated + (jidiv(<i32>(value), <i32>(accumulated)))) >> 1; if (JThrowable.pending !== null) return 0; result = jt; }; if (JThrowable.pending !== null) return 0;
+        } while (accumulated > result); if (JThrowable.pending !== null) return 0;
         return accumulated;
     }
     
 
     sqrtd(x: i32): f64 {
+        if (JThrowable.pending !== null) return 0.0;
         if (x == 0) {
             return (<f64>((<f32>0.0)));
         }
@@ -78,18 +84,20 @@
         }
         let result: f64 = (<f64>(x));
         for (let index: i32 = 0; index < this.ACCURACY; index++) {
-            result = (result + ((<f64>(x)) / result)) / 2.0;
-        }
+            { const jt = (result + ((<f64>(x)) / result)) / 2.0; if (JThrowable.pending !== null) return 0.0; result = jt; }; if (JThrowable.pending !== null) return 0.0;
+        } if (JThrowable.pending !== null) return 0.0;
         return result;
     }
     
 
     abs(value: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return ((value < 0) ? -value : value);
     }
     
 
     abslong(value: i64): i64 {
+        if (JThrowable.pending !== null) return 0;
         return ((value < (<i64>0)) ? -value : value);
     }
     

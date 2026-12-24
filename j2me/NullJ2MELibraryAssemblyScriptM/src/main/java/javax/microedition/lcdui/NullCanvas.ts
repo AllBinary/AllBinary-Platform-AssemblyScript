@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (NullCanvas.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullCanvas.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullCanvas.jclinitDone = true;
         NullCanvas.jclinit_NULL_CANVAS(); if (JThrowable.pending !== null) return;
     }
@@ -30,6 +33,7 @@
     
 
     jinit_NullCanvas_0(): NullCanvas {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Canvas_0();
         return this;
     }
@@ -44,12 +48,14 @@
     
 
     getCommandStack(): JStack | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     isCommand(command: Command | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
@@ -72,12 +78,14 @@
     
 
     getCustomCommandListener(): CommandListener | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     isPaused(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }
@@ -108,6 +116,7 @@
     
 
     setPaused(isPaused: bool): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     

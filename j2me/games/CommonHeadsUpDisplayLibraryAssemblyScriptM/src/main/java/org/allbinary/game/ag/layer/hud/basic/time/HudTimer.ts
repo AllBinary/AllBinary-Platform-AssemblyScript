@@ -39,7 +39,7 @@
     this.hundredthTime = 0;
     
     this.modifier = 0;
-    this.hundrethsString = PrimitiveLongSingleton.getInstance()!.ZERO;
+    this.hundrethsString = jnp<PrimitiveLongSingleton | null>(PrimitiveLongSingleton.getInstance()).ZERO;
     this.totalDigits = 1;
     
     this.MAX = StaticArray.fromArray<u16>([(<u16>0x4C), (<u16>0x4F), (<u16>0x4C)]);
@@ -48,15 +48,17 @@
     
 
     jinit_HudTimer_1(maxTime: i32): HudTimer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HudTimer();
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(maxTime); if (JThrowable.pending !== null) return this;
+        { const jt = PrimitiveLongUtil.createPowerOfTen(maxTime); if (JThrowable.pending !== null) return this; this.primitiveLongUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.maxTime = (<i64>(maxTime));
         return this;
     }
     
 
     start(): void {
+        if (JThrowable.pending !== null) return;
         this.hundredthTime = (<i64>0);
         this.startTime = this.gameTickTimeDelayHelper!.startTime;
     }
@@ -68,29 +70,32 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         let lastLowerTime: i64 = this.hundredthTime;
         let currentTime: i64 = ((this.modifier + this.gameTickTimeDelayHelper!.startTime) - this.startTime);
         if (currentTime < (<i64>0)) {
             currentTime = (<i64>0);
         }
-        this.hundredthTime = currentTime / (<i64>100);
+        this.hundredthTime = currentTime / (<i64>100); if (JThrowable.pending !== null) return;
         if (this.hundredthTime >= this.maxTime) {
             if (this.startTime > (<i64>0)) {
                 this.hundrethsString = this.MAX;
             }
         } else if (lastLowerTime != this.hundredthTime) {
-            this.hundrethsString = this.primitiveLongUtil!.getCharArray((<i32>(this.hundredthTime))); if (JThrowable.pending !== null) return;
-            this.totalDigits = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+            { const jt = this.primitiveLongUtil!.getCharArray((<i32>(this.hundredthTime))); if (JThrowable.pending !== null) return; this.hundrethsString = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return; this.totalDigits = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     reduce(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.modifier -= (<i64>(value));
     }
     
 
     add(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.modifier += (<i64>(value));
     }
     

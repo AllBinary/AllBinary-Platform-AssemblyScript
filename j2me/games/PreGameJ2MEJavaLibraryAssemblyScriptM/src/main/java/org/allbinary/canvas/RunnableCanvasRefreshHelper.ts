@@ -29,6 +29,7 @@
     
 
     jinit_RunnableCanvasRefreshHelper_1(runnableCanvas: MyCanvas | null): RunnableCanvasRefreshHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_RunnableCanvasRefreshHelper();
         this.runnableCanvas = runnableCanvas;
@@ -37,6 +38,7 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.runnableCanvas!.repaint(); if (JThrowable.pending !== null) return;
     }
 }

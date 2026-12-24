@@ -40,6 +40,7 @@
     
 
     jinit_BoundBounceAI_4(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null, layerBounds: LayerBounds | null, boundsVisitorInterface: BoundsVisitorInterface | null): BoundBounceAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_BoundBounceAI();
         this.layerBounds = layerBounds;
@@ -49,12 +50,14 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let rectange: Rectangle | null = this.layerBounds!.getRectangleP(); if (JThrowable.pending !== null) return;
-        graphics!.drawRect(rectange!.getPoint()!.getX(), rectange!.getPoint()!.getY(), rectange!.getWidth(), rectange!.getHeight()); if (JThrowable.pending !== null) return;
+        graphics!.drawRect(jnp<GPoint | null>(rectange!.getPoint()).getX(), jnp<GPoint | null>(rectange!.getPoint()).getY(), rectange!.getWidth(), rectange!.getHeight()); if (JThrowable.pending !== null) return;
     }
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         this.layerBounds!.visit(this.boundsVisitorInterface); if (JThrowable.pending !== null) return;
     }
 }

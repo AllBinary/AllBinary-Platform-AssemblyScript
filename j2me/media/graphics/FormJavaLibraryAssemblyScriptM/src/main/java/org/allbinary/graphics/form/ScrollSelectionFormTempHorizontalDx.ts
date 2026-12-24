@@ -29,6 +29,7 @@
     
 
     jinit_ScrollSelectionFormTempHorizontalDx_1(scrollSelectionForm: ScrollSelectionForm | null): ScrollSelectionFormTempHorizontalDx {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ItemIndexDx_0();
         this.jfields_ScrollSelectionFormTempHorizontalDx();
         this.scrollSelectionForm = scrollSelectionForm;
@@ -37,6 +38,7 @@
     
 
     getDx(index: i32, item: ABCustomItem | null, dx: i32, dy: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.scrollSelectionForm!.getSelectedIndexForPointTempHorizontalDx(index, item, dx, dy);
     }
 }

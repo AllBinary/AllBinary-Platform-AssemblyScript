@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (SqlStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); SqlStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SqlStrings.jclinitDone = true;
         SqlStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -87,7 +90,7 @@
     this.PRIMARY_KEY = "PRIMARY KEY(";
     this.END = ") )";
     this.EQUAL_QUOTE = " = \"";
-    this.CLOSE_QUOTE = CommonSeps.getInstance()!.QUOTE;
+    this.CLOSE_QUOTE = jnp<CommonSeps | null>(CommonSeps.getInstance()).QUOTE;
     this.EQUAL_QUOTE_NO_SPACE = "=\"";
     this.ESCAPE = "\\";
     this.DOUBLE_ESCAPE = "\\\\";

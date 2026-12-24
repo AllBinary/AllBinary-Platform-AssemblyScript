@@ -23,12 +23,14 @@
     
 
     jinit_InitException_0(): InitException {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JException_0();
         return this;
     }
     
 
     jinit_InitException_1(msg: string | null): InitException {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JException_1(msg);
         return this;
     }

@@ -39,6 +39,7 @@
     
 
     jinit_CommandRunnable_2(commandFormInputProcessor: CommandFormInputProcessor | null, command: Command | null): CommandRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CommandRunnable();
         this.commandFormInputProcessor = commandFormInputProcessor;
@@ -48,13 +49,14 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF(this.commonStrings!.START_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-            let canvas: MyCanvas | null = this.commandFormInputProcessor!.getCanvas(); if (JThrowable.pending !== null) break;
-            let commandListener: CommandListener | null = canvas!.getCustomCommandListener(); if (JThrowable.pending !== null) break;
-            commandListener!.commandAction(this.command, canvas); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(this.commonStrings!.END_RUNNABLE, this, this.commonStrings!.RUN); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
+            let canvas: MyCanvas | null = jnn(this.commandFormInputProcessor).getCanvas(); if (JThrowable.pending !== null) break;
+            let commandListener: CommandListener | null = jnn(canvas).getCustomCommandListener(); if (JThrowable.pending !== null) break;
+            jnn(commandListener).commandAction(this.command, canvas); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).END_RUNNABLE, this, jnn(this.commonStrings).RUN); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

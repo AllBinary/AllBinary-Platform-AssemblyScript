@@ -24,13 +24,15 @@
     
 
     jinit_CollidableAlwaysPickupNeverCollideBehavior_0(): CollidableAlwaysPickupNeverCollideBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableNeverCollideBehavior_1(true);
         return this;
     }
     
 
     getCollisionTypeWith(layerInterface: AllBinaryLayer | null): CollisionType | null {
-        return CollisionTypeFactory.getInstance()!.PICKUP;
+        if (JThrowable.pending !== null) return null;
+        return jnp<CollisionTypeFactory | null>(CollisionTypeFactory.getInstance()).PICKUP;
     }
 }
 

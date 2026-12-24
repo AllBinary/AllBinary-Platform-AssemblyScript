@@ -34,11 +34,12 @@
     
 
     static toString4(hashtable: ABHashtable | null, x: i32, y: i32, z: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let positionStrings: PositionStrings | null = PositionStrings.getInstance(); if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(LayerUtil.HASHTABLE); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(hashtable)); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(hashtable)); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonSeps!.SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.X_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(x); if (JThrowable.pending !== null) return null;

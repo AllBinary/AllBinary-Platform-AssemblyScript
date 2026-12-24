@@ -29,6 +29,7 @@
     
 
     getDefault(): InputToGameKeyMapping | null {
+        if (JThrowable.pending !== null) return null;
         return new MotionLaptopDefaultGameInputMapping().jinit_MotionLaptopDefaultGameInputMapping_0()!.getInputMapping();
     }
 }

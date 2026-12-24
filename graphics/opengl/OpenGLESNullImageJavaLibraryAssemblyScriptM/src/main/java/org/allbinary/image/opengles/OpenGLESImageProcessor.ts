@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (OpenGLESImageProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLESImageProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLESImageProcessor.jclinitDone = true;
         OpenGLESImageProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

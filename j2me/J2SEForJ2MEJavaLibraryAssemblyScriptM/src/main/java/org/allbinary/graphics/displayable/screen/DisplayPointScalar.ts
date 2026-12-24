@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DisplayPointScalar.jclinitDone) return;
+        const jsaved = JThrowable.take(); DisplayPointScalar.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DisplayPointScalar.jclinitDone = true;
         DisplayPointScalar.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,6 +52,7 @@
     
 
     jinit_DisplayPointScalar_0(): DisplayPointScalar {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

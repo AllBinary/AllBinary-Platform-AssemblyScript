@@ -34,6 +34,7 @@
     
 
     jinit_IndexedAnimationBehavior_2(loopTotal: i32, frameDelayTime: i64): IndexedAnimationBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AnimationBehavior_0();
         this.jfields_IndexedAnimationBehavior();
         this.loopTotal = loopTotal;
@@ -43,6 +44,7 @@
     
 
     reset(): void {
+        if (JThrowable.pending !== null) return;
         this.loopIndex = 0;
     }
 }

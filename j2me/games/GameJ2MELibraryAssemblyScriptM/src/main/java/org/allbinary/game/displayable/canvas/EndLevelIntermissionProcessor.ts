@@ -29,6 +29,7 @@
     
 
     jinit_EndLevelIntermissionProcessor_1(gameCanvas: AllBinaryGameCanvas | null): EndLevelIntermissionProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_EndLevelIntermissionProcessor();
         this.gameCanvas = gameCanvas;
@@ -37,6 +38,7 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.gameCanvas!.processEndLevelIntermissionGameState(); if (JThrowable.pending !== null) return;
     }
 }

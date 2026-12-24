@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (FileUnamedUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileUnamedUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileUnamedUtil.jclinitDone = true;
         FileUnamedUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,9 +63,10 @@
     
 
     process(string: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let simplifiedString: string | null = JString.toLowerCase0(string); if (JThrowable.pending !== null) return null;
-        simplifiedString = JString.replace2(simplifiedString, this.commonSeps!.SPACE, this.commonSeps!.UNDERSCORE); if (JThrowable.pending !== null) return null;
-        simplifiedString = JString.replace2(simplifiedString, this.commonSeps!.DASH, this.commonSeps!.UNDERSCORE); if (JThrowable.pending !== null) return null;
+        { const jt = JString.replace2(simplifiedString, this.commonSeps!.SPACE, this.commonSeps!.UNDERSCORE); if (JThrowable.pending !== null) return null; simplifiedString = jt; }; if (JThrowable.pending !== null) return null;
+        { const jt = JString.replace2(simplifiedString, this.commonSeps!.DASH, this.commonSeps!.UNDERSCORE); if (JThrowable.pending !== null) return null; simplifiedString = jt; }; if (JThrowable.pending !== null) return null;
         return simplifiedString;
     }
 }

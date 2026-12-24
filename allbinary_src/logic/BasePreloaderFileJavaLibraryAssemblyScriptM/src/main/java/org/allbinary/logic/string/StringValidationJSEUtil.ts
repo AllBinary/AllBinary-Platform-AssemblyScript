@@ -23,16 +23,18 @@
     
 
     jinit_StringValidationJSEUtil_0(): StringValidationJSEUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static isBlank(string: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         let len: i32 = JString.length0(string); if (JThrowable.pending !== null) return false;
         for (let i: i32 = 0; i < len; i++) {
             let c: u16 = JString.charAt1(string, i); if (JThrowable.pending !== null) return false;
-            if (JCharacter.isWhitespace(c) == false) {
+            if (JCharacter.isWhitespace(c) == false) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;

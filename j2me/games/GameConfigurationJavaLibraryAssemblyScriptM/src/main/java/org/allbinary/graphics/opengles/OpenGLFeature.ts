@@ -24,6 +24,7 @@
     
 
     jinit_OpenGLFeature_1(name: string | null): OpenGLFeature {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Feature_1(name);
         return this;
     }

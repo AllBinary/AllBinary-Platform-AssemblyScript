@@ -50,7 +50,7 @@
     this.KEY_START = "Press or Click F2 To Begin";
     this.MENU_START = "Press Start From The Menu To Begin";
     this.myFontProcessor = new UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
-    this.startString = StringUtil.getInstance()!.EMPTY_STRING;
+    this.startString = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.timeDelayHelper = new TimeDelayHelper().jinit_TimeDelayHelper_1(1100);
     this.flash = false;
     this.anchor = Anchor.TOP_LEFT;
@@ -60,36 +60,39 @@
     
 
     jinit_PressStartMenuPaintable_0(): PressStartMenuPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_PressStartMenuPaintable();
-        if (TouchScreenFactory.getInstance()!.isTouch()) {
+        if (jnp<TouchScreenFactory | null>(TouchScreenFactory.getInstance()).isTouch()) { if (JThrowable.pending !== null) return this;
             this.startString = this.PRESS_START;
-        } else if (AppletUtil.isAppletLoader(this)) {
+        } else { if (JThrowable.pending !== null) return this; if (AppletUtil.isAppletLoader(this)) { if (JThrowable.pending !== null) return this;
             this.startString = this.KEY_START;
-        } else {
+        } else { if (JThrowable.pending !== null) return this;
             this.startString = this.MENU_START;
-        } if (JThrowable.pending !== null) return this;
+        } } if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.beginWidth = (graphics!.getFont()!.stringWidth(this.startString) >> 1); if (JThrowable.pending !== null) return;
-        this.line = (4 * MyFontProcessor.defaultCharWidth(font)) + (font!.getHeight() >> 1); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = (jnp<Font | null>(graphics!.getFont()).stringWidth(this.startString) >> 1); if (JThrowable.pending !== null) return; this.beginWidth = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (4 * MyFontProcessor.defaultCharWidth(font)) + (font!.getHeight() >> 1); if (JThrowable.pending !== null) return; this.line = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
-        if (this.timeDelayHelper!.isTimeTNT()) {
-            if (this.isFlash()) {
+        if (JThrowable.pending !== null) return;
+        if (this.timeDelayHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
+            if (this.isFlash()) { if (JThrowable.pending !== null) return;
                 this.setFlash(false); if (JThrowable.pending !== null) return;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 this.setFlash(true); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (this.isFlash()) {
+        if (this.isFlash()) { if (JThrowable.pending !== null) return;
             this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
             graphics!.drawString(this.startString, this.displayInfo!.getLastHalfWidth() - this.beginWidth, this.displayInfo!.getLastHeight() - this.line, this.anchor); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -97,6 +100,7 @@
     
 
     setFlash(flash: bool): void {
+        if (JThrowable.pending !== null) return;
         this.flash = flash;
     }
     

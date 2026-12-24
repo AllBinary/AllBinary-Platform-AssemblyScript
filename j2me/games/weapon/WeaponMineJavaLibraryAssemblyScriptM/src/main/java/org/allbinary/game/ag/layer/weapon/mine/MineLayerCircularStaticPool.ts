@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (MineLayerCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); MineLayerCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MineLayerCircularStaticPool.jclinitDone = true;
         MineLayerCircularStaticPool.jclinit_WEAPON_LAYER_CIRCULAR_STATIC_POOL(); if (JThrowable.pending !== null) return;
     }
@@ -50,6 +53,7 @@
     
 
     static init(viewPositionFactoryInterface: ViewPositionFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         MineCountedPickedUpLayerInterfaceFactory.init(); if (JThrowable.pending !== null) return;
         MineLayerCircularStaticPool.WEAPON_LAYER_CIRCULAR_STATIC_POOL!.initAllBinaryLayerCircularPool(new MineLayerFactory().jinit_MineLayerFactory_1(viewPositionFactoryInterface), 20); if (JThrowable.pending !== null) return;
     }

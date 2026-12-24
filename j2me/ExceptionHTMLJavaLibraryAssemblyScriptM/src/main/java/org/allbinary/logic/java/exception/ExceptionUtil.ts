@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ExceptionUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ExceptionUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ExceptionUtil.jclinitDone = true;
         ExceptionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
         ExceptionUtil.jclinit_PRETEND_EXCEPTION(); if (JThrowable.pending !== null) return;
@@ -68,6 +71,7 @@
     
 
     jinit_ExceptionUtil_0(): ExceptionUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ExceptionUtil();
         return this;
@@ -75,7 +79,10 @@
     
 
     getStackTrace(e: JThrowable | null): string | null {
-        e!.printStackTrace(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (e != null) {
+            e!.printStackTrace(); if (JThrowable.pending !== null) return null;
+        } if (JThrowable.pending !== null) return null;
         return this.NONE;
     }
 }

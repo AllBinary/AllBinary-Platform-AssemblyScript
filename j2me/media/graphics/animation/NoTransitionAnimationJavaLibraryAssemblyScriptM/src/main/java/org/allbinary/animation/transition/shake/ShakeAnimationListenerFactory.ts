@@ -28,6 +28,7 @@
     
 
     static getInstance(): ShakeAnimationListener | null {
+        if (JThrowable.pending !== null) return null;
         return new NoShakeAnimationListener().jinit_NoShakeAnimationListener_0();
     }
 }

@@ -43,6 +43,7 @@
     
 
     setRunning(running: bool): void {
+        if (JThrowable.pending !== null) return;
         this.running = running;
     }
     
@@ -52,6 +53,7 @@
     
 
     getType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

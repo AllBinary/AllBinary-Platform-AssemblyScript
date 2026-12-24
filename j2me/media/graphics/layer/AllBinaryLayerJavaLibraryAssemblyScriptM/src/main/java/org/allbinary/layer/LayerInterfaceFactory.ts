@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (LayerInterfaceFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerInterfaceFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerInterfaceFactory.jclinitDone = true;
         LayerInterfaceFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -54,7 +57,7 @@
 
     jfields_LayerInterfaceFactory(): void {
     this.logUtil = LogUtil.getInstance();
-    this.list = BasicArrayListUtil.getInstance()!.getImmutableInstance();
+    this.list = jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
     this.HASHTABLE_LABEL = "Hashtable: ";
     }
 
@@ -71,20 +74,23 @@
     
 
     init(): void {
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return; this.list = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     getNexInstance(hashtable: ABHashtable | null, x: i32, y: i32, z: i32): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.HASHTABLE_LABEL)!.append(StringUtil.getInstance()!.toString1(hashtable))), this, commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) return null;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.HASHTABLE_LABEL)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(hashtable))), this, commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) return null;
         let typeInteger: JInteger | null = changetype<JInteger | null>(hashtable!.get(changetype<Object | null>(Layer.ID))); if (JThrowable.pending !== null) return null;
-        let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null = changetype<LayerInterfaceFactoryInterface | null>(this.list!.objectArray![typeInteger!.intValue() - 1]); if (JThrowable.pending !== null) return null;
+        let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null = changetype<LayerInterfaceFactoryInterface | null>(JArrays.get(this.list!.objectArray, typeInteger!.intValue() - 1)); if (JThrowable.pending !== null) return null;
         return layerInterfaceFactoryInterface!.getNextInstance(hashtable, x, y, z);
     }
     
 
     add(layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(layerInterfaceFactoryInterface); if (JThrowable.pending !== null) return;
     }
 }

@@ -24,6 +24,9 @@
 
     static jclinit(): void {
         if (AttackSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); AttackSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AttackSound.jclinitDone = true;
         AttackSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -42,6 +45,7 @@
     
 
     jinit_AttackSound_0(): AttackSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/attack.wav");
         return this;
     }

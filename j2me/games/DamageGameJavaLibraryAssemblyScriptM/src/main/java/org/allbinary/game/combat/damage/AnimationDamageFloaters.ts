@@ -47,14 +47,15 @@
     
 
     jinit_AnimationDamageFloaters_4(layerInterface: AllBinaryLayer | null, animationInterfaceArray: StaticArray<IndexedAnimation | null> | null, dx: i32, dy: i32): AnimationDamageFloaters {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DamageFloaters_0();
         this.jfields_AnimationDamageFloaters();
         this.animationInterfaceArray = animationInterfaceArray;
         for (let index: i32 = this.animationInterfaceArray!.length - 1; index >= 0; index--) {
-            this.animationInterfaceArray![index]!.setFrame(this.animationInterfaceArray![index]!.getSize() - 1); if (JThrowable.pending !== null) return this;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).setFrame(jnp(JArrays.get(this.animationInterfaceArray, index)).getSize() - 1); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         this.layerInterface = layerInterface;
-        this.circularIndexUtil = CircularIndexUtil.createInstance(this.animationInterfaceArray!.length); if (JThrowable.pending !== null) return this;
+        { const jt = CircularIndexUtil.createInstance(this.animationInterfaceArray!.length); if (JThrowable.pending !== null) return this; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.dx = dx;
         this.dy = dy;
         return this;
@@ -62,26 +63,28 @@
     
 
     add(damage: i32): void {
+        if (JThrowable.pending !== null) return;
         let i: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        this.animationInterfaceArray![i]!.setFrame(0); if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, i)).setFrame(0); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let viewPosition: ViewPositionBase | null = this.layerInterface!.getViewPosition(); if (JThrowable.pending !== null) break;
-            let x: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) break;
-            let y: i32 = viewPosition!.getY(); if (JThrowable.pending !== null) break;
-            for (let index: i32 = 0; index < this.animationInterfaceArray!.length; index++) {
-                let animationInterface: IndexedAnimation | null = this.animationInterfaceArray![index];
-                if (animationInterface!.getFrame() < animationInterface!.getAnimationSize() - 1) {
-                    let delta: i32 = animationInterface!.getFrame() * 20; if (JThrowable.pending !== null) break;
-                    animationInterface!.paintXY(graphics, x + this.dx, y - delta + this.dy); if (JThrowable.pending !== null) break;
-                    animationInterface!.nextFrame(); if (JThrowable.pending !== null) break;
+            let viewPosition: ViewPositionBase | null = jnn(this.layerInterface).getViewPosition(); if (JThrowable.pending !== null) break;
+            let x: i32 = jnn(viewPosition).getX(); if (JThrowable.pending !== null) break;
+            let y: i32 = jnn(viewPosition).getY(); if (JThrowable.pending !== null) break;
+            for (let index: i32 = 0; (index < JArrays.len(this.animationInterfaceArray)) && JThrowable.pending === null; index++) {
+                let animationInterface: IndexedAnimation | null = JArrays.getn(this.animationInterfaceArray, index); if (JThrowable.pending !== null) break;
+                if (jnn(animationInterface).getFrame() < jnn(animationInterface).getAnimationSize() - 1) { if (JThrowable.pending !== null) break;
+                    let delta: i32 = jnn(animationInterface).getFrame() * 20; if (JThrowable.pending !== null) break;
+                    jnn(animationInterface).paintXY(graphics, x + this.dx, y - delta + this.dy); if (JThrowable.pending !== null) break;
+                    jnn(animationInterface).nextFrame(); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             let canvasStrings: CanvasStrings | null = CanvasStrings.getInstance(); if (JThrowable.pending !== null) return;

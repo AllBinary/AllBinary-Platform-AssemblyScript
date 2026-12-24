@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (SelectAdvancedRTSLayerVisitorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SelectAdvancedRTSLayerVisitorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SelectAdvancedRTSLayerVisitorFactory.jclinitDone = true;
         SelectAdvancedRTSLayerVisitorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,12 +52,14 @@
     
 
     jinit_SelectAdvancedRTSLayerVisitorFactory_0(): SelectAdvancedRTSLayerVisitorFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     create(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput | null): Visitor | null {
+        if (JThrowable.pending !== null) return null;
         return new SelectAdvancedRTSLayerVisitor().jinit_SelectAdvancedRTSLayerVisitor_1(selectedRTSLayersPlayerGameInput);
     }
 }

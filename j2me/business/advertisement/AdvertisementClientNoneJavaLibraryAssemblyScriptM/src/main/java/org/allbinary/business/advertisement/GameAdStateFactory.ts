@@ -13,6 +13,9 @@
 
     static jclinit(): void {
         if (GameAdStateFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameAdStateFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameAdStateFactory.jclinitDone = true;
         GameAdStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -33,7 +36,7 @@
 
     jfields_GameAdStateFactory(): void {
     this.gameAdStateArray = StaticArray.fromArray<GameAdState | null>([new GameAdState().jinit_GameAdState_1(new AppNameLicensingAdConfiguration().jinit_AppNameLicensingAdConfiguration_0())]);
-    this.gameAdState = this.gameAdStateArray![0];
+    this.gameAdState = JArrays.get(this.gameAdStateArray, 0);
     }
 
     jinit_GameAdStateFactory_0(): GameAdStateFactory {
@@ -54,8 +57,9 @@
     
 
     getInstanceForApp(softwareInformation: SoftwareInformation | null): GameAdStateBase | null {
-        this.gameAdState = this.gameAdStateArray![0];
-        return this.gameAdStateArray![0];
+        if (JThrowable.pending !== null) return null;
+        { const jt = JArrays.get(this.gameAdStateArray, 0); if (JThrowable.pending !== null) return null; this.gameAdState = jt; }; if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.gameAdStateArray, 0);
     }
     
 

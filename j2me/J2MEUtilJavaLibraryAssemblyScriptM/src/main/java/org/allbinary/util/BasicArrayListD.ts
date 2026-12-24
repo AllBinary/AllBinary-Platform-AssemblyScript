@@ -25,6 +25,7 @@
     
 
     jinit_BasicArrayListD_0(): BasicArrayListD {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicArrayListS_1(7);
         return this;
     }

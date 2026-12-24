@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GamePersistanceSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); GamePersistanceSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GamePersistanceSingleton.jclinitDone = true;
         GamePersistanceSingleton.jclinit_GAME_PERSISTANCE(); if (JThrowable.pending !== null) return;
     }
@@ -48,7 +51,8 @@
     
 
     jinit_GamePersistanceSingleton_0(): GamePersistanceSingleton {
-        super.jinit_KeyValuePersistance_1(GamePersistanceStrings.getInstance()!.SAVED_GAME_RECORD_ID);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_KeyValuePersistance_1(jnp<GamePersistanceStrings | null>(GamePersistanceStrings.getInstance()).SAVED_GAME_RECORD_ID); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

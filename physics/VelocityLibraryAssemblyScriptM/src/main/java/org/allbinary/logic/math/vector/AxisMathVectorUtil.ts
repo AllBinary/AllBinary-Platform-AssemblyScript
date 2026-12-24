@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (AxisMathVectorUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AxisMathVectorUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AxisMathVectorUtil.jclinitDone = true;
         AxisMathVectorUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,16 +63,19 @@
     
 
     calculateX(magnitude: i64, angle: i32): i64 {
+        if (JThrowable.pending !== null) return 0;
         return magnitude * this.noDecimalTrigTable!.cos(angle) / (<i64>10);
     }
     
 
     calculateY(magnitude: i64, angle: i32): i64 {
+        if (JThrowable.pending !== null) return 0;
         return magnitude * this.noDecimalTrigTable!.sin(angle) / (<i64>10);
     }
     
 
     calculateZ(magnitude: i64, otherAngle: i32): i64 {
+        if (JThrowable.pending !== null) return 0;
         return magnitude * this.noDecimalTrigTable!.sin(otherAngle) / (<i64>10);
     }
 }

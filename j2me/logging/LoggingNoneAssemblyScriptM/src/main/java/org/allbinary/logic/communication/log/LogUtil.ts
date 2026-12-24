@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LogUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogUtil.jclinitDone = true;
         LogUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,6 +52,7 @@
     
 
     jinit_LogUtil_0(): LogUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

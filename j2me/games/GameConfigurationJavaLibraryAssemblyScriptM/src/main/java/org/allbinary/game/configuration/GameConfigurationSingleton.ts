@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (GameConfigurationSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameConfigurationSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameConfigurationSingleton.jclinitDone = true;
         GameConfigurationSingleton.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -59,15 +62,17 @@
     
 
     jinit_GameConfigurationSingleton_0(): GameConfigurationSingleton {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameConfigurationSingleton();
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
-        this.hashtable = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.list = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(); if (JThrowable.pending !== null) return this; this.hashtable = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstanceByName(name: string | null): GameConfiguration | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<GameConfiguration | null>(this.hashtable!.get(name));
     }
     
@@ -78,6 +83,7 @@
     
 
     add(gameConfiguration: GameConfiguration | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(gameConfiguration); if (JThrowable.pending !== null) return;
     }
     

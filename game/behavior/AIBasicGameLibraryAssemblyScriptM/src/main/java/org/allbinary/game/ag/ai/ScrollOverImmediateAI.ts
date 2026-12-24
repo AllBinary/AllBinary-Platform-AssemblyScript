@@ -28,12 +28,14 @@
     
 
     jinit_ScrollOverImmediateAI_2(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ScrollOverImmediateAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         return this;
     }
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let ownerLayerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
         let x: i32 = ownerLayerInterface!.getXP(); if (JThrowable.pending !== null) return;
         let y: i32 = ownerLayerInterface!.getYP(); if (JThrowable.pending !== null) return;
@@ -42,10 +44,10 @@
         let width: i32 = ownerLayerInterface!.getWidth(); if (JThrowable.pending !== null) return;
         let height: i32 = ownerLayerInterface!.getHeight(); if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
-        if (x2 > displayInfo!.getLastWidth()) {
+        if (x2 > displayInfo!.getLastWidth()) { if (JThrowable.pending !== null) return;
             ownerLayerInterface!.setPosition(0, y, ownerLayerInterface!.getZP()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (y2 > displayInfo!.getLastHeight()) {
+        if (y2 > displayInfo!.getLastHeight()) { if (JThrowable.pending !== null) return;
             ownerLayerInterface!.setPosition(x, 0, ownerLayerInterface!.getZP()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         if (x < 0) {

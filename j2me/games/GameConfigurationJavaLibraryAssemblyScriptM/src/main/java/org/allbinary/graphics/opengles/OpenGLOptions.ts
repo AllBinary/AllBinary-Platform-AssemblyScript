@@ -32,19 +32,20 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         let openGLFeatureFactory: OpenGLFeatureFactory | null = OpenGLFeatureFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (Features.getInstance()!.isFeature(openGLFeatureFactory!.OPENGL_OPTIONS)) {
+        if (jnp<Features | null>(Features.getInstance()).isFeature(openGLFeatureFactory!.OPENGL_OPTIONS)) { if (JThrowable.pending !== null) return;
             let openGLMultipleList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
             openGLMultipleList!.add(openGLFeatureFactory!.OPENGL); if (JThrowable.pending !== null) return;
-            GameFeatureChoiceGroups.getMultipleInstance()!.add("OpenGL (Complete Restart)", openGLMultipleList); if (JThrowable.pending !== null) return;
+            jnp<GameFeatureChoiceGroups | null>(GameFeatureChoiceGroups.getMultipleInstance()).add("OpenGL (Complete Restart)", openGLMultipleList); if (JThrowable.pending !== null) return;
             let openGLVersionSelectorMultipleList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
             openGLVersionSelectorMultipleList!.add(openGLFeatureFactory!.OPENGL_AUTO_SELECT); if (JThrowable.pending !== null) return;
             openGLVersionSelectorMultipleList!.add(openGLFeatureFactory!.OPENGL_MINIMUM); if (JThrowable.pending !== null) return;
-            GameFeatureChoiceGroups.getExclusiveInstance()!.add("OpenGL Version Selector", openGLVersionSelectorMultipleList); if (JThrowable.pending !== null) return;
+            jnp<GameFeatureChoiceGroups | null>(GameFeatureChoiceGroups.getExclusiveInstance()).add("OpenGL Version Selector", openGLVersionSelectorMultipleList); if (JThrowable.pending !== null) return;
             let openGLImageColorMultipleList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
             openGLImageColorMultipleList!.add(openGLFeatureFactory!.IMAGE_COLOR_DEPTH_4444); if (JThrowable.pending !== null) return;
             openGLImageColorMultipleList!.add(openGLFeatureFactory!.IMAGE_COLOR_DEPTH_8888); if (JThrowable.pending !== null) return;
-            GameFeatureChoiceGroups.getExclusiveInstance()!.add("OpenGL Image Color RGBA", openGLImageColorMultipleList); if (JThrowable.pending !== null) return;
+            jnp<GameFeatureChoiceGroups | null>(GameFeatureChoiceGroups.getExclusiveInstance()).add("OpenGL Image Color RGBA", openGLImageColorMultipleList); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

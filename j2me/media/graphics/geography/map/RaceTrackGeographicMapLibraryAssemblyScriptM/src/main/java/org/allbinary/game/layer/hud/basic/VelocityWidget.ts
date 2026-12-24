@@ -45,7 +45,7 @@
     this.totalChars = this.KILOMETERS_PER_HOUR_STR!.length;
     
     
-    this.string = PrimitiveLongSingleton.getInstance()!.ZERO;
+    this.string = jnp<PrimitiveLongSingleton | null>(PrimitiveLongSingleton.getInstance()).ZERO;
     this.totalDigits = 1;
     
     
@@ -55,23 +55,25 @@
     
 
     jinit_VelocityWidget_4(powerOfTenVelocity: i32, location: i32, direction: i32, basicColor: BasicColor | null): VelocityWidget {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicHud_4(location, direction, 2, basicColor);
         this.jfields_VelocityWidget();
         this.powerOfTenVelocity = powerOfTenVelocity;
         this.maxVelocity = powerOfTenVelocity;
         this.velocity = 0;
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(powerOfTenVelocity); if (JThrowable.pending !== null) return this;
+        { const jt = PrimitiveLongUtil.createPowerOfTen(powerOfTenVelocity); if (JThrowable.pending !== null) return this; this.primitiveLongUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.updateMaxHeight = 14;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.updateMaxWidth = font!.getSize() * (5 + MathUtil.getInstance()!.getTotalDigits(this.powerOfTenVelocity) + 1); if (JThrowable.pending !== null) return;
+        { const jt = font!.getSize() * (5 + jnp<MathUtil | null>(MathUtil.getInstance()).getTotalDigits(this.powerOfTenVelocity) + 1); if (JThrowable.pending !== null) return; this.updateMaxWidth = jt; }; if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
-        this.offset = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil!.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2); if (JThrowable.pending !== null) return;
-        this.offset2 = this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2); if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.defaultStringWidth(font, this.primitiveLongUtil!.getMaxDigits()) + MyFontProcessor.defaultStringWidth(font, 2); if (JThrowable.pending !== null) return; this.offset = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.offset - MyFontProcessor.defaultStringWidth(font, this.totalDigits) - MyFontProcessor.defaultStringWidth(font, 2); if (JThrowable.pending !== null) return; this.offset2 = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -81,22 +83,24 @@
     
 
     add(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.set(this.velocity + value); if (JThrowable.pending !== null) return;
     }
     
 
     set(value: i32): void {
+        if (JThrowable.pending !== null) return;
         let lastVelocity: i32 = this.velocity;
         this.velocity = value;
         if (this.velocity > this.maxVelocity) {
             this.velocity = 0;
         }
         if (lastVelocity != this.velocity) {
-            this.string = this.primitiveLongUtil!.getCharArray(this.velocity * 18); if (JThrowable.pending !== null) return;
-            if (OpenGLFeatureUtil.getInstance()!.isAnyThreed()) {
-                this.totalDigits = this.primitiveLongUtil!.getCurrentTotalDigits() + 1; if (JThrowable.pending !== null) return;
-            } else {
-                this.totalDigits = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+            { const jt = this.primitiveLongUtil!.getCharArray(this.velocity * 18); if (JThrowable.pending !== null) return; this.string = jt; }; if (JThrowable.pending !== null) return;
+            if (jnp<OpenGLFeatureUtil | null>(OpenGLFeatureUtil.getInstance()).isAnyThreed()) { if (JThrowable.pending !== null) return;
+                { const jt = this.primitiveLongUtil!.getCurrentTotalDigits() + 1; if (JThrowable.pending !== null) return; this.totalDigits = jt; }; if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return;
+                { const jt = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return; this.totalDigits = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             this.myFontProcessor = this.updateMyFontProcessor;
         } if (JThrowable.pending !== null) return;
@@ -104,11 +108,13 @@
     
 
     reduce(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.set(this.velocity - value); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paintDXY(graphics, this.string, 0, this.totalDigits, this.KILOMETERS_PER_HOUR_STR, 0, this.totalChars, this.offset2, this.offset); if (JThrowable.pending !== null) return;
     }
 }

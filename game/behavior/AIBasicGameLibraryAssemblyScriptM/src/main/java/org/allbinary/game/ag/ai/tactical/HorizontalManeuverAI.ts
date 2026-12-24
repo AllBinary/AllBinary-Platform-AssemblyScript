@@ -36,6 +36,7 @@
     
 
     jinit_HorizontalManeuverAI_2(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): HorizontalManeuverAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_HorizontalManeuverAI();
         this.currentSpeed = 5;
@@ -44,13 +45,14 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let ownerLayerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
         let x: i32 = ownerLayerInterface!.getXP(); if (JThrowable.pending !== null) return;
-        if (ownerLayerInterface!.getXP() - this.currentSpeed <= 0) {
+        if (ownerLayerInterface!.getXP() - this.currentSpeed <= 0) { if (JThrowable.pending !== null) return;
             this.reverse(); if (JThrowable.pending !== null) return;
             this.drop(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (ownerLayerInterface!.getX2() + this.currentSpeed > DisplayInfoSingleton.getInstance()!.getLastWidth()) {
+        if (ownerLayerInterface!.getX2() + this.currentSpeed > jnp<DisplayInfoSingleton | null>(DisplayInfoSingleton.getInstance()).getLastWidth()) { if (JThrowable.pending !== null) return;
             this.reverse(); if (JThrowable.pending !== null) return;
             this.accelerate(); if (JThrowable.pending !== null) return;
             this.drop(); if (JThrowable.pending !== null) return;
@@ -70,6 +72,7 @@
     
 
     reverse(): void {
+        if (JThrowable.pending !== null) return;
         if (this.currentRelativeAngle == 180) {
             this.currentRelativeAngle = 0;
         } else if (this.currentRelativeAngle == 0) {
@@ -79,6 +82,7 @@
     
 
     accelerate(): void {
+        if (JThrowable.pending !== null) return;
         if (this.currentSpeed < 20) {
             this.currentSpeed++;
         }
@@ -86,12 +90,13 @@
     
 
     drop(): void {
+        if (JThrowable.pending !== null) return;
         let ownerLayerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
         let y: i32 = ownerLayerInterface!.getYP(); if (JThrowable.pending !== null) return;
-        if (ownerLayerInterface!.getY2() + ownerLayerInterface!.getHeight() > DisplayInfoSingleton.getInstance()!.getLastHeight()) {
+        if (ownerLayerInterface!.getY2() + ownerLayerInterface!.getHeight() > jnp<DisplayInfoSingleton | null>(DisplayInfoSingleton.getInstance()).getLastHeight()) { if (JThrowable.pending !== null) return;
             y = 0;
-        } else {
-            y += ownerLayerInterface!.getHeight() + 1; if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            { const jt = ownerLayerInterface!.getHeight() + 1; if (JThrowable.pending !== null) return; y += jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         ownerLayerInterface!.setPosition(ownerLayerInterface!.getXP(), y, ownerLayerInterface!.getZP()); if (JThrowable.pending !== null) return;
     }

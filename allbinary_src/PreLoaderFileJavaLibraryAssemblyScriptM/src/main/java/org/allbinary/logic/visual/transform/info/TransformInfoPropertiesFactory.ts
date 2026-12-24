@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (TransformInfoPropertiesFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TransformInfoPropertiesFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TransformInfoPropertiesFactory.jclinitDone = true;
         TransformInfoPropertiesFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_TransformInfoPropertiesFactory_0(): TransformInfoPropertiesFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TransformInfoPropertiesFactory();
         return this;
@@ -70,13 +74,14 @@
     
 
     getInstance1(node: Node | null): TransformInfoProperties | null {
+        if (JThrowable.pending !== null) return null;
         let transformInfoChildNodeList: NodeList | null = node!.getChildNodes(); if (JThrowable.pending !== null) return null;
         let transformInfoData: TransformInfoData | null = TransformInfoData.getInstance(); if (JThrowable.pending !== null) return null;
         let attributes: NamedNodeMap | null = node!.getAttributes(); if (JThrowable.pending !== null) return null;
         let attrNode: Attr | null = changetype<Attr | null>(attributes!.getNamedItem(transformInfoData!.NAME)); if (JThrowable.pending !== null) return null;
         let name: string | null = attrNode!.getValue(); if (JThrowable.pending !== null) return null;
-        if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-            this.logUtil!.putF(jstr(jstr(CommonLabels.getInstance()!.NEXT) + jstr(" View Name: ")) + jstr(name), this, "toTransformInfoPropertiesHashMap()"); if (JThrowable.pending !== null) return null;
+        if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).VIEW)) { if (JThrowable.pending !== null) return null;
+            this.logUtil!.putF(jstr(jstr(jnp<CommonLabels | null>(CommonLabels.getInstance()).NEXT) + jstr(" View Name: ")) + jstr(name), this, "toTransformInfoPropertiesHashMap()"); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         let labelNode: Node | null = DomSearchHelper.getNodeNoThrow(transformInfoData!.LABEL, transformInfoChildNodeList); if (JThrowable.pending !== null) return null;
         let label: string | null = DomNodeHelper.getTextNodesValue(labelNode); if (JThrowable.pending !== null) return null;

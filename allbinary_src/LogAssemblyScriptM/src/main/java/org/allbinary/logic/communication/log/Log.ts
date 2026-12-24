@@ -38,6 +38,7 @@
     
 
     jinit_Log_4(specialMessage: string | null, anyType: Object | null, functionName: string | null, exception: Object | null): Log {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Log();
         this.specialMessage = specialMessage;
@@ -69,10 +70,11 @@
     
 
     toString(): string | null {
-        let className: string | null = CommonStrings.getInstance()!.EMPTY; if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let className: string | null = jnp<CommonStrings | null>(CommonStrings.getInstance()).EMPTY; if (JThrowable.pending !== null) return null;
         let clazz: JClass | null = JObject.jclassOf(this.anyType); if (JThrowable.pending !== null) return null;
-        if (clazz!.getName() != null) {
-            className = clazz!.getName(); if (JThrowable.pending !== null) return null;
+        if (clazz!.getName() != null) { if (JThrowable.pending !== null) return null;
+            { const jt = clazz!.getName(); if (JThrowable.pending !== null) return null; className = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return this.logFormatUtil!.get(className, this.functionName, this.specialMessage, this.exception);
     }

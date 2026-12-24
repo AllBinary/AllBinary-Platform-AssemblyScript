@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (DecalAnimationInterfaceFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); DecalAnimationInterfaceFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DecalAnimationInterfaceFactory.jclinitDone = true;
         DecalAnimationInterfaceFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,11 +62,12 @@
     
 
     getAnimationFactory(basicGameResources: BasicGameResources | null, basicColor: BasicColor | null): AnimationInterfaceFactoryInterface | null {
+        if (JThrowable.pending !== null) return null;
         let animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null = null;
-        if (basicColor == BasicColorFactory.getInstance()!.RED) {
-            animationInterfaceFactoryInterface = changetype<AnimationInterfaceFactoryInterface | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(basicGameResources!.RESOURCE)); if (JThrowable.pending !== null) return null;
-        } else {
-            animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance(); if (JThrowable.pending !== null) return null;
+        if (basicColor == jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED) { if (JThrowable.pending !== null) return null;
+            { const jt = jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(basicGameResources!.RESOURCE); if (JThrowable.pending !== null) return null; animationInterfaceFactoryInterface = changetype<AnimationInterfaceFactoryInterface | null>(jt); }; if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            { const jt = NullRotationAnimationFactory.getFactoryInstance(); if (JThrowable.pending !== null) return null; animationInterfaceFactoryInterface = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return animationInterfaceFactoryInterface;
     }

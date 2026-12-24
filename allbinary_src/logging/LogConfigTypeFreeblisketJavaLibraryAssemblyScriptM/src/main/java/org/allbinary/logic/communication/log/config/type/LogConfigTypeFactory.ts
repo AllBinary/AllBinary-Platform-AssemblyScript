@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (LogConfigTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogConfigTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogConfigTypeFactory.jclinitDone = true;
         LogConfigTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -191,9 +194,10 @@
     
 
     jinit_LogConfigTypeFactory_0(): LogConfigTypeFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogConfigTypeFactory();
-        PreLogUtil.put("FreeBlisket", this, CommonStrings.getInstance()!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
+        PreLogUtil.put("FreeBlisket", this, jnp<CommonStrings | null>(CommonStrings.getInstance()).CONSTRUCTOR); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

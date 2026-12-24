@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (CellPositionsUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); CellPositionsUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CellPositionsUtil.jclinitDone = true;
         CellPositionsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,11 +67,12 @@
     
 
     getAll(geographicMapInterface: BasicGeographicMap | null, topRightGeographicMapCellPosition: GeographicMapCellPosition | null, columns: i32, rows: i32, reusableList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         reusableList!.clear(); if (JThrowable.pending !== null) return null;
         let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = geographicMapInterface!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return null;
         let lastColumn: i32 = topRightGeographicMapCellPosition!.getColumn() + columns; if (JThrowable.pending !== null) return null;
         let lastRow: i32 = topRightGeographicMapCellPosition!.getRow() + rows; if (JThrowable.pending !== null) return null;
-        if ((columns > 1 && lastColumn > geographicMapInterface!.getAllBinaryTiledLayer()!.getColumns()) || (rows > 1 && lastRow > geographicMapInterface!.getAllBinaryTiledLayer()!.getRows())) {
+        if ((columns > 1 && lastColumn > jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getColumns()) || (rows > 1 && lastRow > jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getRows())) { if (JThrowable.pending !== null) return null;
             return reusableList;
         } if (JThrowable.pending !== null) return null;
         for (let rowIndex: i32 = 0; rowIndex < rows; rowIndex++) {
@@ -82,13 +86,14 @@
     
 
     getAllSurrounding(geographicMapInterface: BasicGeographicMap | null, occupyList: BasicArrayList | null, reusableList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         reusableList!.clear(); if (JThrowable.pending !== null) return null;
-        for (let index: i32 = occupyList!.size() - 1; index >= 0; index--) {
+        for (let index: i32 = occupyList!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let layerGeographicMapCellPosition: GeographicMapCellPosition | null = changetype<GeographicMapCellPosition | null>(occupyList!.get(index)); if (JThrowable.pending !== null) return null;
             let surroundingGeographicMapCellPositionList: BasicArrayList | null = this.getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, this.reusableSingleThreadedSurroundingList); if (JThrowable.pending !== null) return null;
-            for (let index2: i32 = surroundingGeographicMapCellPositionList!.size() - 1; index2 >= 0; index2--) {
+            for (let index2: i32 = surroundingGeographicMapCellPositionList!.size() - 1; (index2 >= 0) && JThrowable.pending === null; index2--) {
                 let geographicMapCellPosition: GeographicMapCellPosition | null = changetype<GeographicMapCellPosition | null>(surroundingGeographicMapCellPositionList!.get(index2)); if (JThrowable.pending !== null) return null;
-                if (!reusableList!.contains(geographicMapCellPosition) && !occupyList!.contains(geographicMapCellPosition)) {
+                if (!reusableList!.contains(geographicMapCellPosition) && !occupyList!.contains(geographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
                     reusableList!.add(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
@@ -98,15 +103,16 @@
     
 
     getAllSurroundingAt(geographicMapInterface: BasicGeographicMap | null, layerGeographicMapCellPosition: GeographicMapCellPosition | null, reusableSurroundingList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         reusableSurroundingList!.clear(); if (JThrowable.pending !== null) return null;
         let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = geographicMapInterface!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return null;
         let tiledLayer: AllBinaryTiledLayer | null = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return null;
         let row: i32 = 0;
         let column: i32 = 0;
         for (let index: i32 = 0; index < 8; index++) {
-            column = layerGeographicMapCellPosition!.getColumn() + this.surroundArray![index]![0]; if (JThrowable.pending !== null) return null;
-            row = layerGeographicMapCellPosition!.getRow() + this.surroundArray![index]![1]; if (JThrowable.pending !== null) return null;
-            if (tiledLayer!.isOnTileLayer(column, row)) {
+            { const jt = layerGeographicMapCellPosition!.getColumn() + JArrays.get(JArrays.get(this.surroundArray, index), 0); if (JThrowable.pending !== null) return null; column = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = layerGeographicMapCellPosition!.getRow() + JArrays.get(JArrays.get(this.surroundArray, index), 1); if (JThrowable.pending !== null) return null; row = jt; }; if (JThrowable.pending !== null) return null;
+            if (tiledLayer!.isOnTileLayer(column, row)) { if (JThrowable.pending !== null) return null;
                 let geographicMapCellPosition: GeographicMapCellPosition | null = geographicMapCellPositionFactory!.getAt(column, row); if (JThrowable.pending !== null) return null;
                 reusableSurroundingList!.add(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;

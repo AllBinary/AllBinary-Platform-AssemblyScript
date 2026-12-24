@@ -29,6 +29,7 @@
     
 
     jinit_CapitalEvent_1(anyType: Object | null): CapitalEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_CapitalEvent();
         return this;
@@ -36,6 +37,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("CapitalEvent: Value: \n"); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.getValue()); if (JThrowable.pending !== null) return null;
@@ -49,6 +51,7 @@
     
 
     setValue(value: i32): void {
+        if (JThrowable.pending !== null) return;
         this.value = value;
     }
 }

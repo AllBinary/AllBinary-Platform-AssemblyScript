@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NotificationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); NotificationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NotificationUtil.jclinitDone = true;
         NotificationUtil.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

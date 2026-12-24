@@ -36,6 +36,9 @@
 
     static jclinit(): void {
         if (OpenGLESImage.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLESImage.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLESImage.jclinitDone = true;
         OpenGLESImage.jclinit_NULL_OPENGL_IMAGE(); if (JThrowable.pending !== null) return;
         OpenGLESImage.jclinit_texture2dList(); if (JThrowable.pending !== null) return;
@@ -83,15 +86,17 @@
     
 
     jinit_OpenGLESImage_3(image: Image | null, bitmapFactory: PlatformBitmapBaseFactory | null, textureFactory: PlatformTextureBaseFactory | null): OpenGLESImage {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Image_0();
         this.jfields_OpenGLESImage();
-        this.openGLBitmap = bitmapFactory!.createBitmap(image); if (JThrowable.pending !== null) return this;
+        { const jt = bitmapFactory!.createBitmap(image); if (JThrowable.pending !== null) return this; this.openGLBitmap = jt; }; if (JThrowable.pending !== null) return this;
         this.textureFactory = textureFactory;
         return this;
     }
     
 
     set(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     

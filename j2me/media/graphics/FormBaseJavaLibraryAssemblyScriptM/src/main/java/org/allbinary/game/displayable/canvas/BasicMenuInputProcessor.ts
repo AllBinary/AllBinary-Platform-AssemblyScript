@@ -38,14 +38,16 @@
     
 
     jinit_BasicMenuInputProcessor_3(gameKeyEventList: BasicArrayList | null, playerInputId: i32, gameCanvas: Canvas | null): BasicMenuInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PlayerGameInput_3(gameKeyEventList, new BasicArrayListD().jinit_BasicArrayListD_0(), playerInputId);
-        this.jfields_BasicMenuInputProcessor();
+        this.jfields_BasicMenuInputProcessor(); if (JThrowable.pending !== null) return this;
         this.canvas = gameCanvas;
         return this;
     }
     
 
     onMotionGestureEvent(motionGestureEvent: MotionGestureEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.motionGestureEventList!.add(motionGestureEvent); if (JThrowable.pending !== null) return;
     }
     
@@ -55,6 +57,7 @@
     
 
     setCanvas(canvas: MyCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         this.canvas = canvas;
     }
     
@@ -65,6 +68,7 @@
     
 
     processInputList(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

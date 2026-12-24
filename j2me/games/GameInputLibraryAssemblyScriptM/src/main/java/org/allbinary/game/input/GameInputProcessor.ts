@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GameInputProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameInputProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameInputProcessor.jclinitDone = true;
         GameInputProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,6 +53,7 @@
     
 
     jinit_GameInputProcessor_0(): GameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

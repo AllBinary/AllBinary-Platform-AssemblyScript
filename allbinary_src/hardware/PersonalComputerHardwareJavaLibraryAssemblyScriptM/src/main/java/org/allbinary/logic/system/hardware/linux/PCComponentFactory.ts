@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (PCComponentFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PCComponentFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PCComponentFactory.jclinitDone = true;
         PCComponentFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -69,6 +72,7 @@
     
 
     jinit_PCComponentFactory_0(): PCComponentFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PCComponentFactory();
         return this;
@@ -76,31 +80,32 @@
     
 
     getInstance2(component: string | null, componentData: string | null): HardwareComponentInterface | null {
+        if (JThrowable.pending !== null) return null;
         do {
             if (component != null) {
-                if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.ETHERNET)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new Ethernet().jinit_Ethernet_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.BRIDGE)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new Bridge().jinit_Bridge_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.IDE)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new HardDriveController().jinit_HardDriveController_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.MULTIMEDIA)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new Media().jinit_Media_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.SCSI)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new HardDriveController().jinit_HardDriveController_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.USB)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new Usb().jinit_Usb_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.VGA)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new Video().jinit_Video_1(componentData));
-                } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.PCI)) == 0) {
-                    return changetype<HardwareComponentInterface | null>(new PCI().jinit_PCI_1(componentData));
-                } if (JThrowable.pending !== null) break;
+                if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).ETHERNET)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new Ethernet().jinit_Ethernet_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).BRIDGE)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new Bridge().jinit_Bridge_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).IDE)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new HardDriveController().jinit_HardDriveController_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).MULTIMEDIA)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new Media().jinit_Media_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).SCSI)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new HardDriveController().jinit_HardDriveController_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).USB)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new Usb().jinit_Usb_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).VGA)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new Video().jinit_Video_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } else { if (JThrowable.pending !== null) break; if (JString.compareTo1(jsnn(component), JObject.jtoString(jnn(this.componentFactory).PCI)) == 0) { if (JThrowable.pending !== null) break;
+                    { const jrv = changetype<HardwareComponentInterface | null>(new PCI().jinit_PCI_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+                } } } } } } } } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            return changetype<HardwareComponentInterface | null>(new Unknown().jinit_Unknown_1(componentData));
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = changetype<HardwareComponentInterface | null>(new Unknown().jinit_Unknown_1(componentData)); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return new Unknown().jinit_Unknown_1(commonStrings!.EXCEPTION);
@@ -110,23 +115,24 @@
     
 
     getComponentType(component: string | null): string | null {
-        if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.ETHERNET)) >= 0) {
+        if (JThrowable.pending !== null) return null;
+        if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.ETHERNET)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.ETHERNET);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.BRIDGE)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.BRIDGE)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.BRIDGE);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.IDE)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.IDE)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.IDE);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.MULTIMEDIA)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.MULTIMEDIA)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.MULTIMEDIA);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.SCSI)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.SCSI)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.SCSI);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.USB)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.USB)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.USB);
-        } else if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.VGA)) >= 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.indexOf1(component, JObject.jtoString(this.componentFactory!.VGA)) >= 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.VGA);
-        } else if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.PCI)) == 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.compareTo1(component, JObject.jtoString(this.componentFactory!.PCI)) == 0) { if (JThrowable.pending !== null) return null;
             return JObject.jtoString(this.componentFactory!.PCI);
-        } if (JThrowable.pending !== null) return null;
+        } } } } } } } } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(this.componentFactory!.UNKNOWN);
     }
 }

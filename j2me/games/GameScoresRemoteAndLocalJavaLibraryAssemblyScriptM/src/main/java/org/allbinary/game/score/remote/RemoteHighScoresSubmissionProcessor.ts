@@ -44,6 +44,7 @@
     
 
     jinit_RemoteHighScoresSubmissionProcessor_0(): RemoteHighScoresSubmissionProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RemoteHighScoresSubmissionProcessor();
         return this;
@@ -51,24 +52,25 @@
     
 
     process(remoteHighScores: RemoteHighScores | null, abeClientInformation: AbeClientInformationInterface | null, highScore: HighScore | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF("Begin Remote HighScores Submission", this, this.commonStrings!.PROCESS); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF("Begin Remote HighScores Submission", this, jnn(this.commonStrings).PROCESS); if (JThrowable.pending !== null) break;
             let gameInfoData: GameInfoData | null = GameInfoData.getInstance(); if (JThrowable.pending !== null) break;
-            let hashtable: ABHashtable | null = abeClientInformation!.toHashtable(); if (JThrowable.pending !== null) break;
-            HashtableUtil.getInstance()!.putAll(highScore!.getGameInfo()!.toHashtable(), hashtable); if (JThrowable.pending !== null) break;
-            hashtable!.put(RemoteHighScoresData.getInstance()!.CUSTOMER_USER_NAME, "None"); if (JThrowable.pending !== null) break;
-            hashtable!.put(RemoteHighScoresData.getInstance()!.DISPLAY_NAME, highScore!.getName()); if (JThrowable.pending !== null) break;
-            hashtable!.put(gameInfoData!.SOFTWARE_INFORMATION, JObject.jtoString(remoteHighScores!.getSoftwareInformation())); if (JThrowable.pending !== null) break;
-            hashtable!.put(remoteHighScores!.ASCENDING, JObject.jtoString(remoteHighScores!.getAscending())); if (JThrowable.pending !== null) break;
+            let hashtable: ABHashtable | null = jnn(abeClientInformation).toHashtable(); if (JThrowable.pending !== null) break;
+            jnn(HashtableUtil.getInstance()).putAll(jnn(jnn(highScore).getGameInfo()).toHashtable(), hashtable); if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(RemoteHighScoresData.getInstance()).CUSTOMER_USER_NAME; if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, "None"); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(RemoteHighScoresData.getInstance()).DISPLAY_NAME; const jarg2 = jnn(highScore).getName(); if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(gameInfoData).SOFTWARE_INFORMATION; const jarg2 = JObject.jtoString(jnn(remoteHighScores).getSoftwareInformation()); if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(remoteHighScores).ASCENDING; const jarg2 = JObject.jtoString(jnn(remoteHighScores).getAscending()); if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, jarg2); } if (JThrowable.pending !== null) break;
             let displayInfoSingleton: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) break;
-            hashtable!.put(displayInfoSingleton!.ORIENTATION, BooleanFactory.getInstance()!.toStringb(displayInfoSingleton!.isPortrait())); if (JThrowable.pending !== null) break;
-            hashtable!.put(RemoteHighScoresData.getInstance()!.GAME_CONFIGURATION, JObject.jtoString(GameConfigurationCentral.getInstance())); if (JThrowable.pending !== null) break;
-            hashtable!.put(RemoteHighScoresData.getInstance()!.SCORE, JLong.toString1(highScore!.getScore())); if (JThrowable.pending !== null) break;
-            if (XmlRpcAbeClient.isOnline) {
-                let resultHashtable: ABHashtable | null = changetype<ABHashtable | null>(new XmlRpcRemoteHighScoresClient().jinit_XmlRpcRemoteHighScoresClient_3(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process")!.get_2(hashtable, this.noCrypt)); if (JThrowable.pending !== null) break;
-                remoteHighScores!.update(resultHashtable); if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(displayInfoSingleton).ORIENTATION; const jarg2 = jnn(BooleanFactory.getInstance()).toStringb(jnn(displayInfoSingleton).isPortrait()); if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(RemoteHighScoresData.getInstance()).GAME_CONFIGURATION; const jarg2 = JObject.jtoString(GameConfigurationCentral.getInstance()); if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            { const jarg1 = jnn(RemoteHighScoresData.getInstance()).SCORE; const jarg2 = JLong.toString1(jnn(highScore).getScore()); if (JThrowable.pending !== null) break; jnn(hashtable).put(jarg1, jarg2); } if (JThrowable.pending !== null) break;
+            if (XmlRpcAbeClient.isOnline) { if (JThrowable.pending !== null) break;
+                let resultHashtable: ABHashtable | null = changetype<ABHashtable | null>(jnn(new XmlRpcRemoteHighScoresClient().jinit_XmlRpcRemoteHighScoresClient_3(abeClientInformation, "highscoresubmissionservicessl.php", "HighScoreSubmissionService.process")).get_2(hashtable, this.noCrypt)); if (JThrowable.pending !== null) break;
+                jnn(remoteHighScores).update(resultHashtable); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.PROCESS, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

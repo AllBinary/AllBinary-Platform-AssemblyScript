@@ -37,6 +37,7 @@
     
 
     jinit_GameAdStateBase_1(adConfiguration: AdConfiguration | null): GameAdStateBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameAdStateBase();
         this.adConfigurationP = adConfiguration;
@@ -49,6 +50,7 @@
     
 
     onStart(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.init(); if (JThrowable.pending !== null) return;
     }
     
@@ -76,7 +78,8 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
@@ -125,6 +128,7 @@
     
 
     setOkayToShowAds(okayToShowAds: bool): void {
+        if (JThrowable.pending !== null) return;
         this.okayToShowAdsP = okayToShowAds;
     }
     

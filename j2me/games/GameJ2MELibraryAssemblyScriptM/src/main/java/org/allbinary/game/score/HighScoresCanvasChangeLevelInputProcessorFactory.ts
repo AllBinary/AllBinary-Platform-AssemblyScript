@@ -29,6 +29,7 @@
     
 
     getInstance1(highScoresCanvas: HighScoresCanvas | null): HighScoresCanvasInputProcessor | null {
+        if (JThrowable.pending !== null) return null;
         return new HighScoresCanvasLevelChangeInputProcessor().jinit_HighScoresCanvasLevelChangeInputProcessor_1(highScoresCanvas);
     }
 }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FileFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileFactory.jclinitDone = true;
         FileFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,20 +56,23 @@
     
 
     getInstance1(filePath: string | null): AbFile | null {
+        if (JThrowable.pending !== null) return null;
         return AbFile.createAbFileFromRawPath(filePath);
     }
     
 
     getInstance2(file: AbFile | null, childFilePath: string | null): AbFile | null {
+        if (JThrowable.pending !== null) return null;
         return AbFile.createAbFileWithChild(file, childFilePath);
     }
     
 
     isFile(path: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         let file: AbFile | null = AbFile.createAbFile(path); if (JThrowable.pending !== null) return false;
-        if (file!.exists()) {
+        if (file!.exists()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

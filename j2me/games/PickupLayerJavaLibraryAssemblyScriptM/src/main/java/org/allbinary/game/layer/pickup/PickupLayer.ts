@@ -39,14 +39,15 @@
     jfields_PickupLayer(): void {
     this.pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
     this.destroyed = false;
-    this.animationInterface = NullAnimationFactory.getFactoryInstance()!.getInstance1(0);
+    this.animationInterface = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0);
     }
     
 
     jinit_PickupLayer_7(name: string | null, remoteInfo: RemoteInfo | null, total: i32, pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface | null, animationInterface: Animation | null, rectangle: Rectangle | null, viewPosition: ViewPositionBase | null): PickupLayer {
-        super.jinit_MultiPlayerGameLayer_5(remoteInfo, BasicGroupFactory.getInstance()!.NONE_ARRAY, name, rectangle, viewPosition);
-        this.jfields_PickupLayer();
-        this.setCollidableInferface(CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance()!.createBehavior()); if (JThrowable.pending !== null) return this;
+        if (JThrowable.pending !== null) return this;
+        super.jinit_MultiPlayerGameLayer_5(remoteInfo, jnp<BasicGroupFactory | null>(BasicGroupFactory.getInstance()).NONE_ARRAY, name, rectangle, viewPosition);
+        this.jfields_PickupLayer(); if (JThrowable.pending !== null) return this;
+        this.setCollidableInferface(jnp<CollidableAlwaysPickupNeverCollideBehaviorFactory | null>(CollidableAlwaysPickupNeverCollideBehaviorFactory.getInstance()).createBehavior()); if (JThrowable.pending !== null) return this;
         this.setLayerWidth(10); if (JThrowable.pending !== null) return this;
         this.setLayerHeight(10); if (JThrowable.pending !== null) return this;
         this.init(pickedUpLayerInterfaceFactoryInterface, animationInterface); if (JThrowable.pending !== null) return this;
@@ -55,6 +56,7 @@
     
 
     init(pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface | null, animationInterface: Animation | null): void {
+        if (JThrowable.pending !== null) return;
         this.pickedUpLayerInterfaceFactoryInterface = pickedUpLayerInterfaceFactoryInterface;
         this.animationInterface = animationInterface;
         this.setDestroyed(false); if (JThrowable.pending !== null) return;
@@ -62,11 +64,13 @@
     
 
     initXYZ(x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setPosition(x, y, z); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let viewPosition: ViewPositionBase | null = this.getViewPosition(); if (JThrowable.pending !== null) return;
         let viewX: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) return;
         let viewY: i32 = viewPosition!.getY(); if (JThrowable.pending !== null) return;
@@ -75,6 +79,7 @@
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let viewPosition: ViewPositionBase | null = this.getViewPosition(); if (JThrowable.pending !== null) return;
         let viewX: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) return;
         let viewY: i32 = viewPosition!.getY(); if (JThrowable.pending !== null) return;
@@ -88,6 +93,7 @@
     
 
     setPickedUp(): void {
+        if (JThrowable.pending !== null) return;
         this.setDestroyed(true); if (JThrowable.pending !== null) return;
     }
     
@@ -98,9 +104,10 @@
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.destroyed = destroyed;
-        if (this.isDestroyed()) {
-            DestroyedLayerProcessor.getInstance()!.add(this); if (JThrowable.pending !== null) return;
+        if (this.isDestroyed()) { if (JThrowable.pending !== null) return;
+            jnp<BasicLayerProcessor | null>(DestroyedLayerProcessor.getInstance()).add(this); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -115,6 +122,7 @@
     
 
     set(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         let openGLSurfaceChangedInterface: OpenGLSurfaceChangedInterface | null = changetype<OpenGLSurfaceChangedInterface | null>(this.animationInterface);
         openGLSurfaceChangedInterface!.set(gl); if (JThrowable.pending !== null) return;
     }

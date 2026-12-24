@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (BoundsChangeEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); BoundsChangeEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BoundsChangeEventHandler.jclinitDone = true;
         BoundsChangeEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -46,6 +49,7 @@
     
 
     jinit_BoundsChangeEventHandler_0(): BoundsChangeEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
@@ -57,6 +61,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let boundsChangeEventListener: BoundsChangeEventListener | null = changetype<BoundsChangeEventListener | null>(eventListenerInterface);
         boundsChangeEventListener!.onBoundsChangeEvent(changetype<BoundsChangeEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

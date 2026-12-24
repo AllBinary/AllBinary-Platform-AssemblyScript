@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullRecordFilter.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRecordFilter.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRecordFilter.jclinitDone = true;
         NullRecordFilter.jclinit_NULL_RECORD_FILTER(); if (JThrowable.pending !== null) return;
     }

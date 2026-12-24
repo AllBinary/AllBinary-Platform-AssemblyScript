@@ -33,6 +33,7 @@
     
 
     jinit_GeologicalGeographicMapCellPositionFactory_1(resourcePerMapCellType: StaticArray<i32> | null): GeologicalGeographicMapCellPositionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeologicalGeographicMapCellPositionFactory();
         this.resourcePerMapCellType = resourcePerMapCellType;
@@ -41,8 +42,9 @@
     
 
     getInstance7(geographicMapInterface: BasicGeographicMap | null, i_column: i32, i_row: i32, columns: i32, rows: i32, width: i32, height: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let tiledLayer: AllBinaryTiledLayer | null = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return null;
-        let resources: i32 = this.resourcePerMapCellType![tiledLayer!.getCell(i_column, i_row)] + MyRandomFactory.getInstance()!.getAbsoluteNextInt(1000); if (JThrowable.pending !== null) return null;
+        let resources: i32 = JArrays.get(this.resourcePerMapCellType, tiledLayer!.getCell(i_column, i_row)) + jnp<MyRandomFactory | null>(MyRandomFactory.getInstance()).getAbsoluteNextInt(1000); if (JThrowable.pending !== null) return null;
         return new GeologicalGeographicMapCellPosition().jinit_GeologicalGeographicMapCellPosition_7(i_column, i_row, columns, rows, width, height, new GeologicalResource().jinit_GeologicalResource_1(resources));
     }
 }

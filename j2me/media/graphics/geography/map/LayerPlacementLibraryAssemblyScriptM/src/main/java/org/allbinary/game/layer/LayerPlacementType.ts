@@ -28,6 +28,7 @@
     
 
     jinit_LayerPlacementType_1(type: i32): LayerPlacementType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LayerPlacementType();
         this.type = type;
@@ -41,6 +42,7 @@
     
 
     setType(type: i32): void {
+        if (JThrowable.pending !== null) return;
         this.type = type;
     }
 }

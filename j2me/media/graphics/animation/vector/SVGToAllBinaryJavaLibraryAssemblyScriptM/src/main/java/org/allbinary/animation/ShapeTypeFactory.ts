@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ShapeTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ShapeTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ShapeTypeFactory.jclinitDone = true;
         ShapeTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -65,11 +68,12 @@
     
 
     jinit_ShapeTypeFactory_0(): ShapeTypeFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ShapeTypeFactory();
-        this.LINE = new ShapeType().jinit_ShapeType_1(this.KEY_LINE); if (JThrowable.pending !== null) return this;
-        this.CIRCLE = new ShapeType().jinit_ShapeType_1(this.KEY_CIRCLE); if (JThrowable.pending !== null) return this;
-        this.RECTANGLE = new ShapeType().jinit_ShapeType_1(this.KEY_RECTANGLE); if (JThrowable.pending !== null) return this;
+        { const jt = new ShapeType().jinit_ShapeType_1(this.KEY_LINE); if (JThrowable.pending !== null) return this; this.LINE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new ShapeType().jinit_ShapeType_1(this.KEY_CIRCLE); if (JThrowable.pending !== null) return this; this.CIRCLE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new ShapeType().jinit_ShapeType_1(this.KEY_RECTANGLE); if (JThrowable.pending !== null) return this; this.RECTANGLE = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

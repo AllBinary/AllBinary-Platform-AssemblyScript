@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (RepaintBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); RepaintBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RepaintBehavior.jclinitDone = true;
         RepaintBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -72,11 +75,12 @@
     
 
     onChangeRepaint(canvas: Canvas | null): void {
+        if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         let openGLFeatureFactory: OpenGLFeatureFactory | null = OpenGLFeatureFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (features!.isFeature(openGLFeatureFactory!.OPENGL)) {
-            DisplayInfoSingleton.getInstance()!.process(); if (JThrowable.pending !== null) return;
-        } else {
+        if (features!.isFeature(openGLFeatureFactory!.OPENGL)) { if (JThrowable.pending !== null) return;
+            jnp<DisplayInfoSingleton | null>(DisplayInfoSingleton.getInstance()).process(); if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
             let thread: JThread | null = new JThread().jinit_JThread_2(new RepaintRunnable().jinit_RepaintRunnable_1(canvas), this.NAME); if (JThrowable.pending !== null) return;
             thread!.start(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LogConfigData.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogConfigData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogConfigData.jclinitDone = true;
         LogConfigData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_LogConfigData_0(): LogConfigData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogConfigData();
         return this;

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (BottomLimiter.jclinitDone) return;
+        const jsaved = JThrowable.take(); BottomLimiter.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BottomLimiter.jclinitDone = true;
         BottomLimiter.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_BottomLimiter_0(): BottomLimiter {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BottomLimiter();
         return this;
@@ -68,20 +72,22 @@
     
 
     init(lower: i32, higher: i32): void {
+        if (JThrowable.pending !== null) return;
         this.lower = lower;
         this.higher = higher;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
-        let gameAdState: GameAdState | null = GameAdStateFactory.getInstance()!.getCurrentInstance(); if (JThrowable.pending !== null) return;
-        if (gameAdState!.isShowingAt()) {
+        let gameAdState: GameAdState | null = jnp<GameAdStateFactory | null>(GameAdStateFactory.getInstance()).getCurrentInstance(); if (JThrowable.pending !== null) return;
+        if (gameAdState!.isShowingAt()) { if (JThrowable.pending !== null) return;
             this.deltaY = this.higher;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.deltaY = this.lower;
         } if (JThrowable.pending !== null) return;
-        this.bottom = displayInfo!.getLastHeight() - this.deltaY; if (JThrowable.pending !== null) return;
+        { const jt = displayInfo!.getLastHeight() - this.deltaY; if (JThrowable.pending !== null) return; this.bottom = jt; }; if (JThrowable.pending !== null) return;
     }
     
 

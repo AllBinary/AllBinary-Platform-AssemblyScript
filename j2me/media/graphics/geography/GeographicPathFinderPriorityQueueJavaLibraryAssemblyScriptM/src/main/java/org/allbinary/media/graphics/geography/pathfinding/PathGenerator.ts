@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PathGenerator.jclinitDone) return;
+        const jsaved = JThrowable.take(); PathGenerator.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PathGenerator.jclinitDone = true;
         PathGenerator.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_PathGenerator_0(): PathGenerator {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -61,18 +65,21 @@
     
 
     getInstanceNoCache(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let geographicMapCellPositionBasicArrayList: BasicArrayList | null = this.create(geographicMapInterface, pathFindingInfo, totalPaths); if (JThrowable.pending !== null) return null;
         return geographicMapCellPositionBasicArrayList;
     }
     
 
     createList(geographicMapInterface: BasicGeographicMap | null, geographicMapCellHistory: GeographicMapCellHistory | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     create(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let startPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getStartPathFindingNodeList(); if (JThrowable.pending !== null) return null;
         let endPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getEndPathFindingNodeList(); if (JThrowable.pending !== null) return null;
         let geographicPathFinderInterface: GeographicPathFinderBase | null = pathFindingInfo!.getPathFinder(); if (JThrowable.pending !== null) return null;
@@ -82,6 +89,7 @@
     
 
     createN(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, totalPaths: i32, multipassState: MultipassState | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let startPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getStartPathFindingNodeList(); if (JThrowable.pending !== null) return null;
         let endPathFindingNodeList: BasicArrayList | null = pathFindingInfo!.getEndPathFindingNodeList(); if (JThrowable.pending !== null) return null;
         let geographicPathFinderInterface: GeographicPathFinderBase | null = pathFindingInfo!.getPathFinder(); if (JThrowable.pending !== null) return null;
@@ -91,6 +99,7 @@
     
 
     isValid(pathList: BasicArrayList | null, geographicMapCellHistory: GeographicMapCellHistory | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }

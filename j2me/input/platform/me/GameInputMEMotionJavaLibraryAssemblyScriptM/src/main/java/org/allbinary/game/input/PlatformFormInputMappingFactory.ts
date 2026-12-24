@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (PlatformFormInputMappingFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformFormInputMappingFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformFormInputMappingFactory.jclinitDone = true;
         PlatformFormInputMappingFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,7 +45,7 @@
         PlatformFormInputMappingFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        PlatformFormInputMappingFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        PlatformFormInputMappingFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     inputToGameKeyMapping: InputToGameKeyMapping | null = null;
@@ -60,26 +63,28 @@
     
 
     static getInstance(): PlatformFormInputMappingFactory | null {
-        if (PlatformFormInputMappingFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            PlatformFormInputMappingFactory.instance = new PlatformFormInputMappingFactory().jinit_PlatformFormInputMappingFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (PlatformFormInputMappingFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new PlatformFormInputMappingFactory().jinit_PlatformFormInputMappingFactory_0(); if (JThrowable.pending !== null) return null; PlatformFormInputMappingFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<PlatformFormInputMappingFactory | null>(PlatformFormInputMappingFactory.instance);
     }
     
 
     getOrCreate(): InputToGameKeyMapping | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            if (this.inputToGameKeyMapping == InputToGameKeyMapping.getNullInstance()) {
+            if (this.inputToGameKeyMapping == InputToGameKeyMapping.getNullInstance()) { if (JThrowable.pending !== null) break;
                 let inputToGameKeyMapping: InputToGameKeyMapping | null = new InputToGameKeyMapping().jinit_InputToGameKeyMapping_0(); if (JThrowable.pending !== null) break;
                 let gameKeyFactory: GameKeyFactory | null = GameKeyFactory.getInstance(); if (JThrowable.pending !== null) break;
-                inputToGameKeyMapping!.add(gameKeyFactory!.UP, gameKeyFactory!.UP); if (JThrowable.pending !== null) break;
-                inputToGameKeyMapping!.add(gameKeyFactory!.DOWN, gameKeyFactory!.DOWN); if (JThrowable.pending !== null) break;
-                inputToGameKeyMapping!.add(gameKeyFactory!.LEFT, gameKeyFactory!.LEFT); if (JThrowable.pending !== null) break;
-                inputToGameKeyMapping!.add(gameKeyFactory!.RIGHT, gameKeyFactory!.RIGHT); if (JThrowable.pending !== null) break;
-                inputToGameKeyMapping!.add(gameKeyFactory!.KEY_NUM1, gameKeyFactory!.GAME_A); if (JThrowable.pending !== null) break;
+                jnn(inputToGameKeyMapping).add(jnn(gameKeyFactory).UP, jnn(gameKeyFactory).UP); if (JThrowable.pending !== null) break;
+                jnn(inputToGameKeyMapping).add(jnn(gameKeyFactory).DOWN, jnn(gameKeyFactory).DOWN); if (JThrowable.pending !== null) break;
+                jnn(inputToGameKeyMapping).add(jnn(gameKeyFactory).LEFT, jnn(gameKeyFactory).LEFT); if (JThrowable.pending !== null) break;
+                jnn(inputToGameKeyMapping).add(jnn(gameKeyFactory).RIGHT, jnn(gameKeyFactory).RIGHT); if (JThrowable.pending !== null) break;
+                jnn(inputToGameKeyMapping).add(jnn(gameKeyFactory).KEY_NUM1, jnn(gameKeyFactory).GAME_A); if (JThrowable.pending !== null) break;
                 this.inputToGameKeyMapping = inputToGameKeyMapping;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;

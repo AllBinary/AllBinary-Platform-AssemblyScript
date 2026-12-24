@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FileData.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileData.jclinitDone = true;
         FileData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -83,6 +86,7 @@
     
 
     jinit_FileData_0(): FileData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FileData();
         return this;

@@ -27,6 +27,7 @@
     
 
     jinit_MultiPlayerGameLayer_5(remoteInfo: RemoteInfo | null, groupInterface: StaticArray<Group | null> | null, name: string | null, layerInfo: Rectangle | null, viewPosition: ViewPositionBase | null): MultiPlayerGameLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableDestroyableDamageableLayer_4(groupInterface, name, layerInfo, viewPosition);
         return this;
     }

@@ -28,6 +28,7 @@
     
 
     getInstance(): ViewPositionBase | null {
+        if (JThrowable.pending !== null) return null;
         return ViewPosition.getInstanceD();
     }
 }

@@ -24,6 +24,7 @@
     
 
     jinit_ViewPositionEvent_1(anyType: Object | null): ViewPositionEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         return this;
     }

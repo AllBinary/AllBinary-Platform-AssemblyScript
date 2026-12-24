@@ -35,11 +35,12 @@
     
 
     static copy(backupFile: AbFile | null, backupFileBak: AbFile | null): void {
-        let line: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let line: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return;
         let tmpOut: JBufferedWriter | null = new JBufferedWriter().jinit_JBufferedWriter_1(new JFileWriter().jinit_JFileWriter_1(AbFileNativeUtil.get(backupFileBak))); if (JThrowable.pending !== null) return;
         let tmpIn: JBufferedReader | null = new JBufferedReader().jinit_JBufferedReader_1(new JFileReader().jinit_JFileReader_1(AbFileNativeUtil.get(backupFile))); if (JThrowable.pending !== null) return;
-        while (tmpIn!.ready()) {
-            line = tmpIn!.readLine(); if (JThrowable.pending !== null) return;
+        while ((tmpIn!.ready()) && JThrowable.pending === null) {
+            { const jt = tmpIn!.readLine(); if (JThrowable.pending !== null) return; line = jt; }; if (JThrowable.pending !== null) return;
             tmpOut!.write3(line, 0, JString.length0(line)); if (JThrowable.pending !== null) return;
             tmpOut!.newLine(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

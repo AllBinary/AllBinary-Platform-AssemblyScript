@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GameStatisticsFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameStatisticsFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameStatisticsFactory.jclinitDone = true;
         GameStatisticsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,7 +64,8 @@
     
 
     add(string: string | null): void {
-        if (this.stringBuffer!.length() > 12000) {
+        if (JThrowable.pending !== null) return;
+        if (this.stringBuffer!.length() > 12000) { if (JThrowable.pending !== null) return;
             this.stringBuffer!.delete_(0, this.stringBuffer!.length()); if (JThrowable.pending !== null) return;
             this.stringBuffer!.append("Old Stats Cleared"); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -70,7 +74,8 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(super.toString())!.append(JObject.jtoString(this.stringBuffer)));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(super.toString())).append(JObject.jtoString(this.stringBuffer)));
     }
 }
 

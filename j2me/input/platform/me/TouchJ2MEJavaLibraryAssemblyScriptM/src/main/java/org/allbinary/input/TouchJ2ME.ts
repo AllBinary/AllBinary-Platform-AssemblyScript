@@ -39,18 +39,20 @@
     
 
     jinit_TouchJ2ME_0(): TouchJ2ME {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchJ2ME();
-        let motionGesturesHandler: BasicMotionGesturesHandler | null = this.motionRecognizer!.getMotionGestureRecognizer()!.getMotionGesturesHandler(); if (JThrowable.pending !== null) return this;
+        let motionGesturesHandler: BasicMotionGesturesHandler | null = jnp<MotionGestureRecognizer | null>(this.motionRecognizer!.getMotionGestureRecognizer()).getMotionGesturesHandler(); if (JThrowable.pending !== null) return this;
         motionGesturesHandler!.addListenerInterface(new GameMotionGestureListener().jinit_GameMotionGestureListener_1(MotionGestureReceiveInterfaceFactory.getInstance())); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     pointerDragged(x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.motionRecognizer!.processDraggedMotionEvent(x, y, this.DEVICE_ID, 0); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.motionRecognizer).processDraggedMotionEvent(x, y, this.DEVICE_ID, 0); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "pointerDragged", e); if (JThrowable.pending !== null) return;
@@ -59,9 +61,10 @@
     
 
     pointerPressed(x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.motionRecognizer!.processStartMotionEvent(x, y, this.DEVICE_ID, 0); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.motionRecognizer).processStartMotionEvent(x, y, this.DEVICE_ID, 0); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "pointerPressed", e); if (JThrowable.pending !== null) return;
@@ -70,9 +73,10 @@
     
 
     pointerReleased(x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.motionRecognizer!.processEndMotionEvent(x, y, this.DEVICE_ID, 0); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.motionRecognizer).processEndMotionEvent(x, y, this.DEVICE_ID, 0); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "pointerReleased", e); if (JThrowable.pending !== null) return;

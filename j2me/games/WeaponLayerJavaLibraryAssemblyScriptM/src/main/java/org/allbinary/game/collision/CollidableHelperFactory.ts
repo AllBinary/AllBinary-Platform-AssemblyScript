@@ -31,9 +31,10 @@
     
 
     static getInstance(): CollisionHelper | null {
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.COLLISIONS_WITH_SOURCE)) {
+        if (JThrowable.pending !== null) return null;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).COLLISIONS_WITH_SOURCE)) { if (JThrowable.pending !== null) return null;
             return new CollisionHelper().jinit_CollisionHelper_1(AllBinaryLayer.NULL_ALLBINARY_LAYER);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return new SourceCollisionHelper().jinit_SourceCollisionHelper_1(AllBinaryLayer.NULL_ALLBINARY_LAYER);
         } if (JThrowable.pending !== null) return null;
         return null;

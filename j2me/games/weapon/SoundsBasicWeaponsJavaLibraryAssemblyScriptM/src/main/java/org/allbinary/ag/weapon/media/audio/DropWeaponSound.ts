@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (DropWeaponSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); DropWeaponSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DropWeaponSound.jclinitDone = true;
         DropWeaponSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -45,6 +48,7 @@
     
 
     jinit_DropWeaponSound_0(): DropWeaponSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/mine.wav");
         return this;
     }

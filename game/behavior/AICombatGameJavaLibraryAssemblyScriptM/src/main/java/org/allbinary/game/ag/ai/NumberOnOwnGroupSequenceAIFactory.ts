@@ -43,10 +43,11 @@
     
 
     getInstance4(hashtable: ABHashtable | null, artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
-        let integerArray: StaticArray<JInteger | null> | null = NumberInSameGroupSequence.getInstance()!.NUMBER_ON_SAME_TEAM_SEQUENCE; if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let integerArray: StaticArray<JInteger | null> | null = jnp<NumberInSameGroupSequence | null>(NumberInSameGroupSequence.getInstance()).NUMBER_ON_SAME_TEAM_SEQUENCE; if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < integerArray!.length; index++) {
-            let integerCanBeNull: Object | null = changetype<Object | null>(hashtable!.get(changetype<Object | null>(integerArray![index]))); if (JThrowable.pending !== null) return null;
+            let integerCanBeNull: Object | null = changetype<Object | null>(hashtable!.get(changetype<Object | null>(JArrays.get(integerArray, index)))); if (JThrowable.pending !== null) return null;
             if (integerCanBeNull == null) {
                 break;
             }
@@ -60,16 +61,16 @@
         stringBuffer!.append(" + 1"); if (JThrowable.pending !== null) return null;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) return null;
-        if (artificialIntelligenceInterface!.length - 1 > list!.size()) {
+        if (artificialIntelligenceInterface!.length - 1 > list!.size()) { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1("Not enough AI properties.")); return null; }
         } if (JThrowable.pending !== null) return null;
-        if (artificialIntelligenceInterface!.length - 1 < list!.size()) {
+        if (artificialIntelligenceInterface!.length - 1 < list!.size()) { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1("Too Many AI properties.")); return null; }
         } if (JThrowable.pending !== null) return null;
         let numberOnSameTeam: StaticArray<JInteger | null> | null = new StaticArray<JInteger | null>(list!.size()); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < numberOnSameTeam!.length; index++) {
-            numberOnSameTeam![index] = changetype<JInteger | null>(list!.objectArray![index]);
-        }
+            JArrays.put(numberOnSameTeam, index, changetype<JInteger | null>(JArrays.get(list!.objectArray, index))); if (JThrowable.pending !== null) return null;
+        } if (JThrowable.pending !== null) return null;
         return new NumberOnOwnGroupSequenceAI().jinit_NumberOnOwnGroupSequenceAI_4(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
     }
 }

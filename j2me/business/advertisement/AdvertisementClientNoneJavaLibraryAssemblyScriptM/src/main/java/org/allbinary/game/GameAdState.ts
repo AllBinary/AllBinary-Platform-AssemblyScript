@@ -29,8 +29,9 @@
     
 
     jinit_GameAdState_1(adConfiguration: AdConfiguration | null): GameAdState {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameAdStateBase_1(adConfiguration);
-        VirtualKeyboardEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        jnp<VirtualKeyboardEventHandler | null>(VirtualKeyboardEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -40,6 +41,7 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
+        if (JThrowable.pending !== null) return;
         super.onEvent(eventObject); if (JThrowable.pending !== null) return;
     }
 }

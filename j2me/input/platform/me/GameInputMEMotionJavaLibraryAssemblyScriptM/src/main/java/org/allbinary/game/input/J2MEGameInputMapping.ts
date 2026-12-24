@@ -26,26 +26,29 @@
     
 
     jinit_J2MEGameInputMapping_0(): J2MEGameInputMapping {
-        super.jinit_PersistentInputMapping_1(GamePersistanceStrings.getInstance()!.SAVED_INPUT_CONFIGURATION_RECORD_ID);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_PersistentInputMapping_1(jnp<GamePersistanceStrings | null>(GamePersistanceStrings.getInstance()).SAVED_INPUT_CONFIGURATION_RECORD_ID); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(abeClientInformation: AbeClientInformationInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.INIT); if (JThrowable.pending !== null) return;
-        J2MEKeyFactory.getInstance()!.init(); if (JThrowable.pending !== null) return;
+        jnp<J2MEKeyFactory | null>(J2MEKeyFactory.getInstance()).init(); if (JThrowable.pending !== null) return;
         super.init(abeClientInformation); if (JThrowable.pending !== null) return;
-        if (this.getTotalMapped() == 0 || this.isDefaultNew()) {
-            this.getInputMapping()!.addMapping(this.getDefault()); if (JThrowable.pending !== null) return;
+        if (this.getTotalMapped() == 0 || this.isDefaultNew()) { if (JThrowable.pending !== null) return;
+            jnp(this.getInputMapping()).addMapping(this.getDefault()); if (JThrowable.pending !== null) return;
             this.save(abeClientInformation); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isDelete(input: Input | null): bool {
-        if (input == GameKeyFactory.getInstance()!.GAME_D) {
+        if (JThrowable.pending !== null) return false;
+        if (input == jnp<GameKeyFactory | null>(GameKeyFactory.getInstance()).GAME_D) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

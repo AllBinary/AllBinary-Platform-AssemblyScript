@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (CacheTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CacheTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CacheTypeFactory.jclinitDone = true;
         CacheTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -33,10 +36,10 @@
     CACHE_VECTOR: CacheType | null = null;
 
     jfields_CacheTypeFactory(): void {
-    this.NO_CACHE = new CacheType().jinit_CacheType_2(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
-    this.CACHE = new CacheType().jinit_CacheType_2(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
-    this.SET = new CacheType().jinit_CacheType_2(StringUtil.getInstance()!.EMPTY_STRING, "Set");
-    this.CACHE_VECTOR = new CacheType().jinit_CacheType_2(StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING);
+    this.NO_CACHE = new CacheType().jinit_CacheType_2(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
+    this.CACHE = new CacheType().jinit_CacheType_2(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
+    this.SET = new CacheType().jinit_CacheType_2(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, "Set");
+    this.CACHE_VECTOR = new CacheType().jinit_CacheType_2(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     }
 
     jinit_CacheTypeFactory_0(): CacheTypeFactory {

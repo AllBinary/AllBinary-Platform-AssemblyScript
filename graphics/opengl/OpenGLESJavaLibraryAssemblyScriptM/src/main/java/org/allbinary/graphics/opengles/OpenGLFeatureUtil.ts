@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (OpenGLFeatureUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLFeatureUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLFeatureUtil.jclinitDone = true;
         OpenGLFeatureUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,12 +57,13 @@
     
 
     jinit_OpenGLFeatureUtil_0(): OpenGLFeatureUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OpenGLFeatureUtil();
         let openGLConfiguration: OpenGLConfiguration | null = OpenGLConfiguration.getInstance(); if (JThrowable.pending !== null) return this;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return this;
         let openGLFeatureFactory: OpenGLFeatureFactory | null = OpenGLFeatureFactory.getInstance(); if (JThrowable.pending !== null) return this;
-        this.anyThreed = openGLConfiguration!.isOpenGL() && (features!.isFeature(openGLFeatureFactory!.OPENGL_2D_AND_3D) || features!.isFeature(openGLFeatureFactory!.OPENGL_3D)); if (JThrowable.pending !== null) return this;
+        { const jt = openGLConfiguration!.isOpenGL() && (features!.isFeature(openGLFeatureFactory!.OPENGL_2D_AND_3D) || features!.isFeature(openGLFeatureFactory!.OPENGL_3D)); if (JThrowable.pending !== null) return this; this.anyThreed = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     

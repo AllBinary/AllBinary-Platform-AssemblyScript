@@ -29,6 +29,7 @@
     
 
     jinit_SpecialGameInputProcessor_1(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null): SpecialGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameInputProcessor_0();
         this.jfields_SpecialGameInputProcessor();
         this.collidableDestroyableDamageableLayer = collidableDestroyableDamageableLayer;

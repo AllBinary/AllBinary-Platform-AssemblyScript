@@ -23,12 +23,14 @@
     
 
     jinit_PoolInterfaceFactory_0(): PoolInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getInstance3(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface | null, poolType: PoolType | null, cachePolicy: CachePolicy | null): PoolInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(jstr("No Such PoolType: ") + jstr(JObject.jtoString(poolType)))); return null; }
         return null;
     }

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (PickedUpLayerInterfaceFactoryBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); PickedUpLayerInterfaceFactoryBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PickedUpLayerInterfaceFactoryBase.jclinitDone = true;
         PickedUpLayerInterfaceFactoryBase.jclinit_NULL_PICKED_UP_LAYER_FACTORY_BASE(); if (JThrowable.pending !== null) return;
     }
@@ -50,18 +53,21 @@
     
 
     getIconLayer(): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getAnimationInterface(): Animation | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getPickedUpLayerType(): PickedUpLayerType | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

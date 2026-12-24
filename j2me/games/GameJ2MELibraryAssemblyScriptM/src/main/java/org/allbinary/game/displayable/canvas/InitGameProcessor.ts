@@ -32,6 +32,7 @@
     
 
     jinit_InitGameProcessor_1(gameCanvas: AllBinaryGameCanvas | null): InitGameProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_InitGameProcessor();
         this.gameCanvas = gameCanvas;
@@ -40,7 +41,8 @@
     
 
     process(): void {
-        if (ProgressCanvasFactory.getInstance()!.isInGame()) {
+        if (JThrowable.pending !== null) return;
+        if (jnp(ProgressCanvasFactory.getInstance()).isInGame()) { if (JThrowable.pending !== null) return;
             this.gameCanvas!.setProcessGameProcessorInit(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

@@ -23,6 +23,7 @@
     
 
     jinit_BasicArrayListResetablePool_1(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface | null): BasicArrayListResetablePool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AbstractArrayListPool_1(cacheableInterfaceFactoryInterface);
         return this;
     }
@@ -33,6 +34,7 @@
     
 
     remove(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         let size: i32 = this.buffers!.size(); if (JThrowable.pending !== null) return null;
         if (size > 0) {
             return changetype<CacheableInterface | null>(this.buffers!.removeAt(size - 1));

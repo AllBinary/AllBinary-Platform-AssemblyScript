@@ -76,46 +76,47 @@
     
 
     jinit_BasicTouchButtonCellPositionFactory_0(): BasicTouchButtonCellPositionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicTouchButtonCellPositionFactory();
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
         let touchButtonLocationHelper: TouchButtonLocationHelper | null = new TouchButtonLocationHelper().jinit_TouchButtonLocationHelper_0(); if (JThrowable.pending !== null) return this;
         let cellPositionFactory: CellPositionFactory | null = CellPositionFactory.getInstance(); if (JThrowable.pending !== null) return this;
         cellPositionFactory!.init(touchButtonLocationHelper!.getTotalColumns(), touchButtonLocationHelper!.getTotalRows()); if (JThrowable.pending !== null) return this;
-        this.TOP_LEFT = cellPositionFactory!.getInstanceColRow(0, 0); if (JThrowable.pending !== null) return this;
-        this.TOP_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, 0); if (JThrowable.pending !== null) return this;
-        this.BOTTOM_LEFT = cellPositionFactory!.getInstanceColRow(0, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this;
-        this.BOTTOM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this;
-        this.BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 2, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this;
-        this.SECOND_FROM_BOTTOM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this;
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 2, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this;
-        this.BOTTOM_SECOND_FROM_LEFT = cellPositionFactory!.getInstanceColRow(1, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this;
-        this.SECOND_FROM_BOTTOM_LEFT = cellPositionFactory!.getInstanceColRow(0, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this;
-        this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = cellPositionFactory!.getInstanceColRow(1, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this;
-        if (touchButtonLocationHelper!.getTotalRows() > 2) {
-            this.SECOND_FROM_TOP_LEFT = cellPositionFactory!.getInstanceColRow(0, 1); if (JThrowable.pending !== null) return this;
-            this.SECOND_FROM_TOP_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, 1); if (JThrowable.pending !== null) return this;
-        } else {
+        { const jt = cellPositionFactory!.getInstanceColRow(0, 0); if (JThrowable.pending !== null) return this; this.TOP_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, 0); if (JThrowable.pending !== null) return this; this.TOP_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(0, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this; this.BOTTOM_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this; this.BOTTOM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 2, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this; this.BOTTOM_SECOND_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this; this.SECOND_FROM_BOTTOM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 2, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this; this.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(1, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this; this.BOTTOM_SECOND_FROM_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(0, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this; this.SECOND_FROM_BOTTOM_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = cellPositionFactory!.getInstanceColRow(1, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this; this.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        if (touchButtonLocationHelper!.getTotalRows() > 2) { if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(0, 1); if (JThrowable.pending !== null) return this; this.SECOND_FROM_TOP_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, 1); if (JThrowable.pending !== null) return this; this.SECOND_FROM_TOP_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
             this.SECOND_FROM_TOP_LEFT = cellPositionFactory!.NONE;
             this.SECOND_FROM_TOP_RIGHT = cellPositionFactory!.NONE;
         } if (JThrowable.pending !== null) return this;
-        if (touchButtonLocationHelper!.getTotalRows() >= 4) {
-            this.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 3); if (JThrowable.pending !== null) return this;
-            this.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 4); if (JThrowable.pending !== null) return this;
-            this.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory!.getInstanceColRow(0, touchButtonLocationHelper!.getTotalRows() - 3); if (JThrowable.pending !== null) return this;
-        } else {
+        if (touchButtonLocationHelper!.getTotalRows() >= 4) { if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 3); if (JThrowable.pending !== null) return this; this.THIRD_FROM_BOTTOM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 1, touchButtonLocationHelper!.getTotalRows() - 4); if (JThrowable.pending !== null) return this; this.FOURTH_FROM_BOTTOM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(0, touchButtonLocationHelper!.getTotalRows() - 3); if (JThrowable.pending !== null) return this; this.THIRD_FROM_BOTTOM_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
             this.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory!.NONE;
             this.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory!.NONE;
             this.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory!.NONE;
         } if (JThrowable.pending !== null) return this;
-        if (touchButtonLocationHelper!.getTotalColumns() >= 4) {
-            this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 3, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this;
-            this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 4, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this;
-            this.BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 3, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this;
-            this.BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 4, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this;
-            this.TOP_SECOND_FROM_LEFT = cellPositionFactory!.getInstanceColRow(1, 0); if (JThrowable.pending !== null) return this;
-            this.TOP_SECOND_FROM_RIGHT = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 2, 0); if (JThrowable.pending !== null) return this;
-        } else {
+        if (touchButtonLocationHelper!.getTotalColumns() >= 4) { if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 3, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this; this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 4, touchButtonLocationHelper!.getTotalRows() - 2); if (JThrowable.pending !== null) return this; this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 3, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this; this.BOTTOM_THIRD_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 4, touchButtonLocationHelper!.getTotalRows() - 1); if (JThrowable.pending !== null) return this; this.BOTTOM_FOURTH_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(1, 0); if (JThrowable.pending !== null) return this; this.TOP_SECOND_FROM_LEFT = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = cellPositionFactory!.getInstanceColRow(touchButtonLocationHelper!.getTotalColumns() - 2, 0); if (JThrowable.pending !== null) return this; this.TOP_SECOND_FROM_RIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
             this.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory!.NONE;
             this.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory!.NONE;
             this.BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory!.NONE;

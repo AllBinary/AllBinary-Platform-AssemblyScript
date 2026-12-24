@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (LayerCoveringCellPositionsUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerCoveringCellPositionsUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerCoveringCellPositionsUtil.jclinitDone = true;
         LayerCoveringCellPositionsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,15 +67,17 @@
     
 
     getAllXY(geographicMapInterface: BasicGeographicMap | null, layerInterface: AllBinaryLayer | null, x: i32, y: i32, reusableList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let topLeftGeographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterface!.getCellPositionAtXY(x, y); if (JThrowable.pending !== null) return null;
         return this.getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList);
     }
     
 
     getAll(geographicMapInterface: BasicGeographicMap | null, topLeftGeographicMapCellPosition: GeographicMapCellPosition | null, layerInterface: AllBinaryLayer | null, reusableList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         reusableList!.clear(); if (JThrowable.pending !== null) return null;
-        let columns: i32 = layerInterface!.getWidth() / geographicMapInterface!.getAllBinaryTiledLayer()!.getCellWidth(); if (JThrowable.pending !== null) return null;
-        let rows: i32 = layerInterface!.getHeight() / geographicMapInterface!.getAllBinaryTiledLayer()!.getCellHeight(); if (JThrowable.pending !== null) return null;
+        let columns: i32 = jidiv(<i32>(layerInterface!.getWidth()), <i32>(jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getCellWidth())); if (JThrowable.pending !== null) return null;
+        let rows: i32 = jidiv(<i32>(layerInterface!.getHeight()), <i32>(jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getCellHeight())); if (JThrowable.pending !== null) return null;
         if (columns == 0) {
             columns = 1;
         }

@@ -52,23 +52,25 @@
     
 
     jinit_HorizontaRotationManeuverAI_2(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): HorizontaRotationManeuverAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_HorizontaRotationManeuverAI();
         let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface | null = changetype<RotationAnimationInterfaceCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return this;
-        this.rotationAnimationInterface = rotationAnimationInterfaceCompositeInterface!.getRotationAnimationInterface(); if (JThrowable.pending !== null) return this;
+        { const jt = rotationAnimationInterfaceCompositeInterface!.getRotationAnimationInterface(); if (JThrowable.pending !== null) return this; this.rotationAnimationInterface = jt; }; if (JThrowable.pending !== null) return this;
         let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface | null = changetype<VelocityInterfaceCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return this;
-        this.baseVelocityInterface = velocityInterfaceCompositeInterface!.getVelocityProperties(); if (JThrowable.pending !== null) return this;
+        { const jt = velocityInterfaceCompositeInterface!.getVelocityProperties(); if (JThrowable.pending !== null) return this; this.baseVelocityInterface = jt; }; if (JThrowable.pending !== null) return this;
         this.velocityInterface = changetype<VelocityInterface | null>(this.baseVelocityInterface);
         let rotationAnimationInterface: RotationAnimationInterface | null = changetype<RotationAnimationInterface | null>(this.rotationAnimationInterface);
-        let angleIncrementInfo: AngleIncrementInfo | null = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo(); if (JThrowable.pending !== null) return this;
+        let angleIncrementInfo: AngleIncrementInfo | null = jnp<AngleInfo | null>(rotationAnimationInterface!.getAngleInfoP()).getAngleIncrementInfo(); if (JThrowable.pending !== null) return this;
         rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME!.intValue()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     transition(): void {
+        if (JThrowable.pending !== null) return;
         let rotationAnimationInterface: RotationAnimationInterface | null = changetype<RotationAnimationInterface | null>(this.rotationAnimationInterface);
-        let angleIncrementInfo: AngleIncrementInfo | null = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo(); if (JThrowable.pending !== null) return;
+        let angleIncrementInfo: AngleIncrementInfo | null = jnp<AngleInfo | null>(rotationAnimationInterface!.getAngleInfoP()).getAngleIncrementInfo(); if (JThrowable.pending !== null) return;
         let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface | null = changetype<RotationAnimationInterfaceCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return;
         rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME!.intValue()); if (JThrowable.pending !== null) return;
         let allbinaryLayer: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
@@ -77,51 +79,54 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let rotationAnimationInterface: RotationAnimationInterface | null = (changetype<RotationAnimationInterface | null>(this.rotationAnimationInterface));
-        let angleIncrementInfo: AngleIncrementInfo | null = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo(); if (JThrowable.pending !== null) return;
+        let angleIncrementInfo: AngleIncrementInfo | null = jnp<AngleInfo | null>(rotationAnimationInterface!.getAngleInfoP()).getAngleIncrementInfo(); if (JThrowable.pending !== null) return;
         let frame: i32 = this.rotationAnimationInterface!.getFrame(); if (JThrowable.pending !== null) return;
         let ownerLayerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
-        if (ownerLayerInterface!.getXP() - ownerLayerInterface!.getWidth() <= 0 && frame == angleIncrementInfo!.LEFT_FRAME!.intValue()) {
+        if (ownerLayerInterface!.getXP() - ownerLayerInterface!.getWidth() <= 0 && frame == angleIncrementInfo!.LEFT_FRAME!.intValue()) { if (JThrowable.pending !== null) return;
             this.reverse(); if (JThrowable.pending !== null) return;
             this.drop(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
-        if (ownerLayerInterface!.getX2() + ownerLayerInterface!.getWidth() > displayInfo!.getLastWidth() && frame == angleIncrementInfo!.RIGHT_FRAME!.intValue()) {
+        if (ownerLayerInterface!.getX2() + ownerLayerInterface!.getWidth() > displayInfo!.getLastWidth() && frame == angleIncrementInfo!.RIGHT_FRAME!.intValue()) { if (JThrowable.pending !== null) return;
             this.reverse(); if (JThrowable.pending !== null) return;
             this.accelerate(); if (JThrowable.pending !== null) return;
             this.drop(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        if (index % this.currentSpeedDivisor == 0 && index % 2 == 0) {
+        if (jirem(<i32>(index), <i32>(this.currentSpeedDivisor)) == 0 && index % 2 == 0) { if (JThrowable.pending !== null) return;
             super.processKeyAI(Canvas.UP); if (JThrowable.pending !== null) return;
-            this.velocityInterface!.limitMaxXYVelocity(this.velocityInterface!.getMaxForwardVelocity() / this.currentSpeedDivisor); if (JThrowable.pending !== null) return;
+            this.velocityInterface!.limitMaxXYVelocity(jidiv(<i32>(this.velocityInterface!.getMaxForwardVelocity()), <i32>(this.currentSpeedDivisor))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
-        if (frame == angleIncrementInfo!.LEFT_FRAME!.intValue()) {
+        if (frame == angleIncrementInfo!.LEFT_FRAME!.intValue()) { if (JThrowable.pending !== null) return;
             super.processKeyAI(Canvas.KEY_NUM0); if (JThrowable.pending !== null) return;
-        } else if (frame == angleIncrementInfo!.RIGHT_FRAME!.intValue()) {
+        } else { if (JThrowable.pending !== null) return; if (frame == angleIncrementInfo!.RIGHT_FRAME!.intValue()) { if (JThrowable.pending !== null) return;
             super.processKeyAI(Canvas.KEY_POUND); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
     
 
     reverse(): void {
+        if (JThrowable.pending !== null) return;
         let rotationAnimationInterface: RotationAnimationInterface | null = changetype<RotationAnimationInterface | null>(this.rotationAnimationInterface);
-        let angleIncrementInfo: AngleIncrementInfo | null = rotationAnimationInterface!.getAngleInfoP()!.getAngleIncrementInfo(); if (JThrowable.pending !== null) return;
+        let angleIncrementInfo: AngleIncrementInfo | null = jnp<AngleInfo | null>(rotationAnimationInterface!.getAngleInfoP()).getAngleIncrementInfo(); if (JThrowable.pending !== null) return;
         let frame: i32 = this.rotationAnimationInterface!.getFrame(); if (JThrowable.pending !== null) return;
-        if (frame == angleIncrementInfo!.LEFT_FRAME!.intValue()) {
+        if (frame == angleIncrementInfo!.LEFT_FRAME!.intValue()) { if (JThrowable.pending !== null) return;
             let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface | null = changetype<RotationAnimationInterfaceCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return;
             rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.RIGHT_FRAME!.intValue()); if (JThrowable.pending !== null) return;
             this.baseVelocityInterface!.zero(); if (JThrowable.pending !== null) return;
-        } else if (frame == angleIncrementInfo!.RIGHT_FRAME!.intValue()) {
+        } else { if (JThrowable.pending !== null) return; if (frame == angleIncrementInfo!.RIGHT_FRAME!.intValue()) { if (JThrowable.pending !== null) return;
             let rotationAnimationInterfaceCompositeInterface: RotationAnimationInterfaceCompositeInterface | null = changetype<RotationAnimationInterfaceCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return;
             rotationAnimationInterfaceCompositeInterface!.setFrame(angleIncrementInfo!.LEFT_FRAME!.intValue()); if (JThrowable.pending !== null) return;
             this.baseVelocityInterface!.zero(); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
     
 
     accelerate(): void {
+        if (JThrowable.pending !== null) return;
         if (this.currentSpeedDivisor > 1) {
             this.currentSpeedDivisor--;
         }
@@ -129,13 +134,14 @@
     
 
     drop(): void {
+        if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
         let ownerLayerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return;
         let y: i32 = ownerLayerInterface!.getYP(); if (JThrowable.pending !== null) return;
-        if (ownerLayerInterface!.getY2() + ownerLayerInterface!.getHeight() > displayInfo!.getLastHeight()) {
+        if (ownerLayerInterface!.getY2() + ownerLayerInterface!.getHeight() > displayInfo!.getLastHeight()) { if (JThrowable.pending !== null) return;
             y = 0;
-        } else {
-            y += ownerLayerInterface!.getHeight() + 1; if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            { const jt = ownerLayerInterface!.getHeight() + 1; if (JThrowable.pending !== null) return; y += jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         ownerLayerInterface!.setPosition(ownerLayerInterface!.getXP(), y, ownerLayerInterface!.getZP()); if (JThrowable.pending !== null) return;
     }

@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (PickupBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); PickupBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PickupBehavior.jclinitDone = true;
         PickupBehavior.jclinit_NULL_PICKUP_BEHAVIOR(); if (JThrowable.pending !== null) return;
     }
@@ -47,7 +50,7 @@
         PickupBehavior.jv_NULL_PICKUP_BEHAVIOR = value;
     }
     static jclinit_NULL_PICKUP_BEHAVIOR(): void {
-        PickupBehavior.jv_NULL_PICKUP_BEHAVIOR = NullUtil.getInstance()!.NULL_OBJECT;
+        PickupBehavior.jv_NULL_PICKUP_BEHAVIOR = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     countedIndex: i32 = 0;
@@ -61,14 +64,16 @@
     
 
     static getNullInstance(): PickupBehavior | null {
-        if (PickupBehavior.NULL_PICKUP_BEHAVIOR == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            PickupBehavior.NULL_PICKUP_BEHAVIOR = new PickupBehavior().jinit_PickupBehavior_2(CollidableCompositeLayer.getNullInstance(), 0); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (PickupBehavior.NULL_PICKUP_BEHAVIOR == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new PickupBehavior().jinit_PickupBehavior_2(CollidableCompositeLayer.getNullInstance(), 0); if (JThrowable.pending !== null) return null; PickupBehavior.NULL_PICKUP_BEHAVIOR = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<PickupBehavior | null>(PickupBehavior.NULL_PICKUP_BEHAVIOR);
     }
     
 
     jinit_PickupBehavior_2(ownerLayerInterface: CollidableCompositeLayer | null, countedIndex: i32): PickupBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PickupBehavior();
         this.ownerLayerInterface = ownerLayerInterface;
@@ -78,12 +83,13 @@
     
 
     doPickup(pickupProcessorInterface: PickupProcessorInterface | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             let healthInterfaceCompositeInterface: HealthInterfaceCompositeInterface | null = changetype<HealthInterfaceCompositeInterface | null>(this.ownerLayerInterface);
-            if (healthInterfaceCompositeInterface!.getHealthInterface()!.isAlive()) {
-                pickupProcessorInterface!.process(this.ownerLayerInterface); if (JThrowable.pending !== null) break;
+            if (jnn(jnn(healthInterfaceCompositeInterface).getHealthInterface()).isAlive()) { if (JThrowable.pending !== null) break;
+                jnn(pickupProcessorInterface).process(this.ownerLayerInterface); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "doPickup", e); if (JThrowable.pending !== null) return;
@@ -92,22 +98,23 @@
     
 
     doPickupLayer(pickupLayerInterface: PickedUpLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface | null = pickupLayerInterface!.getPickedUpLayerInterfaceFactoryInterface(); if (JThrowable.pending !== null) break;
-            let pickedUpLayerType: PickedUpLayerType | null = pickedUpLayerInterfaceFactoryInterface!.getPickedUpLayerType(); if (JThrowable.pending !== null) break;
+            let pickedUpLayerInterfaceFactoryInterface: PickedUpLayerInterfaceFactoryInterface | null = jnn(pickupLayerInterface).getPickedUpLayerInterfaceFactoryInterface(); if (JThrowable.pending !== null) break;
+            let pickedUpLayerType: PickedUpLayerType | null = jnn(pickedUpLayerInterfaceFactoryInterface).getPickedUpLayerType(); if (JThrowable.pending !== null) break;
             let pickedUpLayerTypeFactory: PickedUpLayerTypeFactory | null = PickedUpLayerTypeFactory.getInstance(); if (JThrowable.pending !== null) break;
-            if (pickedUpLayerType == pickedUpLayerTypeFactory!.BEAM || pickedUpLayerType == pickedUpLayerTypeFactory!.MINE || pickedUpLayerType == pickedUpLayerTypeFactory!.PROJECTILE || pickedUpLayerType == pickedUpLayerTypeFactory!.ENHANCEMENT) {
+            if (pickedUpLayerType == jnn(pickedUpLayerTypeFactory).BEAM || pickedUpLayerType == jnn(pickedUpLayerTypeFactory).MINE || pickedUpLayerType == jnn(pickedUpLayerTypeFactory).PROJECTILE || pickedUpLayerType == jnn(pickedUpLayerTypeFactory).ENHANCEMENT) { if (JThrowable.pending !== null) break;
                 this.add(changetype<CountedPickedUpLayerInterfaceFactoryInterface | null>(pickedUpLayerInterfaceFactoryInterface)); if (JThrowable.pending !== null) break;
-            } else if (pickedUpLayerInterfaceFactoryInterface!.getPickedUpLayerType() == pickedUpLayerTypeFactory!.PART) {
+            } else { if (JThrowable.pending !== null) break; if (jnn(pickedUpLayerInterfaceFactoryInterface).getPickedUpLayerType() == jnn(pickedUpLayerTypeFactory).PART) { if (JThrowable.pending !== null) break;
                 let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(this.ownerLayerInterface);
-                collidableDestroyableDamageableLayer!.addPart(pickedUpLayerInterfaceFactoryInterface); if (JThrowable.pending !== null) break;
-            } else if (pickedUpLayerType == pickedUpLayerTypeFactory!.NONE) {
-            } else {
+                jnn(collidableDestroyableDamageableLayer).addPart(pickedUpLayerInterfaceFactoryInterface); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break; if (pickedUpLayerType == jnn(pickedUpLayerTypeFactory).NONE) { if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
                 let pickupProcessorInterface: PickupProcessorInterface | null = changetype<PickupProcessorInterface | null>(pickedUpLayerInterfaceFactoryInterface);
                 this.doPickup(pickupProcessorInterface); if (JThrowable.pending !== null) break;
-            } if (JThrowable.pending !== null) break;
-            pickupLayerInterface!.setPickedUp(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            } } } if (JThrowable.pending !== null) break;
+            jnn(pickupLayerInterface).setPickedUp(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "doPickup", e); if (JThrowable.pending !== null) return;
@@ -116,30 +123,33 @@
     
 
     add(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let partIndex: i32 = countedPickedUpLayerInterfaceFactoryInterface!.getId() + this.countedIndex; if (JThrowable.pending !== null) return;
         this.addAt(countedPickedUpLayerInterfaceFactoryInterface, partIndex); if (JThrowable.pending !== null) return;
     }
     
 
     addAt(countedPickedUpLayerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactoryInterface | null, partIndex: i32): void {
+        if (JThrowable.pending !== null) return;
         let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(this.ownerLayerInterface);
-        let countedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart | null = changetype<CountedLayerInterfaceFactoryPart | null>(collidableDestroyableDamageableLayer!.getPartInterfaceArray()![partIndex]); if (JThrowable.pending !== null) return;
+        let countedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart | null = changetype<CountedLayerInterfaceFactoryPart | null>(JArrays.get(collidableDestroyableDamageableLayer!.getPartInterfaceArray(), partIndex)); if (JThrowable.pending !== null) return;
         countedLayerInterfaceFactory!.setTotal(countedLayerInterfaceFactory!.getTotal() + countedPickedUpLayerInterfaceFactoryInterface!.getTotal()); if (JThrowable.pending !== null) return;
     }
     
 
     getFirstAvailableCountedLayerInterfaceFactory(pickedUpLayerTypeArray: StaticArray<PickedUpLayerType | null> | null): CountedLayerInterfaceFactoryPart | null {
+        if (JThrowable.pending !== null) return null;
         let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(this.ownerLayerInterface);
         let partInterfaceArray: StaticArray<PartInterface | null> | null = collidableDestroyableDamageableLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return null;
         let size: i32 = partInterfaceArray!.length;
         let nextCountedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart | null = null;
         let countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory | null = null;
         for (let index: i32 = this.countedIndex; index < size; index++) {
-            nextCountedLayerInterfaceFactory = changetype<CountedLayerInterfaceFactoryPart | null>(collidableDestroyableDamageableLayer!.getPartInterfaceArray()![index]); if (JThrowable.pending !== null) return null;
-            countedPickedUpLayerInterfaceFactory = nextCountedLayerInterfaceFactory!.getCountedPickedUpLayerInterfaceFactory(); if (JThrowable.pending !== null) return null;
+            { const jt = changetype<CountedLayerInterfaceFactoryPart | null>(JArrays.get(collidableDestroyableDamageableLayer!.getPartInterfaceArray(), index)); if (JThrowable.pending !== null) return null; nextCountedLayerInterfaceFactory = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = nextCountedLayerInterfaceFactory!.getCountedPickedUpLayerInterfaceFactory(); if (JThrowable.pending !== null) return null; countedPickedUpLayerInterfaceFactory = jt; }; if (JThrowable.pending !== null) return null;
             for (let index2: i32 = pickedUpLayerTypeArray!.length; --index2 >= 0; ) {
-                if (countedPickedUpLayerInterfaceFactory!.getPickedUpLayerType() == pickedUpLayerTypeArray![index2]) {
-                    if (nextCountedLayerInterfaceFactory!.getTotal() > 0) {
+                if (countedPickedUpLayerInterfaceFactory!.getPickedUpLayerType() == JArrays.get(pickedUpLayerTypeArray, index2)) { if (JThrowable.pending !== null) return null;
+                    if (nextCountedLayerInterfaceFactory!.getTotal() > 0) { if (JThrowable.pending !== null) return null;
                         return nextCountedLayerInterfaceFactory;
                     } if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
@@ -150,14 +160,15 @@
     
 
     getCountedLayerInterfaceFactoryForSlot(slotIndex: i32): CountedLayerInterfaceFactoryPart | null {
+        if (JThrowable.pending !== null) return null;
         let currentSlot: i32 = 0;
         let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(this.ownerLayerInterface);
         let partInterfaceArray: StaticArray<PartInterface | null> | null = collidableDestroyableDamageableLayer!.getPartInterfaceArray(); if (JThrowable.pending !== null) return null;
         let size: i32 = partInterfaceArray!.length;
         let nextCountedLayerInterfaceFactory: CountedLayerInterfaceFactoryPart | null = null;
         for (let index: i32 = this.countedIndex; index < size; index++) {
-            nextCountedLayerInterfaceFactory = changetype<CountedLayerInterfaceFactoryPart | null>(collidableDestroyableDamageableLayer!.getPartInterfaceArray()![index]); if (JThrowable.pending !== null) return null;
-            if (nextCountedLayerInterfaceFactory!.getTotal() > 0) {
+            { const jt = changetype<CountedLayerInterfaceFactoryPart | null>(JArrays.get(collidableDestroyableDamageableLayer!.getPartInterfaceArray(), index)); if (JThrowable.pending !== null) return null; nextCountedLayerInterfaceFactory = jt; }; if (JThrowable.pending !== null) return null;
+            if (nextCountedLayerInterfaceFactory!.getTotal() > 0) { if (JThrowable.pending !== null) return null;
                 if (currentSlot == slotIndex) {
                     return nextCountedLayerInterfaceFactory;
                 } else {

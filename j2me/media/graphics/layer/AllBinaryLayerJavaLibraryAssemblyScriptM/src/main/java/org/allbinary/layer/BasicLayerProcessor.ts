@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (BasicLayerProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicLayerProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicLayerProcessor.jclinitDone = true;
         BasicLayerProcessor.jclinit_NULL_LAYER_PROCESSOR(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     jinit_BasicLayerProcessor_0(): BasicLayerProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicLayerProcessor();
         return this;
@@ -61,14 +65,16 @@
     
 
     add(layerInterface: AllBinaryLayer | null): void {
-        if (!this.list!.contains(layerInterface)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(layerInterface)) { if (JThrowable.pending !== null) return;
             this.list!.add(layerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     process(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        { JThrowable.raise(new JException().jinit_JException_1(CommonStrings.getInstance()!.NOT_IMPLEMENTED)); return; }
+        if (JThrowable.pending !== null) return;
+        { JThrowable.raise(new JException().jinit_JException_1(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED)); return; }
     }
     
 

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (MotionGestureConfigurationFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); MotionGestureConfigurationFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MotionGestureConfigurationFactory.jclinitDone = true;
         MotionGestureConfigurationFactory.jclinit_config(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_MotionGestureConfigurationFactory_0(): MotionGestureConfigurationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

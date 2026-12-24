@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullInputMappingEventListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullInputMappingEventListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullInputMappingEventListener.jclinitDone = true;
         NullInputMappingEventListener.jclinit_NULL_INPUT_MAPPING_EVENT_LISTENER(); if (JThrowable.pending !== null) return;
     }

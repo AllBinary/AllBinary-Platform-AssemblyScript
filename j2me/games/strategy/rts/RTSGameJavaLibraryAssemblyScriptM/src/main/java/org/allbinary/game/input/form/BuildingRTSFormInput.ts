@@ -82,28 +82,30 @@
     
 
     jinit_BuildingRTSFormInput_2(groupInterface: StaticArray<Group | null> | null, isUnitProducer: bool): BuildingRTSFormInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RTSFormInput_1(groupInterface);
         this.jfields_BuildingRTSFormInput();
         this.isUnitProducer = isUnitProducer;
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return this;
         let basicColorFactory: BasicColorFactory | null = BasicColorFactory.getInstance(); if (JThrowable.pending !== null) return this;
-        this.buildOnPathGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.BUILD_ON_PATH, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.spotTakenGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.SPOT_TAKEN, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.selectBuildSpotGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.SELECT_BUILD_SPOT, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.roadCollisionGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.ROAD_COLLISION, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.noMoneyGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.NO_MONEY, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.buildingCollisionGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.BUILDING_COLLISION, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.structureToCloseCollisionGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.buildingGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.BUILDING, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
-        this.mapEdgeGameNotificationEvent = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, RTSGameStrings.getInstance()!.MAP_EDGE, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, BooleanFactory.getInstance()!.FALSE); if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).BUILD_ON_PATH, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.buildOnPathGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).SPOT_TAKEN, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.spotTakenGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).SELECT_BUILD_SPOT, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.selectBuildSpotGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).ROAD_COLLISION, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.roadCollisionGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).NO_MONEY, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.noMoneyGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).BUILDING_COLLISION, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.buildingCollisionGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.structureToCloseCollisionGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).BUILDING, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.buildingGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new GameNotificationEvent().jinit_GameNotificationEvent_5(this, jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).MAP_EDGE, smallIntegerSingletonFactory!.getAt(2), basicColorFactory!.PINK, jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE); if (JThrowable.pending !== null) return this; this.mapEdgeGameNotificationEvent = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
         let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(allBinaryGameLayerManager);
-        let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return;
+        let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return;
         this.buildOnPathGameNotificationEvent!.setBasicColorP(geographicMapInterface!.getForegroundBasicColor()); if (JThrowable.pending !== null) return;
         this.spotTakenGameNotificationEvent!.setBasicColorP(geographicMapInterface!.getForegroundBasicColor()); if (JThrowable.pending !== null) return;
         this.selectBuildSpotGameNotificationEvent!.setBasicColorP(geographicMapInterface!.getForegroundBasicColor()); if (JThrowable.pending !== null) return;
@@ -117,22 +119,25 @@
     
 
     processGameSpecific(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, item: ABCustomItem | null, itemIndex: i32): void {
+        if (JThrowable.pending !== null) return;
         super.process(layerManager); if (JThrowable.pending !== null) return;
         this.buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex); if (JThrowable.pending !== null) return;
     }
     
 
     isPositionBlocked(): bool {
+        if (JThrowable.pending !== null) return false;
         return this.dropCellPositionHistory!.isCellPositionWithDrop(this.getSelectedGeographicCellPosition());
     }
     
 
     isDemoLocked(item: ABCustomItem | null): bool {
+        if (JThrowable.pending !== null) return false;
         let factoryItem: LayerInterfaceFactoryImageItem | null = changetype<LayerInterfaceFactoryImageItem | null>(item);
         let layerInterfaceFactoryInterface: DemoLockedWithCostLayerInterfaceFactoryInterface | null = changetype<DemoLockedWithCostLayerInterfaceFactoryInterface | null>(factoryItem!.getLayerInterfaceFactoryInterface()); if (JThrowable.pending !== null) return false;
-        if (LockedUtil.getInstance()!.isLocked() && layerInterfaceFactoryInterface!.isDemoLocked()) {
+        if (jnp<LockedUtil | null>(LockedUtil.getInstance()).isLocked() && layerInterfaceFactoryInterface!.isDemoLocked()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -140,72 +145,74 @@
     
 
     buildFromMotionInput(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, item: ABCustomItem | null, itemIndex: i32): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(commonStrings!.START, this, "buildFromMotionInput"); if (JThrowable.pending !== null) return;
         if (layerManager == null) {
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
         } if (JThrowable.pending !== null) return;
         let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(layerManager);
-        let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return;
-        if (this.isDemoLocked(item)) {
+        let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return;
+        if (this.isDemoLocked(item)) { if (JThrowable.pending !== null) return;
             rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return;
-            LockedFeatureNotificationUtil.getInstance()!.fireWithColor(geographicMapInterface!.getForegroundBasicColor()); if (JThrowable.pending !== null) return;
+            jnp<LockedFeatureNotificationUtil | null>(LockedFeatureNotificationUtil.getInstance()).fireWithColor(geographicMapInterface!.getForegroundBasicColor()); if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
         let geographicMapCellPosition: GeographicMapCellPosition | null = this.getSelectedGeographicCellPosition(); if (JThrowable.pending !== null) return;
         if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
-            if (!this.isPositionBlocked()) {
+            if (!this.isPositionBlocked()) { if (JThrowable.pending !== null) return;
                 let geographicMapCellType: GeographicMapCellType | null = geographicMapInterface!.getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return;
                 let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory | null = changetype<RaceTrackGeographicMapCellTypeFactory | null>(geographicMapInterface!.getGeographicMapCellTypeFactory()); if (JThrowable.pending !== null) return;
-                if (!raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {
-                    if (this.newUnconstructedRTSLayerInterfaceArray![itemIndex] == CollidableDestroyableDamageableLayer.getNullInstance()) {
-                        this.newUnconstructedRTSLayerInterfaceArray![itemIndex] = this.getInstance3(layerManager, item, geographicMapCellPosition); if (JThrowable.pending !== null) return;
-                    } else {
-                        let positionedLayer: RTSLayer | null = changetype<RTSLayer | null>(this.newUnconstructedRTSLayerInterfaceArray![itemIndex]);
+                if (!raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) { if (JThrowable.pending !== null) return;
+                    if (JArrays.get(this.newUnconstructedRTSLayerInterfaceArray, itemIndex) == CollidableDestroyableDamageableLayer.getNullInstance()) { if (JThrowable.pending !== null) return;
+                        JArrays.put(this.newUnconstructedRTSLayerInterfaceArray, itemIndex, this.getInstance3(layerManager, item, geographicMapCellPosition)); if (JThrowable.pending !== null) return;
+                    } else { if (JThrowable.pending !== null) return;
+                        let positionedLayer: RTSLayer | null = changetype<RTSLayer | null>(JArrays.get(this.newUnconstructedRTSLayerInterfaceArray, itemIndex)); if (JThrowable.pending !== null) return;
                         let cellPoint: GPoint | null = geographicMapCellPosition!.getPoint(); if (JThrowable.pending !== null) return;
                         positionedLayer!.setPosition(cellPoint!.getX(), cellPoint!.getY(), cellPoint!.getZ()); if (JThrowable.pending !== null) return;
                         positionedLayer!.geographicMapCellPositionAreaBase!.update(geographicMapInterface); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
-                    let rtsLayer: RTSLayer | null = changetype<RTSLayer | null>(this.newUnconstructedRTSLayerInterfaceArray![itemIndex]);
+                    let rtsLayer: RTSLayer | null = changetype<RTSLayer | null>(JArrays.get(this.newUnconstructedRTSLayerInterfaceArray, itemIndex)); if (JThrowable.pending !== null) return;
                     this.attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex); if (JThrowable.pending !== null) return;
-                } else {
+                } else { if (JThrowable.pending !== null) return;
                     rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return;
-                    if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                        GameNotificationEventHandler.getInstance()!.fireEvent(this.buildOnPathGameNotificationEvent); if (JThrowable.pending !== null) return;
+                    if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return;
+                        jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.buildOnPathGameNotificationEvent); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return;
-                if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                    GameNotificationEventHandler.getInstance()!.fireEvent(this.spotTakenGameNotificationEvent); if (JThrowable.pending !== null) return;
+                if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return;
+                    jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.spotTakenGameNotificationEvent); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } else {
             rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return;
-            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                GameNotificationEventHandler.getInstance()!.fireEvent(this.selectBuildSpotGameNotificationEvent); if (JThrowable.pending !== null) return;
+            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return;
+                jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.selectBuildSpotGameNotificationEvent); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     attemptBuild(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, layerInterface: RTSLayer | null, itemIndex: i32): bool {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Layer: ")!.append(StringUtil.getInstance()!.toString1(layerInterface))), this, "attemptBuild"); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Layer: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(layerInterface))), this, "attemptBuild"); if (JThrowable.pending !== null) return false;
         let geographicMapCellPositionArea: GeographicMapCellPositionAreaBase | null = layerInterface!.geographicMapCellPositionAreaBase;
         let occupyList: BasicArrayList | null = geographicMapCellPositionArea!.getOccupyingGeographicMapCellPositionList(); if (JThrowable.pending !== null) return false;
-        if (!this.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)) {
+        if (!this.isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)) { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         let geographicMapCellType: GeographicMapCellType | null = null;
-        for (let index: i32 = occupyList!.size() - 1; index >= 0; index--) {
+        for (let index: i32 = occupyList!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(layerManager);
-            let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return false;
-            geographicMapCellType = geographicMapInterface!.getCellTypeAt(changetype<GeographicMapCellPosition | null>(occupyList!.get(index))); if (JThrowable.pending !== null) return false;
+            let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return false;
+            { const jt = geographicMapInterface!.getCellTypeAt(changetype<GeographicMapCellPosition | null>(occupyList!.get(index))); if (JThrowable.pending !== null) return false; geographicMapCellType = jt; }; if (JThrowable.pending !== null) return false;
             let raceTrackGeographicMapCellTypeFactory: RaceTrackGeographicMapCellTypeFactory | null = changetype<RaceTrackGeographicMapCellTypeFactory | null>(geographicMapInterface!.getGeographicMapCellTypeFactory()); if (JThrowable.pending !== null) return false;
-            if (raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) {
+            if (raceTrackGeographicMapCellTypeFactory!.isPath(geographicMapCellType)) { if (JThrowable.pending !== null) return false;
                 rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return false;
-                if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                    GameNotificationEventHandler.getInstance()!.fireEvent(this.roadCollisionGameNotificationEvent); if (JThrowable.pending !== null) return false;
+                if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return false;
+                    jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.roadCollisionGameNotificationEvent); if (JThrowable.pending !== null) return false;
                 } if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
@@ -220,16 +227,16 @@
         stringBuffer!.append(" with "); if (JThrowable.pending !== null) return false;
         stringBuffer!.appendint(capital!.getTotalMoney()); if (JThrowable.pending !== null) return false;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "attemptBuild"); if (JThrowable.pending !== null) return false;
-        if (cost <= capital!.getTotalMoney()) {
+        if (cost <= capital!.getTotalMoney()) { if (JThrowable.pending !== null) return false;
             layerInterface!.construct(rtsPlayerLayerInterface); if (JThrowable.pending !== null) return false;
-            this.newUnconstructedRTSLayerInterfaceArray![itemIndex] = CollidableDestroyableDamageableLayer.getNullInstance(); if (JThrowable.pending !== null) return false;
+            JArrays.put(this.newUnconstructedRTSLayerInterfaceArray, itemIndex, CollidableDestroyableDamageableLayer.getNullInstance()); if (JThrowable.pending !== null) return false;
             capital!.removeMoney(cost); if (JThrowable.pending !== null) return false;
             this.add(rtsPlayerLayerInterface, layerManager, layerInterface); if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return false;
-            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                GameNotificationEventHandler.getInstance()!.fireEvent(this.noMoneyGameNotificationEvent); if (JThrowable.pending !== null) return false;
+            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return false;
+                jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.noMoneyGameNotificationEvent); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
@@ -238,26 +245,27 @@
     
 
     isBuildAttemptValid(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerInterface: RTSLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
         let geographicMapCellPositionArea: GeographicMapCellPositionAreaBase | null = layerInterface!.geographicMapCellPositionAreaBase;
         let occupyList: BasicArrayList | null = geographicMapCellPositionArea!.getOccupyingGeographicMapCellPositionList(); if (JThrowable.pending !== null) return false;
-        if (this.dropCellPositionHistory!.anyCellPositionWithDrop(occupyList)) {
+        if (this.dropCellPositionHistory!.anyCellPositionWithDrop(occupyList)) { if (JThrowable.pending !== null) return false;
             rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return false;
-            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                GameNotificationEventHandler.getInstance()!.fireEvent(this.buildingCollisionGameNotificationEvent); if (JThrowable.pending !== null) return false;
+            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return false;
+                jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.buildingCollisionGameNotificationEvent); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
-        if (this.isUnitProducer && this.dropCellPositionHistory!.anyCellPositionWithDrop(geographicMapCellPositionArea!.getSurroundingGeographicMapCellPositionList())) {
+        if (this.isUnitProducer && this.dropCellPositionHistory!.anyCellPositionWithDrop(geographicMapCellPositionArea!.getSurroundingGeographicMapCellPositionList())) { if (JThrowable.pending !== null) return false;
             rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return false;
-            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                GameNotificationEventHandler.getInstance()!.fireEvent(this.structureToCloseCollisionGameNotificationEvent); if (JThrowable.pending !== null) return false;
+            if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return false;
+                jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.structureToCloseCollisionGameNotificationEvent); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return false;
-        } else {
-            if (this.isSurroundingCellsOffMap(layerInterface)) {
+        } else { if (JThrowable.pending !== null) return false;
+            if (this.isSurroundingCellsOffMap(layerInterface)) { if (JThrowable.pending !== null) return false;
                 rtsPlayerLayerInterface!.add(ErrorSound.getInstance()); if (JThrowable.pending !== null) return false;
-                if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-                    GameNotificationEventHandler.getInstance()!.fireEvent(this.mapEdgeGameNotificationEvent); if (JThrowable.pending !== null) return false;
+                if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return false;
+                    jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.mapEdgeGameNotificationEvent); if (JThrowable.pending !== null) return false;
                 } if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
@@ -267,6 +275,7 @@
     
 
     add(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, layerInterface: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let geographicMapCellPositionArea: GeographicMapCellPositionAreaBase | null = layerInterface!.geographicMapCellPositionAreaBase;
         let occupyList: BasicArrayList | null = geographicMapCellPositionArea!.getOccupyingGeographicMapCellPositionList(); if (JThrowable.pending !== null) return;
         this.dropCellPositionHistory!.addAll(occupyList, layerInterface); if (JThrowable.pending !== null) return;
@@ -274,13 +283,14 @@
         rtsPlayerGameInput!.setSelectedRTSLayer(layerInterface, this.getSelectedGeographicCellPosition()); if (JThrowable.pending !== null) return;
         layerManager!.append(layerInterface); if (JThrowable.pending !== null) return;
         rtsPlayerLayerInterface!.add(BuildingSound.getInstance()); if (JThrowable.pending !== null) return;
-        if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) {
-            GameNotificationEventHandler.getInstance()!.fireEvent(this.buildingGameNotificationEvent); if (JThrowable.pending !== null) return;
+        if (!rtsPlayerLayerInterface!.implmentsArtificialIntelligenceCompositeInterface()) { if (JThrowable.pending !== null) return;
+            jnp<GameNotificationEventHandler | null>(GameNotificationEventHandler.getInstance()).fireEvent(this.buildingGameNotificationEvent); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isSurroundingCellsOffMap(layerInterface: RTSLayer | null): bool {
+        if (JThrowable.pending !== null) return false;
         let geographicMapCellPositionArea: GeographicMapCellPositionAreaBase | null = layerInterface!.geographicMapCellPositionAreaBase;
         let occupyList: BasicArrayList | null = geographicMapCellPositionArea!.getOccupyingGeographicMapCellPositionList(); if (JThrowable.pending !== null) return false;
         let surroundList: BasicArrayList | null = geographicMapCellPositionArea!.getSurroundingGeographicMapCellPositionList(); if (JThrowable.pending !== null) return false;
@@ -292,7 +302,7 @@
         stringBuffer!.append(" surroundSize: "); if (JThrowable.pending !== null) return false;
         stringBuffer!.appendint(surroundSize); if (JThrowable.pending !== null) return false;
         stringBuffer!.append(" surroundList: "); if (JThrowable.pending !== null) return false;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(surroundList)); if (JThrowable.pending !== null) return false;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(surroundList)); if (JThrowable.pending !== null) return false;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "isSurroundingCellsOffMap"); if (JThrowable.pending !== null) return false;
         let isSurroundOffMap: bool = false;
         if (occupySize == 1 && surroundSize != 8) {

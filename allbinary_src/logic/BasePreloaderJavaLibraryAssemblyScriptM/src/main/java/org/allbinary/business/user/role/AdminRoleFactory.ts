@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (AdminRoleFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AdminRoleFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AdminRoleFactory.jclinitDone = true;
         AdminRoleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -75,6 +78,7 @@
     
 
     jinit_AdminRoleFactory_0(): AdminRoleFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AdminRoleFactory();
         let basicUserRoleFactory: BasicUserRoleFactory | null = BasicUserRoleFactory.getInstance(); if (JThrowable.pending !== null) return this;

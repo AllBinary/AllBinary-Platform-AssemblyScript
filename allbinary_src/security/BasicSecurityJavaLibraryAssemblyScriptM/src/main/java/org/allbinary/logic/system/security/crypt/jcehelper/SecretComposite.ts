@@ -37,6 +37,7 @@
     
 
     jinit_SecretComposite_3(secretKey: SecretKey | null, cipher: Cipher | null, key: StaticArray<i8> | null): SecretComposite {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseSecretComposite_0();
         this.jfields_SecretComposite();
         this.secretKey = secretKey;
@@ -47,23 +48,26 @@
     
 
     encrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
-        array = this.mutilate(array); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        { const jt = this.mutilate(array); if (JThrowable.pending !== null) return null; array = jt; }; if (JThrowable.pending !== null) return null;
         this.cipher!.init(Cipher.ENCRYPT_MODE, this.secretKey); if (JThrowable.pending !== null) return null;
         return this.cipher!.doFinal(array);
     }
     
 
     decrypt(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         this.cipher!.init(Cipher.DECRYPT_MODE, this.secretKey); if (JThrowable.pending !== null) return null;
         return this.mutilate(this.cipher!.doFinal(array));
     }
     
 
     mutilate(array: StaticArray<i8> | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < this.key!.length; index++) {
-            let value: i8 = this.key![index];
+            let value: i8 = JArrays.get(this.key, index); if (JThrowable.pending !== null) return null;
             if ((<i32>(value)) < 8 && (<i32>(value)) > 0) {
-                array = this.byteUtil!.xorByte(array, (<i32>(value))); if (JThrowable.pending !== null) return null;
+                { const jt = this.byteUtil!.xorByte(array, (<i32>(value))); if (JThrowable.pending !== null) return null; array = jt; }; if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return array;

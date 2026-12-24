@@ -1,5 +1,8 @@
 // Generated Code Do Not Modify
 // package javax.microedition.khronos.opengles
+// import java.nio.Buffer
+// import java.nio.FloatBuffer
+// import java.nio.IntBuffer
 
 @global export interface GL11 extends GL10 {
     
@@ -7,85 +10,85 @@
     glBindBuffer(target: i32, buffer: i32): void;
     
 
-    glBufferData(target: i32, size: i32, data: Buffer | null, usage: i32): void;
+    glBufferData(target: i32, size: i32, data: JBuffer | null, usage: i32): void;
     
 
-    glBufferSubData(target: i32, offset: i32, size: i32, data: Buffer | null): void;
+    glBufferSubData(target: i32, offset: i32, size: i32, data: JBuffer | null): void;
     
 
     glClipPlanef_3(plane: i32, equation: StaticArray<f32> | null, offset: i32): void;
     
 
-    glClipPlanef_2(plane: i32, equation: FloatBuffer | null): void;
+    glClipPlanef_2(plane: i32, equation: JFloatBuffer | null): void;
     
 
     glColor4ub(red: i8, green: i8, blue: i8, alpha: i8): void;
     
 
-    glColorPointer(size: i32, type: i32, stride: i32, offset: i32): void;
+    glColorPointer_4_intintintint(size: i32, type: i32, stride: i32, offset: i32): void;
     
 
     glDeleteBuffers_3(n: i32, buffers: StaticArray<i32> | null, offset: i32): void;
     
 
-    glDeleteBuffers_2(n: i32, buffers: IntBuffer | null): void;
+    glDeleteBuffers_2(n: i32, buffers: JIntBuffer | null): void;
     
 
-    glDrawElements(mode: i32, count: i32, type: i32, offset: i32): void;
+    glDrawElements_4_intintintint(mode: i32, count: i32, type: i32, offset: i32): void;
     
 
     glGenBuffers_3(n: i32, buffers: StaticArray<i32> | null, offset: i32): void;
     
 
-    glGenBuffers_2(n: i32, buffers: IntBuffer | null): void;
+    glGenBuffers_2(n: i32, buffers: JIntBuffer | null): void;
     
 
     glGetBufferParameteriv_4(target: i32, pname: i32, params: StaticArray<i32> | null, offset: i32): void;
     
 
-    glGetBufferParameteriv_3(target: i32, pname: i32, params: IntBuffer | null): void;
+    glGetBufferParameteriv_3(target: i32, pname: i32, params: JIntBuffer | null): void;
     
 
     glGetClipPlanef_3(pname: i32, eqn: StaticArray<f32> | null, offset: i32): void;
     
 
-    glGetClipPlanef_2(pname: i32, eqn: FloatBuffer | null): void;
+    glGetClipPlanef_2(pname: i32, eqn: JFloatBuffer | null): void;
     
 
     glGetFloatv_3(pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glGetFloatv_2(pname: i32, params: FloatBuffer | null): void;
+    glGetFloatv_2(pname: i32, params: JFloatBuffer | null): void;
     
 
     glGetLightfv_4(light: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glGetLightfv_3(light: i32, pname: i32, params: FloatBuffer | null): void;
+    glGetLightfv_3(light: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
     glGetMaterialfv_4(face: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glGetMaterialfv_3(face: i32, pname: i32, params: FloatBuffer | null): void;
+    glGetMaterialfv_3(face: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
     glGetTexEnviv_4(env: i32, pname: i32, params: StaticArray<i32> | null, offset: i32): void;
     
 
-    glGetTexEnviv_3(env: i32, pname: i32, params: IntBuffer | null): void;
+    glGetTexEnviv_3(env: i32, pname: i32, params: JIntBuffer | null): void;
     
 
     glGetTexParameterfv_4(target: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glGetTexParameterfv_3(target: i32, pname: i32, params: FloatBuffer | null): void;
+    glGetTexParameterfv_3(target: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
     glGetTexParameteriv_4(target: i32, pname: i32, params: StaticArray<i32> | null, offset: i32): void;
     
 
-    glGetTexParameteriv_3(target: i32, pname: i32, params: IntBuffer | null): void;
+    glGetTexParameteriv_3(target: i32, pname: i32, params: JIntBuffer | null): void;
     
 
     glIsBuffer(buffer: i32): bool;
@@ -97,7 +100,7 @@
     glIsTexture(texture: i32): bool;
     
 
-    glNormalPointer(type: i32, stride: i32, offset: i32): void;
+    glNormalPointer_3_intintint(type: i32, stride: i32, offset: i32): void;
     
 
     glPointParameterf(pname: i32, param: f32): void;
@@ -106,10 +109,10 @@
     glPointParameterfv_3(pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glPointParameterfv_2(pname: i32, params: FloatBuffer | null): void;
+    glPointParameterfv_2(pname: i32, params: JFloatBuffer | null): void;
     
 
-    glTexCoordPointer(size: i32, type: i32, stride: i32, offset: i32): void;
+    glTexCoordPointer_4_intintintint(size: i32, type: i32, stride: i32, offset: i32): void;
     
 
     glTexEnvi(target: i32, pname: i32, param: i32): void;
@@ -118,13 +121,13 @@
     glTexEnviv_4(target: i32, pname: i32, params: StaticArray<i32> | null, offset: i32): void;
     
 
-    glTexEnviv_3(target: i32, pname: i32, params: IntBuffer | null): void;
+    glTexEnviv_3(target: i32, pname: i32, params: JIntBuffer | null): void;
     
 
     glTexParameterfv_4(target: i32, pname: i32, params: StaticArray<f32> | null, offset: i32): void;
     
 
-    glTexParameterfv_3(target: i32, pname: i32, params: FloatBuffer | null): void;
+    glTexParameterfv_3(target: i32, pname: i32, params: JFloatBuffer | null): void;
     
 
     glTexParameteri(target: i32, pname: i32, param: i32): void;
@@ -133,10 +136,10 @@
     glTexParameteriv_4(target: i32, pname: i32, params: StaticArray<i32> | null, offset: i32): void;
     
 
-    glTexParameteriv_3(target: i32, pname: i32, params: IntBuffer | null): void;
+    glTexParameteriv_3(target: i32, pname: i32, params: JIntBuffer | null): void;
     
 
-    glVertexPointer(size: i32, type: i32, stride: i32, offset: i32): void;
+    glVertexPointer_4_intintintint(size: i32, type: i32, stride: i32, offset: i32): void;
 }
 
 @global export class GL11_JStatics {

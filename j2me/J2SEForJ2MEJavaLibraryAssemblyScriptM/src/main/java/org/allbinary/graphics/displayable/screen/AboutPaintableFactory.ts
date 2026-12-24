@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (AboutPaintableFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AboutPaintableFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AboutPaintableFactory.jclinitDone = true;
         AboutPaintableFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,11 +60,12 @@
     
 
     jinit_AboutPaintableFactory_0(): AboutPaintableFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AboutPaintableFactory();
-        let INFO: StaticArray<string | null> | null = StaticArray.fromArray<string | null>(["Built with the", "AllBinary Platform", StringUtil.getInstance()!.EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"]); if (JThrowable.pending !== null) return this;
+        let INFO: StaticArray<string | null> | null = StaticArray.fromArray<string | null>(["Built with the", "AllBinary Platform", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, "Comments or Questions:", "support@allbinary.com"]); if (JThrowable.pending !== null) return this;
         let DEVELOPERS: StaticArray<string | null> | null = StaticArray.fromArray<string | null>(["Developed By:", "Travis Berthelot"]);
-        this.paintableArray = AboutPaintable.getInstance2(INFO, DEVELOPERS)!.getPaintableArrayInstance(); if (JThrowable.pending !== null) return this;
+        { const jt = jnp<AboutPaintable | null>(AboutPaintable.getInstance2(INFO, DEVELOPERS)).getPaintableArrayInstance(); if (JThrowable.pending !== null) return this; this.paintableArray = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

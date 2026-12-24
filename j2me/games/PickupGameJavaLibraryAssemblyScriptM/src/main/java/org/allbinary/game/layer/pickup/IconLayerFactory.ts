@@ -29,6 +29,7 @@
     
 
     static getInstance3(animationInterface: Animation | null, width: i32, height: i32): IconLayer | null {
+        if (JThrowable.pending !== null) return null;
         return new IconLayer().jinit_IconLayer_3(animationInterface, width, height);
     }
 }

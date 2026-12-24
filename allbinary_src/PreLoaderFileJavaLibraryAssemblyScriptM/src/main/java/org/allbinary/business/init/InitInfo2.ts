@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (InitInfo2.jclinitDone) return;
+        const jsaved = JThrowable.take(); InitInfo2.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InitInfo2.jclinitDone = true;
         InitInfo2.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,11 +64,13 @@
     
 
     isTestHtmlPathValid(value: AbPath | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.directory!.create_1_AbPath(value);
     }
     
 
     isMainPathValid(value: AbPath | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.directory!.create_1_AbPath(value);
     }
 }

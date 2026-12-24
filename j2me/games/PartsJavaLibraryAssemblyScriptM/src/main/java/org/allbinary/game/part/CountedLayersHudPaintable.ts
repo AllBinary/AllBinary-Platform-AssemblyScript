@@ -52,6 +52,7 @@
     
 
     jinit_CountedLayersHudPaintable_5(partInterfaceArray: StaticArray<PartInterface | null> | null, dropSize: i32, startIndex: i32, countedTotalStringColor: i32, countedPartsBorder: i32): CountedLayersHudPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CountedLayersHudPaintable();
         this.partInterfaceArray = partInterfaceArray;
@@ -64,20 +65,22 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.height = font!.getHeight(); if (JThrowable.pending !== null) return;
-        if (this.dropSize > font!.getHeight()) {
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.height = jt; }; if (JThrowable.pending !== null) return;
+        if (this.dropSize > font!.getHeight()) { if (JThrowable.pending !== null) return;
             this.height = this.dropSize;
         } if (JThrowable.pending !== null) return;
         if (CountedLayersHudPaintable.XXStringWidth == 0) {
             let XXString: string | null = "XX";
-            CountedLayersHudPaintable.XXStringWidth = font!.stringWidth(XXString); if (JThrowable.pending !== null) return;
+            { const jt = font!.stringWidth(XXString); if (JThrowable.pending !== null) return; CountedLayersHudPaintable.XXStringWidth = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         let lastWidth: i32 = this.displayInfoSingleton!.getLastWidth(); if (JThrowable.pending !== null) return;
         let widthEdge: i32 = lastWidth - this.dropSize;
@@ -89,16 +92,16 @@
         let layerInterface: AllBinaryLayer | null = null;
         let charArray: StaticArray<u16> | null = null;
         for (let index: i32 = this.startIndex; index < size; index++) {
-            countedLayerInterfaceFactory = changetype<CountedLayerInterfaceFactoryPart | null>(this.partInterfaceArray![index]);
-            if (countedLayerInterfaceFactory!.getTotal() > 0) {
-                pickedUpLayerInterfaceFactoryInterface = countedLayerInterfaceFactory!.getCountedPickedUpLayerInterfaceFactory(); if (JThrowable.pending !== null) return;
-                layerInterface = pickedUpLayerInterfaceFactoryInterface!.getIconLayer(); if (JThrowable.pending !== null) return;
+            countedLayerInterfaceFactory = changetype<CountedLayerInterfaceFactoryPart | null>(JArrays.get(this.partInterfaceArray, index)); if (JThrowable.pending !== null) return;
+            if (countedLayerInterfaceFactory!.getTotal() > 0) { if (JThrowable.pending !== null) return;
+                { const jt = countedLayerInterfaceFactory!.getCountedPickedUpLayerInterfaceFactory(); if (JThrowable.pending !== null) return; pickedUpLayerInterfaceFactoryInterface = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = pickedUpLayerInterfaceFactoryInterface!.getIconLayer(); if (JThrowable.pending !== null) return; layerInterface = jt; }; if (JThrowable.pending !== null) return;
                 y = 40 + (count * this.height);
                 layerInterface!.setPosition(widthEdge, y, layerInterface!.getZP()); if (JThrowable.pending !== null) return;
                 layerInterface!.paint(graphics); if (JThrowable.pending !== null) return;
                 graphics!.setColor(this.countedTotalStringColor); if (JThrowable.pending !== null) return;
                 countedLayerInterfaceFactory!.paint(graphics); if (JThrowable.pending !== null) return;
-                charArray = countedLayerInterfaceFactory!.getTotalString(); if (JThrowable.pending !== null) return;
+                { const jt = countedLayerInterfaceFactory!.getTotalString(); if (JThrowable.pending !== null) return; charArray = jt; }; if (JThrowable.pending !== null) return;
                 graphics!.drawChars(charArray, 0, charArray!.length, widthEdge - countedLayerInterfaceFactory!.getXOffset(), y, 0); if (JThrowable.pending !== null) return;
                 count++;
             } if (JThrowable.pending !== null) return;

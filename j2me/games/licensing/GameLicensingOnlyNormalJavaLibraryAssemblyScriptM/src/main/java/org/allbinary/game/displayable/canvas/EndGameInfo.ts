@@ -31,12 +31,13 @@
     jfields_EndGameInfo(): void {
     this.NORMAL_GAME_OVER = "Game Over";
     this.NORMAL_GAME_OVER_WIN = "You Won";
-    this.gameOverStr = StringUtil.getInstance()!.EMPTY_STRING;
+    this.gameOverStr = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.winStr = this.gameOverStr;
     }
     
 
     jinit_EndGameInfo_0(): EndGameInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_EndGameInfo();
         return this;
@@ -44,6 +45,7 @@
     
 
     update(gameInfo: GameInfo | null, myCanvas: MyCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         this.setGameOverStr(this.NORMAL_GAME_OVER); if (JThrowable.pending !== null) return;
         this.setWinStr(this.NORMAL_GAME_OVER_WIN); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +57,7 @@
     
 
     setGameOverStr(gameOverStr: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameOverStr = gameOverStr;
     }
     
@@ -65,6 +68,7 @@
     
 
     setWinStr(winStr: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.winStr = winStr;
     }
 }

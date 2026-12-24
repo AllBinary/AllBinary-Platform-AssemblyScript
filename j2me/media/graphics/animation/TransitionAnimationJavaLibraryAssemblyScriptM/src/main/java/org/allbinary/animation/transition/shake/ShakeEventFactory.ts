@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ShakeEventFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ShakeEventFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ShakeEventFactory.jclinitDone = true;
         ShakeEventFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

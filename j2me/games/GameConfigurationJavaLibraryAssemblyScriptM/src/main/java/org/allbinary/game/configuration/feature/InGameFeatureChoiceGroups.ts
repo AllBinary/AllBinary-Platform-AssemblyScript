@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (InGameFeatureChoiceGroups.jclinitDone) return;
+        const jsaved = JThrowable.take(); InGameFeatureChoiceGroups.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InGameFeatureChoiceGroups.jclinitDone = true;
         InGameFeatureChoiceGroups.jclinit_gameFeatureChoiceGroupsExclusive(); if (JThrowable.pending !== null) return;
         InGameFeatureChoiceGroups.jclinit_gameFeatureChoiceGroupsMultiple(); if (JThrowable.pending !== null) return;
@@ -59,11 +62,12 @@
     hashtable: ABHashtable | null = null;
 
     jfields_InGameFeatureChoiceGroups(): void {
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
     
 
     jinit_InGameFeatureChoiceGroups_0(): InGameFeatureChoiceGroups {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InGameFeatureChoiceGroups();
         return this;
@@ -86,6 +90,7 @@
     
 
     add(name: string | null, list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.put(name, list); if (JThrowable.pending !== null) return;
     }
 }

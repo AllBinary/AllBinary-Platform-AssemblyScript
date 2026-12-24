@@ -32,6 +32,7 @@
     
 
     jinit_RaceTrackGeographicMapCellType_4(name: string | null, type: i32, travelCost: i32, reset: i32): RaceTrackGeographicMapCellType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GeographicMapCellType_2(type, reset);
         this.jfields_RaceTrackGeographicMapCellType();
         this.name = name;

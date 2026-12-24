@@ -36,6 +36,7 @@
     
 
     jinit_PathFindingNodeCostInfo_2(costFromStart: i64, costToGoal: i64): PathFindingNodeCostInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PathFindingNodeCostInfo();
         this.costFromStartP = costFromStart;
@@ -46,16 +47,19 @@
     
 
     setCostToEnd(costToEnd: i64): void {
+        if (JThrowable.pending !== null) return;
         this.costToEndP = costToEnd;
     }
     
 
     setTotalCost(totalCost: i64): void {
+        if (JThrowable.pending !== null) return;
         this.totalCostP = totalCost;
     }
     
 
     setCalculatedTotalCost(): void {
+        if (JThrowable.pending !== null) return;
         this.totalCostP = this.costFromStartP + this.costToEndP;
         if (this.totalCostP > (<i64>(this.pathFindingNodeCostInfoData!.MAX_NODE_COST))) {
             { JThrowable.raise(new JException().jinit_JException_1("Max Cost Exceeded")); return; }
@@ -64,16 +68,19 @@
     
 
     setCostFromStart(cost: i64): void {
+        if (JThrowable.pending !== null) return;
         this.costFromStartP = cost;
     }
     
 
     addCostFromStart(cost: i64): void {
+        if (JThrowable.pending !== null) return;
         this.costFromStartP += cost;
     }
     
 
     compareTo(pathFindingNodeCostInfo: PathFindingNodeCostInfo | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (this.totalCostP < pathFindingNodeCostInfo!.totalCostP) {
             return -1;
         } else if (this.totalCostP > pathFindingNodeCostInfo!.totalCostP) {
@@ -84,9 +91,10 @@
     
 
     toString0(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(JObject.jclassOf(this)!.getName()); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.COLON_SEP); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp(JObject.jclassOf(this)).getName()); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("CostFromStart: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendlong(this.costFromStartP); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" CostToEnd: "); if (JThrowable.pending !== null) return null;

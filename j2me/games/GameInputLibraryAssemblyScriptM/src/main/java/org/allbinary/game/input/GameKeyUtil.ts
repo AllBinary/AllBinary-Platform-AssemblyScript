@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GameKeyUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameKeyUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameKeyUtil.jclinitDone = true;
         GameKeyUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

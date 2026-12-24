@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoMovementFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoMovementFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoMovementFactory.jclinitDone = true;
         NoMovementFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

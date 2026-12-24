@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchButtonGenericActionResource.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonGenericActionResource.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonGenericActionResource.jclinitDone = true;
         TouchButtonGenericActionResource.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_TouchButtonGenericActionResource_0(): TouchButtonGenericActionResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButtonResource_2("/touch_button_generic_action_64_by_64.png", "/touch_button_generic_action_hint_64_by_64.png");
         return this;
     }

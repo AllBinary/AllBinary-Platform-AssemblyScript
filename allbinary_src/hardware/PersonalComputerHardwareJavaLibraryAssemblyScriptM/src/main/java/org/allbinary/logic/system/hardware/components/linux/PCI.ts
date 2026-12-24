@@ -30,6 +30,7 @@
     
 
     jinit_PCI_1(data: string | null): PCI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PCI();
         this.data = data;

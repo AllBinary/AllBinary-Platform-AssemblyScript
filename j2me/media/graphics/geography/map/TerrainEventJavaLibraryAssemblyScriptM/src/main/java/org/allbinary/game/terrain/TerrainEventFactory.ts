@@ -26,13 +26,15 @@
     
 
     jinit_TerrainEventFactory_0(): TerrainEventFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getInstance(): AllBinaryEventObject | null {
-        return new TerrainEvent().jinit_TerrainEvent_1(NullUtil.getInstance()!.NULL_OBJECT);
+        if (JThrowable.pending !== null) return null;
+        return new TerrainEvent().jinit_TerrainEvent_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT);
     }
 }
 

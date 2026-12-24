@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CpuInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); CpuInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CpuInfo.jclinitDone = true;
         CpuInfo.jclinit_PROCESSOR(); if (JThrowable.pending !== null) return;
         CpuInfo.jclinit_VENDORID(); if (JThrowable.pending !== null) return;
@@ -269,6 +272,7 @@
     
 
     jinit_CpuInfo_1(name: string | null): CpuInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CpuInfo();
         this.name = name;

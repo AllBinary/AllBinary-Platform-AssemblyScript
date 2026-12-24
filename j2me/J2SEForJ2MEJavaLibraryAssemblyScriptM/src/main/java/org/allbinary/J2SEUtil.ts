@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (J2SEUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); J2SEUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         J2SEUtil.jclinitDone = true;
         J2SEUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,18 +60,21 @@
     
 
     getHashMapAsArray(hashMap: JHashMap | null): StaticArray<Object | null> | null {
-        let objectArray: StaticArray<Object | null> | null = hashMap!.keySet()!.toArray(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let objectArray: StaticArray<Object | null> | null = jnp(hashMap!.keySet()).toArray(); if (JThrowable.pending !== null) return null;
         return objectArray;
     }
     
 
     getMapAsArray(map: JMap | null): StaticArray<Object | null> | null {
-        let objectArray: StaticArray<Object | null> | null = map!.keySet()!.toArray(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let objectArray: StaticArray<Object | null> | null = jnp(map!.keySet()).toArray(); if (JThrowable.pending !== null) return null;
         return objectArray;
     }
     
 
     getSetAsArray(set: JSet | null): StaticArray<Object | null> | null {
+        if (JThrowable.pending !== null) return null;
         let objectArray: StaticArray<Object | null> | null = set!.toArray(); if (JThrowable.pending !== null) return null;
         return objectArray;
     }

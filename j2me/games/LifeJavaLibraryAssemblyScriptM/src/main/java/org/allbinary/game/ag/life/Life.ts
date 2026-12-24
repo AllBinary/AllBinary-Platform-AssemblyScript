@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (Life.jclinitDone) return;
+        const jsaved = JThrowable.take(); Life.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Life.jclinitDone = true;
         Life.jclinit_NO_LIFE(); if (JThrowable.pending !== null) return;
     }
@@ -52,9 +55,10 @@
     
 
     static createLife(): Life | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return new Life().jinit_Life_2((<i16>(0)), (<i16>(0)));
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = new Life().jinit_Life_2((<i16>(0)), (<i16>(0))); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         } if (JThrowable.pending !== null) return null;
@@ -63,6 +67,7 @@
     
 
     jinit_Life_2(lives: i16, maxlives: i16): Life {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Life();
         this.maxlives = maxlives;
@@ -81,21 +86,24 @@
     
 
     set(lives: i16): void {
+        if (JThrowable.pending !== null) return;
         this.lives = lives;
     }
     
 
     reset(): void {
+        if (JThrowable.pending !== null) return;
         this.lives = this.startLives;
     }
     
 
     add(lives: i16): void {
-        if (!this.reachedLimit()) {
-            if (this.lives + lives <= (<i32>(this.getMaxlives()))) {
-                this.lives = (<i16>((this.lives + lives)));
-            } else {
-                this.lives = this.getMaxlives(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (!this.reachedLimit()) { if (JThrowable.pending !== null) return;
+            if ((<i32>(this.lives)) + lives <= (<i32>(this.getMaxlives()))) { if (JThrowable.pending !== null) return;
+                this.lives = (<i16>(((<i32>(this.lives)) + lives)));
+            } else { if (JThrowable.pending !== null) return;
+                { const jt = this.getMaxlives(); if (JThrowable.pending !== null) return; this.lives = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
@@ -127,9 +135,10 @@
     
 
     deaths(lives: i16): void {
-        if (!this.reachedLimit()) {
-            if (this.lives - lives >= 0) {
-                this.lives = (<i16>((this.lives - lives)));
+        if (JThrowable.pending !== null) return;
+        if (!this.reachedLimit()) { if (JThrowable.pending !== null) return;
+            if ((<i32>(this.lives)) - lives >= 0) {
+                this.lives = (<i16>(((<i32>(this.lives)) - lives)));
             } else {
                 this.lives = 0;
             }
@@ -143,6 +152,7 @@
     
 
     setStartLives(startLives: i16): void {
+        if (JThrowable.pending !== null) return;
         this.startLives = startLives;
     }
 }

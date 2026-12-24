@@ -30,6 +30,7 @@
     
 
     jinit_Media_1(data: string | null): Media {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Media();
         this.data = data;

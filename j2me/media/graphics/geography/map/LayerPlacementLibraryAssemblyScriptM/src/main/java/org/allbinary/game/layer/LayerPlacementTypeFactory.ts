@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LayerPlacementTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerPlacementTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerPlacementTypeFactory.jclinitDone = true;
         LayerPlacementTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,10 +52,10 @@
 
     jfields_LayerPlacementTypeFactory(): void {
     this.MAP = new LayerPlacementType().jinit_LayerPlacementType_1(JInteger.MAX_VALUE);
-    this.LEFT = new LayerPlacementType().jinit_LayerPlacementType_1(DirectionFactory.getInstance()!.LEFT!.getValue());
-    this.DOWN = new LayerPlacementType().jinit_LayerPlacementType_1(DirectionFactory.getInstance()!.DOWN!.getValue());
-    this.UP = new LayerPlacementType().jinit_LayerPlacementType_1(DirectionFactory.getInstance()!.UP!.getValue());
-    this.RIGHT = new LayerPlacementType().jinit_LayerPlacementType_1(DirectionFactory.getInstance()!.RIGHT!.getValue());
+    this.LEFT = new LayerPlacementType().jinit_LayerPlacementType_1(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).LEFT!.getValue());
+    this.DOWN = new LayerPlacementType().jinit_LayerPlacementType_1(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).DOWN!.getValue());
+    this.UP = new LayerPlacementType().jinit_LayerPlacementType_1(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).UP!.getValue());
+    this.RIGHT = new LayerPlacementType().jinit_LayerPlacementType_1(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).RIGHT!.getValue());
     }
 
     jinit_LayerPlacementTypeFactory_0(): LayerPlacementTypeFactory {

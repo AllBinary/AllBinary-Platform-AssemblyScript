@@ -26,7 +26,8 @@
     
 
     jinit_AbFileLocalInputStream_1(file: AbFile | null): AbFileLocalInputStream {
-        super.jinit_AbFileInputStream_1(AbFileNativeUtil.get(file)!.getPath());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AbFileInputStream_1(jnp(AbFileNativeUtil.get(file)).getPath()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

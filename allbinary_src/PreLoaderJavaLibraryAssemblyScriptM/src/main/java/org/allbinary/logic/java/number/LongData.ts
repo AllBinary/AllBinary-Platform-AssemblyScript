@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LongData.jclinitDone) return;
+        const jsaved = JThrowable.take(); LongData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LongData.jclinitDone = true;
         LongData.jclinit_MAX_LONG_LENGTH(); if (JThrowable.pending !== null) return;
     }
@@ -38,11 +41,12 @@
         LongData.jv_MAX_LONG_LENGTH = value;
     }
     static jclinit_MAX_LONG_LENGTH(): void {
-        LongData.jv_MAX_LONG_LENGTH = JString.length0(JObject.jtoString(new JLong().jinit_JLong_1(JLong.MAX_VALUE)));
+        LongData.jv_MAX_LONG_LENGTH = JString.length0(jsnp(JObject.jtoString(new JLong().jinit_JLong_1(JLong.MAX_VALUE))));
     }
     
 
     jinit_LongData_0(): LongData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

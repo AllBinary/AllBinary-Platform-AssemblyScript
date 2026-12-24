@@ -35,11 +35,12 @@
     
 
     static get(geographicMapInterface: BasicGeographicMap | null, pathFindingInfo: PathFindingInfo | null, index: i32): GPoint | null {
+        if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = pathFindingInfo!.getStartPathFindingNodeList(); if (JThrowable.pending !== null) return null;
         let startPathFindingNode: PathFindingNode | null = changetype<PathFindingNode | null>(list!.get(index)); if (JThrowable.pending !== null) return null;
         let geographicMapCellPosition: GeographicMapCellPosition | null = startPathFindingNode!.geographicMapCellPosition;
         let point: GPoint | null = geographicMapCellPosition!.getPoint(); if (JThrowable.pending !== null) return null;
-        return PointFactory.getInstance()!.createXY(point!.getX(), point!.getY() + geographicMapInterface!.getAllBinaryTiledLayer()!.getHalfCellHeight());
+        return jnp<PointFactory | null>(PointFactory.getInstance()).createXY(point!.getX(), point!.getY() + jnp<AllBinaryTiledLayer | null>(geographicMapInterface!.getAllBinaryTiledLayer()).getHalfCellHeight());
     }
 }
 

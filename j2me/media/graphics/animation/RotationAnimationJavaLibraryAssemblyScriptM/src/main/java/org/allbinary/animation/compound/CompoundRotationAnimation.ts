@@ -39,51 +39,60 @@
     
 
     jinit_CompoundRotationAnimation_2(animationInterfaceArray: StaticArray<RotationAnimation | null> | null, animationBehavior: AnimationBehavior | null): CompoundRotationAnimation {
-        super.jinit_RotationAnimation_3(AngleInfo.getInstance1(AngleFactory.getInstance()!.QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
-        this.jfields_CompoundRotationAnimation();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_RotationAnimation_3(AngleInfo.getInstance1(jnp<AngleFactory | null>(AngleFactory.getInstance()).QUARTER_TOTAL_ANGLE), CircularIndexUtil.createInstance(4), animationBehavior);
+        this.jfields_CompoundRotationAnimation(); if (JThrowable.pending !== null) return this;
         this.animationInterfaceArray = animationInterfaceArray;
-        this.circularIndexUtil = CircularIndexUtil.createInstance(this.animationInterfaceArray!.length); if (JThrowable.pending !== null) return this;
+        { const jt = CircularIndexUtil.createInstance(this.animationInterfaceArray!.length); if (JThrowable.pending !== null) return this; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setFrame(index: i32): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.setFrame(index); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).setFrame(index); if (JThrowable.pending !== null) return;
     }
     
 
     getFrame(): i32 {
-        return this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.getFrame();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).getFrame();
     }
     
 
     getAnimationSize(): i32 {
-        return this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.getAnimationSize();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).getAnimationSize();
     }
     
 
     getSize(): i32 {
-        return this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.getSize();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).getSize();
     }
     
 
     previousFrame(): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.previousFrame(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).previousFrame(); if (JThrowable.pending !== null) return;
     }
     
 
     nextFrame(): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.nextFrame(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).nextFrame(); if (JThrowable.pending !== null) return;
     }
     
 
     previousRotation(): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.previousRotation(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).previousRotation(); if (JThrowable.pending !== null) return;
     }
     
 
     nextRotation(): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.nextRotation(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).nextRotation(); if (JThrowable.pending !== null) return;
     }
     
 
@@ -92,26 +101,31 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreedXYZ(graphics: Graphics | null, x: i32, y: i32, z: i32): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.paintThreedXYZ(graphics, x, y, z); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).paintThreedXYZ(graphics, x, y, z); if (JThrowable.pending !== null) return;
     }
     
 
     getCurrentAnimation(): IndexedAnimation | null {
-        return this.animationInterfaceArray![this.circularIndexUtil!.getIndex()];
+        if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex());
     }
     
 
     nextAnimation(): void {
+        if (JThrowable.pending !== null) return;
         let frame: i32 = this.getFrame(); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
         this.setFrame(frame); if (JThrowable.pending !== null) return;
@@ -119,6 +133,7 @@
     
 
     previousAnimation(): void {
+        if (JThrowable.pending !== null) return;
         let frame: i32 = this.getFrame(); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.previous(); if (JThrowable.pending !== null) return;
         this.setFrame(frame); if (JThrowable.pending !== null) return;
@@ -126,6 +141,7 @@
     
 
     setAnimation(index: i32): void {
+        if (JThrowable.pending !== null) return;
         let frame: i32 = this.getFrame(); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.setIndex(index); if (JThrowable.pending !== null) return;
         this.setFrame(frame); if (JThrowable.pending !== null) return;
@@ -133,27 +149,32 @@
     
 
     setFrameByDirection(direction: Direction | null): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.setFrameByDirection(direction); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).setFrameByDirection(direction); if (JThrowable.pending !== null) return;
     }
     
 
     setFrameToAngle(angle: Angle | null): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.setFrameToAngle(angle); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).setFrameToAngle(angle); if (JThrowable.pending !== null) return;
     }
     
 
     adjustFrameToAngle(newAngle: Angle | null): void {
+        if (JThrowable.pending !== null) return;
         this.adjustFrame(newAngle!.getValue()); if (JThrowable.pending !== null) return;
     }
     
 
     adjustFrame(angle: i16): void {
-        this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.adjustFrame(angle); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).adjustFrame(angle); if (JThrowable.pending !== null) return;
     }
     
 
     getAngleInfoP(): AngleInfo | null {
-        return this.animationInterfaceArray![this.circularIndexUtil!.getIndex()]!.getAngleInfoP();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JArrays.get(this.animationInterfaceArray, this.circularIndexUtil!.getIndex())).getAngleInfoP();
     }
     
 
@@ -163,13 +184,15 @@
     
 
     setAnimationInterfaceArray(animationInterfaceArray: StaticArray<RotationAnimation | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterfaceArray = animationInterfaceArray;
     }
     
 
     set(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.set(gl); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).set(gl); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

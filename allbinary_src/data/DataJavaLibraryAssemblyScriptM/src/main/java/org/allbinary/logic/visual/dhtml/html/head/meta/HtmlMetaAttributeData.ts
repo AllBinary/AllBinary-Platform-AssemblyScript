@@ -30,6 +30,7 @@
     
 
     jinit_HtmlMetaAttributeData_2(id: i32, value: string | null): HtmlMetaAttributeData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HtmlMetaAttributeData();
         this.name = value;

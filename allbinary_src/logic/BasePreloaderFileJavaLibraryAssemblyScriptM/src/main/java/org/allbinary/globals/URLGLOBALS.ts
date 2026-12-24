@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (URLGLOBALS.jclinitDone) return;
+        const jsaved = JThrowable.take(); URLGLOBALS.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         URLGLOBALS.jclinitDone = true;
         URLGLOBALS.jclinit_urlGlobalsInterface(); if (JThrowable.pending !== null) return;
     }
@@ -48,26 +51,31 @@
     
 
     static init(urlGlobalsInterface: UrlGlobalsInterface | null): void {
+        if (JThrowable.pending !== null) return;
         URLGLOBALS.urlGlobalsInterface = urlGlobalsInterface;
     }
     
 
     static isTestingMode(): bool {
+        if (JThrowable.pending !== null) return false;
         return URLGLOBALS.urlGlobalsInterface!.isTestingMode();
     }
     
 
     static getWebappPath(): string | null {
+        if (JThrowable.pending !== null) return null;
         return URLGLOBALS.urlGlobalsInterface!.getWebappPath();
     }
     
 
     static getTestHtmlPath(): string | null {
+        if (JThrowable.pending !== null) return null;
         return URLGLOBALS.urlGlobalsInterface!.getTestHtmlPath();
     }
     
 
     static getMainPath(): string | null {
+        if (JThrowable.pending !== null) return null;
         return URLGLOBALS.urlGlobalsInterface!.getMainPath();
     }
 }

@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (FireworksSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); FireworksSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FireworksSound.jclinitDone = true;
         FireworksSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_FireworksSound_0(): FireworksSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/fireworks.wav");
         return this;
     }

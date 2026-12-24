@@ -40,33 +40,38 @@
     
 
     jinit_MineLayer_1(viewPosition: ViewPositionBase | null): MineLayer {
-        super.jinit_SimpleWeaponLayer_8(MineLayer.NAME, RemoteInfo.REMOTE_INFO, -1, NoMovementFactory.getInstance()!.getMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(MineWeaponResources.getInstance()!.RESOURCE)!.getInstance1(0), SimpleWeaponLayer.createDestroyed(), new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, 10, 10), viewPosition);
-        this.jfields_MineLayer();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_SimpleWeaponLayer_8(MineLayer.NAME, RemoteInfo.REMOTE_INFO, -1, jnp<NoMovementFactory | null>(NoMovementFactory.getInstance()).getMovmentInstance(), jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(jnp<MineWeaponResources | null>(MineWeaponResources.getInstance()).RESOURCE)).getInstance1(0), SimpleWeaponLayer.createDestroyed(), new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, 10, 10), viewPosition);
+        this.jfields_MineLayer(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     initXYZ(x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setPosition(x + 5, y + 5, z); if (JThrowable.pending !== null) return;
         this.viewPositionEventHandler!.addListener(changetype<AllBinaryLayer | null>(this)); if (JThrowable.pending !== null) return;
-        SecondaryPlayerQueueFactory.getInstance()!.add(DropWeaponSound.getInstance()); if (JThrowable.pending !== null) return;
+        jnp<PlayerQueue | null>(SecondaryPlayerQueueFactory.getInstance()).add(DropWeaponSound.getInstance()); if (JThrowable.pending !== null) return;
     }
     
 
     damage(damage: i32, damageType: i32): void {
-        this.totalDamage = this.getInitDamage() + 1; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = this.getInitDamage() + 1; if (JThrowable.pending !== null) return; this.totalDamage = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     getDamage(damageType: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         super.getDamage(damageType); if (JThrowable.pending !== null) return 0;
         return this.getInitDamage();
     }
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setDestroyed(destroyed); if (JThrowable.pending !== null) return;
-        if (this.isDestroyed()) {
+        if (this.isDestroyed()) { if (JThrowable.pending !== null) return;
             this.viewPositionEventHandler!.removeListener(this); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

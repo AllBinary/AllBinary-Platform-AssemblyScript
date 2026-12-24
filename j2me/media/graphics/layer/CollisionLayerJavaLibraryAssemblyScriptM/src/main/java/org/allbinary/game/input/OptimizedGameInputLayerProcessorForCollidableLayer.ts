@@ -27,21 +27,24 @@
     
 
     jinit_OptimizedGameInputLayerProcessorForCollidableLayer_0(): OptimizedGameInputLayerProcessorForCollidableLayer {
-        super.jinit_LayerProcessor_1(new OptimizedGameInputLayerManager().jinit_OptimizedGameInputLayerManager_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_LayerProcessor_1(new OptimizedGameInputLayerManager().jinit_OptimizedGameInputLayerManager_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAt(allBinaryLayerManager: AllBinaryLayerManager | null, layerInterface: AllBinaryLayer | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let gameInputInterface: AllBinaryGameLayer | null = changetype<AllBinaryGameLayer | null>(layerInterface);
         gameInputInterface!.processInput(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     isProcessorLayer(layerInterface: AllBinaryLayer | null): bool {
-        if (layerInterface!.implmentsGameInputInterface()) {
+        if (JThrowable.pending !== null) return false;
+        if (layerInterface!.implmentsGameInputInterface()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

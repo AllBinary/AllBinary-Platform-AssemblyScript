@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ExceptionUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ExceptionUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ExceptionUtil.jclinitDone = true;
         ExceptionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_ExceptionUtil_0(): ExceptionUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ExceptionUtil();
         return this;
@@ -64,10 +68,14 @@
     
 
     getStackTrace(e: JThrowable | null): string | null {
-        let bs: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(); if (JThrowable.pending !== null) return null;
-        e!.printStackTrace(); if (JThrowable.pending !== null) return null;
-        let output: string | null = JObject.jtoString(bs); if (JThrowable.pending !== null) return null;
-        return JString.new1(output);
+        if (JThrowable.pending !== null) return null;
+        if (e != null) {
+            let bs: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(); if (JThrowable.pending !== null) return null;
+            e!.printStackTrace(); if (JThrowable.pending !== null) return null;
+            let output: string | null = JObject.jtoString(bs); if (JThrowable.pending !== null) return null;
+            return JString.new1(output);
+        } if (JThrowable.pending !== null) return null;
+        return this.NONE;
     }
 }
 

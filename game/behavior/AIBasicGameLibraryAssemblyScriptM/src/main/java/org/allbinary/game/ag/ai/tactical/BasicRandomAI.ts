@@ -45,6 +45,7 @@
     
 
     jinit_BasicRandomAI_4(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null, inputProbability: InputProbability | null, visitor: Visitor | null): BasicRandomAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_BasicRandomAI();
         this.inputProbability = inputProbability;
@@ -54,23 +55,24 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        if (this.inputProbability!.getTimeDelayHelper()!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime)) {
-            this.i_random = this.myRandomFactory!.getAbsoluteNextInt(this.inputProbability!.getMax()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (jnp<TimeDelayHelper | null>(this.inputProbability!.getTimeDelayHelper()).isTime(jnp<GameTickTimeDelayHelper | null>(GameTickTimeDelayHelperFactory.getInstance()).startTime)) { if (JThrowable.pending !== null) return;
+            { const jt = this.myRandomFactory!.getAbsoluteNextInt(this.inputProbability!.getMax()); if (JThrowable.pending !== null) return; this.i_random = jt; }; if (JThrowable.pending !== null) return;
             let repeat: bool = false;
             let repeatLikelyhoodIntegerArray: StaticArray<JInteger | null> | null = this.inputProbability!.getRepeatLikelyhoodIntegerArray(); if (JThrowable.pending !== null) return;
-            if (this.getLastKey() != -1 && repeatLikelyhoodIntegerArray![this.getLastKey()]!.intValue() >= this.i_random) {
+            if (this.getLastKey() != -1 && jnp(JArrays.get(repeatLikelyhoodIntegerArray, this.getLastKey())).intValue() >= this.i_random) { if (JThrowable.pending !== null) return;
                 repeat = true;
             } if (JThrowable.pending !== null) return;
             if (!repeat) {
                 let likelyhoodIntegerArray: StaticArray<StaticArray<JInteger | null> | null> | null = this.inputProbability!.getLikelyhoodIntegerArray(); if (JThrowable.pending !== null) return;
-                this.i_random = this.myRandomFactory!.getAbsoluteNextInt(this.inputProbability!.getMax()); if (JThrowable.pending !== null) return;
+                { const jt = this.myRandomFactory!.getAbsoluteNextInt(this.inputProbability!.getMax()); if (JThrowable.pending !== null) return; this.i_random = jt; }; if (JThrowable.pending !== null) return;
                 let size: i32 = this.keyArray!.length;
                 let likelyhoodIntegerKeyArray: StaticArray<JInteger | null> | null = null;
                 for (let index: i32 = 0; index < size; index++) {
-                    let key: i32 = this.keyArray![index];
-                    likelyhoodIntegerKeyArray = likelyhoodIntegerArray![key];
-                    if (likelyhoodIntegerArray!.length >= key && likelyhoodIntegerKeyArray![0] != null) {
-                        if (this.i_random >= likelyhoodIntegerKeyArray![0]!.intValue() && this.i_random < likelyhoodIntegerKeyArray![1]!.intValue()) {
+                    let key: i32 = JArrays.get(this.keyArray, index); if (JThrowable.pending !== null) return;
+                    likelyhoodIntegerKeyArray = JArrays.get(likelyhoodIntegerArray, key); if (JThrowable.pending !== null) return;
+                    if (likelyhoodIntegerArray!.length >= key && JArrays.get(likelyhoodIntegerKeyArray, 0) != null) { if (JThrowable.pending !== null) return;
+                        if (this.i_random >= jnp(JArrays.get(likelyhoodIntegerKeyArray, 0)).intValue() && this.i_random < jnp((JArrays.get(likelyhoodIntegerKeyArray, 1))).intValue()) { if (JThrowable.pending !== null) return;
                             this.setLastKey(key); if (JThrowable.pending !== null) return;
                             break;
                         } if (JThrowable.pending !== null) return;

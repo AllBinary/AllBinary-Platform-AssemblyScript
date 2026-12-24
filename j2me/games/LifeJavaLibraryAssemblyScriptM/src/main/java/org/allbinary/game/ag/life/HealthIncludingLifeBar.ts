@@ -42,11 +42,13 @@
     
 
     static createHealthIncludingLifeBar(layerInterface: AllBinaryLayer | null, life: Life | null, healthInterface: Health | null, location: i32, direction: i32): HealthIncludingLifeBar | null {
+        if (JThrowable.pending !== null) return null;
         return new HealthIncludingLifeBar().jinit_HealthIncludingLifeBar_5(layerInterface, life, healthInterface, new HealthBarTwodAnimation().jinit_HealthBarTwodAnimation_2(layerInterface, location), direction);
     }
     
 
     jinit_HealthIncludingLifeBar_5(layerInterface: AllBinaryLayer | null, life: Life | null, healthInterface: Health | null, animationInterface: HealthBarAnimation | null, direction: i32): HealthIncludingLifeBar {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_HealthIncludingLifeBar();
         this.allbinaryLayer = layerInterface;
@@ -60,16 +62,19 @@
     
 
     onHealthChange(): void {
-        this.animationInterface!.onHealthChange(((this.healthInterface!.getHealth() + (this.healthInterface!.getMaxHealth() * (<i32>(this.life!.get())))) * this.allbinaryLayer!.getWidth()) / (this.healthInterface!.getMaxHealth() + (this.healthInterface!.getMaxHealth() * (<i32>(this.life!.getStartLives()))))); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.animationInterface!.onHealthChange(jidiv(<i32>(((this.healthInterface!.getHealth() + (this.healthInterface!.getMaxHealth() * (<i32>(this.life!.get())))) * this.allbinaryLayer!.getWidth())), <i32>((this.healthInterface!.getMaxHealth() + (this.healthInterface!.getMaxHealth() * (<i32>(this.life!.getStartLives()))))))); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintXY(graphics, 0, 0); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintThreedXYZ(graphics, 0, 0, 0); if (JThrowable.pending !== null) return;
     }
 }

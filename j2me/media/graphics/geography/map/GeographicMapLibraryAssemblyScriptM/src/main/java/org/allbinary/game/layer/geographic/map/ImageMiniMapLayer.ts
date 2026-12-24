@@ -37,6 +37,7 @@
     
 
     jinit_ImageMiniMapLayer_2(geographicMapInterface: BasicGeographicMap | null, viewPosition: ViewPositionBase | null): ImageMiniMapLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_MiniMapLayer_2(geographicMapInterface, viewPosition);
         this.jfields_ImageMiniMapLayer();
         return this;
@@ -44,13 +45,15 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         let aWidth: i32 = this.allBinaryTiledLayer!.getWidth(); if (JThrowable.pending !== null) return;
         let aHeight: i32 = this.allBinaryTiledLayer!.getHeight(); if (JThrowable.pending !== null) return;
-        this.image = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight); if (JThrowable.pending !== null) return;
+        { const jt = PaintableToImageUtil.getImage(this.allBinaryTiledLayer, aWidth, aHeight); if (JThrowable.pending !== null) return; this.image = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawImage(this.image, this.x, this.y, this.anchor); if (JThrowable.pending !== null) return;
         this.paintDots(graphics); if (JThrowable.pending !== null) return;
     }

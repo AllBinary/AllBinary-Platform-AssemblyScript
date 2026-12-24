@@ -41,6 +41,7 @@
     
 
     jinit_AbeLicenseClient_0(): AbeLicenseClient {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbeLicenseClient();
         return this;
@@ -48,31 +49,32 @@
     
 
     get(abeClientInformation: AbeClientInformationInterface | null): AbeLicenseInterface | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.GET); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START, this, jnn(this.commonStrings).GET); if (JThrowable.pending !== null) break;
             let xmlRpcAbeLicenseClient: XmlRpcAbeClient | null = new XmlRpcAbeLicenseRetrievalClient().jinit_XmlRpcAbeLicenseRetrievalClient_1(abeClientInformation); if (JThrowable.pending !== null) break;
-            let abeLicenseInterface: AbeLicenseInterface | null = changetype<AbeLicenseInterface | null>(xmlRpcAbeLicenseClient!.get(null)); if (JThrowable.pending !== null) break;
-            let licenseId: string | null = abeLicenseInterface!.getLicenseId(); if (JThrowable.pending !== null) break;
-            let servers: BasicArrayList | null = abeLicenseInterface!.getServers(); if (JThrowable.pending !== null) break;
+            let abeLicenseInterface: AbeLicenseInterface | null = changetype<AbeLicenseInterface | null>(jnn(xmlRpcAbeLicenseClient).get(null)); if (JThrowable.pending !== null) break;
+            let licenseId: string | null = jnn(abeLicenseInterface).getLicenseId(); if (JThrowable.pending !== null) break;
+            let servers: BasicArrayList | null = jnn(abeLicenseInterface).getServers(); if (JThrowable.pending !== null) break;
             let isNewLicenseId: bool = false;
             let isBetterServerList: bool = false;
             let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) break;
-            if (stringValidationUtil!.isEmpty(abeClientInformation!.getLicenseId()) && !abeClientInformation!.isSameId(licenseId)) {
+            if (jnn(stringValidationUtil).isEmpty(jnn(abeClientInformation).getLicenseId()) && !jnn(abeClientInformation).isSameId(licenseId)) { if (JThrowable.pending !== null) break;
                 isNewLicenseId = true;
             } if (JThrowable.pending !== null) break;
-            if (servers!.size() >= this.MINSERVERS && abeClientInformation!.isLargerOrDifferentServerList(servers)) {
+            if (jnn(servers).size() >= this.MINSERVERS && jnn(abeClientInformation).isLargerOrDifferentServerList(servers)) { if (JThrowable.pending !== null) break;
                 isBetterServerList = true;
             } if (JThrowable.pending !== null) break;
             if (isBetterServerList || isNewLicenseId) {
-                let initInfo: LicenseInitInfo | null = LicenseInitInfoUtil.getInstance()!.read(); if (JThrowable.pending !== null) break;
-                initInfo!.setLicenseId(licenseId); if (JThrowable.pending !== null) break;
-                initInfo!.setServerList(servers); if (JThrowable.pending !== null) break;
-                LicenseInitInfoUtil.getInstance()!.write(initInfo); if (JThrowable.pending !== null) break;
-                abeClientInformation!.init(); if (JThrowable.pending !== null) break;
+                let initInfo: LicenseInitInfo | null = jnn(LicenseInitInfoUtil.getInstance()).read(); if (JThrowable.pending !== null) break;
+                jnn(initInfo).setLicenseId(licenseId); if (JThrowable.pending !== null) break;
+                jnn(initInfo).setServerList(servers); if (JThrowable.pending !== null) break;
+                jnn(LicenseInitInfoUtil.getInstance()).write(initInfo); if (JThrowable.pending !== null) break;
+                jnn(abeClientInformation).init(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(this.commonStrings!.END, this, this.commonStrings!.GET); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).END, this, jnn(this.commonStrings).GET); if (JThrowable.pending !== null) break;
             return abeLicenseInterface;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
         } if (JThrowable.pending !== null) return null;

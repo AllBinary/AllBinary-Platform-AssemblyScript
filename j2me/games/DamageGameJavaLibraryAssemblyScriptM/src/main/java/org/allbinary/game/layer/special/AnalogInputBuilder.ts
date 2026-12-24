@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (AnalogInputBuilder.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnalogInputBuilder.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnalogInputBuilder.jclinitDone = true;
         AnalogInputBuilder.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,22 +58,24 @@
     
 
     disable(inputProcessorArray: StaticArray<GameInputProcessor | null> | null, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null): void {
-        inputProcessorArray![Canvas.UP] = new SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.DOWN] = new SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.RIGHT] = new SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.LEFT] = new SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.KEY_NUM0] = new Special1GameInputProcessor().jinit_Special1GameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.KEY_NUM5] = new Special3GameInputProcessor().jinit_Special3GameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.UP, new SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.DOWN, new SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.RIGHT, new SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.LEFT, new SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.KEY_NUM0, new Special1GameInputProcessor().jinit_Special1GameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.KEY_NUM5, new Special3GameInputProcessor().jinit_Special3GameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
     }
     
 
     enable(inputProcessorArray: StaticArray<GameInputProcessor | null> | null, collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null): void {
-        inputProcessorArray![Canvas.UP] = new SpecialAnalogUpGameInputProcessor().jinit_SpecialAnalogUpGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.DOWN] = new SpecialAnalogDownGameInputProcessor().jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.RIGHT] = new SpecialAnalogRightGameInputProcessor().jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.LEFT] = new SpecialAnalogLeftGameInputProcessor().jinit_SpecialAnalogLeftGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.KEY_NUM0] = new SpecialAnalogLeftTriggerGameInputProcessor().jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
-        inputProcessorArray![Canvas.KEY_NUM5] = new SpecialAnalogRightTriggerGameInputProcessor().jinit_SpecialAnalogRightTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.UP, new SpecialAnalogUpGameInputProcessor().jinit_SpecialAnalogUpGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.DOWN, new SpecialAnalogDownGameInputProcessor().jinit_SpecialAnalogDownGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.RIGHT, new SpecialAnalogRightGameInputProcessor().jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.LEFT, new SpecialAnalogLeftGameInputProcessor().jinit_SpecialAnalogLeftGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.KEY_NUM0, new SpecialAnalogLeftTriggerGameInputProcessor().jinit_SpecialAnalogLeftTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
+        JArrays.put(inputProcessorArray, Canvas.KEY_NUM5, new SpecialAnalogRightTriggerGameInputProcessor().jinit_SpecialAnalogRightTriggerGameInputProcessor_1(collidableDestroyableDamageableLayer)); if (JThrowable.pending !== null) return;
     }
 }
 

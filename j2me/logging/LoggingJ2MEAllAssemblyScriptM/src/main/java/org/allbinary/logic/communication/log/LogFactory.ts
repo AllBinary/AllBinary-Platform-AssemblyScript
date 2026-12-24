@@ -31,6 +31,7 @@
     
 
     static getInstanceD(): Log | null {
+        if (JThrowable.pending !== null) return null;
         let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let nullUtil: NullUtil | null = NullUtil.getInstance(); if (JThrowable.pending !== null) return null;
         return new Log().jinit_Log_4(stringUtil!.EMPTY_STRING, nullUtil!.NULL_OBJECT, stringUtil!.EMPTY_STRING, nullUtil!.NULL_OBJECT);
@@ -38,16 +39,19 @@
     
 
     static getInstanceNoF(specialMessage: string | null, anyType: Object | null, exception: Object | null): Log | null {
-        return new Log().jinit_Log_4(specialMessage, anyType, StringUtil.getInstance()!.EMPTY_STRING, exception);
+        if (JThrowable.pending !== null) return null;
+        return new Log().jinit_Log_4(specialMessage, anyType, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, exception);
     }
     
 
     static getInstance4(specialMessage: string | null, anyType: Object | null, functionName: string | null, exception: Object | null): Log | null {
+        if (JThrowable.pending !== null) return null;
         return new Log().jinit_Log_4(specialMessage, anyType, functionName, exception);
     }
     
 
     static getInstanceF(specialMessage: string | null, anyType: Object | null, functionName: string | null): Log | null {
+        if (JThrowable.pending !== null) return null;
         let nullUtil: NullUtil | null = NullUtil.getInstance(); if (JThrowable.pending !== null) return null;
         return new Log().jinit_Log_4(specialMessage, anyType, functionName, nullUtil!.NULL_OBJECT);
     }

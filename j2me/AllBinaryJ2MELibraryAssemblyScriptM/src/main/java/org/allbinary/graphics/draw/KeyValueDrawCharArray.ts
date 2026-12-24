@@ -37,12 +37,13 @@
     
     
     this.valueX = 0;
-    this.value = CharArrayFactory.getInstance()!.getZeroCharArray();
+    this.value = jnp<CharArrayFactory | null>(CharArrayFactory.getInstance()).getZeroCharArray();
     this.len = 0;
     }
     
 
     jinit_KeyValueDrawCharArray_2(label: string | null, x: i32): KeyValueDrawCharArray {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_KeyValueDrawCharArray();
         this.LABEL = label;
@@ -52,13 +53,15 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
-        let labelWidth: i32 = graphics!.getFont()!.stringWidth(this.LABEL) - JString.length0(this.LABEL); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let labelWidth: i32 = jnp<Font | null>(graphics!.getFont()).stringWidth(this.LABEL) - JString.length0(this.LABEL); if (JThrowable.pending !== null) return;
         this.valueX = labelWidth + this.labelX;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         graphics!.drawString(this.LABEL, this.labelX, y, 0); if (JThrowable.pending !== null) return;
         graphics!.drawChars(this.value, 0, this.len, this.valueX, y, 0); if (JThrowable.pending !== null) return;
@@ -66,6 +69,7 @@
     
 
     update(value: StaticArray<u16> | null, len: i32): void {
+        if (JThrowable.pending !== null) return;
         this.value = value;
         this.len = len;
     }

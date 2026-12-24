@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (HtmlMetasData.jclinitDone) return;
+        const jsaved = JThrowable.take(); HtmlMetasData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HtmlMetasData.jclinitDone = true;
         HtmlMetasData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_HtmlMetasData_0(): HtmlMetasData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HtmlMetasData();
         return this;

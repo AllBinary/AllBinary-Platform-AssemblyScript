@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (UpTouchInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); UpTouchInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UpTouchInputToGameKeyEventAction.jclinitDone = true;
         UpTouchInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         UpTouchInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        UpTouchInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        UpTouchInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (UpTouchInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            UpTouchInputToGameKeyEventAction.instance = new UpTouchInputToGameKeyEventAction().jinit_UpTouchInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (UpTouchInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new UpTouchInputToGameKeyEventAction().jinit_UpTouchInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; UpTouchInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(UpTouchInputToGameKeyEventAction.instance);
     }
     
 
     jinit_UpTouchInputToGameKeyEventAction_0(): UpTouchInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Up Action", TouchMotionGestureFactory.getInstance()!.UP, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Up Action", jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).UP, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

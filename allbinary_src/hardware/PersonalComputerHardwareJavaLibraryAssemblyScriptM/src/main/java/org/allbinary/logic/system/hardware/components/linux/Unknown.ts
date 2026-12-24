@@ -30,6 +30,7 @@
     
 
     jinit_Unknown_1(data: string | null): Unknown {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Unknown();
         this.data = data;

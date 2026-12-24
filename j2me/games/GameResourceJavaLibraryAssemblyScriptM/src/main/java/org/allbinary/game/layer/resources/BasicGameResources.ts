@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (BasicGameResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicGameResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicGameResources.jclinitDone = true;
         BasicGameResources.jclinit_stringBuffer(); if (JThrowable.pending !== null) return;
     }
@@ -51,12 +54,13 @@
 
     jfields_BasicGameResources(): void {
     this.logUtil = LogUtil.getInstance();
-    this.RESOURCE = StringUtil.getInstance()!.EMPTY_STRING;
-    this.RESOURCE_DESTROY = StringUtil.getInstance()!.EMPTY_STRING;
+    this.RESOURCE = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.RESOURCE_DESTROY = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_BasicGameResources_0(): BasicGameResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicGameResources();
         return this;
@@ -64,14 +68,15 @@
     
 
     init(ROOT: string | null, SIZE: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let scale: i32 = GameConfigurationCentral.getInstance()!.SCALE!.getValue()!.intValue(); if (JThrowable.pending !== null) break;
-            if (scale > 1 && scale - 1 < SIZE!.length) {
-                this.append(ROOT, SIZE![scale - 1]); if (JThrowable.pending !== null) break;
-            } else {
-                { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Invalid Value: ")!.appendint(scale)))); break; }
+            let scale: i32 = jnn(jnn(jnn(GameConfigurationCentral.getInstance()).SCALE).getValue()).intValue(); if (JThrowable.pending !== null) break;
+            if (scale > 1 && scale - 1 < JArrays.len(SIZE)) { if (JThrowable.pending !== null) break;
+                this.append(ROOT, JArrays.getn(SIZE, scale - 1)); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("Invalid Value: ")).appendint(scale)))); break; }
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
@@ -80,24 +85,26 @@
     
 
     append(ROOT: string | null, sizeString: string | null): void {
+        if (JThrowable.pending !== null) return;
         let DESTROY: string | null = "_destroy";
         let string: string | null = this.getString(); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.delete_(0, BasicGameResources.stringBuffer!.length()); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(ROOT); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(string); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(sizeString); if (JThrowable.pending !== null) return;
-        this.RESOURCE = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return; this.RESOURCE = jt; }; if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.delete_(0, BasicGameResources.stringBuffer!.length()); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(ROOT); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(DESTROY); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(string); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(sizeString); if (JThrowable.pending !== null) return;
-        this.RESOURCE_DESTROY = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return; this.RESOURCE_DESTROY = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     getString(): string | null {
-        return GameGraphicsResourceUtil.getInstance()!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp<GameGraphicsResourceUtil | null>(GameGraphicsResourceUtil.getInstance()).getName();
     }
 }
 

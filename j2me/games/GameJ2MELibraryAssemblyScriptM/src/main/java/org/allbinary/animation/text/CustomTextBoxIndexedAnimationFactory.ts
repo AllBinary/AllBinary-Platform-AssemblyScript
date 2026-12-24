@@ -43,9 +43,10 @@
     
 
     jinit_CustomTextBoxIndexedAnimationFactory_2(fontSize: i32, maxLength: i32): CustomTextBoxIndexedAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CustomTextBoxIndexedAnimationFactory();
-        this.scaleProperties = new ScaleProperties().jinit_ScaleProperties_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new ScaleProperties().jinit_ScaleProperties_0(); if (JThrowable.pending !== null) return this; this.scaleProperties = jt; }; if (JThrowable.pending !== null) return this;
         this.scaleProperties!.scaleHeight = fontSize;
         this.maxLength = maxLength;
         return this;
@@ -53,15 +54,17 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let abToGBUtil: ABToGBUtil | null = ABToGBUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let abCanvas: AllBinaryGameCanvas | null = changetype<AllBinaryGameCanvas | null>(abToGBUtil!.abCanvas);
         let font: Font | null = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
-        let customTextBox: CustomTextBox | null = new CustomTextBox2().jinit_CustomTextBox2_8(abCanvas!.getCustomCommandListener(), StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING, this.maxLength, TextField.ANY, font, abCanvas!.getLayerManager()!.getBackgroundBasicColor(), abCanvas!.getLayerManager()!.getForegroundBasicColor()); if (JThrowable.pending !== null) return null;
+        let customTextBox: CustomTextBox | null = new CustomTextBox2().jinit_CustomTextBox2_8(abCanvas!.getCustomCommandListener(), jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, this.maxLength, TextField.ANY, font, jnp<AllBinaryGameLayerManager | null>(abCanvas!.getLayerManager()).getBackgroundBasicColor(), jnp<AllBinaryGameLayerManager | null>(abCanvas!.getLayerManager()).getForegroundBasicColor()); if (JThrowable.pending !== null) return null;
         return new CustomTextBoxIndexedAnimation().jinit_CustomTextBoxIndexedAnimation_1(customTextBox);
     }
     
 
     setInitialScale(scaleProperties: ScaleProperties | null): void {
+        if (JThrowable.pending !== null) return;
         let fontSize: i32 = this.scaleProperties!.scaleHeight;
         this.scaleProperties = scaleProperties;
         if (this.scaleProperties!.scaleHeight < 6) {

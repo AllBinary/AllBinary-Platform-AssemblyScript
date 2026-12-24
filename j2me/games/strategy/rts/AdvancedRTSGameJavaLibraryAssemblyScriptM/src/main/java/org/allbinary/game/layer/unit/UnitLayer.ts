@@ -136,6 +136,9 @@
 
     static jclinit(): void {
         if (UnitLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); UnitLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UnitLayer.jclinitDone = true;
         UnitLayer.jclinit_partialPositionList(); if (JThrowable.pending !== null) return;
     }
@@ -201,10 +204,10 @@
     this.healthBar = null;
     
     
-    this.resourceAnimation = changetype<IndexedAnimation | null>(NullIndexedAnimationFactory.getFactoryInstance()!.getInstance1(0));
+    this.resourceAnimation = changetype<IndexedAnimation | null>(jnp<NullIndexedAnimationFactory | null>(NullIndexedAnimationFactory.getFactoryInstance()).getInstance1(0));
     
-    this.pathAnimation = NullAnimationFactory.getFactoryInstance()!.getInstance1(0);
-    this.captionAnimationHelper = new CaptionAnimationHelper().jinit_CaptionAnimationHelper_5(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(LayerCaptionResources.getInstance()!.RESOURCE)!.getInstance1(0), -23, -25, 6, 0);
+    this.pathAnimation = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0);
+    this.captionAnimationHelper = new CaptionAnimationHelper().jinit_CaptionAnimationHelper_5(jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(jnp<LayerCaptionResources | null>(LayerCaptionResources.getInstance()).RESOURCE)).getInstance1(0), -23, -25, 6, 0);
     
     
     this.resourceLoad = 0;
@@ -219,89 +222,94 @@
     
 
     jinit_UnitLayer_25(remoteInfo: RemoteInfo | null, parentLayer: PathFindingLayerInterface | null, advancedRTSProperties: AdvancedRTSProperties | null, groupInterface: StaticArray<Group | null> | null, rootName: string | null, name: string | null, vehicleProperties: VehicleProperties | null, healthInterface: Health | null, maxResourceLoad: JInteger | null, moveSoundInterface: Sound | null, waypointLayerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, emptyAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, baseAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, buildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, verticleBuildAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, decalAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, resourceAnimationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface | null, rectangle: Rectangle | null, direction: Direction | null, x: i32, y: i32, z: i32, viewPosition: ViewPositionBase | null): UnitLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput().jinit_WaypointRTSFormInput_2(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
-        this.jfields_UnitLayer();
+        this.jfields_UnitLayer(); if (JThrowable.pending !== null) return this;
         this.setCollidableInferface(new CollidableUnitBehavior().jinit_CollidableUnitBehavior_1(true)); if (JThrowable.pending !== null) return this;
         this.waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface;
-        this.maxResourceLoad = maxResourceLoad!.shortValue(); if (JThrowable.pending !== null) return this;
+        { const jt = maxResourceLoad!.shortValue(); if (JThrowable.pending !== null) return this; this.maxResourceLoad = jt; }; if (JThrowable.pending !== null) return this;
         this.moveSoundInterface = moveSoundInterface;
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.DAMAGE_FLOATERS)) {
-            this.damageFloaters = new PtsDamageFloaters().jinit_PtsDamageFloaters_1(this); if (JThrowable.pending !== null) return this;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).DAMAGE_FLOATERS)) { if (JThrowable.pending !== null) return this;
+            { const jt = new PtsDamageFloaters().jinit_PtsDamageFloaters_1(this); if (JThrowable.pending !== null) return this; this.damageFloaters = jt; }; if (JThrowable.pending !== null) return this;
             this.damageFloatersPaintableInterface = this.damageFloaters;
-        } else {
-            this.damageFloatersPaintableInterface = NullPaintable.getInstance(); if (JThrowable.pending !== null) return this;
-            this.damageFloaters = new DamageFloaters().jinit_DamageFloaters_0(); if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
+            { const jt = NullPaintable.getInstance(); if (JThrowable.pending !== null) return this; this.damageFloatersPaintableInterface = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = new DamageFloaters().jinit_DamageFloaters_0(); if (JThrowable.pending !== null) return this; this.damageFloaters = jt; }; if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.HEALTH_BARS)) {
-            this.healthBar = new HealthBar().jinit_HealthBar_4(this, this.getHealthInterface(), new HealthBarTwodAnimation().jinit_HealthBarTwodAnimation_2(changetype<AllBinaryLayer | null>(this), BasicHudFactory.getInstance()!.BOTTOMLEFT), -1); if (JThrowable.pending !== null) return this;
-        } else {
-            this.healthBar = NullPaintable.getInstance(); if (JThrowable.pending !== null) return this;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).HEALTH_BARS)) { if (JThrowable.pending !== null) return this;
+            { const jt = new HealthBar().jinit_HealthBar_4(this, this.getHealthInterface(), new HealthBarTwodAnimation().jinit_HealthBarTwodAnimation_2(changetype<AllBinaryLayer | null>(this), jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).BOTTOMLEFT), -1); if (JThrowable.pending !== null) return this; this.healthBar = jt; }; if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
+            { const jt = NullPaintable.getInstance(); if (JThrowable.pending !== null) return this; this.healthBar = jt; }; if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        this.decalAnimation = changetype<RotationAnimation | null>(decalAnimationInterfaceFactoryInterface!.getInstance1(0)); if (JThrowable.pending !== null) return this;
-        this.initResourceAnimation = changetype<RotationAnimation | null>(resourceAnimationInterfaceFactoryInterface!.getInstance1(0)); if (JThrowable.pending !== null) return this;
+        { const jt = changetype<RotationAnimation | null>(decalAnimationInterfaceFactoryInterface!.getInstance1(0)); if (JThrowable.pending !== null) return this; this.decalAnimation = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = changetype<RotationAnimation | null>(resourceAnimationInterfaceFactoryInterface!.getInstance1(0)); if (JThrowable.pending !== null) return this; this.initResourceAnimation = jt; }; if (JThrowable.pending !== null) return this;
         this.initResourceAnimation!.setFrameByDirection(direction); if (JThrowable.pending !== null) return this;
         this.decalAnimation!.setFrameByDirection(direction); if (JThrowable.pending !== null) return this;
         this.rotationAnimationInterfaceP = changetype<RotationAnimation | null>(this.indexedButShouldBeRotationAnimationInterface);
         this.rotationAnimationInterfaceP!.setFrameByDirection(direction); if (JThrowable.pending !== null) return this;
         this.setMaxLevel(12); if (JThrowable.pending !== null) return this;
         this.vehicleProperties = vehicleProperties;
-        this.trackingEvent = new TrackingEvent().jinit_TrackingEvent_1(this); if (JThrowable.pending !== null) return this;
-        this.initPathAnimation = new PathAnimation().jinit_PathAnimation_2(this, LinePathRelativeAnimation.getInstance()); if (JThrowable.pending !== null) return this;
+        { const jt = new TrackingEvent().jinit_TrackingEvent_1(this); if (JThrowable.pending !== null) return this; this.trackingEvent = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new PathAnimation().jinit_PathAnimation_2(this, LinePathRelativeAnimation.getInstance()); if (JThrowable.pending !== null) return this; this.initPathAnimation = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
         this.initPathAnimation!.setAllBinaryGameLayerManager(allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     updateWaypointBehavior(geographicMapInterface: BasicGeographicMap | null): void {
-        let hashtable: ABHashtable | null = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let hashtable: ABHashtable | null = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(); if (JThrowable.pending !== null) return;
         hashtable!.put(this.groupCommonFactory!.ID, this.getGroupInterface()); if (JThrowable.pending !== null) return;
         hashtable!.put(Layer.ID, this); if (JThrowable.pending !== null) return;
         hashtable!.put(AllBinaryGameLayerManager.ID, this.allBinaryGameLayerManagerP); if (JThrowable.pending !== null) return;
         this.setWaypointBehavior(new UnitWaypointBehavior2().jinit_UnitWaypointBehavior2_2(this, changetype<AdvancedRTSGameLayer | null>(this.waypointLayerInterfaceFactoryInterface!.getNextInstance(hashtable, this.x, this.y, this.z)))); if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         let waypoint: WaypointBase | null = (J2MEUtil.isHTML() ? new MultipassNoCacheWaypoint().jinit_MultipassNoCacheWaypoint_2(this, AttackSound.getInstance()) : new NoCacheWaypoint().jinit_NoCacheWaypoint_2(this, AttackSound.getInstance())); if (JThrowable.pending !== null) return;
-        this.getWaypointBehavior()!.setWaypoint(waypoint); if (JThrowable.pending !== null) return;
+        jnp(this.getWaypointBehavior()).setWaypoint(waypoint); if (JThrowable.pending !== null) return;
         super.updateWaypointBehavior(geographicMapInterface); if (JThrowable.pending !== null) return;
         this.initRangeHack(); if (JThrowable.pending !== null) return;
     }
     
 
     construct(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         super.construct(rtsPlayerLayerInterface); if (JThrowable.pending !== null) return;
-        TrackingEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return;
-        WaypointEventHandlerFactory.getInstance1(this.getGroupInterface()![0])!.addListenerInterface(this.getUnitWaypointBehavior()); if (JThrowable.pending !== null) return;
-        BuildingEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return;
-        this.getUnitWaypointBehavior()!.setCurrentPathGeographicMapCellPosition(this.getCurrentGeographicMapCellPosition()); if (JThrowable.pending !== null) return;
+        jnp<TrackingEventHandler | null>(TrackingEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return;
+        jnp<WaypointEventHandler | null>(WaypointEventHandlerFactory.getInstance1(JArrays.get(this.getGroupInterface(), 0))).addListenerInterface(this.getUnitWaypointBehavior()); if (JThrowable.pending !== null) return;
+        jnp<BuildingEventHandler | null>(BuildingEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return;
+        jnp(this.getUnitWaypointBehavior()).setCurrentPathGeographicMapCellPosition(this.getCurrentGeographicMapCellPosition()); if (JThrowable.pending !== null) return;
         this.updateSensorGeographicMapCellPositionList(); if (JThrowable.pending !== null) return;
-        this.getUnitWaypointBehavior()!.setLastPathGeographicMapCellPosition(this.getUnitWaypointBehavior()!.getCurrentPathGeographicMapCellPosition()); if (JThrowable.pending !== null) return;
+        jnp(this.getUnitWaypointBehavior()).setLastPathGeographicMapCellPosition(jnp(this.getUnitWaypointBehavior()).getCurrentPathGeographicMapCellPosition()); if (JThrowable.pending !== null) return;
     }
     
 
     updateSensorGeographicMapCellPositionList(): void {
-        if (VisibleCellPositionsSingleton.getInstance()!.shouldProcess()) {
+        if (JThrowable.pending !== null) return;
+        if (jnp<VisibleCellPositionsSingleton | null>(VisibleCellPositionsSingleton.getInstance()).shouldProcess()) { if (JThrowable.pending !== null) return;
             let currentGeographicMapCellPosition: GeographicMapCellPosition | null = this.getCurrentGeographicMapCellPosition(); if (JThrowable.pending !== null) return;
             this.sensorGeographicMapCellPositionList!.clear(); if (JThrowable.pending !== null) return;
             this.sensorGeographicMapCellPositionList!.add(currentGeographicMapCellPosition); if (JThrowable.pending !== null) return;
             let sensorRange: i32 = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
             let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(this.allBinaryGameLayerManagerP);
-            let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return;
+            let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return;
             let tiledLayer: AllBinaryTiledLayer | null = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return;
-            let totalCells: i32 = (sensorRange / tiledLayer!.getCellHeight()) / 2; if (JThrowable.pending !== null) return;
+            let totalCells: i32 = (jidiv(<i32>(sensorRange), <i32>(tiledLayer!.getCellHeight()))) / 2; if (JThrowable.pending !== null) return;
             let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = geographicMapInterface!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return;
             let column: i32 = currentGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return;
             let row: i32 = currentGeographicMapCellPosition!.getRow(); if (JThrowable.pending !== null) return;
             let lastColumn: i32 = column + totalCells;
             let lastRow: i32 = row + totalCells;
-            if (lastColumn > tiledLayer!.getColumns()) {
-                lastColumn = tiledLayer!.getColumns(); if (JThrowable.pending !== null) return;
+            if (lastColumn > tiledLayer!.getColumns()) { if (JThrowable.pending !== null) return;
+                { const jt = tiledLayer!.getColumns(); if (JThrowable.pending !== null) return; lastColumn = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            if (lastRow > tiledLayer!.getRows()) {
-                lastRow = tiledLayer!.getRows(); if (JThrowable.pending !== null) return;
+            if (lastRow > tiledLayer!.getRows()) { if (JThrowable.pending !== null) return;
+                { const jt = tiledLayer!.getRows(); if (JThrowable.pending !== null) return; lastRow = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             let firstColumn: i32 = column - totalCells;
             let firstRow: i32 = row - totalCells;
@@ -314,7 +322,7 @@
             for (let index: i32 = lastColumn - 1; index >= firstColumn; index--) {
                 for (let index2: i32 = lastRow - 1; index2 >= firstRow; index2--) {
                     let geographicMapCellPosition: GeographicMapCellPosition | null = geographicMapCellPositionFactory!.getAt(index, index2); if (JThrowable.pending !== null) return;
-                    if (!this.sensorGeographicMapCellPositionList!.contains(geographicMapCellPosition)) {
+                    if (!this.sensorGeographicMapCellPositionList!.contains(geographicMapCellPosition)) { if (JThrowable.pending !== null) return;
                         this.sensorGeographicMapCellPositionList!.add(geographicMapCellPosition); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
@@ -329,42 +337,46 @@
     
 
     select(): void {
+        if (JThrowable.pending !== null) return;
         this.pathAnimation = this.initPathAnimation;
         super.select(); if (JThrowable.pending !== null) return;
     }
     
 
     deselect(): void {
-        this.pathAnimation = NullAnimationFactory.getFactoryInstance()!.getInstance1(0); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0); if (JThrowable.pending !== null) return; this.pathAnimation = jt; }; if (JThrowable.pending !== null) return;
         super.deselect(); if (JThrowable.pending !== null) return;
     }
     
 
     setSelected(selected: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setSelected(selected); if (JThrowable.pending !== null) return;
         if (selected) {
             if (this.debug) {
-                this.rtsLogHelper = RTSLayerSelectedLogHelper.getInstance(); if (JThrowable.pending !== null) return;
+                { const jt = RTSLayerSelectedLogHelper.getInstance(); if (JThrowable.pending !== null) return; this.rtsLogHelper = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.rtsLayer2LogHelper = RTSLayer2SelectedLogHelper.getInstance(); if (JThrowable.pending !== null) return;
+            { const jt = RTSLayer2SelectedLogHelper.getInstance(); if (JThrowable.pending !== null) return; this.rtsLayer2LogHelper = jt; }; if (JThrowable.pending !== null) return;
         } else {
             if (this.debug) {
-                this.rtsLogHelper = RTSLayerLogHelper.getInstance(); if (JThrowable.pending !== null) return;
+                { const jt = RTSLayerLogHelper.getInstance(); if (JThrowable.pending !== null) return; this.rtsLogHelper = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.rtsLayer2LogHelper = RTSLayer2LogHelper.getInstance(); if (JThrowable.pending !== null) return;
+            { const jt = RTSLayer2LogHelper.getInstance(); if (JThrowable.pending !== null) return; this.rtsLayer2LogHelper = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setClosestGeographicMapCellHistory(pathsList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.rtsLogHelper!.setClosestGeographicMapCellHistory(this, pathsList); if (JThrowable.pending !== null) return;
         let closestIndex: i32 = -1;
         let shortestDistance: i32 = JInteger.MAX_VALUE;
         let currentDistance: i32 = JInteger.MAX_VALUE;
-        for (let index: i32 = pathsList!.size() - 1; index >= 0; index--) {
+        for (let index: i32 = pathsList!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
             let geographicMapCellPositionBasicArrayList: BasicArrayList | null = changetype<BasicArrayList | null>(pathsList!.get(index)); if (JThrowable.pending !== null) return;
             let geographicMapCellPosition: GeographicMapCellPosition | null = changetype<GeographicMapCellPosition | null>(geographicMapCellPositionBasicArrayList!.get(geographicMapCellPositionBasicArrayList!.size() - 1)); if (JThrowable.pending !== null) return;
-            currentDistance = this.layerDistanceUtil_UnitLayer!.getDistanceAt(this, geographicMapCellPosition!.getMidPoint()); if (JThrowable.pending !== null) return;
+            { const jt = this.layerDistanceUtil_UnitLayer!.getDistanceAt(this, geographicMapCellPosition!.getMidPoint()); if (JThrowable.pending !== null) return; currentDistance = jt; }; if (JThrowable.pending !== null) return;
             if (currentDistance < shortestDistance) {
                 shortestDistance = currentDistance;
                 closestIndex = index;
@@ -379,18 +391,20 @@
     
 
     init(geographicMapCellHistory: GeographicMapCellHistory | null, geographicMapCellPositionBasicArrayList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         geographicMapCellHistory!.trackAll(geographicMapCellPositionBasicArrayList); if (JThrowable.pending !== null) return;
     }
     
 
     onMovement(trackingEvent: TrackingEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let layerInterface: AdvancedRTSGameLayer | null = changetype<AdvancedRTSGameLayer | null>(trackingEvent!.getLayerInterface()); if (JThrowable.pending !== null) break;
-            if (layerInterface!.getGroupInterface()![0] != this.getGroupInterface()![0]) {
-                this.getUnitWaypointBehavior()!.getPossibleTargetList()!.add(layerInterface); if (JThrowable.pending !== null) break;
-                layerInterface!.onMovementFound(this.getTrackingEvent()); if (JThrowable.pending !== null) break;
+            let layerInterface: AdvancedRTSGameLayer | null = changetype<AdvancedRTSGameLayer | null>(jnn(trackingEvent).getLayerInterface()); if (JThrowable.pending !== null) break;
+            if (JArrays.getn(jnn(layerInterface).getGroupInterface(), 0) != JArrays.getn(this.getGroupInterface(), 0)) { if (JThrowable.pending !== null) break;
+                jnn(jnn(this.getUnitWaypointBehavior()).getPossibleTargetList()).add(layerInterface); if (JThrowable.pending !== null) break;
+                { const jarg1 = this.getTrackingEvent(); if (JThrowable.pending !== null) break; jnn(layerInterface).onMovementFound(jarg1); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onMovement", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -398,64 +412,69 @@
     
 
     onMovementFound(trackingEvent: TrackingEvent | null): void {
+        if (JThrowable.pending !== null) return;
         let layerInterface: AdvancedRTSGameLayer | null = changetype<AdvancedRTSGameLayer | null>(trackingEvent!.getLayerInterface()); if (JThrowable.pending !== null) return;
-        if (layerInterface!.getGroupInterface()![0] != this.getGroupInterface()![0]) {
-            this.getUnitWaypointBehavior()!.getPossibleTargetList()!.add(layerInterface); if (JThrowable.pending !== null) return;
+        if (JArrays.get(layerInterface!.getGroupInterface(), 0) != JArrays.get(this.getGroupInterface(), 0)) { if (JThrowable.pending !== null) return;
+            jnp(jnp(this.getUnitWaypointBehavior()).getPossibleTargetList()).add(layerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     initRangeHack(): void {
-        let basicWeaponPart: BasicWeaponPart | null = changetype<BasicWeaponPart | null>(this.getPartInterfaceArray()![0]); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let basicWeaponPart: BasicWeaponPart | null = changetype<BasicWeaponPart | null>(JArrays.get(this.getPartInterfaceArray(), 0)); if (JThrowable.pending !== null) return;
         let weaponProperties: WeaponProperties | null = basicWeaponPart!.getWeaponProperties(); if (JThrowable.pending !== null) return;
-        this.weaponRange = weaponProperties!.getRange(); if (JThrowable.pending !== null) return;
-        this.initRangeAnimation = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory!.GREEN); if (JThrowable.pending !== null) return;
+        { const jt = weaponProperties!.getRange(); if (JThrowable.pending !== null) return; this.weaponRange = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = AdjustedCircleAnimation.createW(this.weaponRange, this.weaponRange, this.getWidth(), this.basicColorFactory!.GREEN); if (JThrowable.pending !== null) return; this.initRangeAnimation = jt; }; if (JThrowable.pending !== null) return;
         let sensorRange: i32 = this.weaponRange * UnitLayer.SENSOR_RANGE_MULTIPLIER;
-        this.initSensorRangeAnimation = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory!.RED); if (JThrowable.pending !== null) return;
-        this.getUnitWaypointBehavior()!.initRange(this.weaponRange); if (JThrowable.pending !== null) return;
-        this.fireTimeHelper!.delay = ((<i32>(weaponProperties!.getReloadTime()))); if (JThrowable.pending !== null) return;
+        { const jt = AdjustedCircleAnimation.createW(sensorRange, sensorRange, this.getWidth(), this.basicColorFactory!.RED); if (JThrowable.pending !== null) return; this.initSensorRangeAnimation = jt; }; if (JThrowable.pending !== null) return;
+        jnp(this.getUnitWaypointBehavior()).initRange(this.weaponRange); if (JThrowable.pending !== null) return;
+        { const jo = this.fireTimeHelper; const jt = ((<i32>(weaponProperties!.getReloadTime()))); if (JThrowable.pending !== null) return; jo!.delay = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     processBuiltTick(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        if (!this.getHealthInterface()!.isAlive()) {
-            if (this.isReadyForExplosion()) {
+        if (JThrowable.pending !== null) return;
+        if (!jnp(this.getHealthInterface()).isAlive()) { if (JThrowable.pending !== null) return;
+            if (this.isReadyForExplosion()) { if (JThrowable.pending !== null) return;
                 let currentFrame: i32 = this.destroyAnimationInterface!.getFrame(); if (JThrowable.pending !== null) return;
                 let size: i32 = this.destroyAnimationInterface!.getSize() - 1; if (JThrowable.pending !== null) return;
                 if (currentFrame == size) {
-                    if (!this.getHealthInterface()!.isAlive()) {
+                    if (!jnp(this.getHealthInterface()).isAlive()) { if (JThrowable.pending !== null) return;
                         this.setDestroyed(true); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                 } else {
                     this.destroyAnimationInterface!.nextFrame(); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
-            } else {
+            } else { if (JThrowable.pending !== null) return;
                 this.setAnimationInterface(this.destroyAnimationInterface); if (JThrowable.pending !== null) return;
-                SecondaryPlayerQueueFactory.getInstance()!.add(ExplosionBasicSound.getInstance()); if (JThrowable.pending !== null) return;
+                jnp<PlayerQueue | null>(SecondaryPlayerQueueFactory.getInstance()).add(ExplosionBasicSound.getInstance()); if (JThrowable.pending !== null) return;
                 this.shakeListener!.onSmallShakeEvent(); if (JThrowable.pending !== null) return;
                 this.vibration!.vibrate(this.duration, 0, 0); if (JThrowable.pending !== null) return;
                 this.setReadyForExplosion(true); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             super.processBuiltTick(allBinaryLayerManager); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.captionAnimationHelper!.tick(); if (JThrowable.pending !== null) return;
-        this.getUnitWaypointBehavior()!.processTick(allBinaryLayerManager); if (JThrowable.pending !== null) return;
+        jnp(this.getUnitWaypointBehavior()).processTick(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }
     
 
     teleportTo(geographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         let point: GPoint | null = geographicMapCellPosition!.getMidPoint(); if (JThrowable.pending !== null) return;
         this.setPosition(point!.getX() - this.getHalfWidth(), point!.getY() - this.getHalfHeight(), this.z); if (JThrowable.pending !== null) return;
     }
     
 
     getCurrentGeographicMapCellPosition(): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(this.allBinaryGameLayerManagerP);
-        let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return null;
+        let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return null;
         let geographicMapCellPosition: GeographicMapCellPosition | null = geographicMapInterface!.getCellPositionAtXY(this.x + this.getHalfWidth(), this.y + this.getHalfHeight()); if (JThrowable.pending !== null) return null;
         let raceTrackGeographicMap: RaceTrackGeographicMap | null = changetype<RaceTrackGeographicMap | null>(geographicMapInterface);
-        if (!raceTrackGeographicMap!.isValid(geographicMapCellPosition)) {
+        if (!raceTrackGeographicMap!.isValid(geographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1(jstr("Position is not really on the map: ") + jstr(geographicMapCellPosition))); return null; }
         } if (JThrowable.pending !== null) return null;
         return geographicMapCellPosition;
@@ -463,15 +482,17 @@
     
 
     fire(layerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
-        if (this.fireTimeHelper!.isTimeTNT()) {
+        if (JThrowable.pending !== null) return;
+        if (this.fireTimeHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             this.fireAll(layerManager); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.reload(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     left(): void {
+        if (JThrowable.pending !== null) return;
         this.initResourceAnimation!.previousRotation(); if (JThrowable.pending !== null) return;
         this.decalAnimation!.previousRotation(); if (JThrowable.pending !== null) return;
         this.rotationAnimationInterfaceP!.previousRotation(); if (JThrowable.pending !== null) return;
@@ -479,6 +500,7 @@
     
 
     right(): void {
+        if (JThrowable.pending !== null) return;
         this.initResourceAnimation!.nextRotation(); if (JThrowable.pending !== null) return;
         this.decalAnimation!.nextRotation(); if (JThrowable.pending !== null) return;
         this.rotationAnimationInterfaceP!.nextRotation(); if (JThrowable.pending !== null) return;
@@ -486,39 +508,43 @@
     
 
     down(): void {
-        let velocityProperties: VelocityProperties | null = this.getVehicleProperties()!.getVelocityProperties(); if (JThrowable.pending !== null) return;
-        if (!velocityProperties!.isOverXYMaxForwardVelocity()) {
+        if (JThrowable.pending !== null) return;
+        let velocityProperties: VelocityProperties | null = jnp(this.getVehicleProperties()).getVelocityProperties(); if (JThrowable.pending !== null) return;
+        if (!velocityProperties!.isOverXYMaxForwardVelocity()) { if (JThrowable.pending !== null) return;
             this.accelerate(this.decelerationBasicDecimal); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     up(): void {
-        let velocityProperties: VelocityProperties | null = this.getVehicleProperties()!.getVelocityProperties(); if (JThrowable.pending !== null) return;
-        if (!velocityProperties!.isOverXYMaxForwardVelocity()) {
+        if (JThrowable.pending !== null) return;
+        let velocityProperties: VelocityProperties | null = jnp(this.getVehicleProperties()).getVelocityProperties(); if (JThrowable.pending !== null) return;
+        if (!velocityProperties!.isOverXYMaxForwardVelocity()) { if (JThrowable.pending !== null) return;
             this.accelerate(this.accelerationBasicDecimal); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     initInputProcessors(): void {
-        this.inputProcessorArray![Canvas.RIGHT] = new SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.LEFT] = new SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.KEY_NUM0] = new SpecialFireGameInputProcessor().jinit_SpecialFireGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.KEY_POUND] = this.inputProcessorArray![Canvas.KEY_NUM0];
-        this.inputProcessorArray![Canvas.DOWN] = new SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.UP] = new SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.RIGHT, new SpecialRightGameInputProcessor().jinit_SpecialRightGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.LEFT, new SpecialLeftGameInputProcessor().jinit_SpecialLeftGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.KEY_NUM0, new SpecialFireGameInputProcessor().jinit_SpecialFireGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.KEY_POUND, JArrays.get(this.inputProcessorArray, Canvas.KEY_NUM0)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.DOWN, new SpecialDownGameInputProcessor().jinit_SpecialDownGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.UP, new SpecialUpGameInputProcessor().jinit_SpecialUpGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
         super.initInputProcessors(); if (JThrowable.pending !== null) return;
     }
     
 
     processInput(layerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.getGameKeyEventList(); if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             let anyType: Object | null = list!.get(index); if (JThrowable.pending !== null) return;
             let key: i32 = GameKeyEventUtil.getKey(anyType); if (JThrowable.pending !== null) return;
-            this.inputProcessorArray![key]!.processEvent(layerManager, GameKeyEvent.NONE); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.inputProcessorArray, key)).processEvent(layerManager, GameKeyEvent.NONE); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         list!.clear(); if (JThrowable.pending !== null) return;
         this.groundFriction(); if (JThrowable.pending !== null) return;
@@ -527,39 +553,45 @@
     
 
     accelerate(accelerate: BasicDecimal | null): void {
-        this.getVehicleProperties()!.getVelocityProperties()!.addVelocityi(accelerate!.getUnscaled(), (<i32>(this.rotationAnimationInterfaceP!.getAngleInfoP()!.getAngle())), 90); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(jnp(this.getVehicleProperties()).getVelocityProperties()).addVelocityi(accelerate!.getUnscaled(), (<i32>(jnp<AngleInfo | null>(this.rotationAnimationInterfaceP!.getAngleInfoP()).getAngle())), 90); if (JThrowable.pending !== null) return;
     }
     
 
     fireAll(layerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let angleInfo: AngleInfo | null = this.rotationAnimationInterfaceP!.getAngleInfoP(); if (JThrowable.pending !== null) return;
         let angle: i32 = (<i32>((angleInfo!.getAngle() + this.slightAngle))); if (JThrowable.pending !== null) return;
-        this.hashtable!.put(SmallIntegerSingletonFactory.getInstance()!.getAt(1), SmallIntegerSingletonFactory.getInstance()!.getAt((<i32>(AngleFactory.getInstance()!.getAt(angle)!.getValue())))); if (JThrowable.pending !== null) return;
-        let salvoInterface: SalvoInterface | null = changetype<SalvoInterface | null>(this.getPartInterfaceArray()![0]); if (JThrowable.pending !== null) return;
+        this.hashtable!.put(jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(1), jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt((<i32>(jnp<Angle | null>(jnp<AngleFactory | null>(AngleFactory.getInstance()).getAt(angle)).getValue())))); if (JThrowable.pending !== null) return;
+        let salvoInterface: SalvoInterface | null = changetype<SalvoInterface | null>(JArrays.get(this.getPartInterfaceArray(), 0)); if (JThrowable.pending !== null) return;
         salvoInterface!.process(layerManager, (<i16>(angle)), (<i16>(90))); if (JThrowable.pending !== null) return;
     }
     
 
     downgrade(): void {
-        if (this.getLevel() > 1) {
+        if (JThrowable.pending !== null) return;
+        if (this.getLevel() > 1) { if (JThrowable.pending !== null) return;
             super.downgrade(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     upgrade(): void {
+        if (JThrowable.pending !== null) return;
         super.upgrade(); if (JThrowable.pending !== null) return;
         this.initRangeHack(); if (JThrowable.pending !== null) return;
     }
     
 
     groundFriction(): void {
-        let vehicleFrictionProperties: VehicleFrictionProperties | null = this.getVehicleProperties()!.getVehicleFrictionProperties(); if (JThrowable.pending !== null) return;
-        this.getVehicleProperties()!.getVehicleFrictionProperties()!.friction(this.getVehicleProperties()!.getVelocityProperties(), vehicleFrictionProperties!.getTireFrictionNominator()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let vehicleFrictionProperties: VehicleFrictionProperties | null = jnp(this.getVehicleProperties()).getVehicleFrictionProperties(); if (JThrowable.pending !== null) return;
+        jnp(jnp(this.getVehicleProperties()).getVehicleFrictionProperties()).friction(jnp(this.getVehicleProperties()).getVelocityProperties(), vehicleFrictionProperties!.getTireFrictionNominator()); if (JThrowable.pending !== null) return;
     }
     
 
     trackTo(reason: string | null): void {
+        if (JThrowable.pending !== null) return;
         let waypointBehaviorBase: WaypointBehaviorBase | null = changetype<WaypointBehaviorBase | null>(this.waypointBehaviorBase);
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition | null = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition(); if (JThrowable.pending !== null) return;
         let point: GPoint | null = nextUnvisitedPathGeographicMapCellPosition!.getMidPoint(); if (JThrowable.pending !== null) return;
@@ -571,28 +603,30 @@
     
 
     trackToDXY(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         let angleOfTarget: i32 = 0;
         this.trackToDXYTargetAngle(dx, dy, angleOfTarget); if (JThrowable.pending !== null) return;
     }
     
 
     turnTo(dx: i32, dy: i32, targetAngle: i32): bool {
+        if (JThrowable.pending !== null) return false;
         let waypointBehaviorBase: WaypointBehaviorBase | null = changetype<WaypointBehaviorBase | null>(this.waypointBehaviorBase);
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition | null = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition(); if (JThrowable.pending !== null) return false;
         let evading: bool = false;
-        if (this.getUnitWaypointBehavior()!.getSensorAction() == SensorActionFactory.getInstance()!.EVADE) {
+        if (jnp(this.getUnitWaypointBehavior()).getSensorAction() == jnp<SensorActionFactory | null>(SensorActionFactory.getInstance()).EVADE) { if (JThrowable.pending !== null) return false;
             this.rtsLogHelper!.evade(this); if (JThrowable.pending !== null) return false;
             evading = true;
             targetAngle += 180;
         } if (JThrowable.pending !== null) return false;
         let angleInfo: AngleInfo | null = this.rotationAnimationInterfaceP!.getAngleInfoP(); if (JThrowable.pending !== null) return false;
-        let angle: i32 = FrameUtil.getInstance()!.adjustAngleToFrameAngle((<i32>(angleInfo!.getAngle())) - 270); if (JThrowable.pending !== null) return false;
+        let angle: i32 = jnp<FrameUtil | null>(FrameUtil.getInstance()).adjustAngleToFrameAngle((<i32>((<i32>(angleInfo!.getAngle())))) - 270); if (JThrowable.pending !== null) return false;
         this.rtsLogHelper!.turnTo(this, dx, dy, angleInfo, angle, this.movementAngle, evading, targetAngle); if (JThrowable.pending !== null) return false;
         let gameKeyEventFactory: GameKeyEventFactory | null = GameKeyEventFactory.getInstance(); if (JThrowable.pending !== null) return false;
         if (dx == 0 && dy == 0) {
             this.rtsLogHelper!.doneMoving(this); if (JThrowable.pending !== null) return false;
             return true;
-        } else if (((<i32>(this.movementAngle!.getValue()))) == angle) {
+        } else if (((<i32>(this.movementAngle!.getValue()))) == angle) { if (JThrowable.pending !== null) return false;
             if (dx > 0 && this.movementAngle == this.angleFactory!.LEFT) {
                 this.rtsLogHelper!.movingLeft(this); if (JThrowable.pending !== null) return false;
                 return false;
@@ -616,24 +650,24 @@
                 this.handleDeltalX(dx, dy); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             if (nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
                 if (this.steeringInsideGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
-                    if (JMath.abs(dx) > JMath.abs(dy) && dy != 0) {
+                    if (JMath.abs(dx) > JMath.abs(dy) && dy != 0) { if (JThrowable.pending !== null) return false;
                         this.handleDeltalY(dx, dy); if (JThrowable.pending !== null) return false;
-                    } else if (dx != 0) {
+                    } else { if (JThrowable.pending !== null) return false; if (dx != 0) {
                         this.handleDeltalX(dx, dy); if (JThrowable.pending !== null) return false;
                     } else {
                         this.handleDeltalY(dx, dy); if (JThrowable.pending !== null) return false;
-                    } if (JThrowable.pending !== null) return false;
+                    } } if (JThrowable.pending !== null) return false;
                 } if (JThrowable.pending !== null) return false;
                 let deltaAngle2: i32 = this.movementAngle!.getValue() - angle; if (JThrowable.pending !== null) return false;
                 if (deltaAngle2 > 0) {
                     this.rtsLogHelper!.rotateRight(this); if (JThrowable.pending !== null) return false;
-                    this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.RIGHT)); if (JThrowable.pending !== null) return false;
+                    jnp(this.getGameKeyEventList()).add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.RIGHT)); if (JThrowable.pending !== null) return false;
                 } else {
                     this.rtsLogHelper!.rotateLeft(this); if (JThrowable.pending !== null) return false;
-                    this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.LEFT)); if (JThrowable.pending !== null) return false;
+                    jnp(this.getGameKeyEventList()).add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.LEFT)); if (JThrowable.pending !== null) return false;
                 } if (JThrowable.pending !== null) return false;
                 return true;
             } else {
@@ -646,6 +680,7 @@
     
 
     handleDeltalX(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         let waypointBehaviorBase: WaypointBehaviorBase | null = changetype<WaypointBehaviorBase | null>(this.waypointBehaviorBase);
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition | null = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition(); if (JThrowable.pending !== null) return;
         if (dx > 0) {
@@ -660,6 +695,7 @@
     
 
     handleDeltalY(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         let waypointBehaviorBase: WaypointBehaviorBase | null = changetype<WaypointBehaviorBase | null>(this.waypointBehaviorBase);
         let nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition | null = waypointBehaviorBase!.getNextUnvisitedPathGeographicMapCellPosition(); if (JThrowable.pending !== null) return;
         if (dy > 0) {
@@ -674,9 +710,10 @@
     
 
     trackToDXYTargetAngle(dx: i32, dy: i32, targetAngle: i32): void {
-        let list: BasicArrayList | null = this.getUnitWaypointBehavior()!.getSteeringVisitorList(); if (JThrowable.pending !== null) return;
-        if (list!.size() > 0) {
-            for (let index: i32 = list!.size() - 1; index >= 0; index--) {
+        if (JThrowable.pending !== null) return;
+        let list: BasicArrayList | null = jnp(this.getUnitWaypointBehavior()).getSteeringVisitorList(); if (JThrowable.pending !== null) return;
+        if (list!.size() > 0) { if (JThrowable.pending !== null) return;
+            for (let index: i32 = list!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
                 let steeringVisitor: SteeringVisitor | null = changetype<SteeringVisitor | null>(list!.get(index)); if (JThrowable.pending !== null) return;
                 let anyType: Object | null = steeringVisitor!.visit_1_Object(this); if (JThrowable.pending !== null) return;
                 if (anyType == null) {
@@ -684,65 +721,67 @@
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             this.fireOrMove(); if (JThrowable.pending !== null) return;
-        } else if (!this.turnTo(dx, dy, targetAngle)) {
+        } else { if (JThrowable.pending !== null) return; if (!this.turnTo(dx, dy, targetAngle)) { if (JThrowable.pending !== null) return;
             this.fireOrMove(); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
     
 
     fireOrMove(): void {
+        if (JThrowable.pending !== null) return;
         let gameKeyEventFactory: GameKeyEventFactory | null = GameKeyEventFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (this.getUnitWaypointBehavior()!.needToMove()) {
+        if (jnp(this.getUnitWaypointBehavior()).needToMove()) { if (JThrowable.pending !== null) return;
             this.rtsLayer2LogHelper!.steeringUp(this); if (JThrowable.pending !== null) return;
-            if (this.showMoreCaptionStates && !this.captionAnimationHelper!.isShowing()) {
+            if (this.showMoreCaptionStates && !this.captionAnimationHelper!.isShowing()) { if (JThrowable.pending !== null) return;
                 this.captionAnimationHelper!.update(UnitLayer.MOVE, this.basicColorFactory!.GREEN); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.UP)); if (JThrowable.pending !== null) return;
-        } else {
-            this.captionAnimationHelper!.update(CommonPhoneStrings.getInstance()!.FIRE, this.basicColorFactory!.RED); if (JThrowable.pending !== null) return;
+            jnp(this.getGameKeyEventList()).add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.UP)); if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            this.captionAnimationHelper!.update(jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).FIRE, this.basicColorFactory!.RED); if (JThrowable.pending !== null) return;
             this.rtsLayer2LogHelper!.steeringFireOrStop(this); if (JThrowable.pending !== null) return;
             this.allStop(); if (JThrowable.pending !== null) return;
-            this.getGameKeyEventList()!.add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.KEY_NUM0)); if (JThrowable.pending !== null) return;
-            TrackingEventHandler.getInstance()!.fireEvent(this.getTrackingEvent()); if (JThrowable.pending !== null) return;
+            jnp(this.getGameKeyEventList()).add(gameKeyEventFactory!.getInstanceForKey(this, Canvas.KEY_NUM0)); if (JThrowable.pending !== null) return;
+            jnp<TrackingEventHandler | null>(TrackingEventHandler.getInstance()).fireEvent(this.getTrackingEvent()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     move(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let velocityProperties: VelocityProperties | null = this.getVehicleProperties()!.getVelocityProperties(); if (JThrowable.pending !== null) break;
-            let velocityXScaled: i64 = (<i64>(velocityProperties!.getVelocityXBasicDecimalP()!.getScaled())); if (JThrowable.pending !== null) break;
-            let velocityYScaled: i64 = (<i64>(velocityProperties!.getVelocityYBasicDecimalP()!.getScaled())); if (JThrowable.pending !== null) break;
-            this.getUnitWaypointBehavior()!.move(); if (JThrowable.pending !== null) break;
+            let velocityProperties: VelocityProperties | null = jnn(this.getVehicleProperties()).getVelocityProperties(); if (JThrowable.pending !== null) break;
+            let velocityXScaled: i64 = (<i64>(jnn(jnn(velocityProperties).getVelocityXBasicDecimalP()).getScaled())); if (JThrowable.pending !== null) break;
+            let velocityYScaled: i64 = (<i64>(jnn(jnn(velocityProperties).getVelocityYBasicDecimalP()).getScaled())); if (JThrowable.pending !== null) break;
+            jnn(this.getUnitWaypointBehavior()).move(); if (JThrowable.pending !== null) break;
             if (velocityXScaled != (<i64>0) || velocityYScaled != (<i64>0)) {
-                this.getUnitWaypointBehavior()!.setMoving(true); if (JThrowable.pending !== null) break;
+                jnn(this.getUnitWaypointBehavior()).setMoving(true); if (JThrowable.pending !== null) break;
                 let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(this.allBinaryGameLayerManagerP);
-                let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) break;
-                this.layerPartialCellPositionsUtil!.getAllDXY(geographicMapInterface, this, (<i32>(velocityXScaled)), (<i32>(velocityYScaled)), UnitLayer.getPartialpositionlist()); if (JThrowable.pending !== null) break;
-                let cellPosition: GeographicMapCellPosition | null = changetype<GeographicMapCellPosition | null>(DropCellPositionHistory.getInstance()!.getCellPositionWithDrop(UnitLayer.getPartialpositionlist())); if (JThrowable.pending !== null) break;
-                if (cellPosition == this.cellPositionFactory!.NONE) {
-                    let tiledLayer: AllBinaryTiledLayer | null = geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) break;
+                let geographicMapInterface: BasicGeographicMap | null = JArrays.getn(jnn(geographicMapCompositeInterface).getGeographicMapInterface(), 0); if (JThrowable.pending !== null) break;
+                { const jarg1 = geographicMapInterface; const jarg2 = this; const jarg3 = (<i32>(velocityXScaled)); const jarg4 = (<i32>(velocityYScaled)); const jarg5 = UnitLayer.getPartialpositionlist(); if (JThrowable.pending !== null) break; jnn(this.layerPartialCellPositionsUtil).getAllDXY(jarg1, jarg2, jarg3, jarg4, jarg5); } if (JThrowable.pending !== null) break;
+                let cellPosition: GeographicMapCellPosition | null = changetype<GeographicMapCellPosition | null>(jnn(DropCellPositionHistory.getInstance()).getCellPositionWithDrop(UnitLayer.getPartialpositionlist())); if (JThrowable.pending !== null) break;
+                if (cellPosition == jnn(this.cellPositionFactory).NONE) { if (JThrowable.pending !== null) break;
+                    let tiledLayer: AllBinaryTiledLayer | null = jnn(geographicMapInterface).getAllBinaryTiledLayer(); if (JThrowable.pending !== null) break;
                     let tiledLayerUtil: TiledLayerUtil | null = TiledLayerUtil.getInstance(); if (JThrowable.pending !== null) break;
                     let x: i32 = this.x + (<i32>(velocityXScaled));
                     let y: i32 = this.y + (<i32>(velocityYScaled));
-                    x = tiledLayerUtil!.keepOnMapX(tiledLayer, x, this.getWidth()); if (JThrowable.pending !== null) break;
-                    y = tiledLayerUtil!.keepOnMapY(tiledLayer, y, this.getHeight()); if (JThrowable.pending !== null) break;
+                    { const jt = jnn(tiledLayerUtil).keepOnMapX(tiledLayer, x, this.getWidth()); if (JThrowable.pending !== null) break; x = jt; }; if (JThrowable.pending !== null) break;
+                    { const jt = jnn(tiledLayerUtil).keepOnMapY(tiledLayer, y, this.getHeight()); if (JThrowable.pending !== null) break; y = jt; }; if (JThrowable.pending !== null) break;
                     this.setPosition(x, y, this.z); if (JThrowable.pending !== null) break;
-                } else {
-                    let allbinaryLayer: AllBinaryLayer | null = DropCellPositionHistory.getInstance()!.getLayerInterface(cellPosition); if (JThrowable.pending !== null) break;
-                    this.getUnitWaypointBehavior()!.setMovingFromStopped(false); if (JThrowable.pending !== null) break;
-                    this.getUnitWaypointBehavior()!.addBuildingChase(allbinaryLayer, cellPosition); if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break;
+                    let allbinaryLayer: AllBinaryLayer | null = jnn(DropCellPositionHistory.getInstance()).getLayerInterface(cellPosition); if (JThrowable.pending !== null) break;
+                    jnn(this.getUnitWaypointBehavior()).setMovingFromStopped(false); if (JThrowable.pending !== null) break;
+                    jnn(this.getUnitWaypointBehavior()).addBuildingChase(allbinaryLayer, cellPosition); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            if (this.getUnitWaypointBehavior()!.isMoving()) {
-                TrackingEventHandler.getInstance()!.fireEvent(this.getTrackingEvent()); if (JThrowable.pending !== null) break;
-            } else {
-                this.getUnitWaypointBehavior()!.setMovingFromStopped(false); if (JThrowable.pending !== null) break;
+            if (jnn(this.getUnitWaypointBehavior()).isMoving()) { if (JThrowable.pending !== null) break;
+                jnn(TrackingEventHandler.getInstance()).fireEvent(this.getTrackingEvent()); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                jnn(this.getUnitWaypointBehavior()).setMovingFromStopped(false); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            if (this.getUnitWaypointBehavior()!.isMovingFromStopped() && this.isVisible()) {
-                SecondaryPlayerQueueFactory.getInstance()!.add(this.moveSoundInterface); if (JThrowable.pending !== null) break;
+            if (jnn(this.getUnitWaypointBehavior()).isMovingFromStopped() && this.isVisible()) { if (JThrowable.pending !== null) break;
+                jnn(SecondaryPlayerQueueFactory.getInstance()).add(this.moveSoundInterface); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "move", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -750,14 +789,16 @@
     
 
     allStop(): void {
-        let velocityProperties: VelocityProperties | null = this.getVehicleProperties()!.getVelocityProperties(); if (JThrowable.pending !== null) return;
-        velocityProperties!.getVelocityXBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return;
-        velocityProperties!.getVelocityYBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let velocityProperties: VelocityProperties | null = jnp(this.getVehicleProperties()).getVelocityProperties(); if (JThrowable.pending !== null) return;
+        jnp(velocityProperties!.getVelocityXBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return;
+        jnp(velocityProperties!.getVelocityYBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
-        if (this.isVisible()) {
+        if (JThrowable.pending !== null) return;
+        if (this.isVisible()) { if (JThrowable.pending !== null) return;
             super.paint(graphics); if (JThrowable.pending !== null) return;
             let viewPosition: ViewPositionBase | null = this.getViewPosition(); if (JThrowable.pending !== null) return;
             let viewX: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) return;
@@ -775,8 +816,9 @@
     
 
     onBuildingEvent(event: RTSLayerEvent | null): void {
+        if (JThrowable.pending !== null) return;
         let buildingLayer: BuildingLayer | null = changetype<BuildingLayer | null>(event!.getRtsLayer()); if (JThrowable.pending !== null) return;
-        this.getUnitWaypointBehavior()!.moveAwayFromBuilding(buildingLayer); if (JThrowable.pending !== null) return;
+        jnp(this.getUnitWaypointBehavior()).moveAwayFromBuilding(buildingLayer); if (JThrowable.pending !== null) return;
     }
     
 
@@ -786,10 +828,11 @@
     
 
     damage(damage: i32, damageType: i32): void {
+        if (JThrowable.pending !== null) return;
         super.damage(damage, damageType); if (JThrowable.pending !== null) return;
         this.damageFloaters!.add(damage); if (JThrowable.pending !== null) return;
         if (damage > 0) {
-            this.getHealthInterface()!.damage(damage); if (JThrowable.pending !== null) return;
+            jnp(this.getHealthInterface()).damage(damage); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -800,16 +843,17 @@
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, "setDestroyed"); if (JThrowable.pending !== null) return;
         super.setDestroyed(destroyed); if (JThrowable.pending !== null) return;
-        if (this.isDestroyed()) {
-            WaypointEventHandlerFactory.getInstance1(this.getGroupInterface()![0])!.removeListener(this.getUnitWaypointBehavior()); if (JThrowable.pending !== null) return;
-            TrackingEventHandler.getInstance()!.removeListener(this); if (JThrowable.pending !== null) return;
-            BuildingEventHandler.getInstance()!.removeListener(this); if (JThrowable.pending !== null) return;
-            if (!this.getHealthInterface()!.isAlive()) {
-                let damage: i32 = this.getHealthInterface()!.getMaxHealth(); if (JThrowable.pending !== null) return;
+        if (this.isDestroyed()) { if (JThrowable.pending !== null) return;
+            jnp<WaypointEventHandler | null>(WaypointEventHandlerFactory.getInstance1(JArrays.get(this.getGroupInterface(), 0))).removeListener(this.getUnitWaypointBehavior()); if (JThrowable.pending !== null) return;
+            jnp<TrackingEventHandler | null>(TrackingEventHandler.getInstance()).removeListener(this); if (JThrowable.pending !== null) return;
+            jnp<BuildingEventHandler | null>(BuildingEventHandler.getInstance()).removeListener(this); if (JThrowable.pending !== null) return;
+            if (!jnp(this.getHealthInterface()).isAlive()) { if (JThrowable.pending !== null) return;
+                let damage: i32 = jnp(this.getHealthInterface()).getMaxHealth(); if (JThrowable.pending !== null) return;
                 if (damage > 10) {
-                    SecondaryPlayerQueueFactory.getInstance()!.add(ExplosionBasicSound.getInstance()); if (JThrowable.pending !== null) return;
+                    jnp<PlayerQueue | null>(SecondaryPlayerQueueFactory.getInstance()).add(ExplosionBasicSound.getInstance()); if (JThrowable.pending !== null) return;
                     if (damage < 100) {
                         this.shakeListener!.onSmallShakeEvent(); if (JThrowable.pending !== null) return;
                         this.vibration!.vibrate(this.duration, 0, 0); if (JThrowable.pending !== null) return;
@@ -832,11 +876,13 @@
     
 
     clearResourceAnimation(): void {
-        this.resourceAnimation = changetype<IndexedAnimation | null>(NullIndexedAnimationFactory.getFactoryInstance()!.getInstance1(0)); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = changetype<IndexedAnimation | null>(jnp<NullIndexedAnimationFactory | null>(NullIndexedAnimationFactory.getFactoryInstance()).getInstance1(0)); if (JThrowable.pending !== null) return; this.resourceAnimation = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setLoad(resource: i32): void {
+        if (JThrowable.pending !== null) return;
         if (resource > 0) {
             this.resourceAnimation = this.initResourceAnimation;
         } else {
@@ -847,20 +893,23 @@
     
 
     addLoad(resource: i32): void {
+        if (JThrowable.pending !== null) return;
         this.resourceLoad += resource;
     }
     
 
     handleCost(ownerLayer: PathFindingLayerInterface | null): void {
-        if (this.getLoad() > 0) {
+        if (JThrowable.pending !== null) return;
+        if (this.getLoad() > 0) { if (JThrowable.pending !== null) return;
             this.CAPITAL_EVENT!.setValue(this.getLoad()); if (JThrowable.pending !== null) return;
-            CapitalEventHandlerFactory.getInstance1(ownerLayer!.getGroupInterface()![0])!.fireEvent(this.CAPITAL_EVENT); if (JThrowable.pending !== null) return;
+            jnp<CapitalEventHandler | null>(CapitalEventHandlerFactory.getInstance1(JArrays.get(ownerLayer!.getGroupInterface(), 0))).fireEvent(this.CAPITAL_EVENT); if (JThrowable.pending !== null) return;
             this.setLoad(0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     createHudPaintable(): SelectionHudPaintable | null {
+        if (JThrowable.pending !== null) return null;
         let rtsLayerHudPaintable: RTSLayerHudPaintable | null = RTSLayerHudPaintable.getInstance(); if (JThrowable.pending !== null) return null;
         rtsLayerHudPaintable!.setBasicColorP(this.allBinaryGameLayerManagerP!.getForegroundBasicColor()); if (JThrowable.pending !== null) return null;
         rtsLayerHudPaintable!.setRtsLayer(this); if (JThrowable.pending !== null) return null;
@@ -869,6 +918,7 @@
     
 
     getHudPaintable(): SelectionHudPaintable | null {
+        if (JThrowable.pending !== null) return null;
         let rtsLayerHudPaintable: RTSLayerHudPaintable | null = RTSLayerHudPaintable.getInstance(); if (JThrowable.pending !== null) return null;
         return rtsLayerHudPaintable;
     }
@@ -885,6 +935,7 @@
     
 
     getUnitWaypointBehavior(): UnitWaypointBehavior | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<UnitWaypointBehavior | null>(this.getWaypointBehavior());
     }
     

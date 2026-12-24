@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CollisionTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CollisionTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CollisionTypeFactory.jclinitDone = true;
         CollisionTypeFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

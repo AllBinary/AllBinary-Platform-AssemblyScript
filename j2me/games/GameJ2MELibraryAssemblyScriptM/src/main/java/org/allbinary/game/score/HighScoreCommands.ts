@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (HighScoreCommands.jclinitDone) return;
+        const jsaved = JThrowable.take(); HighScoreCommands.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HighScoreCommands.jclinitDone = true;
         HighScoreCommands.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -47,9 +50,9 @@
     WORLD: Command | null = null;
 
     jfields_HighScoreCommands(): void {
-    this.DISPLAY = new Command().jinit_Command_4("Scores", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-    this.PERSONAL = new Command().jinit_Command_4("Personal", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
-    this.WORLD = new Command().jinit_Command_4("World", StringUtil.getInstance()!.EMPTY_STRING, Command.SCREEN, 1);
+    this.DISPLAY = new Command().jinit_Command_4("Scores", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.SCREEN, 1);
+    this.PERSONAL = new Command().jinit_Command_4("Personal", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.SCREEN, 1);
+    this.WORLD = new Command().jinit_Command_4("World", jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, Command.SCREEN, 1);
     }
 
     jinit_HighScoreCommands_0(): HighScoreCommands {

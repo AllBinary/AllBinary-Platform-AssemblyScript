@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BasicTopViewGeographicMapStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicTopViewGeographicMapStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicTopViewGeographicMapStrings.jclinitDone = true;
         BasicTopViewGeographicMapStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

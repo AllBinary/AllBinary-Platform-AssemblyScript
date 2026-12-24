@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PaintableToImageUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); PaintableToImageUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PaintableToImageUtil.jclinitDone = true;
         PaintableToImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,7 +54,8 @@
     
 
     static getImage(paintableInterface: PaintableInterface | null, width: i32, height: i32): Image | null {
-        let image: Image | null = GameFeatureImageCacheFactory.getInstance()!.get(JObject.jclassOf(PaintableToImageUtil.instance)!.getName(), width, height); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<ImageCache | null>(GameFeatureImageCacheFactory.getInstance()).get(jnp(JObject.jclassOf(PaintableToImageUtil.instance)).getName(), width, height); if (JThrowable.pending !== null) return null;
         let graphics: Graphics | null = image!.getGraphics(); if (JThrowable.pending !== null) return null;
         paintableInterface!.paint(graphics); if (JThrowable.pending !== null) return null;
         return image;

@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (FlagGameResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); FlagGameResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FlagGameResources.jclinitDone = true;
         FlagGameResources.jclinit_ICON_BUILD(); if (JThrowable.pending !== null) return;
     }
@@ -53,15 +56,16 @@
     ICON_SIZE: string | null = null;
 
     jfields_FlagGameResources(): void {
-    this.NAME = StringUtil.getInstance()!.EMPTY_STRING;
-    this.RESOURCE_ICON_ANIMATION = StringUtil.getInstance()!.EMPTY_STRING;
-    this.RESOURCE_ICON_BUILD = StringUtil.getInstance()!.EMPTY_STRING;
-    this.RESOURCE_ICON = StringUtil.getInstance()!.EMPTY_STRING;
+    this.NAME = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.RESOURCE_ICON_ANIMATION = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.RESOURCE_ICON_BUILD = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.RESOURCE_ICON = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.ICON_SIZE = "_64_by_64.png";
     }
     
 
     jinit_FlagGameResources_0(): FlagGameResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicGameResources_0();
         this.jfields_FlagGameResources();
         return this;
@@ -69,30 +73,31 @@
     
 
     append(ROOT: string | null, sizeString: string | null): void {
+        if (JThrowable.pending !== null) return;
         super.append(ROOT, sizeString); if (JThrowable.pending !== null) return;
-        let string: string | null = GameGraphicsResourceUtil.getInstance()!.getName(); if (JThrowable.pending !== null) return;
+        let string: string | null = jnp<GameGraphicsResourceUtil | null>(GameGraphicsResourceUtil.getInstance()).getName(); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.delete_(0, BasicGameResources.stringBuffer!.length()); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(ROOT); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(FlagGameResources.DESTROY); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(string); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(sizeString); if (JThrowable.pending !== null) return;
-        this.RESOURCE_DESTROY = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return; this.RESOURCE_DESTROY = jt; }; if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.delete_(0, BasicGameResources.stringBuffer!.length()); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(FlagGameResources.ICON); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(ROOT); if (JThrowable.pending !== null) return;
-        this.RESOURCE_ICON_ANIMATION = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return; this.RESOURCE_ICON_ANIMATION = jt; }; if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.delete_(0, BasicGameResources.stringBuffer!.length()); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(ROOT); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(FlagGameResources.ICON); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(string); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(this.ICON_SIZE); if (JThrowable.pending !== null) return;
-        this.RESOURCE_ICON = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return; this.RESOURCE_ICON = jt; }; if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.delete_(0, BasicGameResources.stringBuffer!.length()); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(ROOT); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(FlagGameResources.ICON_BUILD); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(string); if (JThrowable.pending !== null) return;
         BasicGameResources.stringBuffer!.append(this.ICON_SIZE); if (JThrowable.pending !== null) return;
-        this.RESOURCE_ICON_BUILD = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(BasicGameResources.stringBuffer); if (JThrowable.pending !== null) return; this.RESOURCE_ICON_BUILD = jt; }; if (JThrowable.pending !== null) return;
     }
 }
 

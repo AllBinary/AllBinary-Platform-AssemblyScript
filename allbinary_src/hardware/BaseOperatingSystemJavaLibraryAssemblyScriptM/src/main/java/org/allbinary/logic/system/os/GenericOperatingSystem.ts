@@ -41,25 +41,26 @@
     
 
     jinit_GenericOperatingSystem_0(): GenericOperatingSystem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GenericOperatingSystem();
         let systemProperties: SystemProperties | null = SystemProperties.getInstance(); if (JThrowable.pending !== null) return this;
         let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) return this;
-        let EMPTY_STRING: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return this;
-        if (stringValidationUtil!.isEmpty(systemProperties!.getName())) {
+        let EMPTY_STRING: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return this;
+        if (stringValidationUtil!.isEmpty(systemProperties!.getName())) { if (JThrowable.pending !== null) return this;
             this.osName = EMPTY_STRING;
-        } else {
-            this.osName = systemProperties!.getName(); if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
+            { const jt = systemProperties!.getName(); if (JThrowable.pending !== null) return this; this.osName = jt; }; if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        if (stringValidationUtil!.isEmpty(systemProperties!.getArch())) {
+        if (stringValidationUtil!.isEmpty(systemProperties!.getArch())) { if (JThrowable.pending !== null) return this;
             this.osArch = EMPTY_STRING;
-        } else {
-            this.osArch = systemProperties!.getArch(); if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
+            { const jt = systemProperties!.getArch(); if (JThrowable.pending !== null) return this; this.osArch = jt; }; if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
-        if (stringValidationUtil!.isEmpty(systemProperties!.getVersion())) {
+        if (stringValidationUtil!.isEmpty(systemProperties!.getVersion())) { if (JThrowable.pending !== null) return this;
             this.osVersion = EMPTY_STRING;
-        } else {
-            this.osVersion = systemProperties!.getVersion(); if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
+            { const jt = systemProperties!.getVersion(); if (JThrowable.pending !== null) return this; this.osVersion = jt; }; if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
     }
@@ -111,7 +112,8 @@
     
 
     toString(): string | null {
-        let NEW_LINE: string | null = CommonSeps.getInstance()!.NEW_LINE; if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let NEW_LINE: string | null = jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE; if (JThrowable.pending !== null) return null;
         let osBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         osBuffer!.append("Operating System Info: \n"); if (JThrowable.pending !== null) return null;
         osBuffer!.append(this.getName()); if (JThrowable.pending !== null) return null;
@@ -120,7 +122,7 @@
         osBuffer!.append(NEW_LINE); if (JThrowable.pending !== null) return null;
         osBuffer!.append(this.getVersion()); if (JThrowable.pending !== null) return null;
         osBuffer!.append(NEW_LINE); if (JThrowable.pending !== null) return null;
-        osBuffer!.append(StringUtil.getInstance()!.toString1(this.getCharacterSet())); if (JThrowable.pending !== null) return null;
+        osBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.getCharacterSet())); if (JThrowable.pending !== null) return null;
         osBuffer!.append(NEW_LINE); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(osBuffer);
     }

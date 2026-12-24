@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (ScreenInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScreenInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScreenInfo.jclinitDone = true;
         ScreenInfo.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

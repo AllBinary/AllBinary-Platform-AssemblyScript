@@ -31,6 +31,7 @@
     
 
     jinit_AllBinaryLayerFactory_1(rectangle: Rectangle | null): AllBinaryLayerFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AllBinaryLayerFactory();
         this.rectangle = rectangle;
@@ -39,7 +40,8 @@
     
 
     getInstance(): AllBinaryLayer | null {
-        return new AllBinaryLayer().jinit_AllBinaryLayer_3(StringUtil.getInstance()!.EMPTY_STRING, this.rectangle, ViewPosition.getInstanceD());
+        if (JThrowable.pending !== null) return null;
+        return new AllBinaryLayer().jinit_AllBinaryLayer_3(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, this.rectangle, ViewPosition.getInstanceD());
     }
 }
 

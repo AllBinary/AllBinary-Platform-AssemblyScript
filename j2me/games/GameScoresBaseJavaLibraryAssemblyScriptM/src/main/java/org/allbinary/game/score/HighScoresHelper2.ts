@@ -37,6 +37,7 @@
     
 
     setSelectedHighScores(selectedHighScores: HighScores | null): void {
+        if (JThrowable.pending !== null) return;
         this.selectedHighScores = selectedHighScores;
     }
     
@@ -47,6 +48,7 @@
     
 
     setHighScoresArray(highScoresArrayP: StaticArray<HighScores | null> | null): void {
+        if (JThrowable.pending !== null) return;
         super.setHighScoresArray(highScoresArrayP); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.setSize(this.highScoresArrayP!.length); if (JThrowable.pending !== null) return;
         this.selectHighScores(); if (JThrowable.pending !== null) return;
@@ -54,15 +56,16 @@
     
 
     selectHighScores(): void {
+        if (JThrowable.pending !== null) return;
         if (this.highScoresArrayP!.length == 0) {
             this.setSelectedHighScores(NullHighScoresSingletonFactory.getInstance()); if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
-        let highScores: HighScores | null = this.highScoresArrayP![this.circularIndexUtil!.getIndex()]; if (JThrowable.pending !== null) return;
+        let highScores: HighScores | null = JArrays.get(this.highScoresArrayP, this.circularIndexUtil!.getIndex()); if (JThrowable.pending !== null) return;
         let index: i32 = 0;
-        while (highScores!.getTotal() < 1 && index < this.highScoresArrayP!.length) {
-            highScores = this.highScoresArrayP![this.circularIndexUtil!.next()]; if (JThrowable.pending !== null) return;
+        while ((highScores!.getTotal() < 1 && index < this.highScoresArrayP!.length) && JThrowable.pending === null) {
+            { const jt = JArrays.get(this.highScoresArrayP, this.circularIndexUtil!.next()); if (JThrowable.pending !== null) return; highScores = jt; }; if (JThrowable.pending !== null) return;
             index++;
         } if (JThrowable.pending !== null) return;
         this.setSelectedHighScores(highScores); if (JThrowable.pending !== null) return;

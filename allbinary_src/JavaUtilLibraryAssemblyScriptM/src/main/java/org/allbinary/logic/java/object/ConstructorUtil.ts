@@ -26,24 +26,27 @@
     
 
     jinit_ConstructorUtil_0(): ConstructorUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static viewAll(myClass: JClass | null, lineBreak: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let constructor_: StaticArray<JConstructor | null> | null = myClass!.getConstructors(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Constructors: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(lineBreak); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < constructor_!.length; index++) {
-            stringBuffer!.append(ConstructorUtil.view(constructor_![index], lineBreak)); if (JThrowable.pending !== null) return null;
+            stringBuffer!.append(ConstructorUtil.view(JArrays.get(constructor_, index), lineBreak)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
     
 
     static view(constructor_: JConstructor | null, lineBreak: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (constructor_ != null) {
             let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
@@ -51,7 +54,7 @@
             let classes: StaticArray<JClass | null> | null = constructor_!.getParameterTypes(); if (JThrowable.pending !== null) return null;
             for (let index: i32 = 0; index < classes!.length; index++) {
                 stringBuffer!.append(commonSeps!.SPACE); if (JThrowable.pending !== null) return null;
-                stringBuffer!.append(classes![index]!.getName()); if (JThrowable.pending !== null) return null;
+                stringBuffer!.append(jnp(JArrays.get(classes, index)).getName()); if (JThrowable.pending !== null) return null;
                 stringBuffer!.append(commonSeps!.COLON); if (JThrowable.pending !== null) return null;
                 stringBuffer!.appendint(index); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;

@@ -35,6 +35,7 @@
     
 
     jinit_Rectangle_3(point: GPoint | null, width: i32, height: i32): Rectangle {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Rectangle();
         this.point = point;
@@ -50,16 +51,19 @@
     
 
     setPoint(point: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.point = point;
     }
     
 
     getMaxX(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.point!.getX() + this.width;
     }
     
 
     getMaxY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.point!.getY() + this.height;
     }
     
@@ -70,6 +74,7 @@
     
 
     setWidth(width: i32): void {
+        if (JThrowable.pending !== null) return;
         this.width = width;
     }
     
@@ -80,18 +85,20 @@
     
 
     setHeight(height: i32): void {
+        if (JThrowable.pending !== null) return;
         this.height = height;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.getPoint())); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.WIDTH_LABEL); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).WIDTH_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.getWidth()); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.HEIGHT_LABEL); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).HEIGHT_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.getHeight()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" MaxX: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.getMaxX()); if (JThrowable.pending !== null) return null;

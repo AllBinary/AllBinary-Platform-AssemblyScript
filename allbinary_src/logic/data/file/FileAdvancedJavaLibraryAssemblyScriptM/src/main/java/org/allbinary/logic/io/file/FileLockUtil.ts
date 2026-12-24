@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (FileLockUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileLockUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileLockUtil.jclinitDone = true;
         FileLockUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_FileLockUtil_0(): FileLockUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FileLockUtil();
         return this;
@@ -68,6 +72,7 @@
     
 
     getAll(vector: BasicArrayList | null, isReturnOnFailure: bool): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let fileLockVector: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         let size: i32 = vector!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
@@ -87,15 +92,17 @@
     
 
     getAllPossible(vector: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.getAll(vector, false);
     }
     
 
     getAllOrNone(vector: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let fileLockVector: BasicArrayList | null = this.getAll(vector, true); if (JThrowable.pending !== null) return null;
-        if (vector!.size() != fileLockVector!.size()) {
+        if (vector!.size() != fileLockVector!.size()) { if (JThrowable.pending !== null) return null;
             return new BasicArrayListD().jinit_BasicArrayListD_0();
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return fileLockVector;
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -103,49 +110,52 @@
     
 
     getLock_1_AbFile(file: AbFile | null): FileLock | null {
-        do {
-            return this.getLock_1_AbFileOutputStream(AbFileOutputStream.createFromAbFileAppend(file, true));
-        } while (false); if (JThrowable.pending != null) {
+        if (JThrowable.pending !== null) return null;
+        { let jrv_N69508: FileLock | null = null;do {
+            { jrv_N69508 = this.getLock_1_AbFileOutputStream(AbFileOutputStream.createFromAbFileAppend(file, true)); if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) { do {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            this.logUtil!.put("Exception returns null", this, "getLock", e); if (JThrowable.pending !== null) return null;
-            return null;
+            this.logUtil!.put("Exception returns null", this, "getLock", e); if (JThrowable.pending !== null) break;
+            { jrv_N69508 = null; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; } } while (false);
         }
-        {
-        } if (JThrowable.pending !== null) return null;
+        { const jfin_N69511 = JThrowable.take(); if (JThrowable.pending === null) JThrowable.pending = jfin_N69511;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N69508; } if (JThrowable.pending !== null) return null; }
         return null;
     }
     
 
     getLock_1_AbFileOutputStream(fileOutputStream: AbFileOutputStream | null): FileLock | null {
-        do {
-            let fileLock: FileLock | null = this.getLock_1_FileChannel(fileOutputStream!.getChannel()); if (JThrowable.pending !== null) break;
-            return fileLock;
-        } while (false); if (JThrowable.pending != null) {
+        if (JThrowable.pending !== null) return null;
+        { let jrv_N69715: FileLock | null = null;do {
+            let fileLock: FileLock | null = this.getLock_1_FileChannel(jnn(fileOutputStream).getChannel()); if (JThrowable.pending !== null) break;
+            { jrv_N69715 = fileLock; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) { do {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            this.logUtil!.put("Exception returns null", this, "getLock", e); if (JThrowable.pending !== null) return null;
-            return null;
+            this.logUtil!.put("Exception returns null", this, "getLock", e); if (JThrowable.pending !== null) break;
+            { jrv_N69715 = null; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; } } while (false);
         }
-        {
+        { const jfin_N69718 = JThrowable.take();
             this.logUtil!.putF("Finally - Closing FileOutputStream", this, "getLock"); if (JThrowable.pending !== null) return null;
-            StreamUtil.getInstance()!.close(fileOutputStream); if (JThrowable.pending !== null) return null;
-        } if (JThrowable.pending !== null) return null;
+            jnp<StreamUtil | null>(StreamUtil.getInstance()).close(fileOutputStream); if (JThrowable.pending !== null) return null; if (JThrowable.pending === null) JThrowable.pending = jfin_N69718;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N69715; } if (JThrowable.pending !== null) return null; }
         return null;
     }
     
 
     getLock_1_FileChannel(fileChannel: FileChannel | null): FileLock | null {
-        do {
-            let fileLock: FileLock | null = fileChannel!.tryLock(); if (JThrowable.pending !== null) break;
-            return fileLock;
-        } while (false); if (JThrowable.pending != null) {
+        if (JThrowable.pending !== null) return null;
+        { let jrv_N70022: FileLock | null = null;do {
+            let fileLock: FileLock | null = jnn(fileChannel).tryLock(); if (JThrowable.pending !== null) break;
+            { jrv_N70022 = fileLock; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) { do {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            this.logUtil!.put("Exception returns null", this, "getLock", e); if (JThrowable.pending !== null) return null;
-            return null;
+            this.logUtil!.put("Exception returns null", this, "getLock", e); if (JThrowable.pending !== null) break;
+            { jrv_N70022 = null; if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; } } while (false);
         }
-        {
+        { const jfin_N70025 = JThrowable.take();
             this.logUtil!.putF("Finally - Closing FileChannel", this, "getLock"); if (JThrowable.pending !== null) return null;
-            fileChannel!.close(); if (JThrowable.pending !== null) return null;
-        } if (JThrowable.pending !== null) return null;
+            fileChannel!.close(); if (JThrowable.pending !== null) return null; if (JThrowable.pending === null) JThrowable.pending = jfin_N70025;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N70022; } if (JThrowable.pending !== null) return null; }
         return null;
     }
 }

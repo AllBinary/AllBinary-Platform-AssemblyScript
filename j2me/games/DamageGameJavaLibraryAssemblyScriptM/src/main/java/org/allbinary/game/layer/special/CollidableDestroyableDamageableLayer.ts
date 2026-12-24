@@ -49,6 +49,9 @@
 
     static jclinit(): void {
         if (CollidableDestroyableDamageableLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); CollidableDestroyableDamageableLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CollidableDestroyableDamageableLayer.jclinitDone = true;
         CollidableDestroyableDamageableLayer.jclinit_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(); if (JThrowable.pending !== null) return;
     }
@@ -62,7 +65,7 @@
         CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = value;
     }
     static jclinit_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(): void {
-        CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil.getInstance()!.NULL_OBJECT;
+        CollidableDestroyableDamageableLayer.jv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     @lazy static readonly READYFOREXPLOSION: string | null = "ReadyForExplosion: ";
     groupInterface: StaticArray<Group | null> | null = null;
@@ -97,30 +100,34 @@
     
 
     static getNullInstance(): CollidableDestroyableDamageableLayer | null {
-        if (CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = new CollidableDestroyableDamageableLayer().jinit_CollidableDestroyableDamageableLayer_4(BasicGroupFactory.getInstance()!.NONE_ARRAY, StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new CollidableDestroyableDamageableLayer().jinit_CollidableDestroyableDamageableLayer_4(jnp<BasicGroupFactory | null>(BasicGroupFactory.getInstance()).NONE_ARRAY, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION); if (JThrowable.pending !== null) return null; CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<CollidableDestroyableDamageableLayer | null>(CollidableDestroyableDamageableLayer.NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER);
     }
     
 
     jinit_CollidableDestroyableDamageableLayer_4(groupInterface: StaticArray<Group | null> | null, name: string | null, layerInfo: Rectangle | null, viewPosition: ViewPositionBase | null): CollidableDestroyableDamageableLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableCompositeLayer_4(name, layerInfo, viewPosition, CollidableNeverCollideBehaviorFactory.getInstance());
-        this.jfields_CollidableDestroyableDamageableLayer();
-        this.initWidth = layerInfo!.getWidth(); if (JThrowable.pending !== null) return this;
-        this.initHeight = layerInfo!.getHeight(); if (JThrowable.pending !== null) return this;
+        this.jfields_CollidableDestroyableDamageableLayer(); if (JThrowable.pending !== null) return this;
+        { const jt = layerInfo!.getWidth(); if (JThrowable.pending !== null) return this; this.initWidth = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = layerInfo!.getHeight(); if (JThrowable.pending !== null) return this; this.initHeight = jt; }; if (JThrowable.pending !== null) return this;
         this.groupInterface = groupInterface;
-        this.pickupBehavior = PickupBehavior.getNullInstance(); if (JThrowable.pending !== null) return this;
+        { const jt = PickupBehavior.getNullInstance(); if (JThrowable.pending !== null) return this; this.pickupBehavior = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     initPosition(): void {
+        if (JThrowable.pending !== null) return;
         this.setPosition(this.initX, this.initY, this.initZ); if (JThrowable.pending !== null) return;
     }
     
 
     initPositionXYZ(x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.initX = x;
         this.initY = y;
         this.initZ = z;
@@ -128,22 +135,26 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 
     damage(damage: i32, damageType: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     getDamage(damageType: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return 0; }
         return 0;
     }
     
 
     isDestroyed(): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return false; }
         return false;
     }
@@ -155,11 +166,13 @@
     
 
     setGroupInterface(teamInterface: StaticArray<Group | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.groupInterface = teamInterface;
     }
     
 
     setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         this.allBinaryGameLayerManagerP = allBinaryGameLayerManager;
         if (this.allBinaryGameLayerManagerP == null) {
             { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
@@ -173,6 +186,7 @@
     
 
     setReadyForExplosion(isReadyForExplosion: bool): void {
+        if (JThrowable.pending !== null) return;
         this.readyForExplosion = isReadyForExplosion;
     }
     
@@ -279,6 +293,7 @@
     
 
     setPickupBehavior(pickupBehavior: PickupBehavior | null): void {
+        if (JThrowable.pending !== null) return;
         this.pickupBehavior = pickupBehavior;
     }
     
@@ -288,6 +303,7 @@
     
 
     setPartInterfaceArray(partInterfaceArray: StaticArray<PartInterface | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.partInterfaceArrayP = partInterfaceArray;
     }
     
@@ -298,6 +314,7 @@
     
 
     toStringAppend(stringBuffer: StringMaker | null): void {
+        if (JThrowable.pending !== null) return;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return;
         let positionStrings: PositionStrings | null = PositionStrings.getInstance(); if (JThrowable.pending !== null) return;
         super.toStringAppend(stringBuffer); if (JThrowable.pending !== null) return;
@@ -305,7 +322,7 @@
         let groupInterfaceArray: StaticArray<Group | null> | null = this.getGroupInterface(); if (JThrowable.pending !== null) return;
         let size: i32 = groupInterfaceArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            stringBuffer!.append(JObject.jtoString(groupInterfaceArray![index])); if (JThrowable.pending !== null) return;
+            stringBuffer!.append(JObject.jtoString(JArrays.get(groupInterfaceArray, index))); if (JThrowable.pending !== null) return;
             stringBuffer!.append(commonSeps!.COMMA); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let pickupBehavior: PickupBehavior | null = this.getPickupBehavior(); if (JThrowable.pending !== null) return;
@@ -329,6 +346,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         this.toStringAppend(stringBuffer); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);

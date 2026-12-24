@@ -38,6 +38,7 @@
     
 
     jinit_TransformInfoProperties_6(name: string | null, label: string | null, description: string | null, objectFileName: string | null, objectConfigFileName: string | null, templateFileName: string | null): TransformInfoProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TransformInfoProperties();
         this.name = name;
@@ -51,26 +52,31 @@
     
 
     setName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = value;
     }
     
 
     setDescription(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.description = value;
     }
     
 
     setViewFile(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.objectFileName = value;
     }
     
 
     setTemplateFile(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.templateFileName = value;
     }
     
 
     setObjectConfigFile(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.objectConfigFileName = value;
     }
     

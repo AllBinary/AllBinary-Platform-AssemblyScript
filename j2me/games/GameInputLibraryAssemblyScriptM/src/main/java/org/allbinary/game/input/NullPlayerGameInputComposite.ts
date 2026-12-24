@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullPlayerGameInputComposite.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullPlayerGameInputComposite.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullPlayerGameInputComposite.jclinitDone = true;
         NullPlayerGameInputComposite.jclinit_NULL_PLAYER_GAME_INPUT_COMPOSITE(); if (JThrowable.pending !== null) return;
     }
@@ -50,7 +53,8 @@
     
 
     getName(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -63,6 +67,7 @@
     
 
     getPlayerGameInput(): PlayerGameInput | null {
+        if (JThrowable.pending !== null) return null;
         return NoPlayerGameInput.getInstance();
     }
 }

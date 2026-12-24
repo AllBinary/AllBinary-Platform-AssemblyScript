@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (StaticTileLayerIntoPositionViewPosition.jclinitDone) return;
+        const jsaved = JThrowable.take(); StaticTileLayerIntoPositionViewPosition.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StaticTileLayerIntoPositionViewPosition.jclinitDone = true;
         StaticTileLayerIntoPositionViewPosition.jclinit_tiledLayer(); if (JThrowable.pending !== null) return;
         StaticTileLayerIntoPositionViewPosition.jclinit_layer(); if (JThrowable.pending !== null) return;
@@ -61,27 +64,32 @@
     
 
     jinit_StaticTileLayerIntoPositionViewPosition_0(): StaticTileLayerIntoPositionViewPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ViewPosition_3(0, 0, 0);
         return this;
     }
     
 
     getX(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getX() - StaticTileLayerIntoPositionViewPosition.tiledLayer!.getXP();
     }
     
 
     getY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getY() - StaticTileLayerIntoPositionViewPosition.tiledLayer!.getYP();
     }
     
 
     getZ(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return super.getZ() - StaticTileLayerIntoPositionViewPosition.tiledLayer!.getZP();
     }
     
 
     static setTiledLayer(tiledLayer: AllBinaryTiledLayer | null): void {
+        if (JThrowable.pending !== null) return;
         StaticTileLayerIntoPositionViewPosition.tiledLayer = tiledLayer;
     }
 }

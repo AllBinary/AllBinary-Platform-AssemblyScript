@@ -30,48 +30,56 @@
     
 
     jinit_AllBinarySpriteRotationAnimation_3(sprite: Sprite | null, image: Image | null, animationBehavior: AnimationBehavior | null): AllBinarySpriteRotationAnimation {
-        super.jinit_HackRotationSpriteIndexedAnimation_4(sprite, image, AngleInfo.getInstance1((<i16>(((<i32>(AngleFactory.getInstance()!.TOTAL_ANGLE)) / sprite!.getRawFrameCount())))), animationBehavior);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_HackRotationSpriteIndexedAnimation_4(sprite, image, AngleInfo.getInstance1((<i16>((jidiv(<i32>((<i32>(jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE))), <i32>(sprite!.getRawFrameCount())))))), animationBehavior); if (JThrowable.pending !== null) return this;
         this.angleInfo!.adjustAngle(this.sprite!.getFrame()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     nextRotation(): void {
+        if (JThrowable.pending !== null) return;
         this.sprite!.nextFrame(); if (JThrowable.pending !== null) return;
         this.angleInfo!.adjustAngle(this.sprite!.getFrame()); if (JThrowable.pending !== null) return;
     }
     
 
     previousRotation(): void {
+        if (JThrowable.pending !== null) return;
         this.sprite!.prevFrame(); if (JThrowable.pending !== null) return;
         this.angleInfo!.adjustAngle(this.sprite!.getFrame()); if (JThrowable.pending !== null) return;
     }
     
 
     setFrameByDirection(direction: Direction | null): void {
+        if (JThrowable.pending !== null) return;
         let angle: Angle | null = this.directionUtil!.getFrameAngle(direction); if (JThrowable.pending !== null) return;
         this.adjustFrameToAngle(angle); if (JThrowable.pending !== null) return;
     }
     
 
     setFrameToAngle(angle: Angle | null): void {
+        if (JThrowable.pending !== null) return;
         this.adjustFrameToAngle(angle); if (JThrowable.pending !== null) return;
     }
     
 
     setFrame(index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.sprite!.setFrame(index); if (JThrowable.pending !== null) return;
         this.angleInfo!.adjustAngle(this.getFrame()); if (JThrowable.pending !== null) return;
     }
     
 
     adjustFrameToAngle(angle: Angle | null): void {
+        if (JThrowable.pending !== null) return;
         this.adjustFrame(angle!.getValue()); if (JThrowable.pending !== null) return;
     }
     
 
     adjustFrame(angle: i16): void {
-        this.setFrame(this.frameUtil!.getFrameForAngle(angle, (<i32>(this.angleInfo!.getAngleIncrementInfo()!.getAngleIncrement())))); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.setFrame(this.frameUtil!.getFrameForAngle(angle, (<i32>(jnp(this.angleInfo!.getAngleIncrementInfo()).getAngleIncrement())))); if (JThrowable.pending !== null) return;
     }
 }
 

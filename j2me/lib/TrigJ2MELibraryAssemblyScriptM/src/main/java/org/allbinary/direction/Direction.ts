@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (Direction.jclinitDone) return;
+        const jsaved = JThrowable.take(); Direction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Direction.jclinitDone = true;
         Direction.jclinit_directionArray(); if (JThrowable.pending !== null) return;
     }
@@ -55,19 +58,20 @@
     
 
     jinit_Direction_4(name: string | null, otherName: string | null, value: i32, frameFactor: i32): Direction {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Direction();
         this.name = name;
         this.otherName = otherName;
         this.value = value;
         this.frameFactor = frameFactor;
-        Direction.directionArray![value] = this;
+        JArrays.put(Direction.directionArray, value, this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     static getInstance1(direction: i32): Direction | null {
-        return Direction.directionArray![direction];
+        return JArrays.get(Direction.directionArray, direction);
     }
     
 
@@ -92,6 +96,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Direction: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getName()); if (JThrowable.pending !== null) return null;

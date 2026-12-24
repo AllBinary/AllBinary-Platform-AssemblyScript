@@ -34,6 +34,9 @@
 
     static jclinit(): void {
         if (WeblisketFinder.jclinitDone) return;
+        const jsaved = JThrowable.take(); WeblisketFinder.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WeblisketFinder.jclinitDone = true;
         WeblisketFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,6 +70,7 @@
     
 
     jinit_WeblisketFinder_0(): WeblisketFinder {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_WeblisketFinder();
         return this;
@@ -74,13 +78,14 @@
     
 
     findAll(path: string | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            this.logUtil!.putF(this.commonStrings!.START, this, "findAll"); if (JThrowable.pending !== null) break;
-            return this.subDirectory!.search_2_StringAbFile(WeblisketFinder.KEY, AbFile.createAbFile(path));
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START, this, "findAll"); if (JThrowable.pending !== null) break;
+            { const jrv = jnn(this.subDirectory).search_2_StringAbFile(WeblisketFinder.KEY, AbFile.createAbFile(path)); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "findAll", e); if (JThrowable.pending !== null) return null;
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).PRELOADERERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "findAll", e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return null;
@@ -90,16 +95,17 @@
     
 
     getInstallationPath(file: AbFile | null): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let filePath: string | null = file!.getPath(); if (JThrowable.pending !== null) break;
-            let end: i32 = JString.indexOf1(filePath, WeblisketFinder.KEY); if (JThrowable.pending !== null) break;
+            let filePath: string | null = jnn(file).getPath(); if (JThrowable.pending !== null) break;
+            let end: i32 = JString.indexOf1(jsnn(filePath), WeblisketFinder.KEY); if (JThrowable.pending !== null) break;
             if (end < 0) {
                 return null;
             }
-            return JString.substring2(filePath, 0, end);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = JString.substring2(jsnn(filePath), 0, end); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).PRELOADERERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "getInstallationPath", e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return null;
@@ -109,8 +115,9 @@
     
 
     static main(args: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) return;
-        let vector: BasicArrayList | null = WeblisketFinder.getInstance()!.findAll(stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return;
+        let vector: BasicArrayList | null = jnp(WeblisketFinder.getInstance()).findAll(stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return;
         JSystem.println(jstr(vector!.size())); if (JThrowable.pending !== null) return;
     }
 }

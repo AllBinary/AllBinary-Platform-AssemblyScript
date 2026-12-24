@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (DestroyedEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); DestroyedEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DestroyedEventHandler.jclinitDone = true;
         DestroyedEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     jinit_DestroyedEventHandler_0(): DestroyedEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         this.jfields_DestroyedEventHandler();
         return this;
@@ -67,32 +71,36 @@
     
 
     addListener(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null): void {
-        if (!this.list!.contains(collidableDestroyableDamageableLayer)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(collidableDestroyableDamageableLayer)) { if (JThrowable.pending !== null) return;
             this.list!.add(collidableDestroyableDamageableLayer); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     fireEvent(eventObject: AllBinaryEventObject | null): void {
-        for (let index: i32 = this.list!.size(); --index >= 0; ) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
             do {
-                let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(this.list!.objectArray![index]);
-                collidableDestroyableDamageableLayer!.onDestroyed(changetype<DestroyedEvent | null>(eventObject)); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(JArrays.getn(jnn(this.list).objectArray, index)); if (JThrowable.pending !== null) break;
+                jnn(collidableDestroyableDamageableLayer).onDestroyed(changetype<DestroyedEvent | null>(eventObject)); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.fireEvent(eventObject); if (JThrowable.pending !== null) return;
@@ -100,6 +108,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let destroyedEventListenerInterface: DestroyedEventListenerInterface | null = changetype<DestroyedEventListenerInterface | null>(eventListenerInterface);
         destroyedEventListenerInterface!.onDestroyed(changetype<DestroyedEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

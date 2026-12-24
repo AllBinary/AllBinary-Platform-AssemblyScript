@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (BasicColorSetUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicColorSetUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicColorSetUtil.jclinitDone = true;
         BasicColorSetUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,17 +52,20 @@
     
 
     jinit_BasicColorSetUtil_0(): BasicColorSetUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     setBasicColorP(graphics: Graphics | null, basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         graphics!.setColor(basicColor!.intValue()); if (JThrowable.pending !== null) return;
     }
     
 
     setBasicColorP3(graphics: Graphics | null, basicColor: BasicColor | null, value: i32): void {
+        if (JThrowable.pending !== null) return;
         graphics!.setColor(value); if (JThrowable.pending !== null) return;
     }
 }

@@ -42,6 +42,7 @@
     
 
     jinit_ImageArrayAnimation_2(imageArray: StaticArray<Image | null> | null, animationBehavior: AnimationBehavior | null): ImageArrayAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IndexedAnimation_1(animationBehavior);
         this.jfields_ImageArrayAnimation();
         this.setImageArray(imageArray); if (JThrowable.pending !== null) return this;
@@ -50,26 +51,31 @@
     
 
     getAnimationSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getSize();
     }
     
 
     nextFrame(): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
     }
     
 
     previousFrame(): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.previous(); if (JThrowable.pending !== null) return;
     }
     
 
     setFrame(index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.setIndex(index); if (JThrowable.pending !== null) return;
     }
     
 
     getFrame(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.circularIndexUtil!.getIndex();
     }
     
@@ -84,12 +90,13 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     getImage(index: i32): Image | null {
-        return this.imageArray![index];
+        return JArrays.get(this.imageArray, index);
     }
     
 
@@ -99,14 +106,16 @@
     
 
     setImageArray(imageArray: StaticArray<Image | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.imageArray = imageArray;
         this.totalFrames = imageArray!.length;
-        this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames); if (JThrowable.pending !== null) return;
+        { const jt = CircularIndexUtil.createInstance(this.totalFrames); if (JThrowable.pending !== null) return; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
-        graphics!.drawImage(this.imageArray![this.circularIndexUtil!.getIndex()], x, y, this.anchor); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        graphics!.drawImage(JArrays.get(this.imageArray, this.circularIndexUtil!.getIndex()), x, y, this.anchor); if (JThrowable.pending !== null) return;
     }
 }
 

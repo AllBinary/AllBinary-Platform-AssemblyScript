@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (GameFeatureItemStateListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameFeatureItemStateListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameFeatureItemStateListener.jclinitDone = true;
         GameFeatureItemStateListener.jclinit_toggleList(); if (JThrowable.pending !== null) return;
     }
@@ -62,6 +65,7 @@
     
 
     jinit_GameFeatureItemStateListener_1(gameOptionsForm: GameOptionsForm | null): GameFeatureItemStateListener {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameFeatureItemStateListener();
         this.gameOptionsForm = gameOptionsForm;
@@ -79,27 +83,29 @@
     
 
     static add(gameFeature: GameFeature | null): void {
-        if (!GameFeatureItemStateListener.toggleList!.contains(gameFeature)) {
+        if (JThrowable.pending !== null) return;
+        if (!GameFeatureItemStateListener.toggleList!.contains(gameFeature)) { if (JThrowable.pending !== null) return;
             GameFeatureItemStateListener.toggleList!.add(gameFeature); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     itemStateChanged(item: LcduiItem | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let itemLabel: string | null = item!.getLabel(); if (JThrowable.pending !== null) break;
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.ITEM_LABEL)!.append(itemLabel)), this, "itemStateChanged"); if (JThrowable.pending !== null) break;
+            let itemLabel: string | null = jnn(item).getLabel(); if (JThrowable.pending !== null) break;
+            { const jarg1 = JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append(jnn(CommonLabels.getInstance()).ITEM_LABEL)).append(itemLabel)); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, "itemStateChanged"); } if (JThrowable.pending !== null) break;
             if ((item instanceof GameConfigurationGauge)) {
-                GameConfigurationUtil.getInstance()!.change(this.gameOptionsForm, changetype<GameConfigurationGauge | null>(item)); if (JThrowable.pending !== null) break;
+                jnn(GameConfigurationUtil.getInstance()).change(this.gameOptionsForm, changetype<GameConfigurationGauge | null>(item)); if (JThrowable.pending !== null) break;
             } else if ((item instanceof ChoiceGroup)) {
                 let gameFeatureUtil: GameFeatureUtil | null = GameFeatureUtil.getInstance(); if (JThrowable.pending !== null) break;
-                if (gameFeatureUtil!.isExclusive(itemLabel)) {
-                    gameFeatureUtil!.updateExclusiveForChoiceGroup(changetype<ChoiceGroup | null>(item)); if (JThrowable.pending !== null) break;
-                } else {
-                    gameFeatureUtil!.updateMultiple(changetype<ChoiceGroup | null>(item)); if (JThrowable.pending !== null) break;
+                if (jnn(gameFeatureUtil).isExclusive(itemLabel)) { if (JThrowable.pending !== null) break;
+                    jnn(gameFeatureUtil).updateExclusiveForChoiceGroup(changetype<ChoiceGroup | null>(item)); if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break;
+                    jnn(gameFeatureUtil).updateMultiple(changetype<ChoiceGroup | null>(item)); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "itemStateChanged", e); if (JThrowable.pending !== null) return;

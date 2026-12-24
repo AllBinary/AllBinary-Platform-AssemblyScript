@@ -15,6 +15,9 @@
 
     static jclinit(): void {
         if (OpenGLGLUUtils.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLGLUUtils.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLGLUUtils.jclinitDone = true;
         OpenGLGLUUtils.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -43,17 +46,20 @@
     
 
     makeByteBuffer(bmp: OpenGLBitmap | null, flip: bool): JByteBuffer | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     texImage2D_8_GL10StringintintbooleanOpenGLESImageintboolean(gl: GL10 | null, glVersion: string | null, target: i32, level: i32, generateMipMap: bool, openGLESImage: OpenGLESImage | null, border: i32, flip: bool): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     texImage2D_8_GL10StringintintbooleanOpenGLBitmapintboolean(gl: GL10 | null, glVersion: string | null, target: i32, level: i32, generateMipMap: bool, bitmap: OpenGLBitmap | null, border: i32, flip: bool): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

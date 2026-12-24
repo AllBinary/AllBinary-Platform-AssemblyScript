@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LicenseLoadingTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LicenseLoadingTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LicenseLoadingTypeFactory.jclinitDone = true;
         LicenseLoadingTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -29,12 +29,13 @@
 
     jfields_VectorAnimationInterfaceFactory(): void {
     
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     
     }
     
 
     jinit_VectorAnimationInterfaceFactory_3(currentPoints: StaticArray<StaticArray<StaticArray<i32> | null> | null> | null, basicColor: BasicColor | null, animationBehaviorFactory: AnimationBehaviorFactory | null): VectorAnimationInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_VectorAnimationInterfaceFactory();
         this.currentPoints = currentPoints;
@@ -45,11 +46,13 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return new VectorAnimation().jinit_VectorAnimation_3(this.currentPoints, this.getBasicColorP(), this.animationBehaviorFactory!.getOrCreateInstance());
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
     

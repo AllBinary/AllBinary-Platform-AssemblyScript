@@ -28,6 +28,7 @@
     
 
     jinit_DynamicInitDb_1(abeClientInformation: AbeClientInformationInterface | null): DynamicInitDb {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitDb_0();
         this.setHelper(InitDbHelperFactory.getInstance1(abeClientInformation)); if (JThrowable.pending !== null) return this;
         return this;
@@ -35,6 +36,7 @@
     
 
     jinit_DynamicInitDb_2(abeClientInformation: AbeClientInformationInterface | null, databaseConnectionInfoInterface: DatabaseConnectionInfoInterface | null): DynamicInitDb {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitDb_0();
         this.setHelper(InitDbHelperFactory.getInstance2(abeClientInformation, databaseConnectionInfoInterface)); if (JThrowable.pending !== null) return this;
         return this;

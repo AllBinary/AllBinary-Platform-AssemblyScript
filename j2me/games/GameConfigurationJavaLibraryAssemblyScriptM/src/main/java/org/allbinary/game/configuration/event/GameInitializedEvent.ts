@@ -27,12 +27,13 @@
     level: i32 = 0;
 
     jfields_GameInitializedEvent(): void {
-    this.resourceLoadingLevel = ResourceLoadingLevelFactory.getInstance()!.LEVEL;
+    this.resourceLoadingLevel = jnp<ResourceLoadingLevelFactory | null>(ResourceLoadingLevelFactory.getInstance()).LEVEL;
     this.level = 0;
     }
     
 
     jinit_GameInitializedEvent_1(anyType: Object | null): GameInitializedEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_GameInitializedEvent();
         return this;
@@ -40,8 +41,9 @@
     
 
     setLevel(level: i32): void {
+        if (JThrowable.pending !== null) return;
         this.level = level;
-        this.resourceLoadingLevel = ResourceLoadingLevelFactory.getInstance()!.LEVEL; if (JThrowable.pending !== null) return;
+        { const jt = jnp<ResourceLoadingLevelFactory | null>(ResourceLoadingLevelFactory.getInstance()).LEVEL; if (JThrowable.pending !== null) return; this.resourceLoadingLevel = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -51,8 +53,9 @@
     
 
     setResourceLoadingLevel(resourceLoadingLevel: ResourceLoadingLevel | null): void {
+        if (JThrowable.pending !== null) return;
         this.resourceLoadingLevel = resourceLoadingLevel;
-        this.level = this.resourceLoadingLevel!.getLevel(); if (JThrowable.pending !== null) return;
+        { const jt = this.resourceLoadingLevel!.getLevel(); if (JThrowable.pending !== null) return; this.level = jt; }; if (JThrowable.pending !== null) return;
     }
     
 

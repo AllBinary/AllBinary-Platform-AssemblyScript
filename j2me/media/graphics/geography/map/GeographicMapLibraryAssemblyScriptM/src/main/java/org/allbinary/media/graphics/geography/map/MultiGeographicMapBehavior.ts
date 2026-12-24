@@ -28,11 +28,12 @@
     
 
     getCellTypeAt(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, geographicMapCellPosition: GeographicMapCellPosition | null): StaticArray<GeographicMapCellType | null> | null {
+        if (JThrowable.pending !== null) return null;
         let size: i32 = geographicMapInterfaceArray!.length;
         let cellType: GeographicMapCellType | null = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE;
         for (let index: i32 = size; --index >= 0; ) {
-            cellType = geographicMapInterfaceArray![index]!.getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
-            geographicMapCellTypeArray![index] = cellType;
+            { const jt = jnp(JArrays.get(geographicMapInterfaceArray, index)).getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return null; cellType = jt; }; if (JThrowable.pending !== null) return null;
+            JArrays.put(geographicMapCellTypeArray, index, cellType); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return geographicMapCellTypeArray;
     }

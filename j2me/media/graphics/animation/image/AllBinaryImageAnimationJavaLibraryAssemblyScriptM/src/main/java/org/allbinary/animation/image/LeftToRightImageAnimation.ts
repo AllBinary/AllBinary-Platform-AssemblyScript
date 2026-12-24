@@ -35,10 +35,11 @@
     
 
     jinit_LeftToRightImageAnimation_3(image: Image | null, sequenceArray: StaticArray<i32> | null, animationBehavior: AnimationBehavior | null): LeftToRightImageAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ImageSegmentAnimation_3(image, sequenceArray, animationBehavior);
         this.jfields_LeftToRightImageAnimation();
         this.currentWidth = 0;
-        if (this.getSequence()![0] == -1) {
+        if (JArrays.get(this.getSequence(), 0) == -1) { if (JThrowable.pending !== null) return this;
             this.setFrame(this.getSize() - 1); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
@@ -46,9 +47,10 @@
     
 
     nextFrame(): void {
-        if (this.getSequence()![0] == -1) {
+        if (JThrowable.pending !== null) return;
+        if (JArrays.get(this.getSequence(), 0) == -1) { if (JThrowable.pending !== null) return;
             super.previousFrame(); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             super.nextFrame(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.update(); if (JThrowable.pending !== null) return;
@@ -56,9 +58,10 @@
     
 
     previousFrame(): void {
-        if (this.getSequence()![0] == -1) {
+        if (JThrowable.pending !== null) return;
+        if (JArrays.get(this.getSequence(), 0) == -1) { if (JThrowable.pending !== null) return;
             super.nextFrame(); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             super.previousFrame(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.update(); if (JThrowable.pending !== null) return;
@@ -66,17 +69,20 @@
     
 
     setFrame(index: i32): void {
+        if (JThrowable.pending !== null) return;
         super.setFrame(index); if (JThrowable.pending !== null) return;
         this.update(); if (JThrowable.pending !== null) return;
     }
     
 
     update(): void {
-        this.currentWidth = this.getDrawWidth() * this.getFrame() / this.getSize(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = jidiv(<i32>(this.getDrawWidth() * this.getFrame()), <i32>(this.getSize())); if (JThrowable.pending !== null) return; this.currentWidth = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawRegion(this.getImage(), this.getStartX(), this.getStartY(), this.currentWidth, this.getDrawHeight(), Sprite.TRANS_NONE, x, y, this.anchor_LeftToRightImageAnimation); if (JThrowable.pending !== null) return;
     }
 }

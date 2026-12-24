@@ -44,86 +44,97 @@
     
 
     jinit_CompositeRTSFormInput_3(groupInterface: StaticArray<Group | null> | null, isPrimaryWaypointCreator: bool, itemIndex: StaticArray<i32> | null): CompositeRTSFormInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RTSFormInput_1(groupInterface);
         this.jfields_CompositeRTSFormInput();
         this.itemIndex = itemIndex;
         this.isPrimaryWaypointCreator = isPrimaryWaypointCreator;
         this.rtsFormInputArray = new StaticArray<RTSFormInput | null>(2);
-        this.rtsFormInputArray![0] = new WaypointRTSFormInput().jinit_WaypointRTSFormInput_2(this.groupInterfaceArray, isPrimaryWaypointCreator); if (JThrowable.pending !== null) return this;
-        this.rtsFormInputArray![1] = new UnitRTSFormInput().jinit_UnitRTSFormInput_1(this.groupInterfaceArray); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.rtsFormInputArray, 0, new WaypointRTSFormInput().jinit_WaypointRTSFormInput_2(this.groupInterfaceArray, isPrimaryWaypointCreator)); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.rtsFormInputArray, 1, new UnitRTSFormInput().jinit_UnitRTSFormInput_1(this.groupInterfaceArray)); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         super.setAllBinaryGameLayerManager(allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
         let geographicMapCompositeInterface: GeographicMapCompositeInterface | null = changetype<GeographicMapCompositeInterface | null>(allBinaryGameLayerManager);
-        let geographicMapInterface: BasicGeographicMap | null = geographicMapCompositeInterface!.getGeographicMapInterface()![0]; if (JThrowable.pending !== null) return;
+        let geographicMapInterface: BasicGeographicMap | null = JArrays.get(geographicMapCompositeInterface!.getGeographicMapInterface(), 0); if (JThrowable.pending !== null) return;
         let size: i32 = this.rtsFormInputArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            this.rtsFormInputArray![index]!.setAllBinaryGameLayerManager(allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.rtsFormInputArray, index)).setAllBinaryGameLayerManager(allBinaryGameLayerManager); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     processAtPoint(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, point: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         let scrollSelectionForm: ScrollSelectionForm | null = rtsPlayerLayerInterface!.getCurrentScrollSelectionForm(); if (JThrowable.pending !== null) return;
         let index: i32 = scrollSelectionForm!.getSelectedIndexForPoint(point); if (JThrowable.pending !== null) return;
-        if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
-            if (this.getSelectedStickyItemIndex() <= this.itemIndex![0]) {
-                this.rtsFormInputArray![0]!.processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point); if (JThrowable.pending !== null) return;
+        if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) { if (JThrowable.pending !== null) return;
+            if (this.getSelectedStickyItemIndex() <= JArrays.get(this.itemIndex, 0)) { if (JThrowable.pending !== null) return;
+                jnp(JArrays.get(this.rtsFormInputArray, 0)).processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-        } else if (index > this.itemIndex![0]) {
-            this.rtsFormInputArray![1]!.processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return; if (index > JArrays.get(this.itemIndex, 0)) { if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.rtsFormInputArray, 1)).processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point); if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
     
 
     processGameSpecific(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, item: ABCustomItem | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-        this.logUtil!.putF(jstr(jstr(jstr(CommonLabels.getInstance()!.INDEX_LABEL) + jstr(index)) + jstr(" > ")) + jstr(this.itemIndex![0]), this, commonStrings!.PROCESS); if (JThrowable.pending !== null) return;
-        if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) {
-            if (this.getSelectedStickyItemIndex() <= this.itemIndex![0]) {
-                this.rtsFormInputArray![0]!.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index); if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(jstr(jstr(jstr(jnp<CommonLabels | null>(CommonLabels.getInstance()).INDEX_LABEL) + jstr(index)) + jstr(" > ")) + jstr(JArrays.get(this.itemIndex, 0)), this, commonStrings!.PROCESS); if (JThrowable.pending !== null) return;
+        if (this.isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer.getNullInstance()) { if (JThrowable.pending !== null) return;
+            if (this.getSelectedStickyItemIndex() <= JArrays.get(this.itemIndex, 0)) { if (JThrowable.pending !== null) return;
+                jnp(JArrays.get(this.rtsFormInputArray, 0)).processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-        } else if (index > this.itemIndex![0]) {
-            this.rtsFormInputArray![1]!.processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return; if (index > JArrays.get(this.itemIndex, 0)) { if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.rtsFormInputArray, 1)).processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index); if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
     
 
     processSticky(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, point: GPoint | null): bool {
-        return this.rtsFormInputArray![0]!.processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
+        if (JThrowable.pending !== null) return false;
+        return jnp(JArrays.get(this.rtsFormInputArray, 0)).processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);
     }
     
 
     processStickyGameSpecific(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, item: ABCustomItem | null, index: i32): void {
-        this.rtsFormInputArray![0]!.processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.rtsFormInputArray, 0)).processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index); if (JThrowable.pending !== null) return;
     }
     
 
     getSelectedStickyItemIndex(): i32 {
-        return this.rtsFormInputArray![0]!.getSelectedStickyItemIndex();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.rtsFormInputArray, 0)).getSelectedStickyItemIndex();
     }
     
 
     isStickyItemSelected(): bool {
-        return this.rtsFormInputArray![0]!.isStickyItemSelected();
+        if (JThrowable.pending !== null) return false;
+        return jnp(JArrays.get(this.rtsFormInputArray, 0)).isStickyItemSelected();
     }
     
 
     setStickyItemSelected(stickyItemSelected: bool): void {
-        this.rtsFormInputArray![0]!.setStickyItemSelected(stickyItemSelected); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.rtsFormInputArray, 0)).setStickyItemSelected(stickyItemSelected); if (JThrowable.pending !== null) return;
     }
     
 
     getSelectedStickyItem(): ABCustomItem | null {
-        return this.rtsFormInputArray![0]!.getSelectedStickyItem();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JArrays.get(this.rtsFormInputArray, 0)).getSelectedStickyItem();
     }
     
 
     setSelectedStickyItem(selectedStickyItem: ABCustomItem | null): void {
-        this.rtsFormInputArray![0]!.setSelectedStickyItem(selectedStickyItem); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.rtsFormInputArray, 0)).setSelectedStickyItem(selectedStickyItem); if (JThrowable.pending !== null) return;
     }
 }
 

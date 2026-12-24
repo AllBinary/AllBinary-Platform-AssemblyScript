@@ -36,6 +36,9 @@
 
     static jclinit(): void {
         if (OperatingSystemFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OperatingSystemFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OperatingSystemFactory.jclinitDone = true;
         OperatingSystemFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,6 +73,7 @@
     
 
     jinit_OperatingSystemFactory_0(): OperatingSystemFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OperatingSystemFactory();
         return this;
@@ -77,41 +81,42 @@
     
 
     getOperatingSystemInstance(): GenericOperatingSystem | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let operatingSystems: OperatingSystems | null = OperatingSystems.getInstance(); if (JThrowable.pending !== null) break;
             let systemProperties: SystemProperties | null = SystemProperties.getInstance(); if (JThrowable.pending !== null) break;
-            let osName: string | null = systemProperties!.getName(); if (JThrowable.pending !== null) break;
-            let osArch: string | null = systemProperties!.getArch(); if (JThrowable.pending !== null) break;
-            let osVersion: string | null = systemProperties!.getVersion(); if (JThrowable.pending !== null) break;
+            let osName: string | null = jnn(systemProperties).getName(); if (JThrowable.pending !== null) break;
+            let osArch: string | null = jnn(systemProperties).getArch(); if (JThrowable.pending !== null) break;
+            let osVersion: string | null = jnn(systemProperties).getVersion(); if (JThrowable.pending !== null) break;
             if (!this.hasDetected) {
-                this.logUtil!.putF(jstr("osName: ") + jstr(osName), this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).putF(jstr("osName: ") + jstr(osName), this, jnn(this.commonStrings).GET_INSTANCE); if (JThrowable.pending !== null) break;
                 this.hasDetected = true;
-                if (JString.indexOf1(osName, operatingSystems!.LINUX) >= 0) {
-                    if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
-                        this.logUtil!.putF("Found a Linux OS", this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) break;
+                if (JString.indexOf1(jsnn(osName), jnn(operatingSystems).LINUX) >= 0) { if (JThrowable.pending !== null) break;
+                    if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) break;
+                        jnn(this.logUtil).putF("Found a Linux OS", this, jnn(this.commonStrings).GET_INSTANCE); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                    this.genericOperatingSystem = LinuxOperatingSystemFactory.getInstance()!.getOperatingSystemInstance(); if (JThrowable.pending !== null) break;
-                } else if (JString.indexOf1(osName, operatingSystems!.WINDOWS) >= 0) {
-                    if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
-                        this.logUtil!.putF("Found a Windows OS", this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) break;
+                    { const jt = jnn(LinuxOperatingSystemFactory.getInstance()).getOperatingSystemInstance(); if (JThrowable.pending !== null) break; this.genericOperatingSystem = jt; }; if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break; if (JString.indexOf1(jsnn(osName), jnn(operatingSystems).WINDOWS) >= 0) { if (JThrowable.pending !== null) break;
+                    if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) break;
+                        jnn(this.logUtil).putF("Found a Windows OS", this, jnn(this.commonStrings).GET_INSTANCE); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                    this.genericOperatingSystem = WindowsOperatingSystemFactory.getInstance()!.getOperatingSystemInstance(); if (JThrowable.pending !== null) break;
-                } else if (JString.indexOf1(osName, operatingSystems!.SOLARIS) >= 0) {
-                    if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
-                        this.logUtil!.putF("Found a Solaris OS", this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) break;
+                    { const jt = jnn(WindowsOperatingSystemFactory.getInstance()).getOperatingSystemInstance(); if (JThrowable.pending !== null) break; this.genericOperatingSystem = jt; }; if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break; if (JString.indexOf1(jsnn(osName), jnn(operatingSystems).SOLARIS) >= 0) { if (JThrowable.pending !== null) break;
+                    if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) break;
+                        jnn(this.logUtil).putF("Found a Solaris OS", this, jnn(this.commonStrings).GET_INSTANCE); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                    this.genericOperatingSystem = SolarisOperatingSystemFactory.getInstance()!.getOperatingSystemInstance(); if (JThrowable.pending !== null) break;
-                } else {
-                    { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("OS Not Supported: ")!.append(osName)))); break; }
-                } if (JThrowable.pending !== null) break;
-                let log: Log | null = LogFactory.getInstanceF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("OperatingSystem Info: ")!.append(StringUtil.getInstance()!.toString1(this.genericOperatingSystem))), this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) break;
+                    { const jt = jnn(SolarisOperatingSystemFactory.getInstance()).getOperatingSystemInstance(); if (JThrowable.pending !== null) break; this.genericOperatingSystem = jt; }; if (JThrowable.pending !== null) break;
+                } else { if (JThrowable.pending !== null) break;
+                    { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("OS Not Supported: ")).append(osName)))); break; }
+                } } } if (JThrowable.pending !== null) break;
+                let log: Log | null = LogFactory.getInstanceF(JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("OperatingSystem Info: ")).append(jnn(StringUtil.getInstance()).toString1(this.genericOperatingSystem))), this, jnn(this.commonStrings).GET_INSTANCE); if (JThrowable.pending !== null) break;
                 JSystem.println(jstr(JObject.jtoString(log))); if (JThrowable.pending !== null) break;
-                this.logUtil!.putL(log); if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).putL(log); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return this.genericOperatingSystem;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.FACTORYERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).FACTORYERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return NoOperatingSystem.NO_OPERATING_SYSTEM;

@@ -41,6 +41,7 @@
     
 
     jinit_HighScores_3(name: string | null, heading: string | null, columnTwoHeading: string | null): HighScores {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HighScores();
         this.name = name;
@@ -51,6 +52,7 @@
     
 
     setList(orderedHighScoresList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.orderedHighScoresList = orderedHighScoresList;
     }
     
@@ -66,11 +68,13 @@
     
 
     getTotal(): i32 {
-        return this.getList()!.size();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(this.getList()).size();
     }
     
 
     addHighScore(newHighScore: HighScore | null): void {
+        if (JThrowable.pending !== null) return;
         this.orderedHighScoresList!.add(newHighScore); if (JThrowable.pending !== null) return;
     }
     
@@ -96,11 +100,12 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("HighScores: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.heading); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonLabels.getInstance()!.TOTAL_LABEL); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).TOTAL_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.orderedHighScoresList!.size()); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }

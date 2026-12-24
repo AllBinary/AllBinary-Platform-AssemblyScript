@@ -30,7 +30,7 @@
 
     jfields_SWTBlackPaintable(): void {
     this.basicSetColorUtil = BasicColorSetUtil.getInstance();
-    this.BLACK = BasicColorFactory.getInstance()!.BLACK;
+    this.BLACK = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK;
     }
 
     jinit_SWTBlackPaintable_0(): SWTBlackPaintable {
@@ -41,6 +41,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP(graphics, this.BLACK); if (JThrowable.pending !== null) return;
     }
 }

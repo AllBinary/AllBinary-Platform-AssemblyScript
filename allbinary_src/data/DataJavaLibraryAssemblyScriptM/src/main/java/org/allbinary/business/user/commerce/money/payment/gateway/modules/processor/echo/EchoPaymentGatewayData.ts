@@ -93,6 +93,7 @@
     
 
     jinit_EchoPaymentGatewayData_0(): EchoPaymentGatewayData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

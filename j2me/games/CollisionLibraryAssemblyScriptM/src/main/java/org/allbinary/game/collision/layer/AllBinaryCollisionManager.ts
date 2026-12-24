@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (AllBinaryCollisionManager.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryCollisionManager.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryCollisionManager.jclinitDone = true;
         AllBinaryCollisionManager.jclinit_allBinaryCollisionManager(); if (JThrowable.pending !== null) return;
     }
@@ -47,6 +50,7 @@
     
 
     jinit_AllBinaryCollisionManager_0(): AllBinaryCollisionManager {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -58,6 +62,7 @@
     
 
     process(layerManager: LayerManager | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null, startIndex: i32): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = layerManager!.getSize(); if (JThrowable.pending !== null) return;
         for (let index: i32 = startIndex + 1; index < size; index++) {
             let collidableInterfaceCompositeInterface2: CollidableInterfaceCompositeInterface | null = changetype<CollidableInterfaceCompositeInterface | null>(layerManager!.getLayerAt(index)); if (JThrowable.pending !== null) return;
@@ -67,10 +72,11 @@
     
 
     collide(layerManager: LayerManager | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null, collidableInterfaceCompositeInterface2: CollidableInterfaceCompositeInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let collidableBase2: CollidableBaseBehavior | null = collidableInterfaceCompositeInterface2!.getCollidableInferface(); if (JThrowable.pending !== null) return;
         let collidableBase: CollidableBaseBehavior | null = collidableInterfaceCompositeInterface!.getCollidableInferface(); if (JThrowable.pending !== null) return;
-        if (collidableBase2!.isCollidable(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface))) {
-            if (collidableBase!.isCollisionInterface(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface), collidableInterfaceCompositeInterface2)) {
+        if (collidableBase2!.isCollidable(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface))) { if (JThrowable.pending !== null) return;
+            if (collidableBase!.isCollisionInterface(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface), collidableInterfaceCompositeInterface2)) { if (JThrowable.pending !== null) return;
                 collidableBase!.collideInterface(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface), collidableInterfaceCompositeInterface2); if (JThrowable.pending !== null) return;
                 collidableBase2!.collideInterface(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface), collidableInterfaceCompositeInterface); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;

@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (BasicCryptUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicCryptUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicCryptUtil.jclinitDone = true;
         BasicCryptUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -68,10 +71,11 @@
     
 
     getDecryptedInputStream(inputStream: JInputStream | null, cryptInterface: CryptInterface | null): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let buffer: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(); if (JThrowable.pending !== null) return null;
         let ch: i32 = 0;
         while (true) {
-            ch = inputStream!.read0(); if (JThrowable.pending !== null) return null;
+            { const jt = inputStream!.read0(); if (JThrowable.pending !== null) return null; ch = jt; }; if (JThrowable.pending !== null) return null;
             if (ch == -1) {
                 break;
             }
@@ -81,7 +85,7 @@
         let decryptedString: string | null = JString.new1(decrypted); if (JThrowable.pending !== null) return null;
         let index: i32 = JString.indexOf1(decryptedString, this.XML_START); if (JThrowable.pending !== null) return null;
         if (index > 0) {
-            decryptedString = JString.substring1(decryptedString, index); if (JThrowable.pending !== null) return null;
+            { const jt = JString.substring1(decryptedString, index); if (JThrowable.pending !== null) return null; decryptedString = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return new JByteArrayInputStream().jinit_JByteArrayInputStream_1(this.tsUtil!.getByteArray(decryptedString));
     }

@@ -29,27 +29,30 @@
     
 
     static createButton(touchButtonInput: TouchButtonInput | null, touchButtonResource: TouchButtonResource | null, rawRectangle: Rectangle | null, cellPosition: CellPosition | null, xBorder: i32, yBorder: i32): FullTouchButton | null {
-        return new FullTouchButton().jinit_FullTouchButton_7(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(touchButtonResource!.RESOURCE)!.getInstance1(0), FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(touchButtonResource!.HINT)!.getInstance1(0), rawRectangle, cellPosition, xBorder, yBorder);
+        if (JThrowable.pending !== null) return null;
+        return new FullTouchButton().jinit_FullTouchButton_7(touchButtonInput, jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(touchButtonResource!.RESOURCE)).getInstance1(0), jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(touchButtonResource!.HINT)).getInstance1(0), rawRectangle, cellPosition, xBorder, yBorder);
     }
     
 
     jinit_FullTouchButton_7(touchButtonInput: TouchButtonInput | null, animationInterface: Animation | null, hintAnimationInterface: Animation | null, rawRectangle: Rectangle | null, cellPosition: CellPosition | null, xBorder: i32, yBorder: i32): FullTouchButton {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButton_7(touchButtonInput, animationInterface, hintAnimationInterface, rawRectangle, cellPosition, xBorder, yBorder);
         return this;
     }
     
 
     updateRectangle(): void {
+        if (JThrowable.pending !== null) return;
         do {
             let pointFactory: PointFactory | null = PointFactory.getInstance(); if (JThrowable.pending !== null) break;
-            let x: i32 = this.rawRectangle!.getWidth() * this.cellPositionP!.getColumn(); if (JThrowable.pending !== null) break;
-            let y: i32 = this.rawRectangle!.getHeight() * this.cellPositionP!.getRow(); if (JThrowable.pending !== null) break;
-            this.rectangleP = new Rectangle().jinit_Rectangle_3(pointFactory!.createXY(x, y), this.rawRectangle!.getWidth() + (2 * this.xBorder), this.rawRectangle!.getHeight() + (2 * this.yBorder)); if (JThrowable.pending !== null) break;
-            let point: GPoint | null = this.rectangleP!.getPoint(); if (JThrowable.pending !== null) break;
-            this.animationX = point!.getX() + this.xBorder; if (JThrowable.pending !== null) break;
-            this.animationY = point!.getY() + this.yBorder; if (JThrowable.pending !== null) break;
-            this.hintAnimationY = this.animationY - this.rectangleP!.getHeight() >> 1; if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            let x: i32 = jnn(this.rawRectangle).getWidth() * jnn(this.cellPositionP).getColumn(); if (JThrowable.pending !== null) break;
+            let y: i32 = jnn(this.rawRectangle).getHeight() * jnn(this.cellPositionP).getRow(); if (JThrowable.pending !== null) break;
+            { const jt = new Rectangle().jinit_Rectangle_3(jnn(pointFactory).createXY(x, y), jnn(this.rawRectangle).getWidth() + (2 * this.xBorder), jnn(this.rawRectangle).getHeight() + (2 * this.yBorder)); if (JThrowable.pending !== null) break; this.rectangleP = jt; }; if (JThrowable.pending !== null) break;
+            let point: GPoint | null = jnn(this.rectangleP).getPoint(); if (JThrowable.pending !== null) break;
+            { const jt = jnn(point).getX() + this.xBorder; if (JThrowable.pending !== null) break; this.animationX = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(point).getY() + this.yBorder; if (JThrowable.pending !== null) break; this.animationY = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = this.animationY - jnn(this.rectangleP).getHeight() >> 1; if (JThrowable.pending !== null) break; this.hintAnimationY = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "updateRectangle", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

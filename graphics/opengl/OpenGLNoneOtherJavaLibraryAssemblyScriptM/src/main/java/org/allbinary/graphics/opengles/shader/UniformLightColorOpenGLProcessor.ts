@@ -24,6 +24,7 @@
     
 
     jinit_UniformLightColorOpenGLProcessor_2(shaderComposite: ShaderComposite | null, handleIndex: i32): UniformLightColorOpenGLProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_OpenGLObject3dProcessor_0();
         return this;
     }

@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (RectangleCollisionUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); RectangleCollisionUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RectangleCollisionUtil.jclinitDone = true;
         RectangleCollisionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_RectangleCollisionUtil_0(): RectangleCollisionUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

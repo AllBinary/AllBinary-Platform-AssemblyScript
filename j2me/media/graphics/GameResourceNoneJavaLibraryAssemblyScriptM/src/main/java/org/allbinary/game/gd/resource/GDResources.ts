@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GDResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); GDResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GDResources.jclinitDone = true;
         GDResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -31,6 +31,7 @@
     
 
     jinit_ScrollMapEvent_1(anyType: Object | null): ScrollMapEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_ScrollMapEvent();
         return this;
@@ -38,6 +39,7 @@
     
 
     setDx(dx: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
     }
     
@@ -48,6 +50,7 @@
     
 
     setDy(dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dy = dy;
     }
     
@@ -58,6 +61,7 @@
     
 
     setDxDy(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
         this.dy = dy;
     }

@@ -49,51 +49,57 @@
     
 
     jinit_ImageArrayBaseRotationAnimation_3(originalImageArray: StaticArray<Image | null> | null, angleInfo: AngleInfo | null, animationBehavior: AnimationBehavior | null): ImageArrayBaseRotationAnimation {
-        super.jinit_RotationAnimation_3(angleInfo, CircularIndexUtil.createInstance(360 / (<i32>(angleInfo!.getAngleIncrementInfo()!.getAngleIncrement()))), animationBehavior);
-        this.jfields_ImageArrayBaseRotationAnimation();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_RotationAnimation_3(angleInfo, CircularIndexUtil.createInstance(jidiv(<i32>(360), <i32>((<i32>(jnp<AngleIncrementInfo | null>(angleInfo!.getAngleIncrementInfo()).getAngleIncrement()))))), animationBehavior);
+        this.jfields_ImageArrayBaseRotationAnimation(); if (JThrowable.pending !== null) return this;
         this.originalImageArray = originalImageArray;
         this.setImageArray(this.imageModifierUtil!.getImageArray(originalImageArray)); if (JThrowable.pending !== null) return this;
-        this.currentImage = this.imageArray![this.circularIndexUtil!.getIndex()]; if (JThrowable.pending !== null) return this;
+        { const jt = JArrays.get(this.imageArray, this.circularIndexUtil!.getIndex()); if (JThrowable.pending !== null) return this; this.currentImage = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getAnimationSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getSize();
     }
     
 
     setAlpha(alpha: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.alphaP != alpha) {
             super.setAlpha(alpha); if (JThrowable.pending !== null) return;
             this.imageModifierUtil!.reset(); if (JThrowable.pending !== null) return;
             let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-            this.imageModifierUtil!.setAlpha(this.originalImageArray![index], this.imageArray![index], index, this.alphaP); if (JThrowable.pending !== null) return;
+            this.imageModifierUtil!.setAlpha(JArrays.get(this.originalImageArray, index), JArrays.get(this.imageArray, index), index, this.alphaP); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     nextRotation(): void {
+        if (JThrowable.pending !== null) return;
         super.nextRotation(); if (JThrowable.pending !== null) return;
         let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        this.imageModifierUtil!.setAlpha(this.originalImageArray![index], this.imageArray![index], index, this.alphaP); if (JThrowable.pending !== null) return;
-        this.currentImage = this.imageArray![index];
+        this.imageModifierUtil!.setAlpha(JArrays.get(this.originalImageArray, index), JArrays.get(this.imageArray, index), index, this.alphaP); if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(this.imageArray, index); if (JThrowable.pending !== null) return; this.currentImage = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     previousRotation(): void {
+        if (JThrowable.pending !== null) return;
         super.previousRotation(); if (JThrowable.pending !== null) return;
         let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        this.imageModifierUtil!.setAlpha(this.originalImageArray![index], this.imageArray![index], index, this.alphaP); if (JThrowable.pending !== null) return;
-        this.currentImage = this.imageArray![index];
+        this.imageModifierUtil!.setAlpha(JArrays.get(this.originalImageArray, index), JArrays.get(this.imageArray, index), index, this.alphaP); if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(this.imageArray, index); if (JThrowable.pending !== null) return; this.currentImage = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setFrame(index2: i32): void {
+        if (JThrowable.pending !== null) return;
         super.setFrame(index2); if (JThrowable.pending !== null) return;
         let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        this.imageModifierUtil!.setAlpha(this.originalImageArray![index], this.imageArray![index], index, this.alphaP); if (JThrowable.pending !== null) return;
-        this.currentImage = this.imageArray![index];
+        this.imageModifierUtil!.setAlpha(JArrays.get(this.originalImageArray, index), JArrays.get(this.imageArray, index), index, this.alphaP); if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(this.imageArray, index); if (JThrowable.pending !== null) return; this.currentImage = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -102,45 +108,50 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     setImageArray(imageArray: StaticArray<Image | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.imageArray = imageArray;
         this.totalFrames = imageArray!.length;
-        this.circularIndexUtil = CircularIndexUtil.createInstance(this.totalFrames); if (JThrowable.pending !== null) return;
+        { const jt = CircularIndexUtil.createInstance(this.totalFrames); if (JThrowable.pending !== null) return; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawImage(this.currentImage, x, y, this.anchor); if (JThrowable.pending !== null) return;
     }
     
 
     close(): void {
+        if (JThrowable.pending !== null) return;
         let disposalUtil: DisposalUtil | null = DisposalUtil.getInstance(); if (JThrowable.pending !== null) return;
         let size2: i32 = this.imageArray!.length;
         for (let index: i32 = 0; index < size2; index++) {
-            disposalUtil!.disposeImage(this.imageArray![index]); if (JThrowable.pending !== null) return;
+            disposalUtil!.disposeImage(JArrays.get(this.imageArray, index)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let size: i32 = this.originalImageArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            disposalUtil!.disposeImage(this.originalImageArray![index]); if (JThrowable.pending !== null) return;
+            disposalUtil!.disposeImage(JArrays.get(this.originalImageArray, index)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         disposalUtil!.disposeImage(this.currentImage); if (JThrowable.pending !== null) return;
     }
     
 
     finalize(): void {
+        if (JThrowable.pending !== null) return;
         let disposalUtil: DisposalUtil | null = DisposalUtil.getInstance(); if (JThrowable.pending !== null) return;
         let size2: i32 = this.imageArray!.length;
         for (let index: i32 = 0; index < size2; index++) {
-            disposalUtil!.disposeImage(this.imageArray![index]); if (JThrowable.pending !== null) return;
+            disposalUtil!.disposeImage(JArrays.get(this.imageArray, index)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let size: i32 = this.originalImageArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            disposalUtil!.disposeImage(this.originalImageArray![index]); if (JThrowable.pending !== null) return;
+            disposalUtil!.disposeImage(JArrays.get(this.originalImageArray, index)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         disposalUtil!.disposeImage(this.currentImage); if (JThrowable.pending !== null) return;
     }

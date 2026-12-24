@@ -25,12 +25,14 @@
     
 
     jinit_DbInitInfo_2(initFileName: string | null, read: bool): DbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbConnectionInfo_0();
         return this;
     }
     
 
     getUrl(): string | null {
+        if (JThrowable.pending !== null) return null;
         let url: string | null = super.getUrl(); if (JThrowable.pending !== null) return null;
         PreLogUtil.put(jstr("Url: ") + jstr(url), this, "getUrl"); if (JThrowable.pending !== null) return null;
         return url;

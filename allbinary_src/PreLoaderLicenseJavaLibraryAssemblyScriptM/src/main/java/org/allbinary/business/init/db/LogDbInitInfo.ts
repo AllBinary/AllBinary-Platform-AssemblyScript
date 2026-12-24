@@ -24,12 +24,14 @@
     
 
     jinit_LogDbInitInfo_0(): LogDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(LogDbInitInfo.INITFILE, true);
         return this;
     }
     
 
     jinit_LogDbInitInfo_1(read: bool): LogDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(LogDbInitInfo.INITFILE, read);
         return this;
     }

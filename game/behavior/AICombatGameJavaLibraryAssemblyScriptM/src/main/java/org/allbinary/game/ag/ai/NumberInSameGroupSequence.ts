@@ -49,24 +49,26 @@
     
 
     static getInstance(): NumberInSameGroupSequence | null {
+        if (JThrowable.pending !== null) return null;
         return new NumberInSameGroupSequence().jinit_NumberInSameGroupSequence_0();
     }
     
 
     jinit_NumberInSameGroupSequence_0(): NumberInSameGroupSequence {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NumberInSameGroupSequence();
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = smallIntegerSingletonFactory!.getAt(100); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE = smallIntegerSingletonFactory!.getAt(101); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO = smallIntegerSingletonFactory!.getAt(102); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE = smallIntegerSingletonFactory!.getAt(103); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR = smallIntegerSingletonFactory!.getAt(104); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE = smallIntegerSingletonFactory!.getAt(105); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX = smallIntegerSingletonFactory!.getAt(106); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN = smallIntegerSingletonFactory!.getAt(107); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT = smallIntegerSingletonFactory!.getAt(108); if (JThrowable.pending !== null) return this;
-        this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE = smallIntegerSingletonFactory!.getAt(109); if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(100); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(101); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(102); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_TWO = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(103); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(104); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(105); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(106); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(107); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(108); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = smallIntegerSingletonFactory!.getAt(109); if (JThrowable.pending !== null) return this; this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE = jt; }; if (JThrowable.pending !== null) return this;
         this.NUMBER_ON_SAME_TEAM_SEQUENCE = StaticArray.fromArray<JInteger | null>([this.NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO, this.NUMBER_ON_SAME_TEAM_SEQUENCE_ONE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_THREE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR, this.NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SIX, this.NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN, this.NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT, this.NUMBER_ON_SAME_TEAM_SEQUENCE_NINE]);
         return this;
     }

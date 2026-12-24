@@ -53,6 +53,7 @@
     
 
     jinit_DbConnectionInfo_0(): DbConnectionInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DbConnectionInfo();
         return this;
@@ -60,6 +61,7 @@
     
 
     updateUrl(): void {
+        if (JThrowable.pending !== null) return;
         this.updateHost(); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.getHost()); if (JThrowable.pending !== null) return;
@@ -68,7 +70,7 @@
         stringBuffer!.append(this.getUserName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.getPasswordKey()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.getPassword()); if (JThrowable.pending !== null) return;
-        this.url = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return; this.url = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -98,16 +100,17 @@
     
 
     updateHost(): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.getSchema()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.SCHEMA_SEP); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.getServer()); if (JThrowable.pending !== null) return;
-        if (this.getPort() != null && JString.length0(this.getPort()) > 1) {
-            stringBuffer!.append(CommonSeps.getInstance()!.COLON); if (JThrowable.pending !== null) return;
+        if (this.getPort() != null && JString.length0(jsnp(this.getPort())) > 1) { if (JThrowable.pending !== null) return;
+            stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON); if (JThrowable.pending !== null) return;
             stringBuffer!.append(this.getPort()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR); if (JThrowable.pending !== null) return;
-        this.host = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return;
+        stringBuffer!.append(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return; this.host = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -132,41 +135,48 @@
     
 
     setJdbcDriver(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.jdbcDriver = value;
     }
     
 
     setName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = value;
         this.updateUrl(); if (JThrowable.pending !== null) return;
     }
     
 
     setUserName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.userName = value;
         this.updateUrl(); if (JThrowable.pending !== null) return;
     }
     
 
     setPassword(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.password = value;
         this.updateUrl(); if (JThrowable.pending !== null) return;
     }
     
 
     setSchema(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.schema = value;
         this.updateUrl(); if (JThrowable.pending !== null) return;
     }
     
 
     setServer(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.server = value;
         this.updateUrl(); if (JThrowable.pending !== null) return;
     }
     
 
     setPort(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.port = value;
         this.updateUrl(); if (JThrowable.pending !== null) return;
     }

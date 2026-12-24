@@ -33,11 +33,13 @@
     
 
     getLeft(xOffset: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     getTop(yOffset: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     

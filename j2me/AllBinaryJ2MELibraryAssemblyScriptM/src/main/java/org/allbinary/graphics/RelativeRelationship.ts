@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (RelativeRelationship.jclinitDone) return;
+        const jsaved = JThrowable.take(); RelativeRelationship.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RelativeRelationship.jclinitDone = true;
         RelativeRelationship.jclinit_NULL_RELATIVE_RELATIONSHIP(); if (JThrowable.pending !== null) return;
     }
@@ -40,7 +43,7 @@
         RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP = value;
     }
     static jclinit_NULL_RELATIVE_RELATIONSHIP(): void {
-        RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP = new RelativeRelationship().jinit_RelativeRelationship_2(PointFactory.getInstance()!.ZERO_ZERO, BasicArrayListUtil.getInstance()!.getImmutableInstance());
+        RelativeRelationship.jv_NULL_RELATIVE_RELATIONSHIP = new RelativeRelationship().jinit_RelativeRelationship_2(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance());
     }
     typesAllowedList: BasicArrayList | null = null;
     x: i32 = 0;
@@ -56,11 +59,12 @@
     
 
     jinit_RelativeRelationship_2(point: GPoint | null, typesAllowedList: BasicArrayList | null): RelativeRelationship {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RelativeRelationship();
-        this.x = point!.getX(); if (JThrowable.pending !== null) return this;
-        this.y = point!.getY(); if (JThrowable.pending !== null) return this;
-        this.z = point!.getZ(); if (JThrowable.pending !== null) return this;
+        { const jt = point!.getX(); if (JThrowable.pending !== null) return this; this.x = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = point!.getY(); if (JThrowable.pending !== null) return this; this.y = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = point!.getZ(); if (JThrowable.pending !== null) return this; this.z = jt; }; if (JThrowable.pending !== null) return this;
         this.typesAllowedList = typesAllowedList;
         return this;
     }
@@ -87,6 +91,7 @@
     
 
     setTypesAllowedList(typesAllowedList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.typesAllowedList = typesAllowedList;
     }
 }

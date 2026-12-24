@@ -31,6 +31,7 @@
     
 
     jinit_NamedAngle_2(angle: i16, name: string | null): NamedAngle {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Angle_1(angle);
         this.jfields_NamedAngle();
         this.name = name;

@@ -27,18 +27,28 @@
     jclassName(): string {
         return "org.allbinary.media.DisplaysUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DisplaysUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); DisplaysUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        DisplaysUtil.jclinitDone = true;
+        DisplaysUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DisplaysUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DisplaysUtil | null {
-        if (!DisplaysUtil.js_instance) {
-            DisplaysUtil.js_instance = true;
-            DisplaysUtil.jv_instance = new DisplaysUtil().jinit_DisplaysUtil_0();
-        }
+        DisplaysUtil.jclinit();
         return DisplaysUtil.jv_instance;
     }
     static set instance(value: DisplaysUtil | null) {
-        DisplaysUtil.js_instance = true;
+        DisplaysUtil.jclinit();
         DisplaysUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DisplaysUtil.jv_instance = new DisplaysUtil().jinit_DisplaysUtil_0();
     }
 
     jinit_DisplaysUtil_0(): DisplaysUtil {
@@ -53,12 +63,14 @@
     
 
     getPrimaryScreenSize(): Rectangle | null {
-        let dimension: Dimension | null = Toolkit.getDefaultToolkit()!.getScreenSize(); if (JThrowable.pending !== null) return null;
-        return new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, dimension!.width, dimension!.height);
+        if (JThrowable.pending !== null) return null;
+        let dimension: Dimension | null = jnp(Toolkit.getDefaultToolkit()).getScreenSize(); if (JThrowable.pending !== null) return null;
+        return new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, dimension!.width, dimension!.height);
     }
     
 
     getScreenSizesAsRectangleArray(): StaticArray<Rectangle | null> | null {
+        if (JThrowable.pending !== null) return null;
         let graphicsEnvironment: GraphicsEnvironment | null = GraphicsEnvironment.getLocalGraphicsEnvironment(); if (JThrowable.pending !== null) return null;
         let graphicsDeviceArray: StaticArray<GraphicsDevice | null> | null = graphicsEnvironment!.getScreenDevices(); if (JThrowable.pending !== null) return null;
         let graphicsDevice: GraphicsDevice | null = null;
@@ -67,10 +79,10 @@
         let size: i32 = graphicsDeviceArray!.length;
         let rectangleArray: StaticArray<Rectangle | null> | null = new StaticArray<Rectangle | null>(size);
         for (let index: i32 = 0; index < size; index++) {
-            graphicsDevice = graphicsDeviceArray![index];
-            displayMode = graphicsDevice!.getDisplayMode(); if (JThrowable.pending !== null) return null;
-            rectangle = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, displayMode!.getWidth(), displayMode!.getHeight()); if (JThrowable.pending !== null) return null;
-            rectangleArray![index] = rectangle;
+            graphicsDevice = JArrays.get(graphicsDeviceArray, index); if (JThrowable.pending !== null) return null;
+            { const jt = graphicsDevice!.getDisplayMode(); if (JThrowable.pending !== null) return null; displayMode = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, displayMode!.getWidth(), displayMode!.getHeight()); if (JThrowable.pending !== null) return null; rectangle = jt; }; if (JThrowable.pending !== null) return null;
+            JArrays.put(rectangleArray, index, rectangle); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return rectangleArray;
     }

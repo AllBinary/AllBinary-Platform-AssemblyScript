@@ -38,6 +38,7 @@
     
 
     jinit_BasicGameDemoPaintable_3(mainDemoStatePaintable: Paintable | null, ownershipPaintable: Paintable | null, helpPaintableInterface: Paintable | null): BasicGameDemoPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_StatePaintable_0();
         this.jfields_BasicGameDemoPaintable();
         this.mainDemoStatePaintable = mainDemoStatePaintable;
@@ -49,6 +50,7 @@
     
 
     setState(state: i32): void {
+        if (JThrowable.pending !== null) return;
         if (state == 0) {
             this.setCurrentStatePaintable(this.getMainDemoStatePaintable()); if (JThrowable.pending !== null) return;
         } else if (state == 1) {
@@ -60,7 +62,8 @@
     
 
     paint(graphics: Graphics | null): void {
-        this.getCurrentStatePaintable()!.paint(graphics); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(this.getCurrentStatePaintable()).paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 
@@ -70,6 +73,7 @@
     
 
     setCurrentStatePaintable(currentStatePaintable: Paintable | null): void {
+        if (JThrowable.pending !== null) return;
         this.currentStatePaintable = currentStatePaintable;
     }
     

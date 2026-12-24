@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (NullAllBinaryGameCanvas.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullAllBinaryGameCanvas.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullAllBinaryGameCanvas.jclinitDone = true;
         NullAllBinaryGameCanvas.jclinit_NULL_ALLBINARY_GAME_CANVAS(); if (JThrowable.pending !== null) return;
     }
@@ -51,34 +54,40 @@
     
 
     getLayerManager(): AllBinaryGameLayerManager | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     addCommand(cmd: Command | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     getHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     removeCommand(cmd: Command | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     setCommandListener(l: CommandListener | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

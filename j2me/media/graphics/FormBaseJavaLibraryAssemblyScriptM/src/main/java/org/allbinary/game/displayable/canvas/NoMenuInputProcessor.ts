@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (NoMenuInputProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoMenuInputProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoMenuInputProcessor.jclinitDone = true;
         NoMenuInputProcessor.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -52,7 +55,8 @@
     
 
     jinit_NoMenuInputProcessor_0(): NoMenuInputProcessor {
-        super.jinit_BasicMenuInputProcessor_3(BasicArrayListUtil.getInstance()!.getImmutableInstance(), -1, NullCanvas.NULL_CANVAS);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BasicMenuInputProcessor_3(jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance(), -1, NullCanvas.NULL_CANVAS); if (JThrowable.pending !== null) return this;
         return this;
     }
     

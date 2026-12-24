@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NormalRaceTrackGeographicMapCellTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NormalRaceTrackGeographicMapCellTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NormalRaceTrackGeographicMapCellTypeFactory.jclinitDone = true;
         NormalRaceTrackGeographicMapCellTypeFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -48,8 +51,9 @@
     
 
     jinit_NormalRaceTrackGeographicMapCellTypeFactory_0(): NormalRaceTrackGeographicMapCellTypeFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RaceTrackGeographicMapCellTypeFactory_0();
-        this.EMPTY_CELL_TYPE = EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance()!.EMPTY_CELL_TYPE; if (JThrowable.pending !== null) return this;
+        { const jt = jnp<EmptyRaceRaceTrackGeographicMapCellTypeFactory | null>(EmptyRaceRaceTrackGeographicMapCellTypeFactory.getInstance()).EMPTY_CELL_TYPE; if (JThrowable.pending !== null) return this; this.EMPTY_CELL_TYPE = jt; }; if (JThrowable.pending !== null) return this;
         this.EASY_CELL_TYPE = this.EMPTY_CELL_TYPE;
         this.FINISH_LINE_ROAD_CELL_TYPE = this.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
         return this;

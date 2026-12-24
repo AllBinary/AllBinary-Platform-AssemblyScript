@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NoHardwareComponent.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoHardwareComponent.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoHardwareComponent.jclinitDone = true;
         NoHardwareComponent.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,7 +65,8 @@
     
 
     toString(): string | null {
-        return StringUtil.getInstance()!.NULL_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING;
     }
 }
 

@@ -25,12 +25,14 @@
     
 
     jinit_SpecialAnalogRightGameInputProcessor_1(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null): SpecialAnalogRightGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SpecialGameInputProcessor_1(collidableDestroyableDamageableLayer);
         return this;
     }
     
 
     processAnalog(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null, xAnalogValue: i32): void {
+        if (JThrowable.pending !== null) return;
         this.collidableDestroyableDamageableLayer!.rightAnalog(xAnalogValue); if (JThrowable.pending !== null) return;
     }
 }

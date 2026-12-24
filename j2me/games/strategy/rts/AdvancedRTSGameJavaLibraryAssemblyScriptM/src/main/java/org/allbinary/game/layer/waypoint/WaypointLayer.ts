@@ -38,31 +38,35 @@
     
 
     jinit_WaypointLayer_10(remoteInfo: RemoteInfo | null, parentLayer: PathFindingLayerInterface | null, groupInterface: StaticArray<Group | null> | null, rootName: string | null, name: string | null, animationInterfaceFactoryInterface: AnimationInterfaceFactoryInterface | null, proceduralAnimationInterfaceFactoryInterface: ProceduralAnimationInterfaceFactoryInterface | null, rectangle: Rectangle | null, x: i32, y: i32): WaypointLayer {
-        super.jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, new Health().jinit_Health_1(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition().jinit_TileLayerPositionIntoViewPosition_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AdvancedRTSGameLayer_18(remoteInfo, parentLayer, AdvancedRTSProperties.createProperties(), groupInterface, rootName, name, new Health().jinit_Health_1(1000), NullRTSFormInputFactory.getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition().jinit_TileLayerPositionIntoViewPosition_0()); if (JThrowable.pending !== null) return this;
         this.setCollidableInferface(new CollidableWaypointBehavior().jinit_CollidableWaypointBehavior_1(true)); if (JThrowable.pending !== null) return this;
-        this.getWaypointBehavior()!.setWaypoint(new Waypoint().jinit_Waypoint_2(this, AttackSound.getInstance())); if (JThrowable.pending !== null) return this;
+        jnp(this.getWaypointBehavior()).setWaypoint(new Waypoint().jinit_Waypoint_2(this, AttackSound.getInstance())); if (JThrowable.pending !== null) return this;
         this.setAnimationInterface(this.indexedButShouldBeRotationAnimationInterface); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     construct(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.percentCompleteP = 100;
         this.initVisibility(rtsPlayerLayerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
-        if (this.isVisible()) {
+        if (JThrowable.pending !== null) return;
+        if (this.isVisible()) { if (JThrowable.pending !== null) return;
             super.paint(graphics); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     processTick(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.indexedButShouldBeRotationAnimationInterface!.nextFrame(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.indexedButShouldBeRotationAnimationInterface).nextFrame(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "processTick", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -79,14 +83,16 @@
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         super.setDestroyed(destroyed); if (JThrowable.pending !== null) return;
-        if (this.isDestroyed()) {
-            WaypointCellPositionHistory.getInstance()!.removeLayer(this); if (JThrowable.pending !== null) return;
+        if (this.isDestroyed()) { if (JThrowable.pending !== null) return;
+            jnp<WaypointCellPositionHistory | null>(WaypointCellPositionHistory.getInstance()).removeLayer(this); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     getType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return WaypointLayer.getStaticType();
     }
     

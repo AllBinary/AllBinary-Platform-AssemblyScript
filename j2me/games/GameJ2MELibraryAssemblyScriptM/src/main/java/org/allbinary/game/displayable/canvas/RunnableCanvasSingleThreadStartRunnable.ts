@@ -33,6 +33,7 @@
     
 
     jinit_RunnableCanvasSingleThreadStartRunnable_1(demoCanvas: RunnableCanvas | null): RunnableCanvasSingleThreadStartRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameRunnable_0();
         this.jfields_RunnableCanvasSingleThreadStartRunnable();
         this.runnableCanvas = demoCanvas;
@@ -41,9 +42,10 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.runnableCanvas!.run(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.runnableCanvas).run(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
@@ -52,6 +54,7 @@
     
 
     processLoopSleep(): void {
+        if (JThrowable.pending !== null) return;
         this.runnableCanvas!.processLoopSleep(); if (JThrowable.pending !== null) return;
     }
 }

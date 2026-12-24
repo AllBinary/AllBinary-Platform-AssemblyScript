@@ -35,6 +35,7 @@
     
 
     jinit_SpinnerAI_3(direction: StaticArray<i32> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): SpinnerAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_SpinnerAI();
         this.direction = direction;
@@ -43,8 +44,9 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         if (this.isEven) {
-            super.processKeyAI(this.direction![0]); if (JThrowable.pending !== null) return;
+            super.processKeyAI(JArrays.get(this.direction, 0)); if (JThrowable.pending !== null) return;
             this.isEven = false;
         } else {
             super.processKeyAI(Canvas.KEY_NUM1); if (JThrowable.pending !== null) return;

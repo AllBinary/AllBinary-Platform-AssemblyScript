@@ -26,11 +26,12 @@
 
     jfields_PlayerType(): void {
     
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_PlayerType_2(name: string | null, value: i32): PlayerType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PlayerType();
         this.name = name;
@@ -50,6 +51,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.getName();
     }
 }

@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (WebCommandProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); WebCommandProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WebCommandProcessor.jclinitDone = true;
         WebCommandProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,9 +73,10 @@
     
 
     process(midletCommandListener: CommandListener | null, command: Command | null, canvas: Canvas | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.list!.removeAt(0); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.list).removeAt(0); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.PROCESS, e); if (JThrowable.pending !== null) return;

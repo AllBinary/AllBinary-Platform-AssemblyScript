@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (OperatingSystems.jclinitDone) return;
+        const jsaved = JThrowable.take(); OperatingSystems.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OperatingSystems.jclinitDone = true;
         OperatingSystems.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,6 +73,7 @@
     
 
     jinit_OperatingSystems_0(): OperatingSystems {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OperatingSystems();
         return this;
@@ -82,6 +86,7 @@
     
 
     setUnknownSpecificOSAllowed(aUnknownSpecificOSAllowed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.unknownSpecificOSAllowed = aUnknownSpecificOSAllowed;
     }
     

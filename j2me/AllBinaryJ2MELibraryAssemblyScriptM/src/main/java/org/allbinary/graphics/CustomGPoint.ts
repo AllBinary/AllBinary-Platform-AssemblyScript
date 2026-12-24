@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CustomGPoint.jclinitDone) return;
+        const jsaved = JThrowable.take(); CustomGPoint.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CustomGPoint.jclinitDone = true;
         CustomGPoint.jclinit_NULL_CUSTOM_POINT(); if (JThrowable.pending !== null) return;
     }
@@ -52,16 +55,19 @@
     
 
     static getInstance1(point: GPoint | null): CustomGPoint | null {
+        if (JThrowable.pending !== null) return null;
         return new CustomGPoint().jinit_CustomGPoint_3(point!.getX(), point!.getY(), point!.getZ());
     }
     
 
     static getInstance3(x: i32, y: i32): CustomGPoint | null {
+        if (JThrowable.pending !== null) return null;
         return new CustomGPoint().jinit_CustomGPoint_3(x, y, 3);
     }
     
 
     jinit_CustomGPoint_3(x: i32, y: i32, z: i32): CustomGPoint {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GPoint_3(x, y, z);
         this.jfields_CustomGPoint();
         return this;
@@ -69,6 +75,7 @@
     
 
     setX(x: i32): void {
+        if (JThrowable.pending !== null) return;
         this.cx = x;
     }
     
@@ -79,6 +86,7 @@
     
 
     setY(y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.cy = y;
     }
     
@@ -89,6 +97,7 @@
     
 
     setZ(z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.cz = z;
     }
     

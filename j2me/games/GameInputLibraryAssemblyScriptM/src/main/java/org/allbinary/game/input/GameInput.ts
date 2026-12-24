@@ -42,17 +42,19 @@
     
 
     jinit_GameInput_2(gameKeyEventList: BasicArrayList | null, removalGameKeyEventList: BasicArrayList | null): GameInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameInput();
         this.gameKeyEventList = gameKeyEventList;
         this.removalGameKeyEventList = removalGameKeyEventList;
-        this.isRemoveDuplicateKeyPresses = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.REMOVE_DUPLICATE_KEY_PRESSES); if (JThrowable.pending !== null) return this;
+        { const jt = jnp<Features | null>(Features.getInstance()).isFeature(jnp<InputFeatureFactory | null>(InputFeatureFactory.getInstance()).REMOVE_DUPLICATE_KEY_PRESSES); if (JThrowable.pending !== null) return this; this.isRemoveDuplicateKeyPresses = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     add(gameKeyEvent: GameKeyEvent | null): void {
-        if (this.isRemoveDuplicateKeyPresses && this.gameKeyEventList!.contains(gameKeyEvent)) {
+        if (JThrowable.pending !== null) return;
+        if (this.isRemoveDuplicateKeyPresses && this.gameKeyEventList!.contains(gameKeyEvent)) { if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
         if (gameKeyEvent != null) {
@@ -64,26 +66,30 @@
     
 
     addForRemoval(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.removalGameKeyEventList!.add(gameKeyEvent); if (JThrowable.pending !== null) return;
     }
     
 
     isForRemoval(gameKeyEvent: GameKeyEvent | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.removalGameKeyEventList!.contains(gameKeyEvent);
     }
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.gameKeyEventList!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     removeNonAIInputGameKeyEvents(): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.gameKeyEventList;
         let gameKeyEvent: GameKeyEvent | null = null;
-        for (let index: i32 = list!.size(); --index >= 0; ) {
-            gameKeyEvent = changetype<GameKeyEvent | null>(list!.objectArray![index]);
-            if (gameKeyEvent!.getSourceId() != 1) {
+        for (let index: i32 = list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            gameKeyEvent = changetype<GameKeyEvent | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return;
+            if (gameKeyEvent!.getSourceId() != 1) { if (JThrowable.pending !== null) return;
                 list!.removeAt(index); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -91,13 +97,14 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         let removeList: BasicArrayList | null = this.removalGameKeyEventList;
         let list: BasicArrayList | null = this.gameKeyEventList;
         let size: i32 = removeList!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
-            let anyType: Object | null = removeList!.objectArray![index];
-            for (let index2: i32 = list!.size(); --index2 >= 0; ) {
-                if (changetype<Object | null>(list!.objectArray![index2]) == anyType) {
+            let anyType: Object | null = JArrays.get(removeList!.objectArray, index); if (JThrowable.pending !== null) return;
+            for (let index2: i32 = list!.size(); (--index2 >= 0) && JThrowable.pending === null; ) {
+                if (changetype<Object | null>(JArrays.get(list!.objectArray, index2)) == anyType) { if (JThrowable.pending !== null) return;
                     list!.removeAt(index2); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoScoreable.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoScoreable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoScoreable.jclinitDone = true;
         NoScoreable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_NoScoreable_0(): NoScoreable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Scoreable_1(0);
         return this;
     }

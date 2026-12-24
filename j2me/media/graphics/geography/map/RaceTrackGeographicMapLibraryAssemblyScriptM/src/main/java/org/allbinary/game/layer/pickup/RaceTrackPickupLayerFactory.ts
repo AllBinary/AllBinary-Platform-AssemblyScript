@@ -30,6 +30,7 @@
     
 
     getInstance(): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         return new RaceTrackPickupLayer().jinit_RaceTrackPickupLayer_0();
     }
 }

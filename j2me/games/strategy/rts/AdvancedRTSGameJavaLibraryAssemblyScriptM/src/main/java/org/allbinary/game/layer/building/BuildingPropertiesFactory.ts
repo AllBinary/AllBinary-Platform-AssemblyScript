@@ -38,6 +38,9 @@
 
     static jclinit(): void {
         if (BuildingPropertiesFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BuildingPropertiesFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BuildingPropertiesFactory.jclinitDone = true;
         BuildingPropertiesFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -72,37 +75,42 @@
     
 
     getEfficiencyPerLevel(buildingLayer: BuildingLayer | null): i32 {
-        return 10000 / buildingLayer!.getMaxLevel() + 10000 % buildingLayer!.getMaxLevel();
+        if (JThrowable.pending !== null) return 0;
+        return jidiv(<i32>(10000), <i32>(buildingLayer!.getMaxLevel())) + jirem(<i32>(10000), <i32>(buildingLayer!.getMaxLevel()));
     }
     
 
     getDamageFloaters(buildingLayer: BuildingLayer | null): DamageFloaters | null {
+        if (JThrowable.pending !== null) return null;
         let damageFloaters: DamageFloaters | null = DamageFloaters.getInstance(); if (JThrowable.pending !== null) return null;
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.DAMAGE_FLOATERS)) {
-            damageFloaters = new PtsDamageFloaters().jinit_PtsDamageFloaters_1(buildingLayer); if (JThrowable.pending !== null) return null;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).DAMAGE_FLOATERS)) { if (JThrowable.pending !== null) return null;
+            { const jt = new PtsDamageFloaters().jinit_PtsDamageFloaters_1(buildingLayer); if (JThrowable.pending !== null) return null; damageFloaters = jt; }; if (JThrowable.pending !== null) return null;
             this.damageFloatersPaintableInterface = damageFloaters;
-        } else {
-            damageFloaters = new DamageFloaters().jinit_DamageFloaters_0(); if (JThrowable.pending !== null) return null;
+        } else { if (JThrowable.pending !== null) return null;
+            { const jt = new DamageFloaters().jinit_DamageFloaters_0(); if (JThrowable.pending !== null) return null; damageFloaters = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return damageFloaters;
     }
     
 
     getHealthBar(buildingLayer: BuildingLayer | null): Paintable | null {
+        if (JThrowable.pending !== null) return null;
         let healthBar: Paintable | null = NullPaintable.getInstance(); if (JThrowable.pending !== null) return null;
-        if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.HEALTH_BARS)) {
-            healthBar = new HealthBar().jinit_HealthBar_4(buildingLayer, buildingLayer!.getHealthInterface(), new HealthBarTwodAnimation().jinit_HealthBarTwodAnimation_2(changetype<AllBinaryLayer | null>(buildingLayer), BasicHudFactory.getInstance()!.BOTTOMLEFT), -1); if (JThrowable.pending !== null) return null;
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).HEALTH_BARS)) { if (JThrowable.pending !== null) return null;
+            { const jt = new HealthBar().jinit_HealthBar_4(buildingLayer, buildingLayer!.getHealthInterface(), new HealthBarTwodAnimation().jinit_HealthBarTwodAnimation_2(changetype<AllBinaryLayer | null>(buildingLayer), jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).BOTTOMLEFT), -1); if (JThrowable.pending !== null) return null; healthBar = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return healthBar;
     }
     
 
     getHashtable(): ABHashtable | null {
-        return StdUtil.getInstance()!.createHashtable();
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
     
 
     getTrackingEvent(buildingLayer: BuildingLayer | null): TrackingEvent | null {
+        if (JThrowable.pending !== null) return null;
         return new TrackingEvent().jinit_TrackingEvent_1(buildingLayer);
     }
 }

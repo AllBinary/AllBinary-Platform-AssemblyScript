@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GyroSensorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GyroSensorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GyroSensorFactory.jclinitDone = true;
         GyroSensorFactory.jclinit_allBinaryGyroSensor(); if (JThrowable.pending !== null) return;
     }
@@ -48,7 +51,8 @@
     
 
     static init(): void {
-        GyroSensorFactory.allBinaryGyroSensor = new NoGyroSensor().jinit_NoGyroSensor_0(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = new NoGyroSensor().jinit_NoGyroSensor_0(); if (JThrowable.pending !== null) return; GyroSensorFactory.allBinaryGyroSensor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 

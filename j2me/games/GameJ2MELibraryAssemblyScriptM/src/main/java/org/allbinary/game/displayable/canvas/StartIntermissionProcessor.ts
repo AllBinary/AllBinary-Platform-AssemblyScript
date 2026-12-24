@@ -37,6 +37,7 @@
     
 
     jinit_StartIntermissionProcessor_1(gameCanvas: AllBinaryGameCanvas | null): StartIntermissionProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_StartIntermissionProcessor();
         this.gameCanvas = gameCanvas;
@@ -45,9 +46,10 @@
     
 
     process(): void {
-        if (this.gameCanvas!.getStartIntermissionInterface()!.getTimeDelayHelper()!.isElapsedTNT(this.WAIT)) {
+        if (JThrowable.pending !== null) return;
+        if (jnp<TimeDelayHelper | null>(jnp<IntermissionInterface | null>(this.gameCanvas!.getStartIntermissionInterface()).getTimeDelayHelper()).isElapsedTNT(this.WAIT)) { if (JThrowable.pending !== null) return;
             this.logUtil!.putF("Intermission End", this, this.commonStrings!.PROCESS); if (JThrowable.pending !== null) return;
-            this.gameCanvas!.getStartIntermissionInterface()!.setEnabled(false); if (JThrowable.pending !== null) return;
+            jnp<IntermissionInterface | null>(this.gameCanvas!.getStartIntermissionInterface()).setEnabled(false); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

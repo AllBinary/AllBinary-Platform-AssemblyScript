@@ -26,19 +26,21 @@
     
 
     jinit_FilePathUtil_0(): FilePathUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static adjust(path: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let abPathData: AbPathData | null = AbPathData.getInstance(); if (JThrowable.pending !== null) return null;
         let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let filePathData: FilePathData | null = FilePathData.getInstance(); if (JThrowable.pending !== null) return null;
-        if (stringValidationUtil!.isEmpty(path)) {
+        if (stringValidationUtil!.isEmpty(path)) { if (JThrowable.pending !== null) return null;
             return filePathData!.PATH_START;
         } if (JThrowable.pending !== null) return null;
-        path = JString.replace2(path, abPathData!.SEPARATORCHAR, filePathData!.SEPARATORCHAR); if (JThrowable.pending !== null) return null;
+        { const jt = JString.replace2(path, abPathData!.SEPARATORCHAR, filePathData!.SEPARATORCHAR); if (JThrowable.pending !== null) return null; path = jt; }; if (JThrowable.pending !== null) return null;
         return path;
     }
 }

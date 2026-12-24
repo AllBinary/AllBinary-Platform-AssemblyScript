@@ -15,25 +15,35 @@
 // Generated Code Do Not Modify
 // package org.allbinary.emulator.swt
 // import org.allbinary.thread.NullRunnable
-// import org.eclipse.swt.widgets.Display
+// import org.eclipse.swt.widgets.EclipseDisplay
 
 @global export class SWTProcessor extends JObject {
 
     jclassName(): string {
         return "org.allbinary.emulator.swt.SWTProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SWTProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); SWTProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        SWTProcessor.jclinitDone = true;
+        SWTProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: SWTProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): SWTProcessor | null {
-        if (!SWTProcessor.js_instance) {
-            SWTProcessor.js_instance = true;
-            SWTProcessor.jv_instance = new SWTProcessor().jinit_SWTProcessor_0();
-        }
+        SWTProcessor.jclinit();
         return SWTProcessor.jv_instance;
     }
     static set instance(value: SWTProcessor | null) {
-        SWTProcessor.js_instance = true;
+        SWTProcessor.jclinit();
         SWTProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        SWTProcessor.jv_instance = new SWTProcessor().jinit_SWTProcessor_0();
     }
     runnable: JRunnable | null = null;
 
@@ -48,13 +58,15 @@
     
 
     jinit_SWTProcessor_0(): SWTProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SWTProcessor();
         return this;
     }
     
 
-    process(display: Display | null): void {
+    process(display: EclipseDisplay | null): void {
+        if (JThrowable.pending !== null) return;
         display!.sleep(); if (JThrowable.pending !== null) return;
     }
 }

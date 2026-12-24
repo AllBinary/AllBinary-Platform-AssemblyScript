@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (Orientation.jclinitDone) return;
+        const jsaved = JThrowable.take(); Orientation.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Orientation.jclinitDone = true;
         Orientation.jclinit_NONE(); if (JThrowable.pending !== null) return;
         Orientation.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
@@ -66,6 +69,7 @@
     
 
     static getInstance3(yaw: i32, pitch: i32, roll: i32): Orientation | null {
+        if (JThrowable.pending !== null) return null;
         Orientation.SINGLETON!.yaw!.setint(yaw); if (JThrowable.pending !== null) return null;
         Orientation.SINGLETON!.pitch!.setint(pitch); if (JThrowable.pending !== null) return null;
         Orientation.SINGLETON!.roll!.setint(roll); if (JThrowable.pending !== null) return null;
@@ -74,6 +78,7 @@
     
 
     jinit_Orientation_3(yaw: i32, pitch: i32, roll: i32): Orientation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Orientation();
         this.yaw!.setint(yaw); if (JThrowable.pending !== null) return this;
@@ -84,6 +89,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Y: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.yaw)); if (JThrowable.pending !== null) return null;

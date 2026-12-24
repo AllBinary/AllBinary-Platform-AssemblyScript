@@ -26,12 +26,14 @@
     
 
     jinit_LeftToRightImageAnimationFactory_5(image: Image | null, sequenceArray: StaticArray<i32> | null, dx: i32, dy: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): LeftToRightImageAnimationFactory {
-        super.jinit_BaseImageAnimationFactory_7(image, sequenceArray, image!.getWidth(), image!.getHeight(), dx, dy, animationBehaviorFactory);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BaseImageAnimationFactory_7(image, sequenceArray, image!.getWidth(), image!.getHeight(), dx, dy, animationBehaviorFactory); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let scaledImage: Image | null = this.animationFactoryImageScaleUtil!.createImage(this.getImage(), this.animationFactoryInitializationVisitor!.width, this.animationFactoryInitializationVisitor!.height, this.scaleProperties!.scaleWidth, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
         if (this.animationFactoryInitializationVisitor!.dx != 0 || this.animationFactoryInitializationVisitor!.dy != 0) {
             this.animationFactoryImageScaleUtil!.processAdjust(this); if (JThrowable.pending !== null) return null;

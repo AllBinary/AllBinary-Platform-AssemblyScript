@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ImageCacheFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageCacheFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageCacheFactory.jclinitDone = true;
         ImageCacheFactory.jclinit_IMAGE_CACHE(); if (JThrowable.pending !== null) return;
     }

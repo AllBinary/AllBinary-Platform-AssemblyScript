@@ -36,6 +36,7 @@
     
 
     jinit_GameKeyCompleteMotionGestureInputEvent_3(name: string | null, motionGestureInput: MotionGestureInput | null, inputToGameKeyMapping: InputToGameKeyMapping | null): GameKeyCompleteMotionGestureInputEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompleteMotionGestureInputEvent_2(name, motionGestureInput);
         this.jfields_GameKeyCompleteMotionGestureInputEvent();
         return this;
@@ -52,6 +53,7 @@
     
 
     setGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameKeyEvent = gameKeyEvent;
     }
     
@@ -62,6 +64,7 @@
     
 
     setGameKey(gameKey: GameKey | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameKey = gameKey;
     }
     

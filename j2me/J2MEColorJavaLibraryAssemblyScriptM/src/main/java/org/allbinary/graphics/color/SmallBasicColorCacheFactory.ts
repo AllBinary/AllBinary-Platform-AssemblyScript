@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (SmallBasicColorCacheFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SmallBasicColorCacheFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SmallBasicColorCacheFactory.jclinitDone = true;
         SmallBasicColorCacheFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     jinit_SmallBasicColorCacheFactory_0(): SmallBasicColorCacheFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SmallBasicColorCacheFactory();
         return this;
@@ -67,21 +71,23 @@
     
 
     add(basicDefaultColor: BasicColor | null): void {
-        this.BASIC_COLOR_ARRAY![this.colorIndex] = basicDefaultColor;
-        this.INDEX_TO_COLOR![this.colorIndex] = basicDefaultColor!.intValue(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(this.BASIC_COLOR_ARRAY, this.colorIndex, basicDefaultColor); if (JThrowable.pending !== null) return;
+        JArrays.put(this.INDEX_TO_COLOR, this.colorIndex, basicDefaultColor!.intValue()); if (JThrowable.pending !== null) return;
         this.colorIndex++;
     }
     
 
     getAndOrCreate(colorAsInt: i32): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         let basicColor: BasicColor | null = null;
         for (let index: i32 = 0; index < this.SIZE; index++) {
-            if (this.INDEX_TO_COLOR![index] == colorAsInt) {
-                return this.BASIC_COLOR_ARRAY![index];
-            }
-        }
+            if (JArrays.get(this.INDEX_TO_COLOR, index) == colorAsInt) { if (JThrowable.pending !== null) return null;
+                return JArrays.get(this.BASIC_COLOR_ARRAY, index);
+            } if (JThrowable.pending !== null) return null;
+        } if (JThrowable.pending !== null) return null;
         let ALPHA_MASK: i32 = (<i32><u32>0xFF000000);
-        basicColor = BasicColorFactory.getInstance()!.createInstanceAN(colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, StringUtil.getInstance()!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
+        { const jt = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).createInstanceAN(colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING); if (JThrowable.pending !== null) return null; basicColor = jt; }; if (JThrowable.pending !== null) return null;
         this.add(basicColor); if (JThrowable.pending !== null) return null;
         return basicColor;
     }

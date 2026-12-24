@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LayerCaptionResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerCaptionResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerCaptionResources.jclinitDone = true;
         LayerCaptionResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_LayerCaptionResources_0(): LayerCaptionResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LayerCaptionResources();
         return this;

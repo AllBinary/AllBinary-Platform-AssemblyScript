@@ -35,13 +35,15 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onInputMappingEvent(inputMappingEvent: InputMappingEvent | null): void {
-        GameKeyCompleteMotionGestureInputEventFactory.getInstance()!.updateAll(); if (JThrowable.pending !== null) return;
-        BasicTouchInputFactory.getInstance()!.updateAll(inputMappingEvent!.getInputToGameKeyMapping()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<GameKeyCompleteMotionGestureInputEventFactory | null>(GameKeyCompleteMotionGestureInputEventFactory.getInstance()).updateAll(); if (JThrowable.pending !== null) return;
+        jnp<BasicTouchInputFactory | null>(BasicTouchInputFactory.getInstance()).updateAll(inputMappingEvent!.getInputToGameKeyMapping()); if (JThrowable.pending !== null) return;
     }
 }
 

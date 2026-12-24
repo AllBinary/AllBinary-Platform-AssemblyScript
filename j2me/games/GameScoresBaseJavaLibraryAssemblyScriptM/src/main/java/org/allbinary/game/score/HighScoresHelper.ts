@@ -37,33 +37,36 @@
     
 
     setHighScoresArray(highScoresArrayP: StaticArray<HighScores | null> | null): void {
+        if (JThrowable.pending !== null) return;
         super.setHighScoresArray(highScoresArrayP); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.setSize(this.highScoresArrayP!.length); if (JThrowable.pending !== null) return;
     }
     
 
     getNextHighScores(): HighScores | null {
-        let highScores: HighScores | null = this.highScoresArrayP![this.circularIndexUtil!.getIndex()]; if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let highScores: HighScores | null = JArrays.get(this.highScoresArrayP, this.circularIndexUtil!.getIndex()); if (JThrowable.pending !== null) return null;
         let index: i32 = 0;
-        while ((highScores!.getTotal() < 1 || this.lastIndex == this.circularIndexUtil!.getIndex()) && index < this.highScoresArrayP!.length) {
+        while (((highScores!.getTotal() < 1 || this.lastIndex == this.circularIndexUtil!.getIndex()) && index < this.highScoresArrayP!.length) && JThrowable.pending === null) {
             this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return null;
-            highScores = this.highScoresArrayP![this.circularIndexUtil!.getIndex()]; if (JThrowable.pending !== null) return null;
+            { const jt = JArrays.get(this.highScoresArrayP, this.circularIndexUtil!.getIndex()); if (JThrowable.pending !== null) return null; highScores = jt; }; if (JThrowable.pending !== null) return null;
             index++;
         } if (JThrowable.pending !== null) return null;
-        this.lastIndex = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return null;
+        { const jt = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return null; this.lastIndex = jt; }; if (JThrowable.pending !== null) return null;
         return highScores;
     }
     
 
     isAnyHighScores(): bool {
+        if (JThrowable.pending !== null) return false;
         if (this.highScoresArrayP!.length < 1) {
             return false;
         }
         let anyScores: bool = false;
         let highScores: HighScores | null = null;
         for (let index: i32 = this.highScoresArrayP!.length - 1; index >= 0; index--) {
-            highScores = this.highScoresArrayP![index];
-            if (highScores!.getTotal() > 0) {
+            highScores = JArrays.get(this.highScoresArrayP, index); if (JThrowable.pending !== null) return false;
+            if (highScores!.getTotal() > 0) { if (JThrowable.pending !== null) return false;
                 anyScores = true;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;

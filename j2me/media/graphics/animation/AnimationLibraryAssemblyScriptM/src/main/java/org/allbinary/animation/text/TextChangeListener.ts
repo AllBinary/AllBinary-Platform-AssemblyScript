@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TextChangeListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); TextChangeListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TextChangeListener.jclinitDone = true;
         TextChangeListener.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

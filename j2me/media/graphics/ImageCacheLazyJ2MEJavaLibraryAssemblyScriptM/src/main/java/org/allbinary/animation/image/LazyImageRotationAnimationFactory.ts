@@ -38,12 +38,13 @@
     
 
     jinit_LazyImageRotationAnimationFactory_3(layoutIndex: i32, associatedLazyAnimationId: i32, animationInterfaceFactoryInterface: BaseImageAnimationFactory | null): LazyImageRotationAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LazyImageRotationAnimationFactory();
         this.layoutIndex = layoutIndex;
         this.animationInterfaceFactoryInterface = animationInterfaceFactoryInterface;
-        ImageCacheFactory.getInstance()!.hasAnyLazyAnimationFactories = true; if (JThrowable.pending !== null) return this;
-        if (this.animationInterfaceFactoryInterface!.animationBehaviorFactory == AnimationBehaviorFactory.getInstance()) {
+        { const jo = ImageCacheFactory.getInstance(); if (JThrowable.pending !== null) return this; jnp(jo).hasAnyLazyAnimationFactories = true; }; if (JThrowable.pending !== null) return this;
+        if (this.animationInterfaceFactoryInterface!.animationBehaviorFactory == AnimationBehaviorFactory.getInstance()) { if (JThrowable.pending !== null) return this;
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
@@ -51,10 +52,11 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
-        if (this.animationInterfaceFactoryInterface!.getImage()!.isReady()) {
+        if (JThrowable.pending !== null) return null;
+        if (jnp<Image | null>(this.animationInterfaceFactoryInterface!.getImage()).isReady()) { if (JThrowable.pending !== null) return null;
             this.animationInterfaceFactoryInterface!.setInitialScale(this.scaleProperties); if (JThrowable.pending !== null) return null;
             return this.animationInterfaceFactoryInterface!.getInstance1(instanceId);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return new LazyImageRotationAnimation().jinit_LazyImageRotationAnimation_5(this.layoutIndex, instanceId, this.scaleProperties, this.animationInterfaceFactoryInterface, this.animationInterfaceFactoryInterface!.animationBehaviorFactory!.getOrCreateInstance());
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -62,6 +64,7 @@
     
 
     setInitialScale(scaleProperties: ScaleProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.scaleProperties = scaleProperties;
     }
 }

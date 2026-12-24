@@ -28,6 +28,7 @@
     
 
     jinit_Component_1(componentName: string | null): Component {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Component();
         this.name = componentName;

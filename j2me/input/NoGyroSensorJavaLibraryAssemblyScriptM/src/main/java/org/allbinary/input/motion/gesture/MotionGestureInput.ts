@@ -25,6 +25,7 @@
     
 
     jinit_MotionGestureInput_2(id: i32, name: string | null): MotionGestureInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Input_2(id, name);
         let inputFactory: InputFactory | null = InputFactory.getInstance(); if (JThrowable.pending !== null) return this;
         inputFactory!.add(this.getId(), this); if (JThrowable.pending !== null) return this;

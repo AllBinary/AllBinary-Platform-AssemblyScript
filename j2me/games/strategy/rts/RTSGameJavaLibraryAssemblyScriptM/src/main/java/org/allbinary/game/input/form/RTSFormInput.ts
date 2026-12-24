@@ -53,7 +53,7 @@
     jfields_RTSFormInput(): void {
     this.logUtil = LogUtil.getInstance();
     this.groupCommonFactory = GroupCommonFactory.getInstance();
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     this.newUnconstructedRTSLayerInterfaceArray = new StaticArray<CollidableDestroyableDamageableLayer | null>(7);
     
     this.selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
@@ -64,14 +64,15 @@
     
 
     jinit_RTSFormInput_1(groupInterfaceArray: StaticArray<Group | null> | null): RTSFormInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RTSFormInput();
         let size: i32 = this.newUnconstructedRTSLayerInterfaceArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            this.newUnconstructedRTSLayerInterfaceArray![index] = CollidableDestroyableDamageableLayer.getNullInstance(); if (JThrowable.pending !== null) return this;
+            JArrays.put(this.newUnconstructedRTSLayerInterfaceArray, index, CollidableDestroyableDamageableLayer.getNullInstance()); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         this.groupInterfaceArray = groupInterfaceArray;
-        this.hashtable!.put(DirectionFactory.getInstance()!.NAME, DirectionFactory.getInstance()!.DOWN); if (JThrowable.pending !== null) return this;
+        this.hashtable!.put(jnp<DirectionFactory | null>(DirectionFactory.getInstance()).NAME, jnp<DirectionFactory | null>(DirectionFactory.getInstance()).DOWN); if (JThrowable.pending !== null) return this;
         if (groupInterfaceArray != null) {
             this.hashtable!.put(this.groupCommonFactory!.ID, groupInterfaceArray); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
@@ -84,6 +85,7 @@
     
 
     processAtPoint(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, point: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         let index: i32 = this.getIndexAt(rtsPlayerLayerInterface, point); if (JThrowable.pending !== null) return;
         if (index < 0) {
             return;
@@ -98,6 +100,7 @@
     
 
     process(layerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         this.setAllBinaryGameLayerManager(changetype<AllBinaryGameLayerManager | null>(layerManager)); if (JThrowable.pending !== null) return;
     }
     
@@ -107,6 +110,7 @@
     
 
     processSticky(associatedRtsLayer: CollidableDestroyableDamageableLayer | null, rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, layerManager: AllBinaryLayerManager | null, point: GPoint | null): bool {
+        if (JThrowable.pending !== null) return false;
         let index: i32 = this.getIndexAt(rtsPlayerLayerInterface, point); if (JThrowable.pending !== null) return false;
         if (index < 0) {
             return false;
@@ -126,20 +130,23 @@
     
 
     getItemAt(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, point: GPoint | null): ABCustomItem | null {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Point: ")!.append(StringUtil.getInstance()!.toString1(point))), this, "getItemAt"); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Point: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(point))), this, "getItemAt"); if (JThrowable.pending !== null) return null;
         let scrollSelectionForm: ScrollSelectionForm | null = rtsPlayerLayerInterface!.getCurrentScrollSelectionForm(); if (JThrowable.pending !== null) return null;
         return scrollSelectionForm!.getSelectedItem(point);
     }
     
 
     getIndexAt(rtsPlayerLayerInterface: RTSPlayerLayerInterface | null, point: GPoint | null): i32 {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Point: ")!.append(StringUtil.getInstance()!.toString1(point))), this, "getItemAt"); if (JThrowable.pending !== null) return 0;
+        if (JThrowable.pending !== null) return 0;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Point: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(point))), this, "getItemAt"); if (JThrowable.pending !== null) return 0;
         let scrollSelectionForm: ScrollSelectionForm | null = rtsPlayerLayerInterface!.getCurrentScrollSelectionForm(); if (JThrowable.pending !== null) return 0;
         return scrollSelectionForm!.getSelectedIndexForPoint(point);
     }
     
 
     getInstance3(layerManager: AllBinaryLayerManager | null, aItem: ABCustomItem | null, geographicMapCellPosition: GeographicMapCellPosition | null): CollidableDestroyableDamageableLayer | null {
+        if (JThrowable.pending !== null) return null;
         let item: LayerInterfaceFactoryImageItem | null = changetype<LayerInterfaceFactoryImageItem | null>(aItem);
         let layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null = item!.getLayerInterfaceFactoryInterface(); if (JThrowable.pending !== null) return null;
         let cellPoint: GPoint | null = geographicMapCellPosition!.getPoint(); if (JThrowable.pending !== null) return null;
@@ -157,7 +164,8 @@
     
 
     setSelectedGeographicCellPosition(selectedGeographicCellPosition: GeographicMapCellPosition | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Selected GeographicMapCellPosition: ")!.append(JObject.jtoString(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Selected GeographicMapCellPosition: ")).append(JObject.jtoString(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition"); if (JThrowable.pending !== null) return;
         this.selectedGeographicCellPosition = selectedGeographicCellPosition;
     }
     
@@ -168,6 +176,7 @@
     
 
     setStickyItemSelected(stickyItemSelected: bool): void {
+        if (JThrowable.pending !== null) return;
         this.stickyItemSelected = stickyItemSelected;
     }
     
@@ -178,6 +187,7 @@
     
 
     setSelectedStickyItem(selectedStickyItem: ABCustomItem | null): void {
+        if (JThrowable.pending !== null) return;
         this.selectedStickyItem = selectedStickyItem;
     }
     
@@ -188,6 +198,7 @@
     
 
     setSelectedStickyItemIndex(selectedStickyItemIndex: i32): void {
+        if (JThrowable.pending !== null) return;
         this.selectedStickyItemIndex = selectedStickyItemIndex;
     }
     

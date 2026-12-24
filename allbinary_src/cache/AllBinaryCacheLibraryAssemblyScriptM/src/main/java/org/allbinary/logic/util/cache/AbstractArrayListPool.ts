@@ -35,6 +35,7 @@
     
 
     jinit_AbstractArrayListPool_1(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface | null): AbstractArrayListPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbstractArrayListPool();
         this.cacheableInterfaceFactoryInterface = cacheableInterfaceFactoryInterface;
@@ -43,24 +44,28 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     remove(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return null; }
         return null;
     }
     
 
     add(cacheableInterface: CacheableInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.buffers!.add(cacheableInterface); if (JThrowable.pending !== null) return;
     }
     
 
     addArray(cacheableInterfaces: StaticArray<CacheableInterface | null> | null): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < cacheableInterfaces!.length; index++) {
-            this.buffers!.add(cacheableInterfaces![index]); if (JThrowable.pending !== null) return;
+            this.buffers!.add(JArrays.get(cacheableInterfaces, index)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

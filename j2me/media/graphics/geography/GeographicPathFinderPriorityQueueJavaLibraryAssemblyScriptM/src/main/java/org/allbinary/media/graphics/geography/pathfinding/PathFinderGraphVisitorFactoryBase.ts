@@ -29,6 +29,7 @@
     
 
     getInstance1(geographicMapInterface: BasicGeographicMap | null): PathFinderGraphVisitorBase | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

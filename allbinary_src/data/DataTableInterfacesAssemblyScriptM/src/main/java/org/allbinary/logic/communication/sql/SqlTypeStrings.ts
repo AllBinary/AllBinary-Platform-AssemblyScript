@@ -13,6 +13,9 @@
 
     static jclinit(): void {
         if (SqlTypeStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); SqlTypeStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SqlTypeStrings.jclinitDone = true;
         SqlTypeStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -72,13 +75,13 @@
     this.SIX_SIZE = "(6)";
     this.ELEVEN_SIZE = "(11)";
     this.TWELVE_SIZE = "(12)";
-    this.ONE_KB_CHAR_COLUMN = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append("(1024)")!.append(CommonSeps.getInstance()!.COMMA_SEP));
-    this.MAX_CHAR_COLUMN = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append(this.MAX_SIZE)!.append(CommonSeps.getInstance()!.COMMA_SEP));
-    this.MAX_CHAR_COLUMN_NOT_NULL = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append(this.MAX_SIZE)!.append(CommonSeps.getInstance()!.SPACE)!.append(this.NOT_NULL)!.append(CommonSeps.getInstance()!.COMMA_SEP));
-    this.SIXTY_CHAR_COLUMN_NOT_NULL = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append(this.SIXTY_SIZE)!.append(this.NOT_NULL)!.append(CommonSeps.getInstance()!.COMMA_SEP));
-    this.ONE_CHAR_COLUMN_NOT_NULL = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append(this.ONE_SIZE)!.append(this.NOT_NULL)!.append(CommonSeps.getInstance()!.COMMA_SEP));
-    this.SIX_CHAR_COLUMN_NOT_NULL = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append(this.SIX_SIZE)!.append(this.NOT_NULL)!.append(CommonSeps.getInstance()!.COMMA_SEP));
-    this.TWELVE_CHAR_COLUMN_NOT_NULL = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonSeps.getInstance()!.SPACE)!.append(this.CHAR_COLUMN)!.append(this.TWELVE_SIZE)!.append(this.NOT_NULL)!.append(CommonSeps.getInstance()!.COMMA_SEP));
+    this.ONE_KB_CHAR_COLUMN = JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append("(1024)")).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
+    this.MAX_CHAR_COLUMN = JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append(this.MAX_SIZE)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
+    this.MAX_CHAR_COLUMN_NOT_NULL = JObject.jtoString(jnp(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append(this.MAX_SIZE)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.NOT_NULL)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
+    this.SIXTY_CHAR_COLUMN_NOT_NULL = JObject.jtoString(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append(this.SIXTY_SIZE)).append(this.NOT_NULL)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
+    this.ONE_CHAR_COLUMN_NOT_NULL = JObject.jtoString(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append(this.ONE_SIZE)).append(this.NOT_NULL)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
+    this.SIX_CHAR_COLUMN_NOT_NULL = JObject.jtoString(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append(this.SIX_SIZE)).append(this.NOT_NULL)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
+    this.TWELVE_CHAR_COLUMN_NOT_NULL = JObject.jtoString(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.CHAR_COLUMN)).append(this.TWELVE_SIZE)).append(this.NOT_NULL)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).COMMA_SEP));
     this.TWO_INT_NOT_NULL = " INT(2) NOT NULL, ";
     this.THREE_INT_NOT_NULL = " INT(3) NOT NULL, ";
     this.FOUR_INT_NOT_NULL = " INT(4) NOT NULL, ";

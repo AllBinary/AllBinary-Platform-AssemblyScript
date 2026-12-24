@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (WaypointRunnableSelectedLogHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointRunnableSelectedLogHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointRunnableSelectedLogHelper.jclinitDone = true;
         WaypointRunnableSelectedLogHelper.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -65,12 +68,14 @@
     
 
     start(pathFindingLayerInterface: PathFindingLayerInterface | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(pathFindingLayerInterface)!.getName())!.append(this.commonStrings!.START_RUNNABLE)), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(pathFindingLayerInterface)!.getName())).append(this.commonStrings!.START_RUNNABLE)), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
     }
     
 
     end(pathFindingLayerInterface: PathFindingLayerInterface | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(pathFindingLayerInterface)!.getName())!.append(this.commonStrings!.END_RUNNABLE)), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(pathFindingLayerInterface)!.getName())).append(this.commonStrings!.END_RUNNABLE)), this, this.commonStrings!.RUN); if (JThrowable.pending !== null) return;
     }
 }
 

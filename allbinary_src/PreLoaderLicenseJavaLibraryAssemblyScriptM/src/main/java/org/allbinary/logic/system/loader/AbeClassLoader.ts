@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (AbeClassLoader.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbeClassLoader.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbeClassLoader.jclinitDone = true;
         AbeClassLoader.jclinit_classes(); if (JThrowable.pending !== null) return;
     }
@@ -52,7 +55,7 @@
         AbeClassLoader.jv_classes = value;
     }
     static jclinit_classes(): void {
-        AbeClassLoader.jv_classes = StdUtil.getInstance()!.createHashMap();
+        AbeClassLoader.jv_classes = jnp<StdUtil | null>(StdUtil.getInstance()).createHashMap();
     }
     @lazy static jv_PATH: string | null = null;
     static get PATH(): string | null {
@@ -73,31 +76,35 @@
     this.logUtil = LogUtil.getInstance();
     this.abCryptUtil = AbCryptUtil.getInstance();
     this.LOAD_CLASS = "loadClass";
-    this.ENCRYPTED_EXTENSION = jstr(AbPathData.getInstance()!.EXTENSION_SEP) + jstr("abc");
+    this.ENCRYPTED_EXTENSION = jstr(jnp<AbPathData | null>(AbPathData.getInstance()).EXTENSION_SEP) + jstr("abc");
     
     }
     
 
     jinit_AbeClassLoader_2(parent: JClassLoader | null, key: string | null): AbeClassLoader {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JClassLoader_1(parent);
         this.jfields_AbeClassLoader();
         this.key = key;
-        AbeClassLoader.PATH = jstr(URLGLOBALS.getWebappPath()) + jstr("WEB-INF/classes/"); if (JThrowable.pending !== null) return this;
+        { const jt = jstr(URLGLOBALS.getWebappPath()) + jstr("WEB-INF/classes/"); if (JThrowable.pending !== null) return this; AbeClassLoader.PATH = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     findLoadedClass1(name: string | null): JClass | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<JClass | null>(AbeClassLoader.classes!.get(name));
     }
     
 
     loadClass_1(name: string | null): JClass | null {
+        if (JThrowable.pending !== null) return null;
         return this.loadClass_2(name, false);
     }
     
 
     loadClass_2(name: string | null, resolve: bool): JClass | null {
+        if (JThrowable.pending !== null) return null;
         let loadedWith: string | null = "findLoadedClass1";
         let logBuffer: LogBuffer | null = new LogBuffer().jinit_LogBuffer_0(); if (JThrowable.pending !== null) return null;
         do {
@@ -111,31 +118,31 @@
                     }
                 } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof JClassNotFoundException) {
                     let e: JClassNotFoundException | null = changetype<JClassNotFoundException | null>(JThrowable.take());
-                    logBuffer!.add(LogFactory.getInstance4(jstr(jstr(jstr("Failed to Load Class: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS, e)); if (JThrowable.pending !== null) break;
-                } else if (JThrowable.pending != null) {
+                    { const jarg1 = LogFactory.getInstance4(jstr(jstr(jstr("Failed to Load Class: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS, e); if (JThrowable.pending !== null) break; jnn(logBuffer).add(jarg1); } if (JThrowable.pending !== null) break;
+                } else if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                     let e: JException | null = changetype<JException | null>(JThrowable.take());
-                    logBuffer!.add(LogFactory.getInstance4(jstr(jstr(jstr("Failed to Load Class: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS, e)); if (JThrowable.pending !== null) break;
+                    { const jarg1 = LogFactory.getInstance4(jstr(jstr(jstr("Failed to Load Class: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS, e); if (JThrowable.pending !== null) break; jnn(logBuffer).add(jarg1); } if (JThrowable.pending !== null) break;
                 } else if (JThrowable.pending != null && JThrowable.pending instanceof JNoClassDefFoundError) {
                     let e: JNoClassDefFoundError | null = changetype<JNoClassDefFoundError | null>(JThrowable.take());
-                    logBuffer!.add(LogFactory.getInstanceF(jstr(jstr(jstr("NoClassDefFoundError Failed Loaded Class: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS)); if (JThrowable.pending !== null) break;
+                    { const jarg1 = LogFactory.getInstanceF(jstr(jstr(jstr("NoClassDefFoundError Failed Loaded Class: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break; jnn(logBuffer).add(jarg1); } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
                 let classBytes: StaticArray<i8> | null = this.loadClassBytesFromFile(name); if (JThrowable.pending !== null) break;
                 if (classBytes == null) {
                     { JThrowable.raise(new JClassNotFoundException().jinit_JClassNotFoundException_1(jstr(jstr(jstr("My Bytes not loaded for: ") + jstr(name)) + jstr("\nwith: ")) + jstr("loadClassBytes"))); break; }
                 } if (JThrowable.pending !== null) break;
-                myClass = this.defineClass(name, classBytes, 0, classBytes!.length); if (JThrowable.pending !== null) break;
+                { const jt = this.defineClass(name, classBytes, 0, JArrays.len(classBytes)); if (JThrowable.pending !== null) break; myClass = jt; }; if (JThrowable.pending !== null) break;
                 if (myClass == null) {
                     { JThrowable.raise(new JClassNotFoundException().jinit_JClassNotFoundException_1(jstr(jstr(jstr("My Class Not Defineable for: ") + jstr(name)) + jstr("\nwith: ")) + jstr("loadClassBytes"))); break; }
                 } if (JThrowable.pending !== null) break;
-                AbeClassLoader.classes!.put(name, myClass); if (JThrowable.pending !== null) break;
+                jnn(AbeClassLoader.classes).put(name, myClass); if (JThrowable.pending !== null) break;
             } else {
-                logBuffer!.add(LogFactory.getInstanceF(jstr(jstr(jstr("Already Loaded: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS)); if (JThrowable.pending !== null) break;
+                { const jarg1 = LogFactory.getInstanceF(jstr(jstr(jstr("Already Loaded: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break; jnn(logBuffer).add(jarg1); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             this.resolveClass(myClass); if (JThrowable.pending !== null) break;
             return myClass;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).LOADERERROR)) { if (JThrowable.pending !== null) return null;
                 logBuffer!.logAll(); if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(jstr(jstr(jstr("Failure loading: ") + jstr(name)) + jstr("\nwith: ")) + jstr(loadedWith), this, this.LOAD_CLASS, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
@@ -146,29 +153,30 @@
     
 
     loadClassBytesFromFile(name: string | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let in_: JFileInputStream | null = null;
-        let cname: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return null;
+        let cname: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return null;
         do {
-            cname = jstr(jstr(AbeClassLoader.PATH) + jstr(JString.replace2(name, (<u16>0x2E), AbPathData.getInstance()!.SEPARATORCHAR))) + jstr(this.ENCRYPTED_EXTENSION); if (JThrowable.pending !== null) break;
-            in_ = new JFileInputStream().jinit_JFileInputStream_1(cname); if (JThrowable.pending !== null) break;
-            let decrypted: StaticArray<i8> | null = this.abCryptUtil!.decrypt(in_, this.key); if (JThrowable.pending !== null) break;
+            { const jt = jstr(jstr(AbeClassLoader.PATH) + jstr(JString.replace2(jsnn(name), (<u16>0x2E), jnn(AbPathData.getInstance()).SEPARATORCHAR))) + jstr(this.ENCRYPTED_EXTENSION); if (JThrowable.pending !== null) break; cname = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = new JFileInputStream().jinit_JFileInputStream_1(cname); if (JThrowable.pending !== null) break; in_ = jt; }; if (JThrowable.pending !== null) break;
+            let decrypted: StaticArray<i8> | null = jnn(this.abCryptUtil).decrypt(in_, this.key); if (JThrowable.pending !== null) break;
             return decrypted;
         } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof JIOException) {
             let e: JIOException | null = changetype<JIOException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).LOADERERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(jstr(jstr(jstr("(Before LogBuffer Output) Failure loading Encrypted: ") + jstr(name)) + jstr(" File: ")) + jstr(cname), "AbeClassLoader", "loadClassBytes", e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
-            StreamUtil.getInstance()!.close(in_); if (JThrowable.pending !== null) return null;
-        } else if (JThrowable.pending != null) {
+            jnp<StreamUtil | null>(StreamUtil.getInstance()).close(in_); if (JThrowable.pending !== null) return null;
+        } else if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let loadedWith: string | null = "loadClassBytes";
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).LOADERERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(jstr(jstr(jstr(jstr(jstr("(Before LogBuffer Output) Failed to Loaded Class: ") + jstr(name)) + jstr(" File: ")) + jstr(cname)) + jstr("\nwith: ")) + jstr(loadedWith), this, "loadClassBytes", e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } else if (JThrowable.pending != null && JThrowable.pending instanceof JNoClassDefFoundError) {
             let e: JNoClassDefFoundError | null = changetype<JNoClassDefFoundError | null>(JThrowable.take());
             let loadedWith: string | null = "loadClassBytes";
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).LOADERERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.putF(jstr(jstr(jstr(jstr(jstr("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: ") + jstr(name)) + jstr(" File: ")) + jstr(cname)) + jstr("\nwith: ")) + jstr(loadedWith), this, "loadClassBytes"); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -177,6 +185,7 @@
     
 
     oldLoadClass(name: string | null, resolve: bool): JClass | null {
+        if (JThrowable.pending !== null) return null;
         let loadedWith: string | null = "findLoadedClass1";
         do {
             let myClass: JClass | null = this.findLoadedClass1(name); if (JThrowable.pending !== null) break;
@@ -189,18 +198,18 @@
                     }
                 } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof JClassNotFoundException) {
                     let e: JClassNotFoundException | null = changetype<JClassNotFoundException | null>(JThrowable.take());
-                    if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADER)) {
-                        this.logUtil!.putF(jstr(jstr(jstr("Failed Loaded Class: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
+                    if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).LOADER)) { if (JThrowable.pending !== null) break;
+                        jnn(this.logUtil).putF(jstr(jstr(jstr("Failed Loaded Class: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
-                } else if (JThrowable.pending != null) {
+                } else if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                     let e: JException | null = changetype<JException | null>(JThrowable.take());
-                    if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADER)) {
-                        this.logUtil!.putF(jstr(jstr(jstr("Failed Loaded Class: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
+                    if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).LOADER)) { if (JThrowable.pending !== null) break;
+                        jnn(this.logUtil).putF(jstr(jstr(jstr("Failed Loaded Class: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
                 } else if (JThrowable.pending != null && JThrowable.pending instanceof JNoClassDefFoundError) {
                     let e: JNoClassDefFoundError | null = changetype<JNoClassDefFoundError | null>(JThrowable.take());
-                    if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADER)) {
-                        this.logUtil!.putF(jstr(jstr(jstr("Failed Loaded Class: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
+                    if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).LOADER)) { if (JThrowable.pending !== null) break;
+                        jnn(this.logUtil).putF(jstr(jstr(jstr("Failed Loaded Class: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
                     } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
                 loadedWith = "loadClassBytes";
@@ -208,21 +217,21 @@
                 if (classBytes == null) {
                     { JThrowable.raise(new JClassNotFoundException().jinit_JClassNotFoundException_1(jstr("Bytes not loaded for: ") + jstr(name))); break; }
                 } if (JThrowable.pending !== null) break;
-                myClass = this.defineClass(name, classBytes, 0, classBytes!.length); if (JThrowable.pending !== null) break;
+                { const jt = this.defineClass(name, classBytes, 0, JArrays.len(classBytes)); if (JThrowable.pending !== null) break; myClass = jt; }; if (JThrowable.pending !== null) break;
                 if (myClass == null) {
                     { JThrowable.raise(new JClassNotFoundException().jinit_JClassNotFoundException_1(jstr("Class Not Defineable for: ") + jstr(name))); break; }
                 } if (JThrowable.pending !== null) break;
-                AbeClassLoader.classes!.put(name, myClass); if (JThrowable.pending !== null) break;
+                jnn(AbeClassLoader.classes).put(name, myClass); if (JThrowable.pending !== null) break;
             } else {
-                if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADER)) {
-                    this.logUtil!.putF(jstr(jstr(jstr("Already Loaded: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
+                if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).LOADER)) { if (JThrowable.pending !== null) break;
+                    jnn(this.logUtil).putF(jstr(jstr(jstr("Already Loaded: ") + jstr(name)) + jstr(" with: ")) + jstr(loadedWith), this, this.LOAD_CLASS); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             this.resolveClass(myClass); if (JThrowable.pending !== null) break;
             return myClass;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.LOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).LOADERERROR)) { if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(jstr("Failure loading: ") + jstr(name), "AbeClassLoader", this.LOAD_CLASS, e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
             return null;

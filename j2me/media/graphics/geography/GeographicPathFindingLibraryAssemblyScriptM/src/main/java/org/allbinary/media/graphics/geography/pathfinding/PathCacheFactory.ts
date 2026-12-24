@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (PathCacheFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PathCacheFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PathCacheFactory.jclinitDone = true;
         PathCacheFactory.jclinit_pathFactory(); if (JThrowable.pending !== null) return;
     }
@@ -49,11 +52,12 @@
 
     jfields_PathCacheFactory(): void {
     this.basicArrayListUtil = BasicArrayListUtil.getInstance();
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
     
 
     jinit_PathCacheFactory_0(): PathCacheFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PathCacheFactory();
         return this;
@@ -66,32 +70,37 @@
     
 
     getSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.hashtable!.size();
     }
     
 
     add(pathId: JInteger | null, list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.put(pathId, list); if (JThrowable.pending !== null) return;
     }
     
 
     remove(pathId: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.remove1(pathId); if (JThrowable.pending !== null) return;
     }
     
 
     removeAll(): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.clear(); if (JThrowable.pending !== null) return;
-        if (this.hashtable!.size() > 0) {
+        if (this.hashtable!.size() > 0) { if (JThrowable.pending !== null) return;
             { JThrowable.raise(new JException().jinit_JException_1("Did not clear")); return; }
         } if (JThrowable.pending !== null) return;
     }
     
 
     getOrCreate(pathIdInteger: JInteger | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let listCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(pathIdInteger)); if (JThrowable.pending !== null) return null;
         if (listCanBeNull == null) {
-            listCanBeNull = this.basicArrayListUtil!.getImmutableInstance(); if (JThrowable.pending !== null) return null;
+            { const jt = this.basicArrayListUtil!.getImmutableInstance(); if (JThrowable.pending !== null) return null; listCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<BasicArrayList | null>(listCanBeNull);
     }

@@ -39,43 +39,48 @@
     
 
     jinit_LivesHudWidget_4(animationInterface: Animation | null, lifeInterface: Life | null, location: i32, direction: i32): LivesHudWidget {
-        super.jinit_BasicHud_4(location, direction, 2, BasicColorFactory.getInstance()!.WHITE);
-        this.jfields_LivesHudWidget();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BasicHud_4(location, direction, 2, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE);
+        this.jfields_LivesHudWidget(); if (JThrowable.pending !== null) return this;
         this.lifeInterface = lifeInterface;
-        let size: i32 = (<i32>(this.getLifeInterface()!.getMaxlives())); if (JThrowable.pending !== null) return this;
+        let size: i32 = (<i32>(jnp(this.getLifeInterface()).getMaxlives())); if (JThrowable.pending !== null) return this;
         this.xArray = new StaticArray<i32>(size);
         this.animationInterface = animationInterface;
-        this.updateMaxWidth = (<i32>(this.lifeInterface!.getMaxlives())) * 16; if (JThrowable.pending !== null) return this;
+        { const jt = (<i32>((<i32>(this.lifeInterface!.getMaxlives())))) * 16; if (JThrowable.pending !== null) return this; this.updateMaxWidth = jt; }; if (JThrowable.pending !== null) return this;
         this.updateMaxHeight = 16;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
-        let maxLives: i32 = (<i32>(this.getLifeInterface()!.getMaxlives())); if (JThrowable.pending !== null) return;
+        let maxLives: i32 = (<i32>(jnp(this.getLifeInterface()).getMaxlives())); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < maxLives; index++) {
-            this.xArray![index] = this.getX() + (index * 16); if (JThrowable.pending !== null) return;
+            JArrays.put(this.xArray, index, this.getX() + (index * 16)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     onDisplayChangeEvent(displayChangeEvent: DisplayChangeEvent | null): void {
+        if (JThrowable.pending !== null) return;
         super.onDisplayChangeEvent(displayChangeEvent); if (JThrowable.pending !== null) return;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
     setX(x: i32): void {
+        if (JThrowable.pending !== null) return;
         super.setX(x); if (JThrowable.pending !== null) return;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
-        for (let index: i32 = (<i32>(this.getLifeInterface()!.get())); --index >= 0; ) {
-            this.animationInterface!.paintXY(graphics, this.xArray![index], this.getY()); if (JThrowable.pending !== null) return;
+        for (let index: i32 = (<i32>(jnp(this.getLifeInterface()).get())); (--index >= 0) && JThrowable.pending === null; ) {
+            this.animationInterface!.paintXY(graphics, JArrays.get(this.xArray, index), this.getY()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

@@ -36,13 +36,14 @@
     
 
     jinit_AdvancedRTSLayerFormFactory_2(label: string | null, itemArrayFactoryInterface: ItemArraySingletonFactoryInterface | null): AdvancedRTSLayerFormFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RTSLayerFormFactory_0();
         this.jfields_AdvancedRTSLayerFormFactory();
         let scrollSelectionForm: ScrollSelectionForm | null = ScrollSelectionForm.getNullScrollSelectionForm(); if (JThrowable.pending !== null) return this;
         do {
-            let items: StaticArray<ABCustomItem | null> | null = itemArrayFactoryInterface!.getItems(); if (JThrowable.pending !== null) break;
-            scrollSelectionForm = RTSScrollSelectionFormFactory.getInstance2(label, items); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            let items: StaticArray<ABCustomItem | null> | null = jnn(itemArrayFactoryInterface).getItems(); if (JThrowable.pending !== null) break;
+            { const jt = RTSScrollSelectionFormFactory.getInstance2(label, items); if (JThrowable.pending !== null) break; scrollSelectionForm = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return this;

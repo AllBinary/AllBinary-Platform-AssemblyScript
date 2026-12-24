@@ -23,12 +23,14 @@
     
 
     jinit_GameKeyEventUtil_0(): GameKeyEventUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getKey(anyType: Object | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let gameKeyEvent: GameKeyEvent | null = changetype<GameKeyEvent | null>(anyType);
         return gameKeyEvent!.getKey();
     }

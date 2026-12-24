@@ -40,6 +40,9 @@
 
     static jclinit(): void {
         if (CombatGameCanvas.jclinitDone) return;
+        const jsaved = JThrowable.take(); CombatGameCanvas.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CombatGameCanvas.jclinitDone = true;
         CombatGameCanvas.jclinit_basicLayerProcessor(); if (JThrowable.pending !== null) return;
     }
@@ -58,60 +61,67 @@
     
 
     jinit_CombatGameCanvas_5(cmdListener: CommandListener | null, gameLayerManager: AllBinaryGameLayerManager | null, highScoresFactoryInterface: HighScoresFactoryInterface | null, gameInitializationInterfaceFactoryInterface: BasicBuildGameInitializerFactory | null, buffered: bool): CombatGameCanvas {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryGameCanvas_5(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered);
         return this;
     }
     
 
     CombatGameCanvas_init(): void {
-        DestroyEventCircularStaticPool.getInstance()!.init(this); if (JThrowable.pending !== null) return;
-        ProgressCanvasFactory.getInstance()!.addNormalPortion(50, "Destroy Events"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<DestroyEventCircularStaticPool | null>(DestroyEventCircularStaticPool.getInstance()).init(this); if (JThrowable.pending !== null) return;
+        jnp(ProgressCanvasFactory.getInstance()).addNormalPortion(50, "Destroy Events"); if (JThrowable.pending !== null) return;
     }
     
 
     initApp(abeClientInformation: AbeClientInformationInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.CombatGameCanvas_init(); if (JThrowable.pending !== null) return;
         super.initApp(abeClientInformation); if (JThrowable.pending !== null) return;
     }
     
 
     initConfigurablePortion(portion: i32): void {
+        if (JThrowable.pending !== null) return;
         DestroyedLayerProcessor.init(); if (JThrowable.pending !== null) return;
-        ProgressCanvasFactory.getInstance()!.addNormalPortion(portion, "Basic Processors"); if (JThrowable.pending !== null) return;
+        jnp(ProgressCanvasFactory.getInstance()).addNormalPortion(portion, "Basic Processors"); if (JThrowable.pending !== null) return;
         let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
         let gameFeatureFactory: GameFeatureFactory | null = GameFeatureFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (features!.isFeature(gameFeatureFactory!.DROPPED_ITEMS) && features!.isFeature(gameFeatureFactory!.DROPPED_ITEMS_FROM_DEATH)) {
+        if (features!.isFeature(gameFeatureFactory!.DROPPED_ITEMS) && features!.isFeature(gameFeatureFactory!.DROPPED_ITEMS_FROM_DEATH)) { if (JThrowable.pending !== null) return;
             CombatGameCanvas.basicLayerProcessor = new StaticArray<BasicLayerProcessor | null>(2);
-            CombatGameCanvas.basicLayerProcessor![0] = DestroyedLayerProcessor.getInstance(); if (JThrowable.pending !== null) return;
-            CombatGameCanvas.basicLayerProcessor![1] = DropLayerProcessor.getInstance(); if (JThrowable.pending !== null) return;
-        } else {
+            JArrays.put(CombatGameCanvas.basicLayerProcessor, 0, DestroyedLayerProcessor.getInstance()); if (JThrowable.pending !== null) return;
+            JArrays.put(CombatGameCanvas.basicLayerProcessor, 1, DropLayerProcessor.getInstance()); if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
             CombatGameCanvas.basicLayerProcessor = new StaticArray<BasicLayerProcessor | null>(1);
-            CombatGameCanvas.basicLayerProcessor![0] = DestroyedLayerProcessor.getInstance(); if (JThrowable.pending !== null) return;
+            JArrays.put(CombatGameCanvas.basicLayerProcessor, 0, DestroyedLayerProcessor.getInstance()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     processPlayingGame(): void {
+        if (JThrowable.pending !== null) return;
         super.processPlayingGame(); if (JThrowable.pending !== null) return;
         for (let index: i32 = CombatGameCanvas.basicLayerProcessor!.length; --index >= 0; ) {
-            CombatGameCanvas.basicLayerProcessor![index]!.process(this.gameLayerManager); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(CombatGameCanvas.basicLayerProcessor, index)).process(this.gameLayerManager); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     cleanupGame(): void {
+        if (JThrowable.pending !== null) return;
         super.cleanupGame(); if (JThrowable.pending !== null) return;
         for (let index: i32 = CombatGameCanvas.basicLayerProcessor!.length; --index >= 0; ) {
-            CombatGameCanvas.basicLayerProcessor![index]!.getList()!.clear(); if (JThrowable.pending !== null) return;
+            jnp(jnp(JArrays.get(CombatGameCanvas.basicLayerProcessor, index)).getList()).clear(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        GroupLayerManagerListener.getInstance()!.clear(); if (JThrowable.pending !== null) return;
-        GroupLayerManagerListener.getInstance()!.log(); if (JThrowable.pending !== null) return;
-        DestroyedEventHandler.getInstance()!.removeAllListeners(); if (JThrowable.pending !== null) return;
+        jnp<GroupLayerManagerListener | null>(GroupLayerManagerListener.getInstance()).clear(); if (JThrowable.pending !== null) return;
+        jnp<GroupLayerManagerListener | null>(GroupLayerManagerListener.getInstance()).log(); if (JThrowable.pending !== null) return;
+        jnp<DestroyedEventHandler | null>(DestroyedEventHandler.getInstance()).removeAllListeners(); if (JThrowable.pending !== null) return;
         this.cleanupManager(); if (JThrowable.pending !== null) return;
     }
     
 
     cleanupManager(): void {
+        if (JThrowable.pending !== null) return;
         this.gameLayerManager!.cleanup(); if (JThrowable.pending !== null) return;
     }
 }

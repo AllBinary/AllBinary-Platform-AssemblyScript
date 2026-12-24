@@ -39,6 +39,7 @@
     
 
     jinit_GameCanvasRunnable_1(allBinaryGameCanvas: AllBinaryGameCanvas | null): GameCanvasRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameRunnable_0();
         this.jfields_GameCanvasRunnable();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
@@ -47,11 +48,12 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.allBinaryGameCanvas!.getLoopTimeHelperP()!.setStartTime(this.gameTickTimeDelayHelper!.setStartTime()); if (JThrowable.pending !== null) break;
-            this.gameTickDisplayInfoSingleton!.update(); if (JThrowable.pending !== null) break;
-            this.allBinaryGameCanvas!.processGame(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(jnn(this.allBinaryGameCanvas).getLoopTimeHelperP()).setStartTime(jnn(this.gameTickTimeDelayHelper).setStartTime()); if (JThrowable.pending !== null) break;
+            jnn(this.gameTickDisplayInfoSingleton).update(); if (JThrowable.pending !== null) break;
+            jnn(this.allBinaryGameCanvas).processGame(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
@@ -60,6 +62,7 @@
     
 
     processLoopSleep(): void {
+        if (JThrowable.pending !== null) return;
         this.allBinaryGameCanvas!.processLoopSleep(); if (JThrowable.pending !== null) return;
     }
 }

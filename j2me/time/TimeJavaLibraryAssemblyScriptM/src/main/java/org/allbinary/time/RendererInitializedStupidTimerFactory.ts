@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (RendererInitializedStupidTimerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); RendererInitializedStupidTimerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RendererInitializedStupidTimerFactory.jclinitDone = true;
         RendererInitializedStupidTimerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

@@ -36,12 +36,13 @@
     
 
     jinit_VehicleFrictionProperties_4(tireFriction: i32, brakeFriction: i32, airFriction: i32, crashFriction: i32): VehicleFrictionProperties {
+        if (JThrowable.pending !== null) return this;
         super.jinit_FrictionProperties_0();
         this.jfields_VehicleFrictionProperties();
-        this.TIRE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - tireFriction; if (JThrowable.pending !== null) return this;
-        this.BRAKE_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - brakeFriction; if (JThrowable.pending !== null) return this;
-        this.AIR_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - airFriction; if (JThrowable.pending !== null) return this;
-        this.CRASH_FRICTION_NOMINATOR = FrictionData.getFrictionDenominator() - crashFriction; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - tireFriction; if (JThrowable.pending !== null) return this; this.TIRE_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - brakeFriction; if (JThrowable.pending !== null) return this; this.BRAKE_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - airFriction; if (JThrowable.pending !== null) return this; this.AIR_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = FrictionData.getFrictionDenominator() - crashFriction; if (JThrowable.pending !== null) return this; this.CRASH_FRICTION_NOMINATOR = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     

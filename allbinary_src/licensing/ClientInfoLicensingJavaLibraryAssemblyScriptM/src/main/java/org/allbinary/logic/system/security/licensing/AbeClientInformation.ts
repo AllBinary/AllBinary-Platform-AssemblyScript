@@ -37,6 +37,7 @@
     
 
     jinit_AbeClientInformation_4(name: string | null, version: string | null, specialName: string | null, shortName: string | null): AbeClientInformation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ClientInformation_4(name, version, specialName, shortName);
         this.jfields_AbeClientInformation();
         return this;
@@ -44,19 +45,20 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.setOperatingSystemInterface(OperatingSystemFactory.getInstance()!.getOperatingSystemInstance()); if (JThrowable.pending !== null) break;
-            let licenseInitInfo: LicenseInitInfo | null = LicenseInitInfoUtil.getInstance()!.read(); if (JThrowable.pending !== null) break;
-            this.setLicenseId(licenseInitInfo!.getLicenseId()); if (JThrowable.pending !== null) break;
-            this.setLicenseServers(licenseInitInfo!.getServerList()); if (JThrowable.pending !== null) break;
+            this.setOperatingSystemInterface(jnn(OperatingSystemFactory.getInstance()).getOperatingSystemInstance()); if (JThrowable.pending !== null) break;
+            let licenseInitInfo: LicenseInitInfo | null = jnn(LicenseInitInfoUtil.getInstance()).read(); if (JThrowable.pending !== null) break;
+            this.setLicenseId(jnn(licenseInitInfo).getLicenseId()); if (JThrowable.pending !== null) break;
+            this.setLicenseServers(jnn(licenseInitInfo).getServerList()); if (JThrowable.pending !== null) break;
             let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) break;
-            if (stringValidationUtil!.isEmpty(this.getLicenseId())) {
+            if (jnn(stringValidationUtil).isEmpty(this.getLicenseId())) { if (JThrowable.pending !== null) break;
                 let NONE: string | null = "No License Id";
                 this.setLicenseId(NONE); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) break;
-            PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Special Name: ")!.append(this.getSpecialName())), this, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            PreLogUtil.put(JObject.jtoString(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("Special Name: ")).append(this.getSpecialName())), this, jnn(commonStrings).CONSTRUCTOR); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;

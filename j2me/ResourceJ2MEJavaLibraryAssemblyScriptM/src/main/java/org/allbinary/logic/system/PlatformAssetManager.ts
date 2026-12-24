@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (PlatformAssetManager.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformAssetManager.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformAssetManager.jclinitDone = true;
         PlatformAssetManager.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     getResourceAsStream(resource: string | null): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let resourceUtil: ResourceUtil | null = ResourceUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let inputStream: JInputStream | null = resourceUtil!.getResourceAsStream(resource); if (JThrowable.pending !== null) return null;
         return inputStream;

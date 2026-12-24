@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ShaderManager.jclinitDone) return;
+        const jsaved = JThrowable.take(); ShaderManager.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ShaderManager.jclinitDone = true;
         ShaderManager.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,6 +67,7 @@
     
 
     jinit_ShaderManager_2(GL_VERTEX_SHADER: i32, GL_FRAGMENT_SHADER: i32): ShaderManager {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ShaderManager();
         this.GL_VERTEX_SHADER = GL_VERTEX_SHADER;
@@ -73,11 +77,13 @@
     
 
     load(gl: GL10 | null, resource: string | null, shaderAsStringArray: StaticArray<string | null> | null, shaderType: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     loadShader(gl: GL10 | null, resource: string | null, stringList: BasicArrayList | null, shaderType: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

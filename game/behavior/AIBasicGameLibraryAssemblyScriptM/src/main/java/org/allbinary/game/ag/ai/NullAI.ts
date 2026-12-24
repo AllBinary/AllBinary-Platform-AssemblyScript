@@ -25,6 +25,7 @@
     
 
     jinit_NullAI_0(): NullAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ArtificialIntelligence_0();
         return this;
     }

@@ -25,6 +25,7 @@
     
 
     jinit_NoGyroSensor_0(): NoGyroSensor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryOrientationSensor_0();
         this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
         return this;

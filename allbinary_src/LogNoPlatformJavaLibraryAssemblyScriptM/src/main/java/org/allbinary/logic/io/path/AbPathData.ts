@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AbPathData.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbPathData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbPathData.jclinitDone = true;
         AbPathData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,9 +51,9 @@
     SEPARATOR: string | null = null;
 
     jfields_AbPathData(): void {
-    this.EXTENSION_SEP = CommonSeps.getInstance()!.PERIOD;
+    this.EXTENSION_SEP = jnp<CommonSeps | null>(CommonSeps.getInstance()).PERIOD;
     this.SEPARATORCHAR = (<u16>0x2F);
-    this.SEPARATOR = CommonSeps.getInstance()!.FORWARD_SLASH;
+    this.SEPARATOR = jnp<CommonSeps | null>(CommonSeps.getInstance()).FORWARD_SLASH;
     }
     
 
@@ -60,6 +63,7 @@
     
 
     jinit_AbPathData_0(): AbPathData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbPathData();
         return this;
@@ -67,6 +71,7 @@
     
 
     getExtensionIndex(filePath: string | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let indexOfFileExtensionDelmiter: i32 = JString.lastIndexOf1(filePath, this.EXTENSION_SEP); if (JThrowable.pending !== null) return 0;
         let indexOfLatDelimiter: i32 = JString.lastIndexOf1(filePath, this.SEPARATORCHAR); if (JThrowable.pending !== null) return 0;
         if (indexOfFileExtensionDelmiter < 0) {
@@ -80,37 +85,40 @@
     
 
     getExtensionWithDot(filePath: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let indexOfFileExtensionDelmiter: i32 = this.getExtensionIndex(filePath); if (JThrowable.pending !== null) return null;
-        let extension: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return null;
+        let extension: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return null;
         if (indexOfFileExtensionDelmiter >= 0) {
-            extension = JString.substring1(filePath, indexOfFileExtensionDelmiter); if (JThrowable.pending !== null) return null;
+            { const jt = JString.substring1(filePath, indexOfFileExtensionDelmiter); if (JThrowable.pending !== null) return null; extension = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return extension;
     }
     
 
     getExtension(filePath: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let indexOfFileExtensionDelmiter: i32 = this.getExtensionIndex(filePath); if (JThrowable.pending !== null) return null;
-        let extension: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return null;
+        let extension: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return null;
         if (indexOfFileExtensionDelmiter >= 0) {
-            extension = JString.substring1(filePath, indexOfFileExtensionDelmiter + 1); if (JThrowable.pending !== null) return null;
+            { const jt = JString.substring1(filePath, indexOfFileExtensionDelmiter + 1); if (JThrowable.pending !== null) return null; extension = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return extension;
     }
     
 
     getNameFromPath(path: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let endIndex: i32 = JString.lastIndexOf1(path, this.SEPARATORCHAR); if (JThrowable.pending !== null) return null;
         if (endIndex < 0) {
-            endIndex = JString.lastIndexOf1(path, FilePathData.getInstance()!.SEPARATORCHAR); if (JThrowable.pending !== null) return null;
+            { const jt = JString.lastIndexOf1(path, jnp<FilePathData | null>(FilePathData.getInstance()).SEPARATORCHAR); if (JThrowable.pending !== null) return null; endIndex = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         if (endIndex < 0) {
             return path;
         }
-        if (JString.length0(path) == endIndex + 1) {
+        if (JString.length0(path) == endIndex + 1) { if (JThrowable.pending !== null) return null;
             let categoryName: string | null = JString.substring2(path, 0, endIndex); if (JThrowable.pending !== null) return null;
             return this.getNameFromPath(categoryName);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             let categoryName: string | null = JString.substring1(path, endIndex + 1); if (JThrowable.pending !== null) return null;
             return categoryName;
         } if (JThrowable.pending !== null) return null;
@@ -119,16 +127,17 @@
     
 
     removeNameFromPath(path: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let endIndex: i32 = JString.lastIndexOf1(path, this.SEPARATORCHAR); if (JThrowable.pending !== null) return null;
         if (endIndex < 0) {
-            endIndex = JString.lastIndexOf1(path, FilePathData.getInstance()!.SEPARATORCHAR); if (JThrowable.pending !== null) return null;
+            { const jt = JString.lastIndexOf1(path, jnp<FilePathData | null>(FilePathData.getInstance()).SEPARATORCHAR); if (JThrowable.pending !== null) return null; endIndex = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         if (endIndex < 0) {
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
-        if (JString.length0(path) == endIndex + 1) {
+        if (JString.length0(path) == endIndex + 1) { if (JThrowable.pending !== null) return null;
             return this.removeNameFromPath(JString.substring2(path, 0, endIndex - 1));
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             let pathWithoutName: string | null = JString.substring2(path, 0, endIndex); if (JThrowable.pending !== null) return null;
             return pathWithoutName;
         } if (JThrowable.pending !== null) return null;

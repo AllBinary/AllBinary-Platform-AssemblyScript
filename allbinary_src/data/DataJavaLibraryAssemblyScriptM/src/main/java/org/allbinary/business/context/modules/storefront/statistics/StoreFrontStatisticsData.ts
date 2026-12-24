@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (StoreFrontStatisticsData.jclinitDone) return;
+        const jsaved = JThrowable.take(); StoreFrontStatisticsData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StoreFrontStatisticsData.jclinitDone = true;
         StoreFrontStatisticsData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_StoreFrontStatisticsData_0(): StoreFrontStatisticsData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StoreFrontStatisticsData();
         return this;

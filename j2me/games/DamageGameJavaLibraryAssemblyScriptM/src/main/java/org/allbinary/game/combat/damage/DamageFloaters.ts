@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DamageFloaters.jclinitDone) return;
+        const jsaved = JThrowable.take(); DamageFloaters.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DamageFloaters.jclinitDone = true;
         DamageFloaters.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

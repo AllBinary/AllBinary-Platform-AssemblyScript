@@ -31,6 +31,7 @@
     
 
     getInstance4(numberOfEnemiesLeft: i32, artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new NumberLayersSequenceAI().jinit_NumberLayersSequenceAI_4(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
     }
 }

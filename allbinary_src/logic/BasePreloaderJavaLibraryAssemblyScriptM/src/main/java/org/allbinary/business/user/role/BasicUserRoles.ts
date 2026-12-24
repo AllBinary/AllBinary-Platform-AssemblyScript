@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (BasicUserRoles.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicUserRoles.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicUserRoles.jclinitDone = true;
         BasicUserRoles.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,11 +64,12 @@
     
 
     getRole(role: string | null): BasicUserRole | null {
+        if (JThrowable.pending !== null) return null;
         let roleVector: BasicArrayList | null = this.getAll(); if (JThrowable.pending !== null) return null;
         let size: i32 = roleVector!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
             let userRole: BasicUserRole | null = changetype<BasicUserRole | null>(roleVector!.get(index)); if (JThrowable.pending !== null) return null;
-            if (JString.compareTo1(role, JObject.jtoString(userRole)) == 0) {
+            if (JString.compareTo1(role, JObject.jtoString(userRole)) == 0) { if (JThrowable.pending !== null) return null;
                 return userRole;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

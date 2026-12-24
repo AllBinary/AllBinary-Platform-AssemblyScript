@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (BasicGameInfoFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicGameInfoFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicGameInfoFactory.jclinitDone = true;
         BasicGameInfoFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_BasicGameInfoFactory_0(): BasicGameInfoFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicGameInfoFactory();
         return this;
@@ -50,6 +54,7 @@
     
 
     init(total: i32): void {
+        if (JThrowable.pending !== null) return;
         this.currentReleaseIndex = 0;
         this.currentDestroyIndex = 0;
         this.total = total;

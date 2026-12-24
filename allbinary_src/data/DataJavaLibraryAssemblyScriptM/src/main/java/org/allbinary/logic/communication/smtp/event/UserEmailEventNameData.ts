@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (UserEmailEventNameData.jclinitDone) return;
+        const jsaved = JThrowable.take(); UserEmailEventNameData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UserEmailEventNameData.jclinitDone = true;
         UserEmailEventNameData.jclinit_userNameEvenNameHashMap(); if (JThrowable.pending !== null) return;
         UserEmailEventNameData.jclinit_nextId(); if (JThrowable.pending !== null) return;
@@ -66,7 +69,7 @@
         UserEmailEventNameData.jv_userNameEvenNameHashMap = value;
     }
     static jclinit_userNameEvenNameHashMap(): void {
-        UserEmailEventNameData.jv_userNameEvenNameHashMap = StdUtil.getInstance()!.createHashMap();
+        UserEmailEventNameData.jv_userNameEvenNameHashMap = jnp<StdUtil | null>(StdUtil.getInstance()).createHashMap();
     }
     @lazy static jv_nextId: i32 = 0;
     static get nextId(): i32 {
@@ -378,6 +381,7 @@
     
 
     jinit_UserEmailEventNameData_1(eventHandlerName: string | null): UserEmailEventNameData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_UserEmailEventNameData();
         this.eventHandlerName = eventHandlerName;
@@ -388,17 +392,20 @@
     
 
     initNextId(): void {
+        if (JThrowable.pending !== null) return;
         this.eventNameId = UserEmailEventNameData.nextId;
         UserEmailEventNameData.nextId++;
     }
     
 
     isEvent(userEmailEventNameString: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         return UserEmailEventNameData.userNameEvenNameHashMap!.containsKey(userEmailEventNameString);
     }
     
 
     static getInstance1(userEmailEventNameString: string | null): UserEmailEventNameData | null {
+        if (JThrowable.pending !== null) return null;
         let userEmailEventNameData: UserEmailEventNameData | null = changetype<UserEmailEventNameData | null>(UserEmailEventNameData.userNameEvenNameHashMap!.get(userEmailEventNameString)); if (JThrowable.pending !== null) return null;
         if (userEmailEventNameData == null) {
             { JThrowable.raise(new JException().jinit_JException_0()); return null; }

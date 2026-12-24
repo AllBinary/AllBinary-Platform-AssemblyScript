@@ -37,26 +37,29 @@
     
 
     jinit_PreGameSelectorPaintable_2(title: string | null, preGameScrollSelectionForm: PreGameScrollSelectionForm | null): PreGameSelectorPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitUpdatePaintable_0();
         this.jfields_PreGameSelectorPaintable();
         this.title = title;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return this;
-        this.canvasDrawLineString = new CanvasDrawLineString().jinit_CanvasDrawLineString_2(displayInfo!.getLastHalfWidth(), 0); if (JThrowable.pending !== null) return this;
+        { const jt = new CanvasDrawLineString().jinit_CanvasDrawLineString_2(displayInfo!.getLastHalfWidth(), 0); if (JThrowable.pending !== null) return this; this.canvasDrawLineString = jt; }; if (JThrowable.pending !== null) return this;
         this.preGameScrollSelectionForm = preGameScrollSelectionForm;
         return this;
     }
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
-        this.canvasDrawLineString = new CanvasDrawLineString().jinit_CanvasDrawLineString_2(displayInfo!.getLastHalfWidth(), 0); if (JThrowable.pending !== null) return;
+        { const jt = new CanvasDrawLineString().jinit_CanvasDrawLineString_2(displayInfo!.getLastHalfWidth(), 0); if (JThrowable.pending !== null) return; this.canvasDrawLineString = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
-        graphics!.setColor(BasicColorFactory.getInstance()!.WHITE!.intValue()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        graphics!.setColor(jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE!.intValue()); if (JThrowable.pending !== null) return;
         this.canvasDrawLineString!.paint(graphics, this.title, 0); if (JThrowable.pending !== null) return;
-        this.getPreGameSelectionForm()!.paint(graphics); if (JThrowable.pending !== null) return;
+        jnp(this.getPreGameSelectionForm()).paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 

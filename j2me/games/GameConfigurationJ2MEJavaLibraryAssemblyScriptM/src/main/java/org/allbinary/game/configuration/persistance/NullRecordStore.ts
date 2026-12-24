@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullRecordStore.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRecordStore.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRecordStore.jclinitDone = true;
         NullRecordStore.jclinit_NULL_RECORD_STORE(); if (JThrowable.pending !== null) return;
     }

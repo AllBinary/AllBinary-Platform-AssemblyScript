@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ItemIndexPaintable.jclinitDone) return;
+        const jsaved = JThrowable.take(); ItemIndexPaintable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ItemIndexPaintable.jclinitDone = true;
         ItemIndexPaintable.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

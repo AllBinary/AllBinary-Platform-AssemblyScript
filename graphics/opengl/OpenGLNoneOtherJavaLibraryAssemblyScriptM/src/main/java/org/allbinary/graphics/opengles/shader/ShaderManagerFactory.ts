@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ShaderManagerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ShaderManagerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ShaderManagerFactory.jclinitDone = true;
         ShaderManagerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     create(): ShaderManager | null {
+        if (JThrowable.pending !== null) return null;
         return ShaderManager.getInstance();
     }
 }

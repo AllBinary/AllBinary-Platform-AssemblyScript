@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchButtonDownResource.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonDownResource.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonDownResource.jclinitDone = true;
         TouchButtonDownResource.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_TouchButtonDownResource_0(): TouchButtonDownResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButtonResource_2("/touch_button_down_arrow_64_by_64.png", "/touch_button_down_arrow_hint_64_by_64.png");
         return this;
     }

@@ -40,12 +40,13 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         let velocityInterfaceCompositeInterface: VelocityInterfaceCompositeInterface | null = changetype<VelocityInterfaceCompositeInterface | null>(ownerLayerInterface);
         let velocityInterface: VelocityInterface | null = changetype<VelocityInterface | null>(velocityInterfaceCompositeInterface!.getVelocityProperties()); if (JThrowable.pending !== null) return null;
-        let maxDistancePerTick: i32 = (velocityInterface!.getMaxForwardVelocity() >> velocityInterface!.getVelocityXBasicDecimalP()!.getScaledFactor()); if (JThrowable.pending !== null) return null;
+        let maxDistancePerTick: i32 = (velocityInterface!.getMaxForwardVelocity() >> jnp(velocityInterface!.getVelocityXBasicDecimalP()).getScaledFactor()); if (JThrowable.pending !== null) return null;
         let halfWidth: i32 = ownerLayerInterface!.getWidth() * 2 + maxDistancePerTick + 1; if (JThrowable.pending !== null) return null;
         let halfHeight: i32 = ownerLayerInterface!.getHeight() * 2 + maxDistancePerTick + 1; if (JThrowable.pending !== null) return null;
-        let point: GPoint | null = PointFactory.getInstance()!.createXY(halfWidth, halfHeight + 60); if (JThrowable.pending !== null) return null;
+        let point: GPoint | null = jnp<PointFactory | null>(PointFactory.getInstance()).createXY(halfWidth, halfHeight + 60); if (JThrowable.pending !== null) return null;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return null;
         let rectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(point, (displayInfo!.getLastWidth() - halfWidth - point!.getX()), (displayInfo!.getLastHeight() - halfHeight - point!.getY())); if (JThrowable.pending !== null) return null;
         return new BoundBounceAI().jinit_BoundBounceAI_4(ownerLayerInterface, gameInput, new TopULayerBounds().jinit_TopULayerBounds_1(rectangle), new ReverseVelocityBoundsVisitor().jinit_ReverseVelocityBoundsVisitor_1(ownerLayerInterface));

@@ -24,12 +24,14 @@
     
 
     jinit_StaticPagesDbInitInfo_0(): StaticPagesDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(StaticPagesDbInitInfo.INITFILE, true);
         return this;
     }
     
 
     jinit_StaticPagesDbInitInfo_1(read: bool): StaticPagesDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(StaticPagesDbInitInfo.INITFILE, read);
         return this;
     }

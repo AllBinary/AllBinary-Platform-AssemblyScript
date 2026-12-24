@@ -23,18 +23,28 @@
     jclassName(): string {
         return "org.allbinary.animation.image.ModifierBaseProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ModifierBaseProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); ModifierBaseProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ModifierBaseProcessor.jclinitDone = true;
+        ModifierBaseProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ModifierBaseProcessor | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ModifierBaseProcessor | null {
-        if (!ModifierBaseProcessor.js_instance) {
-            ModifierBaseProcessor.js_instance = true;
-            ModifierBaseProcessor.jv_instance = new ModifierBaseProcessor().jinit_ModifierBaseProcessor_0();
-        }
+        ModifierBaseProcessor.jclinit();
         return ModifierBaseProcessor.jv_instance;
     }
     static set instance(value: ModifierBaseProcessor | null) {
-        ModifierBaseProcessor.js_instance = true;
+        ModifierBaseProcessor.jclinit();
         ModifierBaseProcessor.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ModifierBaseProcessor.jv_instance = new ModifierBaseProcessor().jinit_ModifierBaseProcessor_0();
     }
 
     jinit_ModifierBaseProcessor_0(): ModifierBaseProcessor {

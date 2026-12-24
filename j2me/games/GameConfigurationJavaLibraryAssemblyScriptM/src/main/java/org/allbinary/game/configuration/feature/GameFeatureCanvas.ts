@@ -25,6 +25,7 @@
     
 
     jinit_GameFeatureCanvas_0(): GameFeatureCanvas {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Canvas_0();
         return this;
     }

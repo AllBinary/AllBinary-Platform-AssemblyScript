@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullRecordComparator.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRecordComparator.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRecordComparator.jclinitDone = true;
         NullRecordComparator.jclinit_NULL_RECORD_COMPARATOR(); if (JThrowable.pending !== null) return;
     }

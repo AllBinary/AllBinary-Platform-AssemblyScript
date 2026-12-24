@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (AbCryptUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbCryptUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbCryptUtil.jclinitDone = true;
         AbCryptUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -58,6 +61,7 @@
     
 
     jinit_AbCryptUtil_0(): AbCryptUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AbCryptUtil();
         return this;
@@ -65,17 +69,18 @@
     
 
     decrypt(inputStream: JInputStream | null, key: string | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let outputStream: JByteArrayOutputStream | null = null;
-        do {
-            outputStream = changetype<JByteArrayOutputStream | null>(this.streamUtil!.get(inputStream, new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(), new StaticArray<i8>(16384))); if (JThrowable.pending !== null) break;
-            let abCrypt: AbCrypt | null = new AbCrypt().jinit_AbCrypt_1(KeySpecFactory.getInstance()!.DESEDE); if (JThrowable.pending !== null) break;
+        { let jrv_N67612: StaticArray<i8> | null = null;do {
+            { const jt = changetype<JByteArrayOutputStream | null>(this.streamUtil!.get(inputStream, new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(), new StaticArray<i8>(16384))); if (JThrowable.pending !== null) break; outputStream = jt; }; if (JThrowable.pending !== null) break;
+            let abCrypt: AbCrypt | null = new AbCrypt().jinit_AbCrypt_1(jnp<KeySpecFactory | null>(KeySpecFactory.getInstance()).DESEDE); if (JThrowable.pending !== null) break;
             abCrypt!.init(key); if (JThrowable.pending !== null) break;
-            return abCrypt!.decrypt(outputStream!.toByteArray());
+            { jrv_N67612 = abCrypt!.decrypt(outputStream!.toByteArray()); if (JThrowable.pending === null) JThrowable.pending = JThrowable.RETURN_SIGNAL; break; }
         } while (false);
-        {
+        { const jfin_N67615 = JThrowable.take();
             this.streamUtil!.close(outputStream); if (JThrowable.pending !== null) return null;
-            this.streamUtil!.close(inputStream); if (JThrowable.pending !== null) return null;
-        } if (JThrowable.pending !== null) return null;
+            this.streamUtil!.close(inputStream); if (JThrowable.pending !== null) return null; if (JThrowable.pending === null) JThrowable.pending = jfin_N67615;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return jrv_N67612; } if (JThrowable.pending !== null) return null; }
         return null;
     }
 }

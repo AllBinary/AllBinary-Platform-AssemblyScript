@@ -36,6 +36,7 @@
     
 
     jinit_DemoGameRunnable_1(demoCanvas: DemoCanvas | null): DemoGameRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameRunnable_0();
         this.jfields_DemoGameRunnable();
         this.demoCanvas = demoCanvas;
@@ -44,10 +45,11 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.demoCanvas!.getLoopTimeHelperP()!.setStartTime(this.gameTickTimeDelayHelper!.setStartTime()); if (JThrowable.pending !== null) break;
-            this.demoCanvas!.processGame(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(jnn(this.demoCanvas).getLoopTimeHelperP()).setStartTime(jnn(this.gameTickTimeDelayHelper).setStartTime()); if (JThrowable.pending !== null) break;
+            jnn(this.demoCanvas).processGame(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
@@ -56,6 +58,7 @@
     
 
     processLoopSleep(): void {
+        if (JThrowable.pending !== null) return;
         this.demoCanvas!.processLoopSleep(); if (JThrowable.pending !== null) return;
     }
 }

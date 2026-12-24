@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FinalPositionRaceTrackFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FinalPositionRaceTrackFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FinalPositionRaceTrackFactory.jclinitDone = true;
         FinalPositionRaceTrackFactory.jclinit_index(); if (JThrowable.pending !== null) return;
     }
@@ -44,17 +47,20 @@
     
 
     jinit_FinalPositionRaceTrackFactory_0(): FinalPositionRaceTrackFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getInstance(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return FinalPositionRaceTrackFactory.index++;
     }
     
 
     static reset(): void {
+        if (JThrowable.pending !== null) return;
         FinalPositionRaceTrackFactory.index = FinalPositionRaceTrackFactory.FIRST_POSITION;
     }
 }

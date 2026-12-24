@@ -31,6 +31,7 @@
     
 
     jinit_TerrainEvent_1(basicTerrainInfo: Object | null): TerrainEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(basicTerrainInfo);
         this.jfields_TerrainEvent();
         this.setBasicTerrainInfo(this.basicTerrainInfo); if (JThrowable.pending !== null) return this;
@@ -39,6 +40,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("TerrainEvent: \n"); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("LayerInterface: "); if (JThrowable.pending !== null) return null;
@@ -53,11 +55,13 @@
     
 
     setBasicTerrainInfo(basicTerrainInfo: BasicTerrainInfo | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicTerrainInfo = basicTerrainInfo;
     }
     
 
     setBasicTerrainInfoForCircularStaticPool(basicTerrainInfo: BasicTerrainInfo | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicTerrainInfo = basicTerrainInfo;
     }
 }

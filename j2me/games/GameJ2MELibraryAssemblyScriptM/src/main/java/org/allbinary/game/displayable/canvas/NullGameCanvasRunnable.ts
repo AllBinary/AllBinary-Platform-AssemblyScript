@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (NullGameCanvasRunnable.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullGameCanvasRunnable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullGameCanvasRunnable.jclinitDone = true;
         NullGameCanvasRunnable.jclinit_NULL_GAME_CANVAS_RUNNABLE(); if (JThrowable.pending !== null) return;
     }
@@ -62,7 +65,8 @@
     
 
     getTitle(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
@@ -107,12 +111,14 @@
     
 
     getCurrentStateHashtable(): ABHashtable | null {
-        return StdUtil.getInstance()!.NULL_TABLE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
     
 
     getLoadStateHashtable(): ABHashtable | null {
-        return StdUtil.getInstance()!.NULL_TABLE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
     
 
@@ -121,6 +127,7 @@
     
 
     getType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     

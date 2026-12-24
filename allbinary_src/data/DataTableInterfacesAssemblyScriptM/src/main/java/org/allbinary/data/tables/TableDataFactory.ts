@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (TableDataFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TableDataFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TableDataFactory.jclinitDone = true;
         TableDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
 
     jfields_TableDataFactory(): void {
     this.INTEGER_MAX_VALUE_STRING = JInteger.toString1(JInteger.MAX_VALUE);
-    this.ZERO_STRING = CommonPhoneStrings.getInstance()!.ZERO;
+    this.ZERO_STRING = jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).ZERO;
     }
 
     jinit_TableDataFactory_0(): TableDataFactory {

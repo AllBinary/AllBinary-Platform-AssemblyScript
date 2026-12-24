@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoTimeDelayHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoTimeDelayHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoTimeDelayHelper.jclinitDone = true;
         NoTimeDelayHelper.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_NoTimeDelayHelper_0(): NoTimeDelayHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TimeDelayHelper_1(0);
         return this;
     }

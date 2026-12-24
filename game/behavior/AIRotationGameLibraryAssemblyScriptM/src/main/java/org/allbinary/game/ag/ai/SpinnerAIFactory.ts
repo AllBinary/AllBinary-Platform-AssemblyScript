@@ -34,6 +34,7 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         let direction: StaticArray<i32> | null = StaticArray.fromArray<i32>([Canvas.LEFT]);
         return new SpinnerAI().jinit_SpinnerAI_3(direction, ownerLayerInterface, gameInput);
     }

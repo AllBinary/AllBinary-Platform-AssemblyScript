@@ -39,21 +39,24 @@
     
 
     jinit_WaypointInfoHudPaintable_0(): WaypointInfoHudPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SelectionHudPaintable_0();
         this.jfields_WaypointInfoHudPaintable();
-        this.keyvalueDrawString = new KeyValueDrawString().jinit_KeyValueDrawString_2("Owner: ", this.textX); if (JThrowable.pending !== null) return this;
+        { const jt = new KeyValueDrawString().jinit_KeyValueDrawString_2("Owner: ", this.textX); if (JThrowable.pending !== null) return this; this.keyvalueDrawString = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.textLine2Y = (this.y + font!.getHeight()); if (JThrowable.pending !== null) return;
+        { const jt = (this.y + font!.getHeight()); if (JThrowable.pending !== null) return; this.textLine2Y = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     updateSelectionInfo(): void {
+        if (JThrowable.pending !== null) return;
         let rtsLayer: RTSLayer | null = changetype<RTSLayer | null>(this.rtsLayerP);
         this.setName(rtsLayer!.getName()); if (JThrowable.pending !== null) return;
         this.setAnimationInterface(rtsLayer!.getVerticleBuildAnimationInterface()); if (JThrowable.pending !== null) return;
@@ -62,6 +65,7 @@
     
 
     setRtsLayer(rtsLayer: RTSLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.rtsLayerP = rtsLayer;
     }
     
@@ -72,9 +76,10 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
         this.keyvalueDrawString!.paint(graphics, this.textLine2Y); if (JThrowable.pending !== null) return;
-        this.getAnimationInterface()!.paintXY(graphics, this.imageX, this.y); if (JThrowable.pending !== null) return;
+        jnp(this.getAnimationInterface()).paintXY(graphics, this.imageX, this.y); if (JThrowable.pending !== null) return;
     }
 }
 

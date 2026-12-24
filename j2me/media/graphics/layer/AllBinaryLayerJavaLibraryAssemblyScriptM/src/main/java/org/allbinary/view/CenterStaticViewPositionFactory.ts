@@ -24,12 +24,14 @@
     
 
     jinit_CenterStaticViewPositionFactory_0(): CenterStaticViewPositionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getInstance1(z: i32): ViewPositionBase | null {
+        if (JThrowable.pending !== null) return null;
         let displayInfoSingleton: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return null;
         return new StaticViewPosition().jinit_StaticViewPosition_3((displayInfoSingleton!.getLastWidth() >> 1), (displayInfoSingleton!.getLastHeight() >> 1), z);
     }

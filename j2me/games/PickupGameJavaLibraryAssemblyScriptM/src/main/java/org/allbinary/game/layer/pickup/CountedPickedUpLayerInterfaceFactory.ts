@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (CountedPickedUpLayerInterfaceFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CountedPickedUpLayerInterfaceFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CountedPickedUpLayerInterfaceFactory.jclinitDone = true;
         CountedPickedUpLayerInterfaceFactory.jclinit_NULL_COUNTED_PICKUP_LAYER_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -44,7 +47,7 @@
         CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY = value;
     }
     static jclinit_NULL_COUNTED_PICKUP_LAYER_FACTORY(): void {
-        CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY = new CountedPickedUpLayerInterfaceFactory().jinit_CountedPickedUpLayerInterfaceFactory_3(PickedUpLayerTypeFactory.getInstance()!.NONE, IconLayer.NULL_ICON_LAYER, NullAnimationFactory.getFactoryInstance()!.getInstance1(0));
+        CountedPickedUpLayerInterfaceFactory.jv_NULL_COUNTED_PICKUP_LAYER_FACTORY = new CountedPickedUpLayerInterfaceFactory().jinit_CountedPickedUpLayerInterfaceFactory_3(jnp<PickedUpLayerTypeFactory | null>(PickedUpLayerTypeFactory.getInstance()).NONE, IconLayer.NULL_ICON_LAYER, jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0));
     }
     id: i32 = 0;
 
@@ -54,22 +57,25 @@
     
 
     jinit_CountedPickedUpLayerInterfaceFactory_3(pickeUpLayerType: PickedUpLayerType | null, iconLayer: IconLayer | null, animationInterface: Animation | null): CountedPickedUpLayerInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PickedUpLayerInterfaceFactory_3(pickeUpLayerType, iconLayer, animationInterface);
         this.jfields_CountedPickedUpLayerInterfaceFactory();
-        let list: BasicArrayList | null = CountedPickedUpLayerInterfaceFactoryPool.getInstance()!.getList(); if (JThrowable.pending !== null) return this;
-        this.id = list!.size(); if (JThrowable.pending !== null) return this;
+        let list: BasicArrayList | null = jnp<CountedPickedUpLayerInterfaceFactoryPool | null>(CountedPickedUpLayerInterfaceFactoryPool.getInstance()).getList(); if (JThrowable.pending !== null) return this;
+        { const jt = list!.size(); if (JThrowable.pending !== null) return this; this.id = jt; }; if (JThrowable.pending !== null) return this;
         list!.add(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getNextInstance(hashtable: ABHashtable | null, x: i32, y: i32, z: i32): AllBinaryLayer | null {
-        { JThrowable.raise(new JException().jinit_JException_1(CommonStrings.getInstance()!.NOT_IMPLEMENTED)); return null; }
+        if (JThrowable.pending !== null) return null;
+        { JThrowable.raise(new JException().jinit_JException_1(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED)); return null; }
         return null;
     }
     
 
     getTotal(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     

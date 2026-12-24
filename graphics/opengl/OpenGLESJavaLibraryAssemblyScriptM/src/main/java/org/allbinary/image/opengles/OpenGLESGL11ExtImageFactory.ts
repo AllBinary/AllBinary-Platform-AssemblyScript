@@ -31,6 +31,7 @@
     
 
     getInstance3(image: Image | null, bitmapFactory: PlatformBitmapBaseFactory | null, textureFactory: PlatformTextureBaseFactory | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         return new OpenGLESGL11ExtImage().jinit_OpenGLESGL11ExtImage_3(image, bitmapFactory, textureFactory);
     }
 }

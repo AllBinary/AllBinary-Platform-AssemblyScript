@@ -25,17 +25,19 @@
     
 
     jinit_TextItemVisitor_0(): TextItemVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         return this;
     }
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         let value: string | null = changetype<string | null>(anyType);
-        if (JString.length0(value) < 2) {
-            return BooleanFactory.getInstance()!.TRUE;
-        } else {
-            return BooleanFactory.getInstance()!.FALSE;
+        if (JString.length0(value) < 2) { if (JThrowable.pending !== null) return null;
+            return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
+        } else { if (JThrowable.pending !== null) return null;
+            return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).FALSE;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

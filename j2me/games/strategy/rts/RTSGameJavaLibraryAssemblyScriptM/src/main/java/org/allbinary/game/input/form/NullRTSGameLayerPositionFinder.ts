@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (NullRTSGameLayerPositionFinder.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRTSGameLayerPositionFinder.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRTSGameLayerPositionFinder.jclinitDone = true;
         NullRTSGameLayerPositionFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -52,13 +55,15 @@
     
 
     jinit_NullRTSGameLayerPositionFinder_0(): NullRTSGameLayerPositionFinder {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getLayerInterface(geographicMapCellPosition: GeographicMapCellPosition | null): AllBinaryLayer | null {
-        let layerInterface: AllBinaryLayer | null = DropCellPositionHistory.getInstance()!.getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let layerInterface: AllBinaryLayer | null = jnp<DropCellPositionHistory | null>(DropCellPositionHistory.getInstance()).getLayerInterface(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
         return layerInterface;
     }
 }

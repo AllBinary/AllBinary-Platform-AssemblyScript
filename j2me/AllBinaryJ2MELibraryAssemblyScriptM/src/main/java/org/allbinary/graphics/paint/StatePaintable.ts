@@ -24,6 +24,7 @@
     
 
     jinit_StatePaintable_0(): StatePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         return this;
     }

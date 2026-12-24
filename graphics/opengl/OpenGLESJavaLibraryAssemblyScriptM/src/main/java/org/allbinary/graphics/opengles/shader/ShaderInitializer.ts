@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ShaderInitializer.jclinitDone) return;
+        const jsaved = JThrowable.take(); ShaderInitializer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ShaderInitializer.jclinitDone = true;
         ShaderInitializer.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     init(gl: GL10 | null, shader: StaticArray<Shader | null> | null, attributeArray: StaticArray<string | null> | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

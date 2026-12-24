@@ -15,6 +15,9 @@
 
     static jclinit(): void {
         if (PlacedLayerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlacedLayerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlacedLayerFactory.jclinitDone = true;
         PlacedLayerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -40,6 +43,7 @@
     
 
     jinit_PlacedLayerFactory_0(): PlacedLayerFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PlacedLayerFactory();
         return this;
@@ -47,6 +51,7 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
     }
     
@@ -57,16 +62,19 @@
     
 
     getSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.list!.size();
     }
     
 
     getRandomInstance(): AllBinaryLayerFactoryInterface | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<AllBinaryLayerFactoryInterface | null>(this.basicArrayListUtil!.getRandom(this.list));
     }
     
 
     add(layerInterfaceFactoryInterface: AllBinaryLayerFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.add(layerInterfaceFactoryInterface); if (JThrowable.pending !== null) return;
     }
 }

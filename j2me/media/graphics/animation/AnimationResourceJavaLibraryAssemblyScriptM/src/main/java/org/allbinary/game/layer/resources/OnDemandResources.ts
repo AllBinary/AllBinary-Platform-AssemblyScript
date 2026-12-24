@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OnDemandResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); OnDemandResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OnDemandResources.jclinitDone = true;
         OnDemandResources.jclinit_NULL_ON_DEMAND_RESOURCES(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_OnDemandResources_0(): OnDemandResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OnDemandResources();
         return this;

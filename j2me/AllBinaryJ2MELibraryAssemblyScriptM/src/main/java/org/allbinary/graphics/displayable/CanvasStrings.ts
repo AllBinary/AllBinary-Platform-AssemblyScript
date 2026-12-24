@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (CanvasStrings.jclinitDone) return;
+        const jsaved = JThrowable.take(); CanvasStrings.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CanvasStrings.jclinitDone = true;
         CanvasStrings.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -73,7 +76,7 @@
     this.UPDATE_MEASUREMENT = "updateMeasurement";
     this.FD_WIDTH = " font/display width: ";
     this.FD_HEIGHT = " font/display height: ";
-    this.EMPTY_CHILD_NAME_LIST = BasicArrayListUtil.getInstance()!.getImmutableInstance();
+    this.EMPTY_CHILD_NAME_LIST = jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
     this.ABOUT = "About";
     this.OPTIONS = "Options";
     this.FONT_ATLAS = "/font.png";

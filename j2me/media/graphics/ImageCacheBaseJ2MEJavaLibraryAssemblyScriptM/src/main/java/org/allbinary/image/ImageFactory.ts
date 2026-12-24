@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (ImageFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageFactory.jclinitDone = true;
         ImageFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,23 +60,27 @@
     
 
     createImageUrl(url: string | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         return Image.createImage_1(url);
     }
     
 
     createImage(caller: string | null, width: i32, height: i32): Image | null {
-        return MIDPUtil.getInstance()!.createImageWH(width, height);
+        if (JThrowable.pending !== null) return null;
+        return jnp<MIDPUtil | null>(MIDPUtil.getInstance()).createImageWH(width, height);
     }
     
 
     createImageFromInputStream_2(key: Object | null, inputStream: JInputStream | null): Image | null {
-        let image: Image | null = MIDPUtil.getInstance()!.createImageFromInputStream(inputStream); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<MIDPUtil | null>(MIDPUtil.getInstance()).createImageFromInputStream(inputStream); if (JThrowable.pending !== null) return null;
         return image;
     }
     
 
     createImageFromInputStream_1(inputStream: JInputStream | null): Image | null {
-        return MIDPUtil.getInstance()!.createImageFromInputStream(inputStream);
+        if (JThrowable.pending !== null) return null;
+        return jnp<MIDPUtil | null>(MIDPUtil.getInstance()).createImageFromInputStream(inputStream);
     }
 }
 

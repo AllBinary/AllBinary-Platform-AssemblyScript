@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (ViewPositionEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); ViewPositionEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ViewPositionEventHandler.jclinitDone = true;
         ViewPositionEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -60,6 +63,7 @@
     
 
     jinit_ViewPositionEventHandler_0(): ViewPositionEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         this.jfields_ViewPositionEventHandler();
         return this;
@@ -67,32 +71,36 @@
     
 
     addListener(layerInterface: AllBinaryLayer | null): void {
-        if (!this.list!.contains(layerInterface)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(layerInterface)) { if (JThrowable.pending !== null) return;
             this.list!.add(layerInterface); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     fireEvent(eventObject: AllBinaryEventObject | null): void {
-        for (let index: i32 = this.list!.size(); --index >= 0; ) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
             do {
-                let layerInterface: AllBinaryLayer | null = changetype<AllBinaryLayer | null>(this.list!.objectArray![index]);
-                layerInterface!.onChangeEvent(changetype<ViewPositionEvent | null>(eventObject)); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let layerInterface: AllBinaryLayer | null = changetype<AllBinaryLayer | null>(JArrays.getn(jnn(this.list).objectArray, index)); if (JThrowable.pending !== null) break;
+                jnn(layerInterface).onChangeEvent(changetype<ViewPositionEvent | null>(eventObject)); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.fireEvent(eventObject); if (JThrowable.pending !== null) return;
@@ -100,6 +108,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let viewPositionEventListenerInterface: ViewPositionEventListenerInterface | null = (changetype<ViewPositionEventListenerInterface | null>(eventListenerInterface));
         viewPositionEventListenerInterface!.onChangeEvent(changetype<ViewPositionEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

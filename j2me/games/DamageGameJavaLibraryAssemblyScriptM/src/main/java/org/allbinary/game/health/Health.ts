@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (Health.jclinitDone) return;
+        const jsaved = JThrowable.take(); Health.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Health.jclinitDone = true;
         Health.jclinit_NULL_HEALTH(); if (JThrowable.pending !== null) return;
     }
@@ -58,6 +61,7 @@
     
 
     jinit_Health_1(maxHealth: i32): Health {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Health();
         this.setMaxHealth(maxHealth); if (JThrowable.pending !== null) return this;
@@ -67,24 +71,27 @@
     
 
     heal(ahealth: i32): void {
+        if (JThrowable.pending !== null) return;
         let newHealth: i32 = this.getHealth() + ahealth; if (JThrowable.pending !== null) return;
-        if (newHealth > this.getMaxHealth()) {
+        if (newHealth > this.getMaxHealth()) { if (JThrowable.pending !== null) return;
             this.setHealth(this.getMaxHealth()); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.setHealth(newHealth); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     healMax(): void {
+        if (JThrowable.pending !== null) return;
         this.setHealth(this.getMaxHealth()); if (JThrowable.pending !== null) return;
     }
     
 
     isDamaged(): bool {
-        if (this.getHealth() != this.getMaxHealth()) {
+        if (JThrowable.pending !== null) return false;
+        if (this.getHealth() != this.getMaxHealth()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -92,11 +99,12 @@
     
 
     damage(ahealth: i32): void {
+        if (JThrowable.pending !== null) return;
         if (ahealth < 0) {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
             stringBuffer!.append("******* Trying to heal when damaging. Damage: "); if (JThrowable.pending !== null) return;
             stringBuffer!.appendint(ahealth); if (JThrowable.pending !== null) return;
-            stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return;
+            stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return;
             stringBuffer!.append(this.toString()); if (JThrowable.pending !== null) return;
             ForcedLogUtil.log(JObject.jtoString(stringBuffer), this); if (JThrowable.pending !== null) return;
             return;
@@ -107,9 +115,10 @@
     
 
     isAlive(): bool {
-        if (this.getHealth() <= 0) {
+        if (JThrowable.pending !== null) return false;
+        if (this.getHealth() <= 0) { if (JThrowable.pending !== null) return false;
             return false;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -122,18 +131,20 @@
     
 
     setMaxHealth(maxHealth: i32): void {
+        if (JThrowable.pending !== null) return;
         this.maxHealth = maxHealth;
     }
     
 
     setHealth(health: i32): void {
-        if (health > this.getMaxHealth()) {
-            this.health = this.getMaxHealth(); if (JThrowable.pending !== null) return;
-        } else if (health < 0) {
+        if (JThrowable.pending !== null) return;
+        if (health > this.getMaxHealth()) { if (JThrowable.pending !== null) return;
+            { const jt = this.getMaxHealth(); if (JThrowable.pending !== null) return; this.health = jt; }; if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return; if (health < 0) {
             this.health = 0;
         } else {
             this.health = health;
-        } if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
         if (this.healthListenerInterface != null) {
             this.healthListenerInterface!.onHealthChange(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -146,11 +157,13 @@
     
 
     addListener(healthGraphic: HealthListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.healthListenerInterface = healthGraphic;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(Health.HEALTH_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.health); if (JThrowable.pending !== null) return null;

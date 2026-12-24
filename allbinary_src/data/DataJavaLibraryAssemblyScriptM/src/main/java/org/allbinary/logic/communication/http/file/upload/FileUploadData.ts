@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FileUploadData.jclinitDone) return;
+        const jsaved = JThrowable.take(); FileUploadData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FileUploadData.jclinitDone = true;
         FileUploadData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

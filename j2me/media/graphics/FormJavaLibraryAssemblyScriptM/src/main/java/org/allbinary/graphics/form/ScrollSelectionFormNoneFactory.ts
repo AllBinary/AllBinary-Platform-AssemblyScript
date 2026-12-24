@@ -28,6 +28,7 @@
     
 
     static getInstance(): ScrollSelectionForm | null {
+        if (JThrowable.pending !== null) return null;
         return ScrollSelectionForm.getNullScrollSelectionFormHorizontal();
     }
 }

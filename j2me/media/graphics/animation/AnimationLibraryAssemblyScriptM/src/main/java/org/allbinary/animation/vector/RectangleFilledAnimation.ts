@@ -34,6 +34,7 @@
     
 
     jinit_RectangleFilledAnimation_3(width: i32, height: i32, basicColor: BasicColor | null): RectangleFilledAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_RectangleFilledAnimation();
         this.widthP = width;
@@ -48,27 +49,32 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.basicSetColorUtil!.setBasicColorP3(graphics, this.getBasicColorP(), this.getColor()); if (JThrowable.pending !== null) return;
         graphics!.fillRect(x, y, this.widthP, this.heightP); if (JThrowable.pending !== null) return;
     }
     
 
     setWidth(width: i32): void {
+        if (JThrowable.pending !== null) return;
         this.widthP = width;
     }
     
 
     setHeight(height: i32): void {
+        if (JThrowable.pending !== null) return;
         this.heightP = height;
     }
     
 
     getBasicColorP(): BasicColor | null {
+        if (JThrowable.pending !== null) return null;
         return super.getBasicColorP();
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         super.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
     }
 }

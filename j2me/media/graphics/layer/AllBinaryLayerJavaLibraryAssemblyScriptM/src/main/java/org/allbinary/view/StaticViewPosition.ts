@@ -23,22 +23,26 @@
     
 
     jinit_StaticViewPosition_3(x: i32, y: i32, z: i32): StaticViewPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ViewPosition_3(x, y, z);
         return this;
     }
     
 
     getX(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getRawX();
     }
     
 
     getY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getRawY();
     }
     
 
     getZ(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getRawZ();
     }
 }

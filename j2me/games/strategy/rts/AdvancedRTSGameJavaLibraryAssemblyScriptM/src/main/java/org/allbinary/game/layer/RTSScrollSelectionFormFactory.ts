@@ -38,13 +38,14 @@
     
 
     static getInstance2(formLabel: string | null, items: StaticArray<ABCustomItem | null> | null): ScrollSelectionForm | null {
+        if (JThrowable.pending !== null) return null;
         let basicColorFactory: BasicColorFactory | null = BasicColorFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let touchButtonLocationHelper: TouchButtonLocationHelper | null = new TouchButtonLocationHelper().jinit_TouchButtonLocationHelper_0(); if (JThrowable.pending !== null) return null;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return null;
-        let menuX: i32 = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE + touchButtonLocationHelper!.getColumnsRemainderHalf(); if (JThrowable.pending !== null) return null;
+        let menuX: i32 = jnp<CommonButtons | null>(CommonButtons.getInstance()).STANDARD_BUTTON_SIZE + touchButtonLocationHelper!.getColumnsRemainderHalf(); if (JThrowable.pending !== null) return null;
         let width: i32 = displayInfo!.getLastWidth() - (menuX * 2); if (JThrowable.pending !== null) return null;
-        let menuRectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.createXY(menuX, 16), width, CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE); if (JThrowable.pending !== null) return null;
-        return MultipleScrollSelectionHorizontalForm.createForm_7(formLabel, items, menuRectangle, FormTypeFactory.getInstance()!.HORIZONTAL_FORM, 0, basicColorFactory!.BLACK, basicColorFactory!.WHITE);
+        let menuRectangle: Rectangle | null = new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).createXY(menuX, 16), width, jnp<CommonButtons | null>(CommonButtons.getInstance()).STANDARD_BUTTON_SIZE); if (JThrowable.pending !== null) return null;
+        return MultipleScrollSelectionHorizontalForm.createForm_7(formLabel, items, menuRectangle, jnp<FormTypeFactory | null>(FormTypeFactory.getInstance()).HORIZONTAL_FORM, 0, basicColorFactory!.BLACK, basicColorFactory!.WHITE);
     }
 }
 

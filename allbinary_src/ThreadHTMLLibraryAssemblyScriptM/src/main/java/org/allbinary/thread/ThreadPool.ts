@@ -51,6 +51,7 @@
     
 
     jinit_ThreadPool_3(poolName: string | null, numThreads: i32, priority: i32): ThreadPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ThreadPool();
         return this;
@@ -58,9 +59,10 @@
     
 
     runAPriorityTask(): void {
-        if (!this.currentPriorityRunnable!.isDone()) {
+        if (JThrowable.pending !== null) return;
+        if (!this.currentPriorityRunnable!.isDone()) { if (JThrowable.pending !== null) return;
             this.currentPriorityRunnable!.run(); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             let runnable: JRunnable | null = this.getTask(); if (JThrowable.pending !== null) return;
             if (runnable == this.NULL_RUNNABLE) {
                 return;
@@ -75,6 +77,7 @@
     
 
     runATask(): void {
+        if (JThrowable.pending !== null) return;
         let runnable: JRunnable | null = this.getTask(); if (JThrowable.pending !== null) return;
         if (runnable != null) {
             runnable!.run(); if (JThrowable.pending !== null) return;
@@ -83,14 +86,16 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         if (!this.isAlive) {
             this.isAlive = true;
-            this.taskQueue = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
+            { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return; this.taskQueue = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     runTaskWithPriority(task: PriorityRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         if (!this.isAlive) {
             this.init(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -99,8 +104,8 @@
             let runnable: PriorityRunnable | null = null;
             let lowerPriorityRunnable: PriorityRunnable | null = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
             for (let index: i32 = 0; index < size; index++) {
-                runnable = changetype<PriorityRunnable | null>(this.taskQueue!.get(index)); if (JThrowable.pending !== null) return;
-                if (runnable!.getPriority() > task!.getPriority()) {
+                { const jt = changetype<PriorityRunnable | null>(this.taskQueue!.get(index)); if (JThrowable.pending !== null) return; runnable = jt; }; if (JThrowable.pending !== null) return;
+                if (runnable!.getPriority() > task!.getPriority()) { if (JThrowable.pending !== null) return;
                     lowerPriorityRunnable = runnable;
                     break;
                 } if (JThrowable.pending !== null) return;
@@ -116,6 +121,7 @@
     
 
     runTask(task: JRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         if (!this.isAlive) {
             this.init(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -126,7 +132,8 @@
     
 
     getTask(): JRunnable | null {
-        if (this.taskQueue!.isEmpty()) {
+        if (JThrowable.pending !== null) return null;
+        if (this.taskQueue!.isEmpty()) { if (JThrowable.pending !== null) return null;
             return this.NULL_RUNNABLE;
         } if (JThrowable.pending !== null) return null;
         return changetype<JRunnable | null>(this.taskQueue!.removeAt(0));
@@ -134,11 +141,13 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         this.taskQueue!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     close(): void {
+        if (JThrowable.pending !== null) return;
         if (this.isAlive) {
             this.isAlive = false;
             this.taskQueue!.clear(); if (JThrowable.pending !== null) return;
@@ -148,6 +157,7 @@
     
 
     join(): void {
+        if (JThrowable.pending !== null) return;
         this.isAlive = false;
         this.taskQueue!.clear(); if (JThrowable.pending !== null) return;
         this.currentPriorityRunnable = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
@@ -155,10 +165,11 @@
     
 
     isBusy(): bool {
+        if (JThrowable.pending !== null) return false;
         if (!this.isAlive) {
             return false;
         }
-        if (this.taskQueue!.size() > 0) {
+        if (this.taskQueue!.size() > 0) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         if (this.runningTask) {
@@ -173,6 +184,7 @@
     
 
     threadStopped(): void {
+        if (JThrowable.pending !== null) return;
         if (this.numThreads == 1) {
             this.isAlive = false;
             this.taskQueue!.clear(); if (JThrowable.pending !== null) return;

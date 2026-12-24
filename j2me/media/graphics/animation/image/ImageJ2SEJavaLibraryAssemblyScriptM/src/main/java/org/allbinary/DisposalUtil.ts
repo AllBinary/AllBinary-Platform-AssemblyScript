@@ -22,18 +22,28 @@
     jclassName(): string {
         return "org.allbinary.DisposalUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (DisposalUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); DisposalUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        DisposalUtil.jclinitDone = true;
+        DisposalUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: DisposalUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): DisposalUtil | null {
-        if (!DisposalUtil.js_instance) {
-            DisposalUtil.js_instance = true;
-            DisposalUtil.jv_instance = new DisposalUtil().jinit_DisposalUtil_0();
-        }
+        DisposalUtil.jclinit();
         return DisposalUtil.jv_instance;
     }
     static set instance(value: DisposalUtil | null) {
-        DisposalUtil.js_instance = true;
+        DisposalUtil.jclinit();
         DisposalUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        DisposalUtil.jv_instance = new DisposalUtil().jinit_DisposalUtil_0();
     }
 
     jinit_DisposalUtil_0(): DisposalUtil {
@@ -52,7 +62,8 @@
     
 
     disposeResource(resource: Resource | null): void {
-        if (!resource!.isDisposed()) {
+        if (JThrowable.pending !== null) return;
+        if (!resource!.isDisposed()) { if (JThrowable.pending !== null) return;
             resource!.dispose(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

@@ -31,7 +31,7 @@
     jfields_LogData(): void {
     this.MAX = (<i64>5000000);
     this.extension = "log";
-    this.backupFileExt = jstr(jstr(jstr(AbPathData.getInstance()!.EXTENSION_SEP) + jstr("bak")) + jstr(AbPathData.getInstance()!.EXTENSION_SEP)) + jstr("txt");
+    this.backupFileExt = jstr(jstr(jstr(jnp<AbPathData | null>(AbPathData.getInstance()).EXTENSION_SEP) + jstr("bak")) + jstr(jnp<AbPathData | null>(AbPathData.getInstance()).EXTENSION_SEP)) + jstr("txt");
     this.ALLBINARY = "allbinary";
     this.NAME = "LOG_NAME";
     this.DESCRIPTION = "LOG_DESCRIPTION";

@@ -36,6 +36,7 @@
     
 
     jinit_Vertex_0(): Vertex {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Vertex();
         return this;
@@ -43,14 +44,15 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let positionStrings: PositionStrings | null = PositionStrings.getInstance(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.X_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.x)); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.Y_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.y)); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.Z_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(JObject.jtoString(this.z)); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);

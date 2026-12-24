@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ErrorSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); ErrorSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ErrorSound.jclinitDone = true;
         ErrorSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -43,6 +46,7 @@
     
 
     jinit_ErrorSound_0(): ErrorSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/error.wav");
         return this;
     }

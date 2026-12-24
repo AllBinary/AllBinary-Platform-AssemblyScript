@@ -40,15 +40,16 @@
     
 
     jinit_TouchButtonLocationHelper_0(): TouchButtonLocationHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchButtonLocationHelper();
-        let buttonSize: i32 = CommonButtons.getInstance()!.STANDARD_BUTTON_SIZE; if (JThrowable.pending !== null) return this;
+        let buttonSize: i32 = jnp<CommonButtons | null>(CommonButtons.getInstance()).STANDARD_BUTTON_SIZE; if (JThrowable.pending !== null) return this;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return this;
-        this.totalColumns = JMath.roundf((<f32>(displayInfo!.getLastWidth())) / (<f32>(buttonSize))); if (JThrowable.pending !== null) return this;
-        this.totalRows = JMath.roundf((<f32>(displayInfo!.getLastHeight())) / (<f32>(buttonSize))); if (JThrowable.pending !== null) return this;
-        this.columnsRemainder = displayInfo!.getLastWidth() % buttonSize; if (JThrowable.pending !== null) return this;
+        { const jt = JMath.roundf((<f32>(displayInfo!.getLastWidth())) / (<f32>(buttonSize))); if (JThrowable.pending !== null) return this; this.totalColumns = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = JMath.roundf((<f32>(displayInfo!.getLastHeight())) / (<f32>(buttonSize))); if (JThrowable.pending !== null) return this; this.totalRows = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = jirem(<i32>(displayInfo!.getLastWidth()), <i32>(buttonSize)); if (JThrowable.pending !== null) return this; this.columnsRemainder = jt; }; if (JThrowable.pending !== null) return this;
         this.columnsRemainderHalf = (this.columnsRemainder >> 1);
-        this.rowsRemainder = displayInfo!.getLastHeight() % buttonSize; if (JThrowable.pending !== null) return this;
+        { const jt = jirem(<i32>(displayInfo!.getLastHeight()), <i32>(buttonSize)); if (JThrowable.pending !== null) return this; this.rowsRemainder = jt; }; if (JThrowable.pending !== null) return this;
         this.rowsRemainderHalf = (this.rowsRemainder >> 1);
         return this;
     }
@@ -85,6 +86,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("totalColumns: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.totalColumns); if (JThrowable.pending !== null) return null;

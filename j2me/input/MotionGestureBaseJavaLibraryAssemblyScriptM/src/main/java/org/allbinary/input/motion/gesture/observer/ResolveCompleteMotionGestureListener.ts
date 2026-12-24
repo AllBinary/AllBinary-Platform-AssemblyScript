@@ -37,24 +37,26 @@
     
 
     jinit_ResolveCompleteMotionGestureListener_0(): ResolveCompleteMotionGestureListener {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ResolveCompleteMotionGestureListener();
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
         this.logUtil!.putF("MotionGesture to CompleteMotionGesture Reciever", this, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
-        CompleteMotionGestureInputEventHandler.getInstance()!.addListener(new GameKeyFromMotionGestureEventListener().jinit_GameKeyFromMotionGestureEventListener_0()); if (JThrowable.pending !== null) return this;
+        jnp<CompleteMotionGestureInputEventHandler | null>(CompleteMotionGestureInputEventHandler.getInstance()).addListener(new GameKeyFromMotionGestureEventListener().jinit_GameKeyFromMotionGestureEventListener_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     onMotionGestureCompleted(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let configuration: MotionGestureConfiguration | null = MotionGestureConfigurationFactory.getInstance(); if (JThrowable.pending !== null) return;
         let commandActionsList: BasicArrayList | null = configuration!.getAssociateCommandActionsList(); if (JThrowable.pending !== null) return;
         let size: i32 = commandActionsList!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = size - 1; index >= 0; index--) {
-            let association: MotionGestureToMotionGestureActionAssociation | null = changetype<MotionGestureToMotionGestureActionAssociation | null>(commandActionsList!.objectArray![index]);
-            if (association!.isMotionGestureArrayEquals(list) == true) {
+            let association: MotionGestureToMotionGestureActionAssociation | null = changetype<MotionGestureToMotionGestureActionAssociation | null>(JArrays.get(commandActionsList!.objectArray, index)); if (JThrowable.pending !== null) return;
+            if (association!.isMotionGestureArrayEquals(list) == true) { if (JThrowable.pending !== null) return;
                 let completeMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent | null = changetype<GameKeyCompleteMotionGestureInputEvent | null>(association!.getCommandAction()); if (JThrowable.pending !== null) return;
-                CompleteMotionGestureInputEventHandler.getInstance()!.fireEvent(completeMotionGestureInputEvent); if (JThrowable.pending !== null) return;
+                jnp<CompleteMotionGestureInputEventHandler | null>(CompleteMotionGestureInputEventHandler.getInstance()).fireEvent(completeMotionGestureInputEvent); if (JThrowable.pending !== null) return;
                 break;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

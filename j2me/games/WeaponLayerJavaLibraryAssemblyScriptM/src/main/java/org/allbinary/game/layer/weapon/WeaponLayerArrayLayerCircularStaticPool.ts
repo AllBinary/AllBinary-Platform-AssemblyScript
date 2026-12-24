@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (WeaponLayerArrayLayerCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); WeaponLayerArrayLayerCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WeaponLayerArrayLayerCircularStaticPool.jclinitDone = true;
         WeaponLayerArrayLayerCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -68,11 +71,12 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < this.MAX; index++) {
-            this.WEAPONLAYER_ARRAY![index] = new StaticArray<WeaponLayer | null>(1);
-            this.TWO_WEAPONLAYER_ARRAY![index] = new StaticArray<WeaponLayer | null>(2);
-            this.THREE_WEAPONLAYER_ARRAY![index] = new StaticArray<WeaponLayer | null>(3);
-        }
+            JArrays.put(this.WEAPONLAYER_ARRAY, index, new StaticArray<WeaponLayer | null>(1)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.TWO_WEAPONLAYER_ARRAY, index, new StaticArray<WeaponLayer | null>(2)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.THREE_WEAPONLAYER_ARRAY, index, new StaticArray<WeaponLayer | null>(3)); if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
         this.WEAPONLAYER_ARRAY = this.WEAPONLAYER_ARRAY;
         this.TWO_WEAPONLAYER_ARRAY = this.TWO_WEAPONLAYER_ARRAY;
         this.THREE_WEAPONLAYER_ARRAY = this.THREE_WEAPONLAYER_ARRAY;
@@ -80,6 +84,7 @@
     
 
     getWeaponLayerArrays(size: i32): StaticArray<StaticArray<WeaponLayer | null> | null> | null {
+        if (JThrowable.pending !== null) return null;
         if (size == 1) {
             return this.WEAPONLAYER_ARRAY;
         } else if (size == 2) {
@@ -93,7 +98,8 @@
     
 
     getInstanceArray(size: i32): StaticArray<WeaponLayer | null> | null {
-        let weaponLayerArray: StaticArray<WeaponLayer | null> | null = this.getWeaponLayerArrays(size)![this.circularIndexUtil!.getIndex()]; if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let weaponLayerArray: StaticArray<WeaponLayer | null> | null = JArrays.get(this.getWeaponLayerArrays(size), this.circularIndexUtil!.getIndex()); if (JThrowable.pending !== null) return null;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return null;
         return weaponLayerArray;
     }

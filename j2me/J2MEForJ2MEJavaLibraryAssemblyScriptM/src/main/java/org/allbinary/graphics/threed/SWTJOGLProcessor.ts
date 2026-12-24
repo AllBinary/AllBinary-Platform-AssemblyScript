@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (SWTJOGLProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); SWTJOGLProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SWTJOGLProcessor.jclinitDone = true;
         SWTJOGLProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -123,24 +126,28 @@
     
 
     charWidth(font: Font | null, ch: u16): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     charsWidth(font: Font | null, ch: StaticArray<u16> | null, offset: i32, length: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     stringWidth(font: Font | null, str: string | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     substringWidth(font: Font | null, str: string | null, offset: i32, len: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }

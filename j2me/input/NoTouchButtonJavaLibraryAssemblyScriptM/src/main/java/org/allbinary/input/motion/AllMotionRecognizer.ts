@@ -29,6 +29,7 @@
     
 
     jinit_AllMotionRecognizer_0(): AllMotionRecognizer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AllMotionRecognizer();
         this.id = AllMotionRecognizer.index++;

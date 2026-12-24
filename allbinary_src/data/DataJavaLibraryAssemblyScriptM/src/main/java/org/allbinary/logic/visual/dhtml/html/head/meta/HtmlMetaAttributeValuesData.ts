@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (HtmlMetaAttributeValuesData.jclinitDone) return;
+        const jsaved = JThrowable.take(); HtmlMetaAttributeValuesData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HtmlMetaAttributeValuesData.jclinitDone = true;
         HtmlMetaAttributeValuesData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_HtmlMetaAttributeValuesData_0(): HtmlMetaAttributeValuesData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HtmlMetaAttributeValuesData();
         return this;

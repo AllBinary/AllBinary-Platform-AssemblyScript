@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (StdUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); StdUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StdUtil.jclinitDone = true;
         StdUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -68,21 +71,25 @@
     
 
     createStack(): ABStack | null {
+        if (JThrowable.pending !== null) return null;
         return new ABStack().jinit_ABStack_0();
     }
     
 
     createVector(): ABVector | null {
+        if (JThrowable.pending !== null) return null;
         return new ABVector().jinit_ABVector_0();
     }
     
 
     createHashtable(): ABHashtable | null {
+        if (JThrowable.pending !== null) return null;
         return new ABHashtable().jinit_ABHashtable_0();
     }
     
 
     createHashMap(): ABHashMap | null {
+        if (JThrowable.pending !== null) return null;
         return new ABHashMap().jinit_ABHashMap_0();
     }
 }

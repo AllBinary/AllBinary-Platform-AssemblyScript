@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GameOptionsFormFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameOptionsFormFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameOptionsFormFactory.jclinitDone = true;
         GameOptionsFormFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_GameOptionsFormFactory_0(): GameOptionsFormFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameOptionsFormFactory();
         return this;
@@ -65,9 +69,10 @@
     
 
     init(commandListener: CommandListener | null, title: string | null, backgrounBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): CommandForm | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return new GameOptionsForm().jinit_GameOptionsForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = new GameOptionsForm().jinit_GameOptionsForm_4(commandListener, title, backgrounBasicColor, foregroundBasicColor); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.INIT, e); if (JThrowable.pending !== null) return null;

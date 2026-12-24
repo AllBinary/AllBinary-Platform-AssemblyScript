@@ -30,8 +30,9 @@
     
 
     static removeAllListeners(): void {
-        UpGameKeyEventHandler.getInstance()!.removeAllListeners(); if (JThrowable.pending !== null) return;
-        DownGameKeyEventHandler.getInstance()!.removeAllListeners(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<UpGameKeyEventHandler | null>(UpGameKeyEventHandler.getInstance()).removeAllListeners(); if (JThrowable.pending !== null) return;
+        jnp<DownGameKeyEventHandler | null>(DownGameKeyEventHandler.getInstance()).removeAllListeners(); if (JThrowable.pending !== null) return;
     }
 }
 

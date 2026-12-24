@@ -30,8 +30,9 @@
     
 
     jinit_CommandTextItem_5(command: Command | null, layout: i32, altText: string | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): CommandTextItem {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ABTextItem_5(command!.getLabel(), layout, altText, backgroundBasicColor, foregroundBasicColor);
-        this.jfields_CommandTextItem();
+        this.jfields_CommandTextItem(); if (JThrowable.pending !== null) return this;
         this.command = command;
         return this;
     }

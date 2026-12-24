@@ -25,17 +25,19 @@
     
 
     jinit_RectangleCollisionPointUtil_0(): RectangleCollisionPointUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static allPointsInside(rectX1: i32, rectY1: i32, rectX2: i32, rectY2: i32, list: BasicArrayList | null): bool {
+        if (JThrowable.pending !== null) return false;
         let rectangleCollisionUtil: RectangleCollisionUtil | null = RectangleCollisionUtil.getInstance(); if (JThrowable.pending !== null) return false;
         let point: GPoint | null = null;
-        for (let index: i32 = list!.size(); --index >= 0; ) {
-            point = changetype<GPoint | null>(list!.objectArray![index]);
-            if (!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point!.getX(), point!.getY())) {
+        for (let index: i32 = list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            point = changetype<GPoint | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return false;
+            if (!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point!.getX(), point!.getY())) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -44,11 +46,12 @@
     
 
     static allPointsInsideCell(rectX1: i32, rectY1: i32, rectX2: i32, rectY2: i32, list: BasicArrayList | null, xCellSize: i32, yCellSize: i32): bool {
+        if (JThrowable.pending !== null) return false;
         let rectangleCollisionUtil: RectangleCollisionUtil | null = RectangleCollisionUtil.getInstance(); if (JThrowable.pending !== null) return false;
         let point: GPoint | null = null;
-        for (let index: i32 = list!.size(); --index >= 0; ) {
-            point = changetype<GPoint | null>(list!.objectArray![index]);
-            if (!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point!.getX() * xCellSize, point!.getY() * yCellSize)) {
+        for (let index: i32 = list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
+            point = changetype<GPoint | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return false;
+            if (!rectangleCollisionUtil!.isInside(rectX1, rectY1, rectX2, rectY2, point!.getX() * xCellSize, point!.getY() * yCellSize)) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;

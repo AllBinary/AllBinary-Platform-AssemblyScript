@@ -34,6 +34,7 @@
     
 
     jinit_VectorInfo_4(width: i32, height: i32, points: StaticArray<StaticArray<i32> | null> | null, totalFrames: i32): VectorInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_VectorInfo();
         this.width = width;
@@ -50,6 +51,7 @@
     
 
     setWidth(width: i32): void {
+        if (JThrowable.pending !== null) return;
         this.width = width;
     }
     
@@ -60,6 +62,7 @@
     
 
     setHeight(height: i32): void {
+        if (JThrowable.pending !== null) return;
         this.height = height;
     }
     
@@ -70,6 +73,7 @@
     
 
     setPoints(points: StaticArray<StaticArray<i32> | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.points = points;
     }
     
@@ -80,6 +84,7 @@
     
 
     setTotalFrames(totalFrames: i32): void {
+        if (JThrowable.pending !== null) return;
         this.totalFrames = totalFrames;
     }
 }

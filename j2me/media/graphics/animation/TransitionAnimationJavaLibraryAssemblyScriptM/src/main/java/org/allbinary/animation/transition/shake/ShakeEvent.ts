@@ -23,6 +23,7 @@
     
 
     jinit_ShakeEvent_0(): ShakeEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

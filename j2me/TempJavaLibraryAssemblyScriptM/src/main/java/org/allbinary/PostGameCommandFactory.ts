@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (PostGameCommandFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PostGameCommandFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PostGameCommandFactory.jclinitDone = true;
         PostGameCommandFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,6 +52,7 @@
     
 
     static getInstance(): PostGameCommandFactory | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

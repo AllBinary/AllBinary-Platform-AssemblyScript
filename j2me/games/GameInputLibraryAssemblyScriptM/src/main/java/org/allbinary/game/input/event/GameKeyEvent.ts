@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (GameKeyEvent.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameKeyEvent.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameKeyEvent.jclinitDone = true;
         GameKeyEvent.jclinit_NONE(); if (JThrowable.pending !== null) return;
     }
@@ -41,7 +44,7 @@
         GameKeyEvent.jv_NONE = value;
     }
     static jclinit_NONE(): void {
-        GameKeyEvent.jv_NONE = new GameKeyEvent().jinit_GameKeyEvent_6(NullUtil.getInstance()!.NULL_OBJECT, -1, -1, -1, -1, false);
+        GameKeyEvent.jv_NONE = new GameKeyEvent().jinit_GameKeyEvent_6(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT, -1, -1, -1, -1, false);
     }
     sourceId: i32 = 0;
     repeated: bool = false;
@@ -59,11 +62,13 @@
     
 
     static createEvent(anyType: Object | null, sourceId: i32, key: i32): GameKeyEvent | null {
+        if (JThrowable.pending !== null) return null;
         return new GameKeyEvent().jinit_GameKeyEvent_6(anyType, sourceId, 0, 0, key, false);
     }
     
 
     jinit_GameKeyEvent_6(anyType: Object | null, sourceId: i32, originalKey: i32, gameActionKey: i32, key: i32, repeated: bool): GameKeyEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_GameKeyEvent();
         this.sourceId = sourceId;
@@ -76,11 +81,13 @@
     
 
     init(anyType: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.setSource(anyType); if (JThrowable.pending !== null) return;
     }
     
 
     setRepeatEvents(repeated: bool): void {
+        if (JThrowable.pending !== null) return;
         this.repeated = repeated;
     }
     
@@ -96,6 +103,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("\nKey: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(this.getKey()); if (JThrowable.pending !== null) return null;
@@ -109,6 +117,7 @@
     
 
     setOriginalKey(originalKey: i32): void {
+        if (JThrowable.pending !== null) return;
         this.originalKey = originalKey;
     }
     
@@ -119,6 +128,7 @@
     
 
     setGameActionKey(gameActionKey: i32): void {
+        if (JThrowable.pending !== null) return;
         this.gameActionKey = gameActionKey;
     }
     

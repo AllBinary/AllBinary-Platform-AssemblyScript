@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PropertyInitUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); PropertyInitUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PropertyInitUtil.jclinitDone = true;
         PropertyInitUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,9 +54,10 @@
     
 
     static getInstance1(value: i32): PropertyInitUtil | null {
+        if (JThrowable.pending !== null) return null;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return null;
-        logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("PropertyInitUtil: ")!.appendint(value)), logUtil, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return null;
+        logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("PropertyInitUtil: ")).appendint(value)), logUtil, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return null;
         return PropertyInitUtil.instance;
     }
 }

@@ -26,20 +26,23 @@
     
 
     jinit_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_0(): TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_1("OpenGL TouchButton Animations");
         return this;
     }
     
 
     init(level: i32): void {
+        if (JThrowable.pending !== null) return;
         super.initImageCache(OpenGLImageCacheFactory.getInstance(), level); if (JThrowable.pending !== null) return;
     }
     
 
     isFeature(): bool {
-        if (Features.getInstance()!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
+        if (JThrowable.pending !== null) return false;
+        if (jnp<Features | null>(Features.getInstance()).isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NoPlayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoPlayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoPlayer.jclinitDone = true;
         NoPlayer.jclinit_NO_PLAYER(); if (JThrowable.pending !== null) return;
     }
@@ -45,6 +48,7 @@
     
 
     jinit_NoPlayer_0(): NoPlayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicPlayer_0();
         return this;
     }
@@ -55,11 +59,13 @@
     
 
     getContentType(): string | null {
-        return StringUtil.getInstance()!.NULL_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING;
     }
     
 
     getControl(controlType: string | null): Control | null {
+        if (JThrowable.pending !== null) return null;
         return new NullControl().jinit_NullControl_0();
     }
     

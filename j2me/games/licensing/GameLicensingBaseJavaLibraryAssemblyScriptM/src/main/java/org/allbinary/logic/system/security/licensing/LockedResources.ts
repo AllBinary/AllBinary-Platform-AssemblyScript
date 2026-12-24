@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LockedResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); LockedResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LockedResources.jclinitDone = true;
         LockedResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

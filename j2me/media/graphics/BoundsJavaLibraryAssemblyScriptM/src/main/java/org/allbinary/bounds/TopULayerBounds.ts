@@ -24,19 +24,21 @@
     
 
     jinit_TopULayerBounds_1(rectangle: Rectangle | null): TopULayerBounds {
+        if (JThrowable.pending !== null) return this;
         super.jinit_LayerBounds_1(rectangle);
         return this;
     }
     
 
     visit(boundsVisitorInterface: BoundsVisitorInterface | null): void {
-        if (boundsVisitorInterface!.getX() > this.rectangle!.getMaxX()) {
+        if (JThrowable.pending !== null) return;
+        if (boundsVisitorInterface!.getX() > this.rectangle!.getMaxX()) { if (JThrowable.pending !== null) return;
             boundsVisitorInterface!.maxX(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (boundsVisitorInterface!.getX() < this.rectangle!.getPoint()!.getX()) {
+        if (boundsVisitorInterface!.getX() < jnp(this.rectangle!.getPoint()).getX()) { if (JThrowable.pending !== null) return;
             boundsVisitorInterface!.minX(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
-        if (boundsVisitorInterface!.getY() < this.rectangle!.getPoint()!.getY()) {
+        if (boundsVisitorInterface!.getY() < jnp(this.rectangle!.getPoint()).getY()) { if (JThrowable.pending !== null) return;
             boundsVisitorInterface!.minY(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

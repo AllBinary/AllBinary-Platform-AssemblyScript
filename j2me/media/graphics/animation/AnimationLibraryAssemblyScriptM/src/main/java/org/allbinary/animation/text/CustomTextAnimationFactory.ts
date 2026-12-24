@@ -41,7 +41,7 @@
     jfields_CustomTextAnimationFactory(): void {
     this.logUtil = LogUtil.getInstance();
     
-    this.basicColor = BasicColorFactory.getInstance()!.BLACK;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK;
     
     
     this.dx = 0;
@@ -52,6 +52,7 @@
     
 
     static createDXY(text: string | null, fontSize: i32, dx: i32, dy: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): CustomTextAnimationFactory | null {
+        if (JThrowable.pending !== null) return null;
         let customTextAnimationFactory: CustomTextAnimationFactory | null = new CustomTextAnimationFactory().jinit_CustomTextAnimationFactory_3(text, fontSize, animationBehaviorFactory); if (JThrowable.pending !== null) return null;
         customTextAnimationFactory!.dx = dx;
         customTextAnimationFactory!.dy = dy;
@@ -60,24 +61,26 @@
     
 
     jinit_CustomTextAnimationFactory_3(text: string | null, fontSize: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): CustomTextAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CustomTextAnimationFactory();
-        this.scaleProperties = new ScaleProperties().jinit_ScaleProperties_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new ScaleProperties().jinit_ScaleProperties_0(); if (JThrowable.pending !== null) return this; this.scaleProperties = jt; }; if (JThrowable.pending !== null) return this;
         this.text = text;
-        this.scaleProperties!.scaleHeight = fontSize - (fontSize / 4);
+        this.scaleProperties!.scaleHeight = fontSize - (fontSize / 4); if (JThrowable.pending !== null) return this;
         this.initScaleHeight = this.scaleProperties!.scaleHeight;
         this.animationBehaviorFactory = animationBehaviorFactory;
-        this.font = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.initScaleHeight); if (JThrowable.pending !== null) return this;
+        { const jt = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, this.initScaleHeight); if (JThrowable.pending !== null) return this; this.font = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let customTextAnimation: CustomTextAnimation | null = null;
         if (this.dx != 0 || this.dy != 0) {
-            customTextAnimation = new AdjustCustomTextAnimation().jinit_AdjustCustomTextAnimation_5(this.text, this.scaleProperties!.scaleHeight, this.dx, this.dy, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null;
+            { const jt = new AdjustCustomTextAnimation().jinit_AdjustCustomTextAnimation_5(this.text, this.scaleProperties!.scaleHeight, this.dx, this.dy, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null; customTextAnimation = jt; }; if (JThrowable.pending !== null) return null;
         } else {
-            customTextAnimation = new CustomTextAnimation().jinit_CustomTextAnimation_3(this.text, this.scaleProperties!.scaleHeight, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null;
+            { const jt = new CustomTextAnimation().jinit_CustomTextAnimation_3(this.text, this.scaleProperties!.scaleHeight, this.animationBehaviorFactory!.getOrCreateInstance()); if (JThrowable.pending !== null) return null; customTextAnimation = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         customTextAnimation!.setBasicColorP(this.basicColor); if (JThrowable.pending !== null) return null;
         return customTextAnimation;
@@ -89,11 +92,13 @@
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.font!.stringWidth(this.text);
     }
     
 
     getHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.font!.getHeight();
     }
 }

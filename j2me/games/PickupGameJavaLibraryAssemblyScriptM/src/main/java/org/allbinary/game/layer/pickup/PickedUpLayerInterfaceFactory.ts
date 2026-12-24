@@ -34,6 +34,7 @@
     
 
     jinit_PickedUpLayerInterfaceFactory_3(pickeUpLayerType: PickedUpLayerType | null, iconLayer: IconLayer | null, animationInterface: Animation | null): PickedUpLayerInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PickedUpLayerInterfaceFactoryBase_0();
         this.jfields_PickedUpLayerInterfaceFactory();
         this.pickedUpLayerType = pickeUpLayerType;

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (XslData.jclinitDone) return;
+        const jsaved = JThrowable.take(); XslData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         XslData.jclinitDone = true;
         XslData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_XslData_0(): XslData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_XslData();
         return this;

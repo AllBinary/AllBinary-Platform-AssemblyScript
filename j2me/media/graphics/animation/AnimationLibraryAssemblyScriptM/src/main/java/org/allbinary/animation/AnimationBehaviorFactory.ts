@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AnimationBehaviorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnimationBehaviorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnimationBehaviorFactory.jclinitDone = true;
         AnimationBehaviorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     getOrCreateInstance(): AnimationBehavior | null {
+        if (JThrowable.pending !== null) return null;
         return AnimationBehavior.getInstance();
     }
 }

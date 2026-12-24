@@ -32,49 +32,52 @@
     
 
     jinit_DatabaseEncoder_0(): DatabaseEncoder {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static encode(value: StaticArray<i8> | null): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let array: StaticArray<i8> | null = value;
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) break;
-            for (let index: i32 = 0; index < array!.length; index++) {
-                stringBuffer!.append(JObject.jtoString(new JByte().jinit_JByte_1(array![index]))); if (JThrowable.pending !== null) break;
-                if (index < array!.length - 1) {
-                    stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) break;
+            for (let index: i32 = 0; (index < JArrays.len(array)) && JThrowable.pending === null; index++) {
+                { const jarg1 = JObject.jtoString(new JByte().jinit_JByte_1(JArrays.getn(array, index))); if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
+                if (index < JArrays.len(array) - 1) { if (JThrowable.pending !== null) break;
+                    { const jarg1 = jnn(CommonSeps.getInstance()).SPACE; if (JThrowable.pending !== null) break; jnn(stringBuffer).append(jarg1); } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            return JObject.jtoString(stringBuffer);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, "DatabaseEncoder", "decode", e); if (JThrowable.pending !== null) return null;
-            return StringUtil.getInstance()!.EMPTY_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     static decode(value: string | null): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let tokenizer: Tokenizer | null = new Tokenizer().jinit_Tokenizer_1(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) break;
-            let vector: BasicArrayList | null = tokenizer!.getTokensFromString(value, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) break;
-            let size: i32 = vector!.size(); if (JThrowable.pending !== null) break;
+            let tokenizer: Tokenizer | null = new Tokenizer().jinit_Tokenizer_1(jnn(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) break;
+            let vector: BasicArrayList | null = jnn(tokenizer).getTokensFromString(value, new BasicArrayListD().jinit_BasicArrayListD_0()); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(vector).size(); if (JThrowable.pending !== null) break;
             let decode: StaticArray<i8> | null = new StaticArray<i8>(size);
             let byteOfData: string | null = null;
             for (let index: i32 = 0; index < size; index++) {
-                byteOfData = changetype<string | null>(vector!.objectArray![index]);
-                decode![index] = JByte.parseByte1(byteOfData); if (JThrowable.pending !== null) break;
+                { const jt = changetype<string | null>(JArrays.getn(jnn(vector).objectArray, index)); if (JThrowable.pending !== null) break; byteOfData = jt; }; if (JThrowable.pending !== null) break;
+                JArrays.putn(decode, index, JByte.parseByte1(byteOfData)); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return decode;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             PreLogUtil.putSE(commonStrings!.EXCEPTION, "DatabaseEncoder", "decode", e); if (JThrowable.pending !== null) return null;
-            return NullUtil.getInstance()!.NULL_BYTE_ARRAY;
+            return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

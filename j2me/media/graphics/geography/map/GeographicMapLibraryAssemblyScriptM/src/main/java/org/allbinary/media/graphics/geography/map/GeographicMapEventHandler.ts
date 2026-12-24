@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (GeographicMapEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapEventHandler.jclinitDone = true;
         GeographicMapEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     jinit_GeographicMapEventHandler_0(): GeographicMapEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         this.jfields_GeographicMapEventHandler();
         return this;
@@ -66,32 +70,36 @@
     
 
     addListener(gameLayer: AllBinaryGameLayer | null): void {
-        if (!this.list!.contains(gameLayer)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(gameLayer)) { if (JThrowable.pending !== null) return;
             this.list!.add(gameLayer); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     fireEvent_0(): void {
-        for (let index: i32 = this.list!.size(); --index >= 0; ) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
             do {
-                let gameLayer: AllBinaryGameLayer | null = changetype<AllBinaryGameLayer | null>(this.list!.get(index)); if (JThrowable.pending !== null) break;
-                gameLayer!.move(); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let gameLayer: AllBinaryGameLayer | null = changetype<AllBinaryGameLayer | null>(jnn(this.list).get(index)); if (JThrowable.pending !== null) break;
+                jnn(gameLayer).move(); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

@@ -30,6 +30,7 @@
     
 
     jinit_InputMappingEvent_1(anyType: Object | null): InputMappingEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_InputMappingEvent();
         return this;
@@ -37,6 +38,7 @@
     
 
     setInputToGameKeyMapping(inputToGameKeyMapping: InputToGameKeyMapping | null): void {
+        if (JThrowable.pending !== null) return;
         this.inputToGameKeyMapping = inputToGameKeyMapping;
     }
     

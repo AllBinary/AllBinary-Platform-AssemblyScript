@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (PtsDamageFloaters.jclinitDone) return;
+        const jsaved = JThrowable.take(); PtsDamageFloaters.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PtsDamageFloaters.jclinitDone = true;
         PtsDamageFloaters.jclinit_basicColorArrayIndexer(); if (JThrowable.pending !== null) return;
     }
@@ -50,7 +53,7 @@
         PtsDamageFloaters.jv_basicColorArrayIndexer = value;
     }
     static jclinit_basicColorArrayIndexer(): void {
-        PtsDamageFloaters.jv_basicColorArrayIndexer = new BasicColorArrayIndexer().jinit_BasicColorArrayIndexer_1(StaticArray.fromArray<BasicColor | null>([BasicColorFactory.getInstance()!.WHITE, BasicColorFactory.getInstance()!.RED, BasicColorFactory.getInstance()!.YELLOW, BasicColorFactory.getInstance()!.BLUE]));
+        PtsDamageFloaters.jv_basicColorArrayIndexer = new BasicColorArrayIndexer().jinit_BasicColorArrayIndexer_1(StaticArray.fromArray<BasicColor | null>([jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).YELLOW, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLUE]));
     }
     basicSetColorUtil: BasicColorSetUtil | null = null;
     layerInterface: AllBinaryLayer | null = null;
@@ -74,39 +77,42 @@
     
 
     jinit_PtsDamageFloaters_1(layerInterface: AllBinaryLayer | null): PtsDamageFloaters {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DamageFloaters_0();
         this.jfields_PtsDamageFloaters();
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(100000); if (JThrowable.pending !== null) return this;
+        { const jt = PrimitiveLongUtil.createPowerOfTen(100000); if (JThrowable.pending !== null) return this; this.primitiveLongUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.layerInterface = layerInterface;
-        let CHAR_ARRAY: StaticArray<u16> | null = CharArrayFactory.getInstance()!.getZeroCharArray(); if (JThrowable.pending !== null) return this;
+        let CHAR_ARRAY: StaticArray<u16> | null = jnp<CharArrayFactory | null>(CharArrayFactory.getInstance()).getZeroCharArray(); if (JThrowable.pending !== null) return this;
         for (let index: i32 = this.lastDamageString!.length - 1; index >= 0; index--) {
-            this.lastDamageString![index] = CHAR_ARRAY;
-        }
+            JArrays.put(this.lastDamageString, index, CHAR_ARRAY); if (JThrowable.pending !== null) return this;
+        } if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     add(damage: i32): void {
+        if (JThrowable.pending !== null) return;
         let index: i32 = this.circularIndexUtil!.getIndex(); if (JThrowable.pending !== null) return;
-        this.lastDamage![index] = damage;
-        this.lastDamageString![index] = this.primitiveLongUtil!.getCharArray(this.lastDamage![index]); if (JThrowable.pending !== null) return;
-        this.lastDamageStringSizeArray![index] = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+        JArrays.put(this.lastDamage, index, damage); if (JThrowable.pending !== null) return;
+        JArrays.put(this.lastDamageString, index, this.primitiveLongUtil!.getCharArray(JArrays.get(this.lastDamage, index))); if (JThrowable.pending !== null) return;
+        JArrays.put(this.lastDamageStringSizeArray, index, this.primitiveLongUtil!.getCurrentTotalDigits()); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let viewPosition: ViewPositionBase | null = this.layerInterface!.getViewPosition(); if (JThrowable.pending !== null) return;
         let x: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) return;
         let y: i32 = viewPosition!.getY(); if (JThrowable.pending !== null) return;
         for (let index: i32 = this.lastDamage!.length - 1; index >= 0; index--) {
-            if (this.lastDamage![index] != 0) {
+            if (JArrays.get(this.lastDamage, index) != 0) { if (JThrowable.pending !== null) return;
                 let delta: i32 = 10 * (index + 2);
                 this.basicSetColorUtil!.setBasicColorP(graphics, PtsDamageFloaters.basicColorArrayIndexer!.get()); if (JThrowable.pending !== null) return;
-                graphics!.drawChars(this.lastDamageString![index], 0, this.lastDamageStringSizeArray![index], x - this.myRandomFactory!.getNextInt(delta), y - delta, 0); if (JThrowable.pending !== null) return;
+                graphics!.drawChars(JArrays.get(this.lastDamageString, index), 0, JArrays.get(this.lastDamageStringSizeArray, index), x - this.myRandomFactory!.getNextInt(delta), y - delta, 0); if (JThrowable.pending !== null) return;
                 PtsDamageFloaters.basicColorArrayIndexer!.next(); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.lastDamage![index] = 0;
+            JArrays.put(this.lastDamage, index, 0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

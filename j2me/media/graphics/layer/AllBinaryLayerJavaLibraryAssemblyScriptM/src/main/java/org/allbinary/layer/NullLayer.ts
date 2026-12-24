@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullLayer.jclinitDone = true;
         NullLayer.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,6 +52,7 @@
     
 
     jinit_NullLayer_0(): NullLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Layer_2(0, 0);
         return this;
     }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LicenseStupidTimerFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LicenseStupidTimerFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LicenseStupidTimerFactory.jclinitDone = true;
         LicenseStupidTimerFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

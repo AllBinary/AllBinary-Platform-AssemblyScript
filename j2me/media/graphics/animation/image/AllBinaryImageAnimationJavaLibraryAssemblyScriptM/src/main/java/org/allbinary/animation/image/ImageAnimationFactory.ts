@@ -28,20 +28,23 @@
     
 
     static createFactory(image: Image | null): ImageAnimationFactory | null {
+        if (JThrowable.pending !== null) return null;
         return new ImageAnimationFactory().jinit_ImageAnimationFactory_6(image, image!.getWidth(), image!.getHeight(), 0, 0, AnimationBehaviorFactory.getInstance());
     }
     
 
     jinit_ImageAnimationFactory_6(image: Image | null, width: i32, height: i32, dx: i32, dy: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): ImageAnimationFactory {
-        super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance(), width, height, dx, dy, animationBehaviorFactory);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance(), width, height, dx, dy, animationBehaviorFactory); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let scaledImage: Image | null = this.animationFactoryImageScaleUtil!.createImage(this.getImage(), this.animationFactoryInitializationVisitor!.width, this.animationFactoryInitializationVisitor!.height, this.scaleProperties!.scaleWidth, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
         let openGLUtil: OpenGLUtil | null = OpenGLUtil.getInstance(); if (JThrowable.pending !== null) return null;
-        scaledImage = openGLUtil!.addImage(scaledImage); if (JThrowable.pending !== null) return null;
+        { const jt = openGLUtil!.addImage(scaledImage); if (JThrowable.pending !== null) return null; scaledImage = jt; }; if (JThrowable.pending !== null) return null;
         if (this.animationFactoryInitializationVisitor!.dx != 0 || this.animationFactoryInitializationVisitor!.dy != 0) {
             this.animationFactoryImageScaleUtil!.processAdjust(this); if (JThrowable.pending !== null) return null;
             return new AdjustedImageAnimation().jinit_AdjustedImageAnimation_4(scaledImage, this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());

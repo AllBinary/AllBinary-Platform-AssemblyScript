@@ -35,6 +35,7 @@
     
 
     jinit_CellPosition_4(column: i32, row: i32, columns: i32, rows: i32): CellPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_V_0();
         this.jfields_CellPosition();
         this.column = column;
@@ -55,16 +56,19 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return CellPosition.toStringColRow(this.getColumn(), this.getRow());
     }
     
 
     static toStringCellPosition(basicGeographicMapCellPosition: CellPosition | null): string | null {
+        if (JThrowable.pending !== null) return null;
         return CellPosition.toStringColRow(basicGeographicMapCellPosition!.getColumn(), basicGeographicMapCellPosition!.getRow());
     }
     
 
     static toStringColRow(i_column: i32, i_row: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(commonSeps!.PARENTHESIS_OPEN); if (JThrowable.pending !== null) return null;

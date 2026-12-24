@@ -37,6 +37,7 @@
     
 
     jinit_StreetAddressData_0(): StreetAddressData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

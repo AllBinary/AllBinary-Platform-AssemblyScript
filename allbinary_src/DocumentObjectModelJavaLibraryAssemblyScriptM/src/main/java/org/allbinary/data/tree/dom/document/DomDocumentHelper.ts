@@ -29,12 +29,14 @@
     
 
     jinit_DomDocumentHelper_0(): DomDocumentHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static init(): void {
+        if (JThrowable.pending !== null) return;
         let commonPhoneStrings: CommonPhoneStrings | null = CommonPhoneStrings.getInstance(); if (JThrowable.pending !== null) return;
         JSystem.setProperty("jdk.xml.maxElementDepth", commonPhoneStrings!.ZERO); if (JThrowable.pending !== null) return;
         JSystem.setProperty("jdk.xml.xpathExprOpLimit", commonPhoneStrings!.ZERO); if (JThrowable.pending !== null) return;
@@ -46,12 +48,13 @@
     
 
     static create_0(): Document | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let factory: DocumentBuilderFactory | null = DocumentBuilderFactory.newInstance(); if (JThrowable.pending !== null) break;
-            let builder: DocumentBuilder | null = factory!.newDocumentBuilder(); if (JThrowable.pending !== null) break;
-            let document: Document | null = builder!.newDocument(); if (JThrowable.pending !== null) break;
+            let builder: DocumentBuilder | null = jnn(factory).newDocumentBuilder(); if (JThrowable.pending !== null) break;
+            let document: Document | null = jnn(builder).newDocument(); if (JThrowable.pending !== null) break;
             return document;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             return null;
         } if (JThrowable.pending !== null) return null;
@@ -60,12 +63,13 @@
     
 
     static create_1_InputStream(inputStream: JInputStream | null): Document | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let factory: DocumentBuilderFactory | null = DocumentBuilderFactory.newInstance(); if (JThrowable.pending !== null) break;
-            let builder: DocumentBuilder | null = factory!.newDocumentBuilder(); if (JThrowable.pending !== null) break;
-            let document: Document | null = builder!.parse(inputStream); if (JThrowable.pending !== null) break;
+            let builder: DocumentBuilder | null = jnn(factory).newDocumentBuilder(); if (JThrowable.pending !== null) break;
+            let document: Document | null = jnn(builder).parse(inputStream); if (JThrowable.pending !== null) break;
             return document;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
         } if (JThrowable.pending !== null) return null;
@@ -74,12 +78,13 @@
     
 
     static create_1_String(xmlString: string | null): Document | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let factory: DocumentBuilderFactory | null = DocumentBuilderFactory.newInstance(); if (JThrowable.pending !== null) break;
-            let builder: DocumentBuilder | null = factory!.newDocumentBuilder(); if (JThrowable.pending !== null) break;
-            let document: Document | null = builder!.parse(new JStringBufferInputStream().jinit_JStringBufferInputStream_1(xmlString)); if (JThrowable.pending !== null) break;
+            let builder: DocumentBuilder | null = jnn(factory).newDocumentBuilder(); if (JThrowable.pending !== null) break;
+            let document: Document | null = jnn(builder).parse(new JStringBufferInputStream().jinit_JStringBufferInputStream_1(xmlString)); if (JThrowable.pending !== null) break;
             return document;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
         } if (JThrowable.pending !== null) return null;

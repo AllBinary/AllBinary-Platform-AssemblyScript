@@ -29,12 +29,13 @@
     lockedIndex: i32 = 0;
 
     jfields_LockablePaintable(): void {
-    this.animation = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()!.get(LockedResources.getInstance()!.LOCKED_DEMO_GAME_FEATURE_RESOURCE)!.getInstance1(0);
+    this.animation = jnp<AnimationInterfaceFactoryInterface | null>(jnp<FeaturedAnimationInterfaceFactoryInterfaceFactory | null>(FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance()).get(jnp<LockedResources | null>(LockedResources.getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE)).getInstance1(0);
     
     }
     
 
     jinit_LockablePaintable_1(lockedIndex: i32): LockablePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ItemPaintable_0();
         this.jfields_LockablePaintable();
         this.lockedIndex = lockedIndex;
@@ -43,8 +44,9 @@
     
 
     paint(graphics: Graphics | null, currentIndex: i32, x: i32, y: i32): void {
-        if (LockedUtil.getInstance()!.isLocked() && currentIndex >= this.getLockedIndex()) {
-            this.getAnimation()!.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (jnp<LockedUtil | null>(LockedUtil.getInstance()).isLocked() && currentIndex >= this.getLockedIndex()) { if (JThrowable.pending !== null) return;
+            jnp(this.getAnimation()).paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

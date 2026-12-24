@@ -24,18 +24,21 @@
     
 
     jinit_PrimitiveIntUtil_0(): PrimitiveIntUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static getArrayInstance(): StaticArray<i32> | null {
-        return NullUtil.getInstance()!.NULL_INT_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY;
     }
     
 
     static getTwoDimensionalArrayInstance(): StaticArray<StaticArray<i32> | null> | null {
-        return NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY_ARRAY;
     }
 }
 

@@ -32,6 +32,7 @@
     
 
     static getVector(nodeList: NodeList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let vector: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         let size: i32 = nodeList!.getLength(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {

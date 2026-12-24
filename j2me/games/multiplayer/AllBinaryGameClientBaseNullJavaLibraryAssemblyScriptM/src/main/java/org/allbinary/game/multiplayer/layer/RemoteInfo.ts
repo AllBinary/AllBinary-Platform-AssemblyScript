@@ -18,6 +18,9 @@
 
     static jclinit(): void {
         if (RemoteInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); RemoteInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RemoteInfo.jclinitDone = true;
         RemoteInfo.jclinit_REMOTE_INFO(); if (JThrowable.pending !== null) return;
     }
@@ -32,11 +35,12 @@
         RemoteInfo.jv_REMOTE_INFO = value;
     }
     static jclinit_REMOTE_INFO(): void {
-        RemoteInfo.jv_REMOTE_INFO = new RemoteInfo().jinit_RemoteInfo_4(StringUtil.getInstance()!.EMPTY_STRING, -1, -1, RemoteInfo.NEW_PLAYER_ID);
+        RemoteInfo.jv_REMOTE_INFO = new RemoteInfo().jinit_RemoteInfo_4(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, -1, -1, RemoteInfo.NEW_PLAYER_ID);
     }
     
 
     jinit_RemoteInfo_4(username: string | null, actorSessionId: i32, playerInputId: i32, id: i32): RemoteInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

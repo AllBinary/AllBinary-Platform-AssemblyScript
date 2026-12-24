@@ -32,16 +32,18 @@
     
 
     jinit_DemoGameMidlet_1(clientInformationFactory: ClientInformationFactory | null): DemoGameMidlet {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameMidlet_1(clientInformationFactory);
         return this;
     }
     
 
     isContinue(): bool {
+        if (JThrowable.pending !== null) return false;
         let hashtable: ABHashtable | null = this.getStartStateHashtable(); if (JThrowable.pending !== null) return false;
-        if (hashtable != null && hashtable!.size() > 0) {
+        if (hashtable != null && hashtable!.size() > 0) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -54,18 +56,21 @@
     
 
     createDemoGameCanvasRunnableInterface(): GameCanvasRunnableInterface | null {
+        if (JThrowable.pending !== null) return null;
         this.logUtil!.putF(this.commonStrings!.NOT_IMPLEMENTED, this, this.commonStrings!.CREATE); if (JThrowable.pending !== null) return null;
         return NullGameCanvasRunnable.NULL_GAME_CANVAS_RUNNABLE;
     }
     
 
     createGameCanvasRunnable(allBinaryGameLayerManager: AllBinaryGameLayerManager | null): GameCanvasRunnableInterface | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return null; }
         return null;
     }
     
 
     createGameCanvasRunnableInterface(): GameCanvasRunnableInterface | null {
+        if (JThrowable.pending !== null) return null;
         return this.createGameCanvasRunnable(this.createGameLayerManager());
     }
     
@@ -79,21 +84,23 @@
     
 
     setDemo(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, "setDemo"); if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
         progressCanvas!.start(); if (JThrowable.pending !== null) return;
-        PrimaryThreadPool.getInstance()!.runTask(new DemoRunnable().jinit_DemoRunnable_1(this)); if (JThrowable.pending !== null) return;
+        jnp<ThreadPool | null>(PrimaryThreadPool.getInstance()).runTask(new DemoRunnable().jinit_DemoRunnable_1(this)); if (JThrowable.pending !== null) return;
     }
     
 
     createGame(): void {
+        if (JThrowable.pending !== null) return;
         let CREATE_GAME: string | null = "createGame";
         this.logUtil!.putF(this.commonStrings!.START, this, CREATE_GAME); if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
         progressCanvas!.start(); if (JThrowable.pending !== null) return;
         let hashtable: ABHashtable | null = this.getStartStateHashtable(); if (JThrowable.pending !== null) return;
-        this.setStartStateHashtable(StdUtil.getInstance()!.NULL_TABLE); if (JThrowable.pending !== null) return;
-        PrimaryThreadPool.getInstance()!.runTask(new CreateGameRunnable().jinit_CreateGameRunnable_2(this, hashtable)); if (JThrowable.pending !== null) return;
+        this.setStartStateHashtable(jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE); if (JThrowable.pending !== null) return;
+        jnp<ThreadPool | null>(PrimaryThreadPool.getInstance()).runTask(new CreateGameRunnable().jinit_CreateGameRunnable_2(this, hashtable)); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.END, this, CREATE_GAME); if (JThrowable.pending !== null) return;
     }
     

@@ -30,14 +30,15 @@
     removeable: JBoolean | null = null;
 
     jfields_GameNotificationEvent(): void {
-    this.string = StringUtil.getInstance()!.EMPTY_STRING;
+    this.string = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     
-    this.basicColor = BasicColorFactory.getInstance()!.BLACK;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK;
     
     }
     
 
     jinit_GameNotificationEvent_5(anyType: Object | null, string: string | null, seconds: JInteger | null, basicColor: BasicColor | null, permanent: JBoolean | null): GameNotificationEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         this.jfields_GameNotificationEvent();
         this.setString(string); if (JThrowable.pending !== null) return this;
@@ -69,11 +70,13 @@
     
 
     setString(string: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.string = string;
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
 }

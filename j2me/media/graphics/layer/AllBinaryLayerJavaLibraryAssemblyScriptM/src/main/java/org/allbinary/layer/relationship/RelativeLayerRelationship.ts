@@ -32,6 +32,7 @@
     
 
     jinit_RelativeLayerRelationship_3(layer: AllBinaryLayer | null, point: GPoint | null, typesAllowedList: BasicArrayList | null): RelativeLayerRelationship {
+        if (JThrowable.pending !== null) return this;
         super.jinit_RelativeRelationship_2(point, typesAllowedList);
         this.jfields_RelativeLayerRelationship();
         this.layer = layer;
@@ -40,16 +41,19 @@
     
 
     getX(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.layer!.getXP() + super.getX();
     }
     
 
     getY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.layer!.getYP() + super.getY();
     }
     
 
     getZ(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.layer!.getZP() + super.getZ();
     }
 }

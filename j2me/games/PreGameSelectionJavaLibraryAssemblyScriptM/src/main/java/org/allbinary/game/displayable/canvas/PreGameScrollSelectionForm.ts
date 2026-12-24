@@ -29,13 +29,15 @@
     
 
     jinit_PreGameScrollSelectionForm_5(title: string | null, items: StaticArray<ABCustomItem | null> | null, formPaintableFactory: ItemPaintableFactory | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): PreGameScrollSelectionForm {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ScrollCurrentSelectionForm_8(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor);
         return this;
     }
     
 
     init_1(rectangle: Rectangle | null): void {
-        super.init(rectangle, FormTypeFactory.getInstance()!.TEMP_HORIZONTAL_FORM); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        super.init(rectangle, jnp<FormTypeFactory | null>(FormTypeFactory.getInstance()).TEMP_HORIZONTAL_FORM); if (JThrowable.pending !== null) return;
     }
 }
 

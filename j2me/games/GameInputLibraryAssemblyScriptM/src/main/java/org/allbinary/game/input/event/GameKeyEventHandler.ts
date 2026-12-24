@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (GameKeyEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameKeyEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameKeyEventHandler.jclinitDone = true;
         GameKeyEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,6 +73,7 @@
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         this.pressGameKeyEventHandler!.removeAllListeners(); if (JThrowable.pending !== null) return;
         this.upGameKeyEventHandler!.removeAllListeners(); if (JThrowable.pending !== null) return;
         this.downGameKeyEventHandler!.removeAllListeners(); if (JThrowable.pending !== null) return;
@@ -77,14 +81,16 @@
     
 
     addListenerForPlayer(eventListenerInterface: EventListenerInterface | null, playerInputId: i32): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(eventListenerInterface), this, this.commonStrings!.ADD_LISTENER); if (JThrowable.pending !== null) return;
         this.pressGameKeyEventHandler!.addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
-        this.upGameKeyEventHandler!.getInstanceForPlayer(playerInputId)!.addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
-        this.downGameKeyEventHandler!.getInstanceForPlayer(playerInputId)!.addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
+        jnp<UpGameKeyEventHandlerBase | null>(this.upGameKeyEventHandler!.getInstanceForPlayer(playerInputId)).addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
+        jnp<DownGameKeyEventHandlerBase | null>(this.downGameKeyEventHandler!.getInstanceForPlayer(playerInputId)).addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     addListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(eventListenerInterface), this, this.commonStrings!.ADD_LISTENER); if (JThrowable.pending !== null) return;
         this.pressGameKeyEventHandler!.addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
         this.upGameKeyEventHandler!.addListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
@@ -93,6 +99,7 @@
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(eventListenerInterface), this, this.commonStrings!.REMOVE_LISTENER); if (JThrowable.pending !== null) return;
         this.pressGameKeyEventHandler!.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;
         this.upGameKeyEventHandler!.removeListenerSingleThreaded(eventListenerInterface); if (JThrowable.pending !== null) return;

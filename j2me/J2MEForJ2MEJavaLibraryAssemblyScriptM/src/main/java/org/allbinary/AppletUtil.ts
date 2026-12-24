@@ -23,6 +23,7 @@
     
 
     jinit_AppletUtil_0(): AppletUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

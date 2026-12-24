@@ -33,6 +33,7 @@
     
 
     jinit_SimultaneousCompoundIndexAnimation_2(animationInterfaceArray: StaticArray<IndexedAnimation | null> | null, animationBehavior: AnimationBehavior | null): SimultaneousCompoundIndexAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IndexedAnimation_1(animationBehavior);
         this.jfields_SimultaneousCompoundIndexAnimation();
         this.animationInterfaceArray = animationInterfaceArray;
@@ -41,37 +42,43 @@
     
 
     setFrame(frameIndex: i32): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.setFrame(frameIndex); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).setFrame(frameIndex); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     getFrame(): i32 {
-        return this.animationInterfaceArray![0]!.getFrame();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, 0)).getFrame();
     }
     
 
     getAnimationSize(): i32 {
-        return this.animationInterfaceArray![0]!.getAnimationSize();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, 0)).getAnimationSize();
     }
     
 
     getSize(): i32 {
-        return this.animationInterfaceArray![0]!.getSize();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, 0)).getSize();
     }
     
 
     previousFrame(): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.previousFrame(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).previousFrame(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     nextFrame(): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.nextFrame(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).nextFrame(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -81,27 +88,31 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     paintThreedXYZ(graphics: Graphics | null, x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.paintThreedXYZ(graphics, x, y, z); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).paintThreedXYZ(graphics, x, y, z); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     set(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = this.animationInterfaceArray!.length; --index >= 0; ) {
-            this.animationInterfaceArray![index]!.set(gl); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).set(gl); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
@@ -112,6 +123,7 @@
     
 
     setAnimationInterfaceArray(animationInterfaceArray: StaticArray<IndexedAnimation | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterfaceArray = animationInterfaceArray;
     }
 }

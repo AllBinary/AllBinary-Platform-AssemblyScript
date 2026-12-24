@@ -42,6 +42,7 @@
     
 
     jinit_AllBinaryMediaManager_0(): AllBinaryMediaManager {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -62,50 +63,55 @@
     
 
     static init(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
         let commonString: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         logUtil!.putF(commonString!.START, AllBinaryMediaManager.THIS, commonString!.INIT); if (JThrowable.pending !== null) return;
-        ProgressCanvasFactory.getInstance()!.addNormalPortion(50, "Media Manager"); if (JThrowable.pending !== null) return;
+        jnp(ProgressCanvasFactory.getInstance()).addNormalPortion(50, "Media Manager"); if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.init(); if (JThrowable.pending !== null) return;
     }
     
 
     static shutdown(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.stopAll(); if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.closeAll(); if (JThrowable.pending !== null) return;
-        TsUtil.getInstance()!.gc(); if (JThrowable.pending !== null) return;
+        jnp<TsUtil | null>(TsUtil.getInstance()).gc(); if (JThrowable.pending !== null) return;
     }
     
 
     static createPlayer(resource: string | null): Player | null {
-        if (JString.startsWith1(resource, Manager.TONE_DEVICE_LOCATOR)) {
-            return AllBinaryMediaManager.createPlayerFromInputStream(new JByteArrayInputStream().jinit_JByteArrayInputStream_1(NullUtil.getInstance()!.NULL_BYTE_ARRAY), AudioContentTypeDataFactory.getInstance()!.MIME_AUDIO_TONE!.getName());
-        } else if (Features.getInstance()!.isFeature(GameFeatureFactory.getInstance()!.SOUND)) {
+        if (JThrowable.pending !== null) return null;
+        if (resource != null && Manager.TONE_DEVICE_LOCATOR != null && JString.startsWith1(resource, Manager.TONE_DEVICE_LOCATOR)) { if (JThrowable.pending !== null) return null;
+            return AllBinaryMediaManager.createPlayerFromInputStream(new JByteArrayInputStream().jinit_JByteArrayInputStream_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_BYTE_ARRAY), jnp<AudioContentTypeDataFactory | null>(AudioContentTypeDataFactory.getInstance()).MIME_AUDIO_TONE!.getName());
+        } else { if (JThrowable.pending !== null) return null; if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<GameFeatureFactory | null>(GameFeatureFactory.getInstance()).SOUND)) { if (JThrowable.pending !== null) return null;
             do {
-                let inputStream: JInputStream | null = ResourceUtil.getInstance()!.getResourceAsStream(resource); if (JThrowable.pending !== null) break;
+                let inputStream: JInputStream | null = jnn(ResourceUtil.getInstance()).getResourceAsStream(resource); if (JThrowable.pending !== null) break;
                 let bufferedInputStream: JBufferedInputStream | null = new JBufferedInputStream().jinit_JBufferedInputStream_1(inputStream); if (JThrowable.pending !== null) break;
-                return new PCClipWavPlayer().jinit_PCClipWavPlayer_1(bufferedInputStream);
-            } while (false); if (JThrowable.pending != null) {
+                { const jrv = new PCClipWavPlayer().jinit_PCClipWavPlayer_1(bufferedInputStream); if (JThrowable.pending !== null) break; return jrv; }
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return null;
                 let commonString: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
                 logUtil!.put(commonString!.EXCEPTION, AllBinaryMediaManager.THIS, AllBinaryMediaManager.CREATE_PLAYER, e); if (JThrowable.pending !== null) return null;
                 return NoPlayer.NO_PLAYER;
             } if (JThrowable.pending !== null) return null;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return NoPlayer.NO_PLAYER;
-        } if (JThrowable.pending !== null) return null;
+        } } if (JThrowable.pending !== null) return null;
         return null;
     }
     
 
     static createPlayerFromInputStream(stream: JInputStream | null, type: string | null): Player | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new MediaException().jinit_MediaException_1("No Impl")); return null; }
         return null;
     }
     
 
     static playTone(frequency: i32, time: i32, volume: i32): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new MediaException().jinit_MediaException_1("No Impl")); return; }
     }
     

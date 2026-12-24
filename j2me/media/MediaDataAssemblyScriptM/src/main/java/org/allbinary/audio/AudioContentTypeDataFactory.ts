@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AudioContentTypeDataFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AudioContentTypeDataFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AudioContentTypeDataFactory.jclinitDone = true;
         AudioContentTypeDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_AudioContentTypeDataFactory_0(): AudioContentTypeDataFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AudioContentTypeDataFactory();
         return this;

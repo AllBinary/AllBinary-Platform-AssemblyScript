@@ -49,14 +49,16 @@
     
 
     static createFactoryBase(image: Image | null, sequenceArray: StaticArray<i32> | null, width: i32, height: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): BaseImageAnimationFactory | null {
+        if (JThrowable.pending !== null) return null;
         return new BaseImageAnimationFactory().jinit_BaseImageAnimationFactory_7(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory);
     }
     
 
     jinit_BaseImageAnimationFactory_7(image: Image | null, sequenceArray: StaticArray<i32> | null, width: i32, height: i32, dx: i32, dy: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): BaseImageAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BaseImageAnimationFactory();
-        this.animationFactoryInitializationVisitor = new AnimationFactoryInitializationVisitor().jinit_AnimationFactoryInitializationVisitor_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new AnimationFactoryInitializationVisitor().jinit_AnimationFactoryInitializationVisitor_0(); if (JThrowable.pending !== null) return this; this.animationFactoryInitializationVisitor = jt; }; if (JThrowable.pending !== null) return this;
         this.image = image;
         this.animationFactoryInitializationVisitor!.width = width;
         this.animationFactoryInitializationVisitor!.height = height;
@@ -69,7 +71,8 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
-        return NullAnimationFactory.getFactoryInstance()!.getInstance1(instanceId);
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(instanceId);
     }
     
 
@@ -84,6 +87,7 @@
     
 
     setInitialScale(scaleProperties: ScaleProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.scaleProperties = scaleProperties;
         if (this.scaleProperties!.shouldScale) {
             this.scaleProperties!.scaleWidth = JMath.toInt(((<f32>(this.animationFactoryInitializationVisitor!.width)) * this.scaleProperties!.scaleX));
@@ -104,6 +108,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let commonLabels: CommonLabels | null = CommonLabels.getInstance(); if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;

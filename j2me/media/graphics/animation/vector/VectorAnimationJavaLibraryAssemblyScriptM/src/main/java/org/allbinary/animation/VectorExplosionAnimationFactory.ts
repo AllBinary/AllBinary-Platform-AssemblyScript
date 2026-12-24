@@ -28,12 +28,13 @@
 
     jfields_VectorExplosionAnimationFactory(): void {
     this.vectorExplosionGenerator = VectorExplosionGenerator.getInstance();
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     
     }
     
 
     jinit_VectorExplosionAnimationFactory_2(basicColor: BasicColor | null, animationBehaviorFactory: AnimationBehaviorFactory | null): VectorExplosionAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_VectorExplosionAnimationFactory();
         this.animationBehaviorFactory = animationBehaviorFactory;
@@ -43,6 +44,7 @@
     
 
     getInstanceAnimation(animationInterface: Animation | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let vectorRotationAnimationInterface: VectorAnimationInterface | null = changetype<VectorAnimationInterface | null>(animationInterface);
         let frame: i32 = vectorRotationAnimationInterface!.getFrame(); if (JThrowable.pending !== null) return null;
         let framePoints: StaticArray<StaticArray<i32> | null> | null = vectorRotationAnimationInterface!.getPoints(frame); if (JThrowable.pending !== null) return null;
@@ -52,6 +54,7 @@
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
     

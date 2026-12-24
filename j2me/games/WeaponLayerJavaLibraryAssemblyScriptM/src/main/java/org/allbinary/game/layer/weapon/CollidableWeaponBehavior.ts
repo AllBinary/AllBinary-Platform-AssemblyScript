@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (CollidableWeaponBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); CollidableWeaponBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CollidableWeaponBehavior.jclinitDone = true;
         CollidableWeaponBehavior.jclinit_NULL_COLLIDABLE_WEAPON_BEHAVIOR(); if (JThrowable.pending !== null) return;
     }
@@ -48,7 +51,7 @@
         CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = value;
     }
     static jclinit_NULL_COLLIDABLE_WEAPON_BEHAVIOR(): void {
-        CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil.getInstance()!.NULL_OBJECT;
+        CollidableWeaponBehavior.jv_NULL_COLLIDABLE_WEAPON_BEHAVIOR = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     collided: bool = false;
     collisionHelper: CollisionHelper | null = null;
@@ -60,32 +63,36 @@
     
 
     static getNullInstance(): CollidableWeaponBehavior | null {
-        if (CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR = new CollidableWeaponBehavior().jinit_CollidableWeaponBehavior_1(false); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new CollidableWeaponBehavior().jinit_CollidableWeaponBehavior_1(false); if (JThrowable.pending !== null) return null; CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<CollidableWeaponBehavior | null>(CollidableWeaponBehavior.NULL_COLLIDABLE_WEAPON_BEHAVIOR);
     }
     
 
     jinit_CollidableWeaponBehavior_1(collidable: bool): CollidableWeaponBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableDestroyableDamageableBehavior_1(collidable);
         this.jfields_CollidableWeaponBehavior();
         this.setCollided(false); if (JThrowable.pending !== null) return this;
         this.setCollidable(true); if (JThrowable.pending !== null) return this;
-        this.collisionHelper = CollidableHelperFactory.getInstance(); if (JThrowable.pending !== null) return this;
+        { const jt = CollidableHelperFactory.getInstance(); if (JThrowable.pending !== null) return this; this.collisionHelper = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(sourceLayerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.setCollided(false); if (JThrowable.pending !== null) return;
         this.collisionHelper!.setOwnerLayerInterface(sourceLayerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     isCollision(ownerLayer: CollidableCompositeLayer | null, collisionLayer: CollidableCompositeLayer | null): bool {
-        if (this.collisionHelper!.isCollidable(collisionLayer)) {
-            if (ownerLayer!.getGroupInterface()![0] != collisionLayer!.getGroupInterface()![0]) {
+        if (JThrowable.pending !== null) return false;
+        if (this.collisionHelper!.isCollidable(collisionLayer)) { if (JThrowable.pending !== null) return false;
+            if (JArrays.get(ownerLayer!.getGroupInterface(), 0) != JArrays.get(collisionLayer!.getGroupInterface(), 0)) { if (JThrowable.pending !== null) return false;
                 return super.isCollision(ownerLayer, collisionLayer);
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -94,16 +101,18 @@
     
 
     collide(ownerLayer: CollidableCompositeLayer | null, collisionLayer: CollidableCompositeLayer | null): void {
+        if (JThrowable.pending !== null) return;
         super.collide(ownerLayer, collisionLayer); if (JThrowable.pending !== null) return;
         this.collided = true;
     }
     
 
     isCollisionInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): bool {
-        if (this.collisionHelper!.isCollidable(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface))) {
+        if (JThrowable.pending !== null) return false;
+        if (this.collisionHelper!.isCollidable(changetype<CollidableCompositeLayer | null>(collidableInterfaceCompositeInterface))) { if (JThrowable.pending !== null) return false;
             let layerInterface: AllBinaryLayer | null = changetype<AllBinaryLayer | null>(collidableInterfaceCompositeInterface);
-            if (ownerLayer!.getGroupInterface()![0] != layerInterface!.getGroupInterface()![0]) {
-                if (this.layerCollisionUtil!.isCollision(ownerLayer, layerInterface)) {
+            if (JArrays.get(ownerLayer!.getGroupInterface(), 0) != JArrays.get(layerInterface!.getGroupInterface(), 0)) { if (JThrowable.pending !== null) return false;
+                if (this.layerCollisionUtil!.isCollision(ownerLayer, layerInterface)) { if (JThrowable.pending !== null) return false;
                     return true;
                 } if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
@@ -113,6 +122,7 @@
     
 
     collideInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let ownerDamageableInterface: DamageableInterface | null = changetype<DamageableInterface | null>(ownerLayer);
         let damageableInterface: DamageableInterface | null = changetype<DamageableInterface | null>(collidableInterfaceCompositeInterface);
         this.damageUtil!.process(ownerDamageableInterface, damageableInterface); if (JThrowable.pending !== null) return;
@@ -121,7 +131,8 @@
     
 
     getCollisionTypeWith(layerInterface: AllBinaryLayer | null): CollisionType | null {
-        return CollisionTypeFactory.getInstance()!.COLLISION;
+        if (JThrowable.pending !== null) return null;
+        return jnp<CollisionTypeFactory | null>(CollisionTypeFactory.getInstance()).COLLISION;
     }
     
 
@@ -131,6 +142,7 @@
     
 
     setCollided(collided: bool): void {
+        if (JThrowable.pending !== null) return;
         this.collided = collided;
     }
 }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AbPathUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AbPathUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AbPathUtil.jclinitDone = true;
         AbPathUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

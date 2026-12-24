@@ -31,6 +31,7 @@
     
 
     jinit_WeblisketSessionData_0(): WeblisketSessionData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

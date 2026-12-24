@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LicenseInitInfoUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LicenseInitInfoUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LicenseInitInfoUtil.jclinitDone = true;
         LicenseInitInfoUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_LicenseInitInfoUtil_0(): LicenseInitInfoUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LicenseInitInfoUtil();
         return this;
@@ -74,11 +78,13 @@
     
 
     read(): LicenseInitInfo | null {
+        if (JThrowable.pending !== null) return null;
         return this.readAgain(0);
     }
     
 
     readAgain(initializeCounter: i32): LicenseInitInfo | null {
+        if (JThrowable.pending !== null) return null;
         let licenseInitInfo: LicenseInitInfo | null = new LicenseInitInfo().jinit_LicenseInitInfo_0(); if (JThrowable.pending !== null) return null;
         licenseInitInfo!.clearServers(); if (JThrowable.pending !== null) return null;
         licenseInitInfo!.addServer(this.OFFICIAL_ALLBINARY_SERVICES_SERVER); if (JThrowable.pending !== null) return null;

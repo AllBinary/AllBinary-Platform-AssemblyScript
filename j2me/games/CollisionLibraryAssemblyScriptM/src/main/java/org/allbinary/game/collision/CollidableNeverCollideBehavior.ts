@@ -24,6 +24,7 @@
     
 
     jinit_CollidableNeverCollideBehavior_1(isCollidable: bool): CollidableNeverCollideBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableBaseBehavior_1(isCollidable);
         return this;
     }

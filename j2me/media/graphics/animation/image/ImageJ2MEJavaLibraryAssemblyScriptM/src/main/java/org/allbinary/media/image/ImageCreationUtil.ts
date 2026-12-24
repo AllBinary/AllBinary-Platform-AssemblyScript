@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ImageCreationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageCreationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageCreationUtil.jclinitDone = true;
         ImageCreationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,19 +53,22 @@
     
 
     jinit_ImageCreationUtil_0(): ImageCreationUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     createImageWH(width: i32, height: i32): Image | null {
-        let image: Image | null = GameFeatureImageCacheFactory.getInstance()!.get(JObject.jclassOf(this)!.getName(), width, height); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<ImageCache | null>(GameFeatureImageCacheFactory.getInstance()).get(jnp(JObject.jclassOf(this)).getName(), width, height); if (JThrowable.pending !== null) return null;
         return image;
     }
     
 
     createImage(width: i32, height: i32, maxScaleX: f32, maxScaleY: f32): Image | null {
-        let image: Image | null = GameFeatureImageCacheFactory.getInstance()!.get(JObject.jclassOf(this)!.getName(), JMath.toInt(((<f32>(width)) * maxScaleX)) + 1, JMath.toInt(((<f32>(height)) * maxScaleY)) + 1); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<ImageCache | null>(GameFeatureImageCacheFactory.getInstance()).get(jnp(JObject.jclassOf(this)).getName(), JMath.toInt(((<f32>(width)) * maxScaleX)) + 1, JMath.toInt(((<f32>(height)) * maxScaleY)) + 1); if (JThrowable.pending !== null) return null;
         return image;
     }
 }

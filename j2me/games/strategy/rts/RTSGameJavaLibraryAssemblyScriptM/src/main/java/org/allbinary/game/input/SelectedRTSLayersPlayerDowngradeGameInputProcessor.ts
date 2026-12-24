@@ -25,12 +25,14 @@
     
 
     jinit_SelectedRTSLayersPlayerDowngradeGameInputProcessor_1(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput | null): SelectedRTSLayersPlayerDowngradeGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SelectedRTSLayersPlayerGameInputProcessor_1(selectedRTSLayersPlayerGameInput);
         return this;
     }
     
 
     processEvent(allbinaryLayerManager: AllBinaryLayerManager | null, gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.selectedRTSLayersPlayerGameInput!.downgrade(); if (JThrowable.pending !== null) return;
     }
 }

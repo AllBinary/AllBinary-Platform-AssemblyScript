@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (StringValidationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); StringValidationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         StringValidationUtil.jclinitDone = true;
         StringValidationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     jinit_StringValidationUtil_0(): StringValidationUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_StringValidationUtil();
         return this;
@@ -63,7 +67,8 @@
     
 
     containsSpaces(value: string | null): bool {
-        if (JString.indexOf1(value, (<u16>0x20)) >= 0) {
+        if (JThrowable.pending !== null) return false;
+        if (JString.indexOf1(value, (<u16>0x20)) >= 0) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -71,10 +76,11 @@
     
 
     isNumber(value: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         let numberOfDecimalPoints: i32 = 0;
-        for (let index: i32 = 0; index < JString.length0(value); index++) {
+        for (let index: i32 = 0; (index < JString.length0(value)) && JThrowable.pending === null; index++) {
             let digit: u16 = JString.charAt1(value, index); if (JThrowable.pending !== null) return false;
-            if (!this.isNumberFromChar(digit) && digit != (<u16>0x2E)) {
+            if (!this.isNumberFromChar(digit) && digit != (<u16>0x2E)) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
             if (digit == (<u16>0x2E)) {
@@ -97,7 +103,8 @@
     
 
     isValidRequired(value: string | null, min_: i32, max_: i32): bool {
-        if (JString.length0(value) < min_ || JString.length0(value) > max_) {
+        if (JThrowable.pending !== null) return false;
+        if (JString.length0(value) < min_ || JString.length0(value) > max_) { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return true;
@@ -105,10 +112,11 @@
     
 
     isValidRequiredNumber(value: string | null, min_: i32, max_: i32): bool {
-        if (this.isEmpty(value) || JString.length0(value) < min_ || JString.length0(value) > max_) {
+        if (JThrowable.pending !== null) return false;
+        if (this.isEmpty(value) || JString.length0(value) < min_ || JString.length0(value) > max_) { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
-        if (!this.isNumber(value)) {
+        if (!this.isNumber(value)) { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return true;
@@ -116,8 +124,9 @@
     
 
     isValidNotRequired(value: string | null, min_: i32, max_: i32): bool {
-        if (JString.length0(value) > 0) {
-            if (JString.length0(value) < min_ || JString.length0(value) > max_) {
+        if (JThrowable.pending !== null) return false;
+        if (JString.length0(value) > 0) { if (JThrowable.pending !== null) return false;
+            if (JString.length0(value) < min_ || JString.length0(value) > max_) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -126,11 +135,12 @@
     
 
     isValidNotRequiredNumber(value: string | null, min_: i32, max_: i32): bool {
-        if (JString.length0(value) > 0) {
-            if (this.tsUtil!.compareTo(value, this.stringUtil!.NULL_STRING) == 0 || JString.length0(value) < min_ || JString.length0(value) > max_) {
+        if (JThrowable.pending !== null) return false;
+        if (JString.length0(value) > 0) { if (JThrowable.pending !== null) return false;
+            if (this.tsUtil!.compareTo(value, this.stringUtil!.NULL_STRING) == 0 || JString.length0(value) < min_ || JString.length0(value) > max_) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
-            if (!this.isNumber(value)) {
+            if (!this.isNumber(value)) { if (JThrowable.pending !== null) return false;
                 return false;
             } if (JThrowable.pending !== null) return false;
         } if (JThrowable.pending !== null) return false;
@@ -139,9 +149,10 @@
     
 
     isEmpty(string: string | null): bool {
-        if (this.tsUtil!.compareTo(string, this.stringUtil!.NULL_STRING) != 0 && this.tsUtil!.compareTo(string, this.stringUtil!.EMPTY_STRING) != 0) {
+        if (JThrowable.pending !== null) return false;
+        if (this.tsUtil!.compareTo(string, this.stringUtil!.NULL_STRING) != 0 && this.tsUtil!.compareTo(string, this.stringUtil!.EMPTY_STRING) != 0) { if (JThrowable.pending !== null) return false;
             return false;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;

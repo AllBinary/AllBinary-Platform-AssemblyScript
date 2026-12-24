@@ -34,6 +34,7 @@
     
 
     jinit_AllBinaryAdjustedJ2SEImageRotationAnimation_7(originalImage: Image | null, image: Image | null, angleInfo: AngleInfo | null, totalAngle: i16, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AllBinaryAdjustedJ2SEImageRotationAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryJ2SEImageRotationAnimation_5(originalImage, image, angleInfo, totalAngle, animationBehavior);
         this.jfields_AllBinaryAdjustedJ2SEImageRotationAnimation();
         this.init(dx, dy); if (JThrowable.pending !== null) return this;
@@ -42,12 +43,14 @@
     
 
     init(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
         this.dy = dy;
     }
     
 
     setDx(dx: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
     }
     
@@ -58,6 +61,7 @@
     
 
     setDy(dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dy = dy;
     }
     
@@ -68,6 +72,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
 }

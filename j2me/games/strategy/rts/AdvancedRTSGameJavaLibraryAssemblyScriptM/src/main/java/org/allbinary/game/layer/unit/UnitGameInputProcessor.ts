@@ -29,6 +29,7 @@
     
 
     jinit_UnitGameInputProcessor_1(unitLayer: UnitLayer | null): UnitGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameInputProcessor_0();
         this.jfields_UnitGameInputProcessor();
         this.unitLayer = unitLayer;

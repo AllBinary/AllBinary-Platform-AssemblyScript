@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (IntermissionFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); IntermissionFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         IntermissionFactory.jclinitDone = true;
         IntermissionFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,10 +51,10 @@
     SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE: GameState | null = null;
 
     jfields_IntermissionFactory(): void {
-    this.START_LEVEL_INTERMISSION_GAME_STATE = GameStateFactory.getInstance()!.createGameState("START_LEVEL_INTERMISSION_GAME_STATE");
-    this.WAIT_LEVEL_INTERMISSION_GAME_STATE = GameStateFactory.getInstance()!.createGameState("WAIT_LEVEL_INTERMISSION_GAME_STATE");
-    this.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE = GameStateFactory.getInstance()!.createGameState("SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE");
-    this.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE = GameStateFactory.getInstance()!.createGameState("SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE");
+    this.START_LEVEL_INTERMISSION_GAME_STATE = jnp<GameStateFactory | null>(GameStateFactory.getInstance()).createGameState("START_LEVEL_INTERMISSION_GAME_STATE");
+    this.WAIT_LEVEL_INTERMISSION_GAME_STATE = jnp<GameStateFactory | null>(GameStateFactory.getInstance()).createGameState("WAIT_LEVEL_INTERMISSION_GAME_STATE");
+    this.SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE = jnp<GameStateFactory | null>(GameStateFactory.getInstance()).createGameState("SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE");
+    this.SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE = jnp<GameStateFactory | null>(GameStateFactory.getInstance()).createGameState("SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE");
     }
 
     jinit_IntermissionFactory_0(): IntermissionFactory {

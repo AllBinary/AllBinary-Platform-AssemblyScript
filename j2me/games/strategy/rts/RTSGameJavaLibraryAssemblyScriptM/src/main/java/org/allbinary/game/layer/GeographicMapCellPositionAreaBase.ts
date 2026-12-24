@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (GeographicMapCellPositionAreaBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapCellPositionAreaBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapCellPositionAreaBase.jclinitDone = true;
         GeographicMapCellPositionAreaBase.jclinit_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(); if (JThrowable.pending !== null) return;
     }
@@ -51,24 +54,28 @@
     
 
     getNextSurroundingGeographicMapCellPosition(): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getOccupyingGeographicMapCellPositionList(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getSurroundingGeographicMapCellPositionList(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     update(geographicMapInterface: BasicGeographicMap | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

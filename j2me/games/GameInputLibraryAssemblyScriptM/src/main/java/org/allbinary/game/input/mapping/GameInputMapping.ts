@@ -26,12 +26,13 @@
     gameKey: GameKey | null = null;
 
     jfields_GameInputMapping(): void {
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.gameKey = GameKey.NULL_GAME_KEY;
     }
     
 
     jinit_GameInputMapping_2(name: string | null, gameKey: GameKey | null): GameInputMapping {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameInputMapping();
         this.setName(name); if (JThrowable.pending !== null) return this;
@@ -41,6 +42,7 @@
     
 
     setGameKey(gameKey: GameKey | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameKey = gameKey;
     }
     
@@ -51,6 +53,7 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
     }
     

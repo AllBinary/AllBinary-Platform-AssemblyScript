@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (MediaDataFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); MediaDataFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MediaDataFactory.jclinitDone = true;
         MediaDataFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

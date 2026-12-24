@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (Layer.jclinitDone) return;
+        const jsaved = JThrowable.take(); Layer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Layer.jclinitDone = true;
         Layer.jclinit_ID(); if (JThrowable.pending !== null) return;
     }
@@ -44,7 +47,7 @@
         Layer.jv_ID = value;
     }
     static jclinit_ID(): void {
-        Layer.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
+        Layer.jv_ID = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
     }
     logUtil: LogUtil | null = null;
     x: i32 = 0;
@@ -66,6 +69,7 @@
     
 
     jinit_Layer_2(width: i32, height: i32): Layer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Layer();
         this.setLayerWidth(width); if (JThrowable.pending !== null) return this;
@@ -75,6 +79,7 @@
     
 
     setPosition(x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.x = x;
         this.y = y;
         this.z = z;
@@ -82,12 +87,14 @@
     
 
     moveDXY(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.x += dx;
         this.y += dy;
     }
     
 
     moveDXYZ(dx: i32, dy: i32, dz: i32): void {
+        if (JThrowable.pending !== null) return;
         this.x += dx;
         this.y += dy;
         this.z += dz;
@@ -125,6 +132,7 @@
     
 
     setVisible(visible: bool): void {
+        if (JThrowable.pending !== null) return;
         this.visible = visible;
     }
     
@@ -135,6 +143,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         let canvasStrings: CanvasStrings | null = CanvasStrings.getInstance(); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(commonStrings!.NOT_IMPLEMENTED, this, canvasStrings!.PAINT); if (JThrowable.pending !== null) return;
@@ -142,6 +151,7 @@
     
 
     setLayerWidth(width: i32): void {
+        if (JThrowable.pending !== null) return;
         if (width < 0) {
             { JThrowable.raise(new JIllegalArgumentException().jinit_JIllegalArgumentException_0()); return; }
         } if (JThrowable.pending !== null) return;
@@ -150,6 +160,7 @@
     
 
     setLayerHeight(height: i32): void {
+        if (JThrowable.pending !== null) return;
         if (height < 0) {
             { JThrowable.raise(new JIllegalArgumentException().jinit_JIllegalArgumentException_0()); return; }
         } if (JThrowable.pending !== null) return;

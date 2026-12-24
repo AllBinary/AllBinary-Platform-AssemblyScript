@@ -30,6 +30,7 @@
     
 
     jinit_CollisionHelper_1(sourceLayerInterface: AllBinaryLayer | null): CollisionHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CollisionHelper();
         this.sourceLayerInterface = sourceLayerInterface;
@@ -48,6 +49,7 @@
     
 
     setOwnerLayerInterface(sourceLayerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.sourceLayerInterface = sourceLayerInterface;
     }
 }

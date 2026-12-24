@@ -36,19 +36,21 @@
     
 
     jinit_BasicPaintablesCanvas_4(cmdListener: CommandListener | null, name: string | null, allBinaryGameLayerManager: AllBinaryGameLayerManager | null, paintableArray: StaticArray<Paintable | null> | null): BasicPaintablesCanvas {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameCommandCanvas_4(cmdListener, name, allBinaryGameLayerManager!.getBackgroundBasicColor(), allBinaryGameLayerManager!.getForegroundBasicColor());
-        this.jfields_BasicPaintablesCanvas();
+        this.jfields_BasicPaintablesCanvas(); if (JThrowable.pending !== null) return this;
         this.paintableArray = paintableArray;
-        this.colorFillPaintable = ColorFillPaintableFactory.getInstance()!.getInstance2(allBinaryGameLayerManager!.getBackgroundBasicColor(), false); if (JThrowable.pending !== null) return this;
+        { const jt = jnp<ColorFillPaintableFactory | null>(ColorFillPaintableFactory.getInstance()).getInstance2(allBinaryGameLayerManager!.getBackgroundBasicColor(), false); if (JThrowable.pending !== null) return this; this.colorFillPaintable = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.colorFillPaintable!.paint(graphics); if (JThrowable.pending !== null) return;
         graphics!.setColor(this.foregroundColor); if (JThrowable.pending !== null) return;
         for (let index: i32 = this.paintableArray!.length - 1; index >= 0; index--) {
-            this.paintableArray![index]!.paint(graphics); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.paintableArray, index)).paint(graphics); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
     }

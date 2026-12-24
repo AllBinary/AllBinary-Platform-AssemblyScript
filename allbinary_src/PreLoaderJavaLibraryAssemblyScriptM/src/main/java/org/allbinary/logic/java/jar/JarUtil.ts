@@ -33,6 +33,7 @@
     
 
     jinit_JarUtil_1(jarURL: JURL | null): JarUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_JarUtil();
         this.jarURL = jarURL;
@@ -41,6 +42,7 @@
     
 
     show(): void {
+        if (JThrowable.pending !== null) return;
         let cache: StaticArray<i8> | null = new StaticArray<i8>(1024);
         do {
             let conn: URLConnection | null = this.jarURL!.openConnection(); if (JThrowable.pending !== null) break;
@@ -48,10 +50,10 @@
             while (true) {
                 let entry: JarEntry | null = jis!.getNextJarEntry(); if (JThrowable.pending !== null) break;
                 if (entry != null) {
-                    if (!entry!.isDirectory()) {
+                    if (!entry!.isDirectory()) { if (JThrowable.pending !== null) break;
                         let offset: i32 = 0;
                         let i: i32 = 0;
-                        while (((i = jis!.read(cache, offset, cache!.length - offset))) != -1) {
+                        while ((((i = jis!.read(cache, offset, cache!.length - offset))) != -1) && JThrowable.pending === null) {
                             offset += i;
                             if (offset >= cache!.length) {
                                 let newcache: StaticArray<i8> | null = new StaticArray<i8>(cache!.length + 1024);
@@ -76,6 +78,7 @@
     
 
     static main(args: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         new JarUtil().jinit_JarUtil_1(new JURL().jinit_JURL_1("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))!.show(); if (JThrowable.pending !== null) return;
     }
 }

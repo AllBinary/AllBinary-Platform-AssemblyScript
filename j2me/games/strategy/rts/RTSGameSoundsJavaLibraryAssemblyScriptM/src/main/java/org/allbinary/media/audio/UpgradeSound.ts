@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (UpgradeSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); UpgradeSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UpgradeSound.jclinitDone = true;
         UpgradeSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_UpgradeSound_0(): UpgradeSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/upgrade.wav");
         return this;
     }

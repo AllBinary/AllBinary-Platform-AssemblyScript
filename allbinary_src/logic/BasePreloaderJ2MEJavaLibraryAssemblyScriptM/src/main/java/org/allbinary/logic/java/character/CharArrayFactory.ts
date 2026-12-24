@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CharArrayFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CharArrayFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CharArrayFactory.jclinitDone = true;
         CharArrayFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

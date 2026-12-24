@@ -24,6 +24,7 @@
     
 
     jinit_UserEmailEventsConfigurationData_0(): UserEmailEventsConfigurationData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

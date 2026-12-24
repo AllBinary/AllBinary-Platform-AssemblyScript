@@ -33,11 +33,12 @@
     jfields_LapWidget(): void {
     this.LAP_STR = "Lap ";
     this.OF_STR = " of ";
-    this.string = StringUtil.getInstance()!.EMPTY_STRING;
+    this.string = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_LapWidget_3(location: i32, direction: i32, basicColor: BasicColor | null): LapWidget {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicHud_4(location, direction, 2, basicColor);
         this.jfields_LapWidget();
         this.updateMaxHeight = 15;
@@ -47,17 +48,19 @@
     
 
     update(lapInfo: LapInfo | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.LAP_STR); if (JThrowable.pending !== null) return;
         stringBuffer!.appendint(lapInfo!.getCurrentLap()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.OF_STR); if (JThrowable.pending !== null) return;
         stringBuffer!.appendint(lapInfo!.getTotalLaps()); if (JThrowable.pending !== null) return;
-        this.string = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return; this.string = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paintString(graphics, this.string); if (JThrowable.pending !== null) return;
     }
 }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (PageData.jclinitDone) return;
+        const jsaved = JThrowable.take(); PageData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PageData.jclinitDone = true;
         PageData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     jinit_PageData_0(): PageData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PageData();
         return this;

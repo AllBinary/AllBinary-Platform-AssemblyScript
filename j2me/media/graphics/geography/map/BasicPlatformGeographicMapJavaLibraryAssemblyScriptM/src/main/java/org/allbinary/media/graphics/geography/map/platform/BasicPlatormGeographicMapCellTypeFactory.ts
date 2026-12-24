@@ -43,6 +43,7 @@
     
 
     jinit_BasicPlatormGeographicMapCellTypeFactory_2(tileTypeToTileIdsMap: ABHashtable | null, maxTileId: i32): BasicPlatormGeographicMapCellTypeFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GeographicMapCellTypeFactory_0();
         this.jfields_BasicPlatormGeographicMapCellTypeFactory();
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
@@ -59,18 +60,18 @@
         let idsWithTypeList: BasicArrayList | null = null;
         let key: string | null = null;
         let basicPlatormGeographicMapCellType: BasicPlatormGeographicMapCellType | null = null;
-        while (this.enumerationUtil!.hasMoreElements(enumeration)) {
-            key = changetype<string | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return this;
+        while ((this.enumerationUtil!.hasMoreElements(enumeration)) && JThrowable.pending === null) {
+            { const jt = changetype<string | null>(this.enumerationUtil!.nextElement(enumeration)); if (JThrowable.pending !== null) return this; key = jt; }; if (JThrowable.pending !== null) return this;
             this.logUtil!.putF(key, this, commonStrings!.INIT); if (JThrowable.pending !== null) return this;
-            idsWithTypeList = changetype<BasicArrayList | null>(tileTypeToTileIdsMap!.get(key)); if (JThrowable.pending !== null) return this;
-            basicPlatormGeographicMapCellType = new BasicPlatormGeographicMapCellType().jinit_BasicPlatormGeographicMapCellType_1(idsWithTypeList); if (JThrowable.pending !== null) return this;
-            if (JString.equals1(key, PLATFORM)) {
+            { const jt = changetype<BasicArrayList | null>(tileTypeToTileIdsMap!.get(key)); if (JThrowable.pending !== null) return this; idsWithTypeList = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = new BasicPlatormGeographicMapCellType().jinit_BasicPlatormGeographicMapCellType_1(idsWithTypeList); if (JThrowable.pending !== null) return this; basicPlatormGeographicMapCellType = jt; }; if (JThrowable.pending !== null) return this;
+            if (JString.equals1(key, PLATFORM)) { if (JThrowable.pending !== null) return this;
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType;
             } if (JThrowable.pending !== null) return this;
-            if (JString.equals1(key, JUMP_TRHU)) {
+            if (JString.equals1(key, JUMP_TRHU)) { if (JThrowable.pending !== null) return this;
                 JUMP_THRU_CELL_TYPE = basicPlatormGeographicMapCellType;
             } if (JThrowable.pending !== null) return this;
-            if (JString.equals1(key, LADDER)) {
+            if (JString.equals1(key, LADDER)) { if (JThrowable.pending !== null) return this;
                 LADDER_CELL_TYPE = basicPlatormGeographicMapCellType;
             } if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
@@ -99,7 +100,8 @@
     
 
     isPath(cellType: GeographicMapCellType | null): bool {
-        if (cellType!.getType() == 0) {
+        if (JThrowable.pending !== null) return false;
+        if (cellType!.getType() == 0) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;

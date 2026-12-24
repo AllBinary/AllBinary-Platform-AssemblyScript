@@ -24,6 +24,7 @@
     
 
     jinit_TransformTemplateCustomizerData_0(): TransformTemplateCustomizerData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

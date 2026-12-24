@@ -37,6 +37,7 @@
     
 
     jinit_ScoreComparator_1(isHighestBest: bool): ScoreComparator {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ScoreComparator();
         this.isHighestBest = isHighestBest;
@@ -50,6 +51,7 @@
     
 
     compare(recordOne: StaticArray<i8> | null, recordTwo: StaticArray<i8> | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         let byteArrayInputStreamOne: JByteArrayInputStream | null = new JByteArrayInputStream().jinit_JByteArrayInputStream_1(recordOne); if (JThrowable.pending !== null) return 0;
         let inputStreamOne: JDataInputStream | null = new JDataInputStream().jinit_JDataInputStream_1(byteArrayInputStreamOne); if (JThrowable.pending !== null) return 0;
         let byteArrayInputStreamTwo: JByteArrayInputStream | null = new JByteArrayInputStream().jinit_JByteArrayInputStream_1(recordTwo); if (JThrowable.pending !== null) return 0;
@@ -57,10 +59,10 @@
         let scoreOne: i64 = (<i64>0);
         let scoreTwo: i64 = (<i64>0);
         do {
-            inputStreamOne!.readUTF(); if (JThrowable.pending !== null) break;
-            inputStreamTwo!.readUTF(); if (JThrowable.pending !== null) break;
-            scoreOne = inputStreamOne!.readLong(); if (JThrowable.pending !== null) break;
-            scoreTwo = inputStreamTwo!.readLong(); if (JThrowable.pending !== null) break;
+            jnn(inputStreamOne).readUTF(); if (JThrowable.pending !== null) break;
+            jnn(inputStreamTwo).readUTF(); if (JThrowable.pending !== null) break;
+            { const jt = jnn(inputStreamOne).readLong(); if (JThrowable.pending !== null) break; scoreOne = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = jnn(inputStreamTwo).readLong(); if (JThrowable.pending !== null) break; scoreTwo = jt; }; if (JThrowable.pending !== null) break;
         } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof JEOFException) {
             let e: JEOFException | null = changetype<JEOFException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return 0;
@@ -69,7 +71,7 @@
             let e: JIOException | null = changetype<JIOException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return 0;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "compare", e); if (JThrowable.pending !== null) return 0;
-        } else if (JThrowable.pending != null) {
+        } else if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return 0;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "compare", e); if (JThrowable.pending !== null) return 0;

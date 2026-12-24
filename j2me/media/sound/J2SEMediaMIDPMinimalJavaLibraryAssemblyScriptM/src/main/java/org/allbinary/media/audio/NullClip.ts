@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (NullClip.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullClip.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullClip.jclinitDone = true;
         NullClip.jclinit_NULL_CONTROL(); if (JThrowable.pending !== null) return;
     }
@@ -153,6 +156,7 @@
     
 
     getLineInfo(): Info | null {
+        if (JThrowable.pending !== null) return null;
         return new Info().jinit_Info_2(JObject.jclassOf(this), NullAudioFormat.NULL_AUDIO_FORMAT);
     }
     

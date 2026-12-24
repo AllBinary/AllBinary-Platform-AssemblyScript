@@ -28,6 +28,7 @@
     
 
     jinit_SensorAction_1(name: string | null): SensorAction {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SensorAction();
         this.name = name;

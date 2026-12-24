@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (OrthogonalLightingOpenGLProcessorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OrthogonalLightingOpenGLProcessorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OrthogonalLightingOpenGLProcessorFactory.jclinitDone = true;
         OrthogonalLightingOpenGLProcessorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

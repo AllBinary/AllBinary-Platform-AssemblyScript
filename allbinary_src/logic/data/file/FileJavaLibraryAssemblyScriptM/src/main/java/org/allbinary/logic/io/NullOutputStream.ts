@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullOutputStream.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullOutputStream.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullOutputStream.jclinitDone = true;
         NullOutputStream.jclinit_NULL_OUTPUT_STREAM(); if (JThrowable.pending !== null) return;
     }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ThreedResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreedResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreedResources.jclinitDone = true;
         ThreedResources.jclinit_threedResources(); if (JThrowable.pending !== null) return;
     }

@@ -30,6 +30,7 @@
     
 
     jinit_HardDriveController_1(data: string | null): HardDriveController {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HardDriveController();
         this.data = data;

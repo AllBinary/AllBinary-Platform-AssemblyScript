@@ -35,6 +35,7 @@
     
 
     jinit_BooleanFileVisitor_1(filterStringBasicArrayList: BasicArrayList | null): BooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BooleanFileVisitor();
         this.setFilterStringBasicArrayList(filterStringBasicArrayList); if (JThrowable.pending !== null) return this;
@@ -44,17 +45,19 @@
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<Object | null>(this.visit_1_AbFile(changetype<AbFile | null>(anyType)));
     }
     
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
+        if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = this.getFilterStringBasicArrayList(); if (JThrowable.pending !== null) return null;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return null;
         let nextFileFilterString: string | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            nextFileFilterString = changetype<string | null>(list!.get(index)); if (JThrowable.pending !== null) return null;
-            if (this.visit_2(file, nextFileFilterString)!.booleanValue()) {
+            { const jt = changetype<string | null>(list!.get(index)); if (JThrowable.pending !== null) return null; nextFileFilterString = jt; }; if (JThrowable.pending !== null) return null;
+            if (jnp(this.visit_2(file, nextFileFilterString)).booleanValue()) { if (JThrowable.pending !== null) return null;
                 return JBoolean.TRUE;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -68,6 +71,7 @@
     
 
     setFilterStringBasicArrayList(filterStringBasicArrayList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.filterStringBasicArrayList = filterStringBasicArrayList;
     }
     

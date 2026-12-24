@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NoHighScoresFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoHighScoresFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoHighScoresFactory.jclinitDone = true;
         NoHighScoresFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     jinit_NoHighScoresFactory_0(): NoHighScoresFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_HighScoresBase_0();
         this.jfields_NoHighScoresFactory();
         return this;
@@ -64,12 +68,14 @@
     
 
     fetchHighScores(gameInfo: GameInfo | null, highScoresResultsListener: HighScoresResultsListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Getting No HighScores", this, "fetchHighScores"); if (JThrowable.pending !== null) return;
         highScoresResultsListener!.setHighScoresArray(this.NO_HIGH_SCORES); if (JThrowable.pending !== null) return;
     }
     
 
     createHighScoresHelper(): HighScoresHelperBaseInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new HighScoresHelperBase().jinit_HighScoresHelperBase_0();
     }
 }

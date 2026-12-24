@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (Driver.jclinitDone) return;
+        const jsaved = JThrowable.take(); Driver.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Driver.jclinitDone = true;
         Driver.jclinit_NULL_DRIVER(); if (JThrowable.pending !== null) return;
     }
@@ -39,20 +42,21 @@
         Driver.jv_NULL_DRIVER = value;
     }
     static jclinit_NULL_DRIVER(): void {
-        Driver.jv_NULL_DRIVER = new Driver().jinit_Driver_3(SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0), new Aggression().jinit_Aggression_3(SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0), SmallIntegerSingletonFactory.getInstance()!.getAt(0)));
+        Driver.jv_NULL_DRIVER = new Driver().jinit_Driver_3(jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0), jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0), new Aggression().jinit_Aggression_3(jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0), jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0), jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0)));
     }
     turnSpeed: JInteger | null = null;
     trackPathSelectionSkill: JInteger | null = null;
     aggression: Aggression | null = null;
 
     jfields_Driver(): void {
-    this.turnSpeed = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
-    this.trackPathSelectionSkill = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
+    this.turnSpeed = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
+    this.trackPathSelectionSkill = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
     
     }
     
 
     jinit_Driver_3(turnSpeed: JInteger | null, trackPathSelectionSkill: JInteger | null, aggression: Aggression | null): Driver {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Driver();
         this.setTurnSpeed(turnSpeed); if (JThrowable.pending !== null) return this;
@@ -68,6 +72,7 @@
     
 
     setTurnSpeed(turnSpeed: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.turnSpeed = turnSpeed;
     }
     
@@ -78,6 +83,7 @@
     
 
     setTrackPathSelectionSkill(trackPathSelectionSkill: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.trackPathSelectionSkill = trackPathSelectionSkill;
     }
     
@@ -88,6 +94,7 @@
     
 
     setAggression(aggression: Aggression | null): void {
+        if (JThrowable.pending !== null) return;
         this.aggression = aggression;
     }
 }

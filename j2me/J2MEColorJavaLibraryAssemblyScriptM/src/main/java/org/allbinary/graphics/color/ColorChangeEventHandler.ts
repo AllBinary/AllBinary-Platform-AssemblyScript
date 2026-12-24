@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ColorChangeEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); ColorChangeEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ColorChangeEventHandler.jclinitDone = true;
         ColorChangeEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_ColorChangeEventHandler_0(): ColorChangeEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }

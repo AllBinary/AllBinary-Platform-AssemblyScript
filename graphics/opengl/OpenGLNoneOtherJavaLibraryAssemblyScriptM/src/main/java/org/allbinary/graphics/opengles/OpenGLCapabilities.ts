@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (OpenGLCapabilities.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLCapabilities.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLCapabilities.jclinitDone = true;
         OpenGLCapabilities.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,9 +66,9 @@
     this.VERSION_3_1 = "3.1";
     this.VERSION_3_2 = "3.2";
     this.VERSION_HIGHER_THAN_EXISTS = "999.999";
-    this.glVersion = StringUtil.getInstance()!.EMPTY_STRING;
+    this.glVersion = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.shaderVersion = 0;
-    this.glInstanceVersion = StringUtil.getInstance()!.EMPTY_STRING;
+    this.glInstanceVersion = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.maxTextureSize = 64;
     }
     
@@ -76,6 +79,7 @@
     
 
     jinit_OpenGLCapabilities_0(): OpenGLCapabilities {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OpenGLCapabilities();
         return this;

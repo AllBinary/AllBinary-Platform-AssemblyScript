@@ -30,23 +30,27 @@
     
 
     static createFactory(): TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory | null {
+        if (JThrowable.pending !== null) return null;
         return new TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory().jinit_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_1("TouchButton Animations");
     }
     
 
     jinit_TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_1(name: string | null): TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory {
-        super.jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory_4(name, StdUtil.getInstance()!.createHashtable(), StdUtil.getInstance()!.createHashtable(), StdUtil.getInstance()!.createHashtable());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory_4(name, jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(), jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(), jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable()); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     init(level: i32): void {
+        if (JThrowable.pending !== null) return;
         this.initImageCache(ImageCacheFactory.getInstance(), level); if (JThrowable.pending !== null) return;
     }
     
 
     initImageCache(imageCache: ImageCache | null, level: i32): void {
-        if (this.isInitialized()) {
+        if (JThrowable.pending !== null) return;
+        if (this.isInitialized()) { if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
         super.init(level); if (JThrowable.pending !== null) return;
@@ -54,10 +58,11 @@
     
 
     isLoadingLevel(level: i32): bool {
+        if (JThrowable.pending !== null) return false;
         let resourceLoadingLevelFactory: ResourceLoadingLevelFactory | null = ResourceLoadingLevelFactory.getInstance(); if (JThrowable.pending !== null) return false;
-        if (level == resourceLoadingLevelFactory!.LOAD_TOUCH!.getLevel()) {
+        if (level == resourceLoadingLevelFactory!.LOAD_TOUCH!.getLevel()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return super.isLoadingLevel(level);
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -65,9 +70,10 @@
     
 
     isFeature(): bool {
-        if (!Features.getInstance()!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL)) {
+        if (JThrowable.pending !== null) return false;
+        if (!jnp<Features | null>(Features.getInstance()).isDefault(jnp<OpenGLFeatureFactory | null>(OpenGLFeatureFactory.getInstance()).OPENGL)) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;

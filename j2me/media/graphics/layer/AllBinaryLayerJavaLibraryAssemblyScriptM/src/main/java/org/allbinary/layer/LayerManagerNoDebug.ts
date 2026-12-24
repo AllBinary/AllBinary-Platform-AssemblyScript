@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (LayerManagerNoDebug.jclinitDone) return;
+        const jsaved = JThrowable.take(); LayerManagerNoDebug.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LayerManagerNoDebug.jclinitDone = true;
         LayerManagerNoDebug.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

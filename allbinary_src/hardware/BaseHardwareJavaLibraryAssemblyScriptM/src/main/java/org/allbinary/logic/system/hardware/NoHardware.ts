@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (NoHardware.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoHardware.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoHardware.jclinitDone = true;
         NoHardware.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,6 +60,7 @@
     
 
     getComponent(index: i32): HardwareComponentInterface | null {
+        if (JThrowable.pending !== null) return null;
         return NoHardwareComponent.getInstance();
     }
     
@@ -72,7 +76,8 @@
     
 
     difference(hardwareInterface: HardwareInterface | null): ABHashtable | null {
-        return StdUtil.getInstance()!.NULL_TABLE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
 }
 

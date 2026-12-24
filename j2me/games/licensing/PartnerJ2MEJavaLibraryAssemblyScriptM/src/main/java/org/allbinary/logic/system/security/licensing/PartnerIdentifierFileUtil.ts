@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (PartnerIdentifierFileUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); PartnerIdentifierFileUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PartnerIdentifierFileUtil.jclinitDone = true;
         PartnerIdentifierFileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -67,23 +70,24 @@
     
 
     get(): string | null {
+        if (JThrowable.pending !== null) return null;
         do {
             let resourceUtil: ResourceUtil | null = ResourceUtil.getInstance(); if (JThrowable.pending !== null) break;
-            let inputStream: JInputStream | null = resourceUtil!.getResourceAsStream(this.FILE_NAME); if (JThrowable.pending !== null) break;
+            let inputStream: JInputStream | null = jnn(resourceUtil).getResourceAsStream(this.FILE_NAME); if (JThrowable.pending !== null) break;
             let inputStreamReader: JInputStreamReader | null = new JInputStreamReader().jinit_JInputStreamReader_1(inputStream); if (JThrowable.pending !== null) break;
             let chars: StaticArray<u16> | null = new StaticArray<u16>(30);
-            let size: i32 = inputStreamReader!.read1(chars); if (JThrowable.pending !== null) break;
-            let partnerString: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(inputStreamReader).read1(chars); if (JThrowable.pending !== null) break;
+            let partnerString: string | null = jnn(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) break;
             if (size > 0) {
-                partnerString = JString.new3(chars, 0, size); if (JThrowable.pending !== null) break;
+                { const jt = JString.new3(chars, 0, size); if (JThrowable.pending !== null) break; partnerString = jt; }; if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            inputStreamReader!.close(); if (JThrowable.pending !== null) break;
+            jnn(inputStreamReader).close(); if (JThrowable.pending !== null) break;
             return partnerString;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.GET, e); if (JThrowable.pending !== null) return null;
-            return StringUtil.getInstance()!.NULL_STRING;
+            return jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING;
         } if (JThrowable.pending !== null) return null;
         return null;
     }

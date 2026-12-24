@@ -27,6 +27,7 @@
     
 
     jinit_SimultaneousCompoundIndexedAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray: StaticArray<AnimationInterfaceFactoryInterface | null> | null, animationBehaviorFactory: AnimationBehaviorFactory | null): SimultaneousCompoundIndexedAnimationInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
         return this;
     }
@@ -38,6 +39,7 @@
     
 
     createAnimation(animationArray: StaticArray<Animation | null> | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return new SimultaneousCompoundIndexedAnimation().jinit_SimultaneousCompoundIndexedAnimation_2(animationArray, this.animationBehaviorFactory!.getOrCreateInstance());
     }
 }

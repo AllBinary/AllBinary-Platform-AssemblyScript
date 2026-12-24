@@ -42,6 +42,9 @@
 
     static jclinit(): void {
         if (UnitItemArrayFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); UnitItemArrayFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UnitItemArrayFactory.jclinitDone = true;
         UnitItemArrayFactory.jclinit_ITEMS(); if (JThrowable.pending !== null) return;
     }
@@ -55,7 +58,7 @@
         UnitItemArrayFactory.jv_ITEMS = value;
     }
     static jclinit_ITEMS(): void {
-        UnitItemArrayFactory.jv_ITEMS = CustomItemUtil.getInstance()!.CUSTOM_ITEM_ARRAY;
+        UnitItemArrayFactory.jv_ITEMS = jnp<CustomItemUtil | null>(CustomItemUtil.getInstance()).CUSTOM_ITEM_ARRAY;
     }
     commonSeps: CommonSeps | null = null;
     basicColor: BasicColor | null = null;
@@ -63,12 +66,13 @@
 
     jfields_UnitItemArrayFactory(): void {
     this.commonSeps = CommonSeps.getInstance();
-    this.basicColor = BasicColorFactory.getInstance()!.WHITE;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE;
     
     }
     
 
     jinit_UnitItemArrayFactory_1(resources: StaticArray<BasicGameResources | null> | null): UnitItemArrayFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_UnitItemArrayFactory();
         this.resources = resources;
@@ -77,19 +81,21 @@
     
 
     createFlagItem(flagResources: FlagGameResources | null, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null): ABCustomItem | null {
+        if (JThrowable.pending !== null) return null;
         let name: string | null = flagResources!.NAME;
         let index: i32 = JString.indexOf1(name, this.commonSeps!.SPACE); if (JThrowable.pending !== null) return null;
         if (index >= 0) {
-            name = JString.substring1(name, index); if (JThrowable.pending !== null) return null;
+            { const jt = JString.substring1(name, index); if (JThrowable.pending !== null) return null; name = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return this.createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface);
     }
     
 
     createNamedFlagItem(flagResources: FlagGameResources | null, name: string | null, layerInterfaceFactoryInterface: LayerInterfaceFactoryInterface | null): ABCustomItem | null {
+        if (JThrowable.pending !== null) return null;
         let IMAGE_CACHE: ImageCache | null = GameFeatureImageCacheFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let image: Image | null = IMAGE_CACHE!.getWithKey(flagResources!.RESOURCE_ICON); if (JThrowable.pending !== null) return null;
-        let item: ABCustomItem | null = new LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, LcduiImageItem.LAYOUT_DEFAULT, flagResources!.NAME, this.basicColor, StaticArray.fromArray<Animation | null>([new RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(RTSGameStrings.getInstance()!.DRAGGABLE, image)]), layerInterfaceFactoryInterface); if (JThrowable.pending !== null) return null;
+        let item: ABCustomItem | null = new LayerInterfaceFactoryImageItem().jinit_LayerInterfaceFactoryImageItem_7(name, image, LcduiImageItem.LAYOUT_DEFAULT, flagResources!.NAME, this.basicColor, StaticArray.fromArray<Animation | null>([new RTSLayerTextAnimation().jinit_RTSLayerTextAnimation_2(jnp<RTSGameStrings | null>(RTSGameStrings.getInstance()).DRAGGABLE, image)]), layerInterfaceFactoryInterface); if (JThrowable.pending !== null) return null;
         return item;
     }
     
@@ -105,11 +111,12 @@
     
 
     indexOf(basicGameResources: BasicGameResources | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         for (let index: i32 = this.resources!.length - 1; index >= 0; index--) {
-            if (this.resources![index] == basicGameResources) {
+            if (JArrays.get(this.resources, index) == basicGameResources) { if (JThrowable.pending !== null) return 0;
                 return index;
-            }
-        }
+            } if (JThrowable.pending !== null) return 0;
+        } if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (ResourceUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ResourceUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ResourceUtil.jclinitDone = true;
         ResourceUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     jinit_ResourceUtil_0(): ResourceUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ResourceUtil();
         return this;
@@ -66,53 +70,55 @@
     
 
     setLoadingPaths(path: string | null, ext: string | null): void {
-        this.logUtil!.putF(CommonStrings.getInstance()!.NOT_IMPLEMENTED, this, "setLoadingPaths"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED, this, "setLoadingPaths"); if (JThrowable.pending !== null) return;
     }
     
 
     getResourceAsStream(resource: string | null): JInputStream | null {
-        let inputStream: JInputStream | null = JObject.jclassOf(resource)!.getResourceAsStream(resource); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let inputStream: JInputStream | null = jnp(JObject.jclassOf(resource)).getResourceAsStream(resource); if (JThrowable.pending !== null) return null;
         if (inputStream == null) {
-            inputStream = this.getResourceAsStreamAtStart(resource, 2); if (JThrowable.pending !== null) return null;
+            { const jt = this.getResourceAsStreamAtStart(resource, 2); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
             if (inputStream == null) {
-                inputStream = this.getResourceAsStreamAtStart(resource, 1); if (JThrowable.pending !== null) return null;
+                { const jt = this.getResourceAsStreamAtStart(resource, 1); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                 if (inputStream == null) {
                     let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
                     let index: i32 = JString.lastIndexOf1(resource, (<u16>0x2F)); if (JThrowable.pending !== null) return null;
                     let resourcePath: string | null = JString.substring1(resource, index + 1); if (JThrowable.pending !== null) return null;
-                    inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                    { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                     if (inputStream == null) {
-                        resourcePath = JString.substring1(resource, index); if (JThrowable.pending !== null) return null;
-                        inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                        { const jt = JString.substring1(resource, index); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                        { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                         if (inputStream == null) {
                             let RES: string | null = "res";
-                            resourcePath = JObject.jtoString(stringMaker!.append(RES)!.append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null;
-                            inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                            { const jt = JObject.jtoString(jnp<StringMaker | null>(stringMaker!.append(RES)).append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                            { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                             if (inputStream == null) {
                                 stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-                                resourcePath = JObject.jtoString(stringMaker!.append("/")!.append(RES)!.append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null;
-                                inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
-                                let COLON: string | null = CommonSeps.getInstance()!.COLON; if (JThrowable.pending !== null) return null;
+                                { const jt = JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append("/")).append(RES)).append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                                { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
+                                let COLON: string | null = jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON; if (JThrowable.pending !== null) return null;
                                 if (inputStream == null) {
                                     stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-                                    resourcePath = JObject.jtoString(stringMaker!.append(RES)!.append(COLON)!.append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null;
-                                    inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                                    { const jt = JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(RES)).append(COLON)).append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                                    { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                                     if (inputStream == null) {
                                         stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-                                        resourcePath = JObject.jtoString(stringMaker!.append(RES)!.append(COLON)!.append(JString.substring1(resource, index + 1))); if (JThrowable.pending !== null) return null;
-                                        inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                                        { const jt = JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(RES)).append(COLON)).append(JString.substring1(resource, index + 1))); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                                        { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                                         if (inputStream == null) {
                                             let RESOURCE_STRING: string | null = "resource";
                                             stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-                                            resourcePath = JObject.jtoString(stringMaker!.append(RESOURCE_STRING)!.append(COLON)!.append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null;
-                                            inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                                            { const jt = JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(RESOURCE_STRING)).append(COLON)).append(JString.substring1(resource, index))); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                                            { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                                             if (inputStream == null) {
                                                 stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-                                                resourcePath = JObject.jtoString(stringMaker!.append(RESOURCE_STRING)!.append(COLON)!.append(JString.substring1(resource, index + 1))); if (JThrowable.pending !== null) return null;
-                                                inputStream = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+                                                { const jt = JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(RESOURCE_STRING)).append(COLON)).append(JString.substring1(resource, index + 1))); if (JThrowable.pending !== null) return null; resourcePath = jt; }; if (JThrowable.pending !== null) return null;
+                                                { const jt = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null; inputStream = jt; }; if (JThrowable.pending !== null) return null;
                                                 if (inputStream == null) {
                                                     stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-                                                    { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(stringMaker!.append("Unable to obtain: ")!.append(resource)))); return null; }
+                                                    { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp<StringMaker | null>(stringMaker!.append("Unable to obtain: ")).append(resource)))); return null; }
                                                 } if (JThrowable.pending !== null) return null;
                                             } if (JThrowable.pending !== null) return null;
                                         } if (JThrowable.pending !== null) return null;
@@ -129,10 +135,11 @@
     
 
     getResourceAsStreamAtStart(resource: string | null, startIndex: i32): JInputStream | null {
+        if (JThrowable.pending !== null) return null;
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        let index: i32 = JString.indexOf1(resource, CommonSeps.getInstance()!.COLON); if (JThrowable.pending !== null) return null;
+        let index: i32 = JString.indexOf1(resource, jnp<CommonSeps | null>(CommonSeps.getInstance()).COLON); if (JThrowable.pending !== null) return null;
         let resourcePath: string | null = JString.substring1(resource, index + startIndex); if (JThrowable.pending !== null) return null;
-        let inputStream: JInputStream | null = JObject.jclassOf(resource)!.getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
+        let inputStream: JInputStream | null = jnp(JObject.jclassOf(resource)).getResourceAsStream(resourcePath); if (JThrowable.pending !== null) return null;
         if (inputStream != null) {
             return inputStream;
         }

@@ -24,12 +24,14 @@
     
 
     jinit_HistoryDbInitInfo_0(): HistoryDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(HistoryDbInitInfo.INITFILE, true);
         return this;
     }
     
 
     jinit_HistoryDbInitInfo_1(read: bool): HistoryDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(HistoryDbInitInfo.INITFILE, read);
         return this;
     }

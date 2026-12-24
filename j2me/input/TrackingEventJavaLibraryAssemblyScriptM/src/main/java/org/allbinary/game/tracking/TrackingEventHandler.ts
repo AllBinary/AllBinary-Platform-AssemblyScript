@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (TrackingEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); TrackingEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TrackingEventHandler.jclinitDone = true;
         TrackingEventHandler.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,12 +54,14 @@
     
 
     jinit_TrackingEventHandler_0(): TrackingEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let trackingEventListenerInterface: TrackingEventListenerInterface | null = changetype<TrackingEventListenerInterface | null>(eventListenerInterface);
         trackingEventListenerInterface!.onMovement(changetype<TrackingEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

@@ -29,10 +29,11 @@
     
 
     jinit_ScoreableAddOnlyForHud_1(scoreVectorGraphic: ScoreHudWidget | null): ScoreableAddOnlyForHud {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Scoreable_1(0);
         this.jfields_ScoreableAddOnlyForHud();
         this.scoreHudWidget = scoreVectorGraphic;
-        this.getScoreHudWidget()!.set(0); if (JThrowable.pending !== null) return this;
+        jnp(this.getScoreHudWidget()).set(0); if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -42,8 +43,9 @@
     
 
     addPoints(points: i32): void {
+        if (JThrowable.pending !== null) return;
         super.addPoints(points); if (JThrowable.pending !== null) return;
-        this.getScoreHudWidget()!.add(points); if (JThrowable.pending !== null) return;
+        jnp(this.getScoreHudWidget()).add(points); if (JThrowable.pending !== null) return;
     }
     
 

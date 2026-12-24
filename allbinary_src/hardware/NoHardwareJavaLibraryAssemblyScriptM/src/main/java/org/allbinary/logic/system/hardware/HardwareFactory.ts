@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (HardwareFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); HardwareFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HardwareFactory.jclinitDone = true;
         HardwareFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -54,6 +57,7 @@
     
 
     jinit_HardwareFactory_0(): HardwareFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HardwareFactory();
         return this;
@@ -61,9 +65,10 @@
     
 
     getInstance1(os: OperatingSystemInterface | null): HardwareInterface | null {
+        if (JThrowable.pending !== null) return null;
         do {
             return this.SINGLETON;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             { JThrowable.raise(e); return null; }
         } if (JThrowable.pending !== null) return null;

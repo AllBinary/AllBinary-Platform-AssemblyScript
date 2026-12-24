@@ -44,6 +44,7 @@
     
 
     jinit_BasicPlayer_0(): BasicPlayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicPlayer();
         this.setLoopCount(0); if (JThrowable.pending !== null) return this;
@@ -53,11 +54,13 @@
     
 
     getContentType(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     getControl(controlType: string | null): Control | null {
+        if (JThrowable.pending !== null) return null;
         return new NullControl().jinit_NullControl_0();
     }
     
@@ -72,13 +75,15 @@
     
 
     addPlayerListener(playerListener: PlayerListener | null): void {
-        if (!this.listenersList!.contains(playerListener)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.listenersList!.contains(playerListener)) { if (JThrowable.pending !== null) return;
             this.listenersList!.add(playerListener); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removePlayerListener(playerListener: PlayerListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.listenersList!.remove(playerListener); if (JThrowable.pending !== null) return;
     }
     
@@ -89,6 +94,7 @@
     
 
     setState(state: i32): void {
+        if (JThrowable.pending !== null) return;
         this.stateP = state;
     }
     
@@ -116,6 +122,7 @@
     
 
     setLoopCount(count: i32): void {
+        if (JThrowable.pending !== null) return;
         this.loopCountP = count;
     }
     
@@ -131,11 +138,13 @@
     
 
     start(): void {
+        if (JThrowable.pending !== null) return;
         this.setState(Player_JStatics.STARTED); if (JThrowable.pending !== null) return;
     }
     
 
     stop(): void {
+        if (JThrowable.pending !== null) return;
         this.setState(Player_JStatics.PREFETCHED); if (JThrowable.pending !== null) return;
     }
     

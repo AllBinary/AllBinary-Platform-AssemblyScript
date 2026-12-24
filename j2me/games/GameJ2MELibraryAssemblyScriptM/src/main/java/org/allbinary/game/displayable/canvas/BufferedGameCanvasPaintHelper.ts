@@ -48,6 +48,7 @@
     
 
     jinit_BufferedGameCanvasPaintHelper_1(gameCanvas: AllBinaryGameCanvas | null): BufferedGameCanvasPaintHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ProcessPaintable_0();
         this.jfields_BufferedGameCanvasPaintHelper();
         { JThrowable.raise(new JException().jinit_JException_1("No Longer Used")); return this; }
@@ -56,15 +57,17 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         let myCanvas: MyCanvas | null = (changetype<MyCanvas | null>(this.gameCanvas));
-        myCanvas!.draw(this.offScreenImage![this.circularIndexUtil!.getIndex()]!.getGraphics()); if (JThrowable.pending !== null) return;
+        myCanvas!.draw(jnp(JArrays.get(this.offScreenImage, this.circularIndexUtil!.getIndex())).getGraphics()); if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
         this.drawCircularIndexUtil!.next(); if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
-        this.previousImage = this.offScreenImage![this.drawCircularIndexUtil!.getIndex()]; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = JArrays.get(this.offScreenImage, this.drawCircularIndexUtil!.getIndex()); if (JThrowable.pending !== null) return; this.previousImage = jt; }; if (JThrowable.pending !== null) return;
         graphics!.drawImage(this.previousImage, 0, 0, this.anchor); if (JThrowable.pending !== null) return;
     }
 }

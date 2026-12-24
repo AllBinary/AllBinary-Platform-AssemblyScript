@@ -32,14 +32,16 @@
     
 
     jinit_GameScrollMenuPaintable_4(mainDemoStatePaintable: Paintable | null, ownershipPaintable: Paintable | null, helpPaintableInterface: Paintable | null, basicColor: BasicColor | null): GameScrollMenuPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicGameDemoPaintable_3(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface);
         this.setColor(basicColor); if (JThrowable.pending !== null) return this;
-        ColorChangeEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        jnp<ColorChangeEventHandler | null>(ColorChangeEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     setState(state: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setCurrentStatePaintable(this.getMainDemoStatePaintable()); if (JThrowable.pending !== null) return;
     }
     
@@ -49,16 +51,17 @@
     
 
     setColor(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         let mainGameDemoStatePaintable: MainGameDemoStatePaintable | null = changetype<MainGameDemoStatePaintable | null>(this.getMainDemoStatePaintable()); if (JThrowable.pending !== null) return;
         let formPaintable: FormPaintable | null = changetype<FormPaintable | null>(mainGameDemoStatePaintable!.getMenuPaintableInterface()); if (JThrowable.pending !== null) return;
         let scrollSelectionForm: ScrollSelectionForm | null = changetype<ScrollSelectionForm | null>(formPaintable!.getForm()); if (JThrowable.pending !== null) return;
-        mainGameDemoStatePaintable!.getOwnershipPaintableInterface()!.setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
+        jnp<Paintable | null>(mainGameDemoStatePaintable!.getOwnershipPaintableInterface()).setBasicColorP(basicColor); if (JThrowable.pending !== null) return;
         scrollSelectionForm!.setButtonBasicColor(basicColor); if (JThrowable.pending !== null) return;
         let item: ABTextItem | null = null;
         let stringComponent: ABStringComponent | null = null;
-        for (let index: i32 = scrollSelectionForm!.size() - 1; index >= 0; index--) {
-            item = changetype<ABTextItem | null>(scrollSelectionForm!.get(index)); if (JThrowable.pending !== null) return;
-            stringComponent = item!.getLabelStringComponent(); if (JThrowable.pending !== null) return;
+        for (let index: i32 = scrollSelectionForm!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            { const jt = changetype<ABTextItem | null>(scrollSelectionForm!.get(index)); if (JThrowable.pending !== null) return; item = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = item!.getLabelStringComponent(); if (JThrowable.pending !== null) return; stringComponent = jt; }; if (JThrowable.pending !== null) return;
             if (stringComponent != null) {
                 stringComponent!.setForegroundBasicColor(basicColor); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;

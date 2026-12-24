@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoShakeAnimationListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoShakeAnimationListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoShakeAnimationListener.jclinitDone = true;
         NoShakeAnimationListener.jclinit_NO_SHAKE_ANIMATION_LISTENER(); if (JThrowable.pending !== null) return;
     }

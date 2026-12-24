@@ -23,6 +23,7 @@
     
 
     jinit_BasicTouchButtonCellPositionFactory_0(): BasicTouchButtonCellPositionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

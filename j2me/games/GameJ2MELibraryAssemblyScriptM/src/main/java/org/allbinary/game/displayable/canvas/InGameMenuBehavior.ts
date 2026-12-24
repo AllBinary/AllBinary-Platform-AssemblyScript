@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (InGameMenuBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); InGameMenuBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InGameMenuBehavior.jclinitDone = true;
         InGameMenuBehavior.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -54,31 +57,37 @@
     
 
     onDisplayChangeEvent(allBinaryGameCanvas: AllBinaryGameCanvas | null, displayChangeEvent: DisplayChangeEvent | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.updateMenuFromEvent(displayChangeEvent); if (JThrowable.pending !== null) return;
     }
     
 
     initSpecialPaint(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.setNonBotPaintableP(new GameCanvasNonBotPaintable().jinit_GameCanvasNonBotPaintable_1(allBinaryGameCanvas)); if (JThrowable.pending !== null) return;
     }
     
 
     initMenu(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.initMenu2(); if (JThrowable.pending !== null) return;
     }
     
 
     updateMenu(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.initMenu2(); if (JThrowable.pending !== null) return;
     }
     
 
     popupMenu(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.popupMenu2(); if (JThrowable.pending !== null) return;
     }
     
 
     closeMenu(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.closeMenu2(); if (JThrowable.pending !== null) return;
     }
 }

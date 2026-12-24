@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (PathFindingNodeCostInfoData.jclinitDone) return;
+        const jsaved = JThrowable.take(); PathFindingNodeCostInfoData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PathFindingNodeCostInfoData.jclinitDone = true;
         PathFindingNodeCostInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_PathFindingNodeCostInfoData_0(): PathFindingNodeCostInfoData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PathFindingNodeCostInfoData();
         return this;

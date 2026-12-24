@@ -24,6 +24,7 @@
     
 
     jinit_VirtualKeyboardEvent_1(anyType: Object | null): VirtualKeyboardEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(anyType);
         return this;
     }

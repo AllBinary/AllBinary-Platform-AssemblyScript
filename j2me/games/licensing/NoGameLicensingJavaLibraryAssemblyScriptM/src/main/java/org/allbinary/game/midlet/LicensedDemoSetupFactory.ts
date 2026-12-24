@@ -28,6 +28,7 @@
     
 
     getInstance(): DemoSetup | null {
+        if (JThrowable.pending !== null) return null;
         return new DemoSetup().jinit_DemoSetup_0();
     }
 }

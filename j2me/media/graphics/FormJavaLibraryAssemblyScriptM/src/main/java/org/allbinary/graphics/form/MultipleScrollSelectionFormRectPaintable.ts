@@ -30,6 +30,7 @@
     
 
     jinit_MultipleScrollSelectionFormRectPaintable_1(multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm | null): MultipleScrollSelectionFormRectPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_MultipleScrollSelectionFormRectPaintable();
         this.multipleScrollSelectionForm = multipleScrollSelectionForm;
@@ -38,6 +39,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.multipleScrollSelectionForm!.fillRect(graphics); if (JThrowable.pending !== null) return;
     }
 }

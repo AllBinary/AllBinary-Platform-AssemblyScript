@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (FrameUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); FrameUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FrameUtil.jclinitDone = true;
         FrameUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -51,23 +54,27 @@
     
 
     jinit_FrameUtil_0(): FrameUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getFrameForAngle(angle: i16, angleIncrement: i32): i32 {
-        return this.adjustAngleToFrameAngle((<i32>(angle))) / angleIncrement;
+        if (JThrowable.pending !== null) return 0;
+        return jidiv(<i32>(this.adjustAngleToFrameAngle((<i32>(angle)))), <i32>(angleIncrement));
     }
     
 
     getFrameAngle(frame: i32, angleIncrement: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let frameAngle: i32 = angleIncrement * frame - 90;
         return this.adjustAngleToFrameAngle(frameAngle);
     }
     
 
     adjustAngleToFrameAngle(currentAngle: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let angleFactory: AngleFactory | null = AngleFactory.getInstance(); if (JThrowable.pending !== null) return 0;
         if (currentAngle > 359) {
             currentAngle = (currentAngle - (<i32>(angleFactory!.TOTAL_ANGLE)));

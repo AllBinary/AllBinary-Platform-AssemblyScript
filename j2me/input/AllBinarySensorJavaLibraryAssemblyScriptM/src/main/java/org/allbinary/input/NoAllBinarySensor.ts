@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoAllBinarySensor.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoAllBinarySensor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoAllBinarySensor.jclinitDone = true;
         NoAllBinarySensor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_NoAllBinarySensor_0(): NoAllBinarySensor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinarySensor_0();
         return this;
     }

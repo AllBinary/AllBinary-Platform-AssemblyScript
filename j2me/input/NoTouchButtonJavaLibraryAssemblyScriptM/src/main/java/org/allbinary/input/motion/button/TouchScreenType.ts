@@ -28,6 +28,7 @@
     
 
     jinit_TouchScreenType_1(name: string | null): TouchScreenType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchScreenType();
         this.name = name;
@@ -41,6 +42,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.getName();
     }
 }

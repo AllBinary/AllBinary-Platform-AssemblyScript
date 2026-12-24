@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (GameNotificationHud.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameNotificationHud.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameNotificationHud.jclinitDone = true;
         GameNotificationHud.jclinit_NULL_GAME_NOTIFICATION(); if (JThrowable.pending !== null) return;
     }
@@ -48,7 +51,7 @@
         GameNotificationHud.jv_NULL_GAME_NOTIFICATION = value;
     }
     static jclinit_NULL_GAME_NOTIFICATION(): void {
-        GameNotificationHud.jv_NULL_GAME_NOTIFICATION = new GameNotificationHud().jinit_GameNotificationHud_4(BasicHudFactory.getInstance()!.TOPCENTER, BasicHudFactory.getInstance()!.HORIZONTAL, 0, BasicColorFactory.getInstance()!.RED);
+        GameNotificationHud.jv_NULL_GAME_NOTIFICATION = new GameNotificationHud().jinit_GameNotificationHud_4(jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).TOPCENTER, jnp<BasicHudFactory | null>(BasicHudFactory.getInstance()).HORIZONTAL, 0, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED);
     }
     METHOD_NAME: string | null = null;
     lastGameNotificationEvent: GameNotificationEvent | null = null;
@@ -60,6 +63,7 @@
     
 
     jinit_GameNotificationHud_4(location: i32, direction: i32, bufferZone: i32, basicColor: BasicColor | null): GameNotificationHud {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicHud_4(location, direction, bufferZone, basicColor);
         this.jfields_GameNotificationHud();
         return this;
@@ -67,11 +71,13 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onGameNotificationEvent(gameNotificationEvent: GameNotificationEvent | null): void {
+        if (JThrowable.pending !== null) return;
         if (this.lastGameNotificationEvent != gameNotificationEvent) {
             this.lastGameNotificationEvent = gameNotificationEvent;
             this.logUtil!.putF(gameNotificationEvent!.getString(), this, this.METHOD_NAME); if (JThrowable.pending !== null) return;

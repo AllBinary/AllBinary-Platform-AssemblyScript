@@ -28,6 +28,7 @@
     
 
     jinit_LockableFormPaintableFactory_1(lockedIndex: i32): LockableFormPaintableFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ItemPaintableFactory_0();
         this.jfields_LockableFormPaintableFactory();
         this.lockedIndex = lockedIndex;
@@ -36,6 +37,7 @@
     
 
     getInstanceItemPaintable(paintableForm: PaintableForm | null): ItemPaintable | null {
+        if (JThrowable.pending !== null) return null;
         return new LockablePaintable().jinit_LockablePaintable_1(this.lockedIndex);
     }
 }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NullHealthListener.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullHealthListener.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullHealthListener.jclinitDone = true;
         NullHealthListener.jclinit_NULL_HEALTH_LISTENER(); if (JThrowable.pending !== null) return;
     }

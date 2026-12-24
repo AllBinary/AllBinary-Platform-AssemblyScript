@@ -25,12 +25,14 @@
     
 
     jinit_ColorLessVectorAnimation_2(currentPoints: StaticArray<StaticArray<StaticArray<i32> | null> | null> | null, animationBehavior: AnimationBehavior | null): ColorLessVectorAnimation {
-        super.jinit_VectorAnimation_3(currentPoints, BasicColorFactory.getInstance()!.WHITE, animationBehavior);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_VectorAnimation_3(currentPoints, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE, animationBehavior); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.paintVectors(graphics, x, y); if (JThrowable.pending !== null) return;
     }
 }

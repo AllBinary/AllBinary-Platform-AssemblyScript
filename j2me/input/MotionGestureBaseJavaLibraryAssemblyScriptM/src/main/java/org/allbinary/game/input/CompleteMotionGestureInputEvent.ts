@@ -32,18 +32,19 @@
 
     jfields_CompleteMotionGestureInputEvent(): void {
     this.logUtil = LogUtil.getInstance();
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
-    this.motionGestureInput = TouchMotionGestureFactory.getInstance()!.NO_MOTION;
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
+    this.motionGestureInput = jnp<TouchMotionGestureFactory | null>(TouchMotionGestureFactory.getInstance()).NO_MOTION;
     }
     
 
     jinit_CompleteMotionGestureInputEvent_2(name: string | null, motionGestureInput: MotionGestureInput | null): CompleteMotionGestureInputEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(motionGestureInput);
         this.jfields_CompleteMotionGestureInputEvent();
         this.setName(name); if (JThrowable.pending !== null) return this;
         do {
             this.setMotionGestureInput(motionGestureInput); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "InputToGameKeyEventAction", e); if (JThrowable.pending !== null) return this;
@@ -53,6 +54,7 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
     }
     
@@ -63,6 +65,7 @@
     
 
     setMotionGestureInput(motionGestureInput: MotionGestureInput | null): void {
+        if (JThrowable.pending !== null) return;
         this.motionGestureInput = motionGestureInput;
     }
     

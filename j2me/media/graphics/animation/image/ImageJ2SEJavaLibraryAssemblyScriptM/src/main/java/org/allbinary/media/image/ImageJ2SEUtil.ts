@@ -21,18 +21,28 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageJ2SEUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageJ2SEUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageJ2SEUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ImageJ2SEUtil.jclinitDone = true;
+        ImageJ2SEUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageJ2SEUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageJ2SEUtil | null {
-        if (!ImageJ2SEUtil.js_instance) {
-            ImageJ2SEUtil.js_instance = true;
-            ImageJ2SEUtil.jv_instance = new ImageJ2SEUtil().jinit_ImageJ2SEUtil_0();
-        }
+        ImageJ2SEUtil.jclinit();
         return ImageJ2SEUtil.jv_instance;
     }
     static set instance(value: ImageJ2SEUtil | null) {
-        ImageJ2SEUtil.js_instance = true;
+        ImageJ2SEUtil.jclinit();
         ImageJ2SEUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageJ2SEUtil.jv_instance = new ImageJ2SEUtil().jinit_ImageJ2SEUtil_0();
     }
     TRANSPARENT_COLOR: Color | null = null;
 

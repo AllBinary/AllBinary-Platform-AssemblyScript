@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (HudResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); HudResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HudResources.jclinitDone = true;
         HudResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_HudResources_0(): HudResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HudResources();
         return this;

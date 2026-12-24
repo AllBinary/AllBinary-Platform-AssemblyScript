@@ -27,6 +27,7 @@
     
 
     jinit_PathFindingNodeCostInfoFactory_1(max_: i32): PathFindingNodeCostInfoFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PathFindingNodeCostInfoFactoryBase_0();
         return this;
     }
@@ -37,6 +38,7 @@
     
 
     getTotalCost(geographicMapInterface: BasicGeographicMap | null, comingFromGeographicMapCellPosition: GeographicMapCellPosition | null, geographicMapCellPosition: GeographicMapCellPosition | null): i64 {
+        if (JThrowable.pending !== null) return 0;
         let geographicMapCellType: GeographicMapCellType | null = geographicMapInterface!.getCellTypeAt(comingFromGeographicMapCellPosition); if (JThrowable.pending !== null) return 0;
         let geographicMapCellType2: GeographicMapCellType | null = geographicMapInterface!.getCellTypeAt(geographicMapCellPosition); if (JThrowable.pending !== null) return 0;
         let raceTrackGeographicMapCellType: RaceTrackGeographicMapCellType | null = changetype<RaceTrackGeographicMapCellType | null>(geographicMapCellType);

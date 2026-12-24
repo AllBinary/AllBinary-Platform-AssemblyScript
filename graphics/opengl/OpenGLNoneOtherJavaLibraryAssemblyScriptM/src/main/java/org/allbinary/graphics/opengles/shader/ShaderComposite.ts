@@ -76,6 +76,7 @@
     
 
     jinit_ShaderComposite_8(requiresOpenGLVersion: string | null, shaderArray: StaticArray<Shader | null> | null, compositeShaderUpdater: CompositeShaderUpdater | null, shaderInitializer: ShaderInitializer | null, modelViewProjection: ModelViewProjection | null, colorOpenGLProcessor: OpenGLProcessor | null, vertexOpenGLProcessor: OpenGLProcessor | null, disableProgramShaderOpenGLProcessor: OpenGLProcessor | null): ShaderComposite {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ShaderComposite();
         this.requiresOpenGLVersion = requiresOpenGLVersion;
@@ -91,7 +92,8 @@
     
 
     init(gl: GL10 | null): void {
-        this.programHandle = this.shaderInitializer!.init(gl, this.shaderArray, StringUtil.getInstance()!.getArrayInstance()); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = this.shaderInitializer!.init(gl, this.shaderArray, jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance()); if (JThrowable.pending !== null) return; this.programHandle = jt; }; if (JThrowable.pending !== null) return;
     }
 }
 

@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (LogFormatUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogFormatUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogFormatUtil.jclinitDone = true;
         LogFormatUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,24 +59,28 @@
     
 
     jinit_LogFormatUtil_0(): LogFormatUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     get(className: string | null, functionName: string | null, specialMessage: string | null, exception: Object | null): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getS(className: string | null, functionName: string | null, specialMessage: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getO(exception: Object | null): string | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

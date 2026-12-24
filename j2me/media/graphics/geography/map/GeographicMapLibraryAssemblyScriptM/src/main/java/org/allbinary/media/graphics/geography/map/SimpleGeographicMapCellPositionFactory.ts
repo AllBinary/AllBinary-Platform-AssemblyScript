@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (SimpleGeographicMapCellPositionFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SimpleGeographicMapCellPositionFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SimpleGeographicMapCellPositionFactory.jclinitDone = true;
         SimpleGeographicMapCellPositionFactory.jclinit_NULL_GEOGRAPHIC_MAP_CELL_POSITION(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     getInstance7(geographicMapInterface: BasicGeographicMap | null, i_column: i32, i_row: i32, columns: i32, rows: i32, width: i32, height: i32): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         return new GeographicMapCellPosition().jinit_GeographicMapCellPosition_6(i_column, i_row, columns, rows, width, height);
     }
 }

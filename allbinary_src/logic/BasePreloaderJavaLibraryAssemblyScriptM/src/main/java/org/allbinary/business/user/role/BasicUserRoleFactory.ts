@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BasicUserRoleFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicUserRoleFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicUserRoleFactory.jclinitDone = true;
         BasicUserRoleFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

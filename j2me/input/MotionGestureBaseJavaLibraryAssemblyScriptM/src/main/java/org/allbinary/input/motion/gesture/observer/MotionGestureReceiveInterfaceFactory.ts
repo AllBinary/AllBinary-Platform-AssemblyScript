@@ -30,10 +30,11 @@
     
 
     static getInstance(): CompleteMotionGestureListenerInterface | null {
+        if (JThrowable.pending !== null) return null;
         let configuration: MotionGestureConfiguration | null = MotionGestureConfigurationFactory.getInstance(); if (JThrowable.pending !== null) return null;
-        if (!configuration!.isExecutingActionsAllowed()) {
+        if (!configuration!.isExecutingActionsAllowed()) { if (JThrowable.pending !== null) return null;
             return new NullCompleteMotionGestureReceiver().jinit_NullCompleteMotionGestureReceiver_0();
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return new ResolveCompleteMotionGestureListener().jinit_ResolveCompleteMotionGestureListener_0();
         } if (JThrowable.pending !== null) return null;
         return null;

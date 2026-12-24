@@ -26,7 +26,8 @@
     
 
     jinit_NormalJ2MEDefaultGameInputMapping_0(): NormalJ2MEDefaultGameInputMapping {
-        super.jinit_PersistentInputMapping_1(GamePersistanceStrings.getInstance()!.DEFAULT_INPUT_MAPPING_RECORD_ID);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_PersistentInputMapping_1(jnp<GamePersistanceStrings | null>(GamePersistanceStrings.getInstance()).DEFAULT_INPUT_MAPPING_RECORD_ID); if (JThrowable.pending !== null) return this;
         let inputToGameKeyMapping: InputToGameKeyMapping | null = this.getInputMapping(); if (JThrowable.pending !== null) return this;
         let gameKeyFactory: GameKeyFactory | null = GameKeyFactory.getInstance(); if (JThrowable.pending !== null) return this;
         inputToGameKeyMapping!.add(gameKeyFactory!.UP, gameKeyFactory!.KEY_NUM2); if (JThrowable.pending !== null) return this;

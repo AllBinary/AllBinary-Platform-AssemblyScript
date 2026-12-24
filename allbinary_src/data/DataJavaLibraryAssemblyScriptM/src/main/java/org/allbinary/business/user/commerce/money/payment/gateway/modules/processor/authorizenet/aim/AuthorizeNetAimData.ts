@@ -31,6 +31,7 @@
     
 
     jinit_AuthorizeNetAimData_0(): AuthorizeNetAimData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

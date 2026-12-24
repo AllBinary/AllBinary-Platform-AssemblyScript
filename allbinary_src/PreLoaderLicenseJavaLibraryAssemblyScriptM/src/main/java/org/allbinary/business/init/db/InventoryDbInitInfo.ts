@@ -24,12 +24,14 @@
     
 
     jinit_InventoryDbInitInfo_0(): InventoryDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(InventoryDbInitInfo.INITFILE, true);
         return this;
     }
     
 
     jinit_InventoryDbInitInfo_1(read: bool): InventoryDbInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DbInitInfo_2(InventoryDbInitInfo.INITFILE, read);
         return this;
     }

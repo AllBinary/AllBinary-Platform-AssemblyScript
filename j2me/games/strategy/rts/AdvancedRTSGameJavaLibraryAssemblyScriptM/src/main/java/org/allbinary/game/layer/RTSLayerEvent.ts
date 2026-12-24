@@ -29,6 +29,7 @@
     
 
     jinit_RTSLayerEvent_1(rtsLayer: PathFindingLayerInterface | null): RTSLayerEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryEventObject_1(rtsLayer);
         this.jfields_RTSLayerEvent();
         return this;
@@ -36,6 +37,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("RTSLayerEvent: \n"); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("RTSLayer: "); if (JThrowable.pending !== null) return null;
@@ -50,6 +52,7 @@
     
 
     setRtsLayer(rtsLayer: PathFindingLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.rtsLayer = rtsLayer;
     }
 }

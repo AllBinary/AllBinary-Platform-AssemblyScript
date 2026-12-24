@@ -28,6 +28,7 @@
     
 
     jinit_SelectedRTSLayersPlayerGameInputProcessor_1(selectedRTSLayersPlayerGameInput: SelectedRTSLayersPlayerGameInput | null): SelectedRTSLayersPlayerGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameInputProcessor_0();
         this.jfields_SelectedRTSLayersPlayerGameInputProcessor();
         this.selectedRTSLayersPlayerGameInput = selectedRTSLayersPlayerGameInput;

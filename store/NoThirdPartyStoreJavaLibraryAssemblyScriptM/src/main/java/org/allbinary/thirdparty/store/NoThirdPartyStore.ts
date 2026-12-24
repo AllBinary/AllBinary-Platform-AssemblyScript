@@ -25,12 +25,14 @@
     
 
     jinit_NoThirdPartyStore_0(): NoThirdPartyStore {
-        super.jinit_ThirdPartyStore_1(StringUtil.getInstance()!.EMPTY_STRING);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_ThirdPartyStore_1(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     authorize(clientInformationInterface: AbeClientInformationInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.setAuthorized(true); if (JThrowable.pending !== null) return;
     }
 }

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ImageRotationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageRotationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageRotationUtil.jclinitDone = true;
         ImageRotationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_ImageRotationUtil_0(): ImageRotationUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageRotationUtil();
         return this;

@@ -27,18 +27,21 @@
     
 
     jinit_ImageArrayRotationAnimationCacheable_2(anyType: Object | null, animationBehavior: AnimationBehavior | null): ImageArrayRotationAnimationCacheable {
-        super.jinit_AdjustedImageArrayRotationAnimation_6((changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getImageArray(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getAngleInfoP(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getTotalAngle(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getDx(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getDy(), animationBehavior);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AdjustedImageArrayRotationAnimation_6((changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getImageArray(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getAngleInfoP(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getTotalAngle(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getDx(), (changetype<ImageArrayRotationAnimationInfo | null>(anyType))!.getDy(), animationBehavior); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getKey(): Object | null {
-        return NullUtil.getInstance()!.NULL_OBJECT;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     toString(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
 }
 

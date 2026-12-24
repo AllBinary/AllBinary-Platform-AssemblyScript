@@ -117,22 +117,23 @@
     
 
     jinit_Initializer_1_Map(map: JMap | null): Initializer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Initializer();
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return this;
-        let hashMap: JHashMap | null = StdUtil.getInstance()!.createHashMap(); if (JThrowable.pending !== null) return this;
+        let hashMap: JHashMap | null = jnp<StdUtil | null>(StdUtil.getInstance()).createHashMap(); if (JThrowable.pending !== null) return this;
         let keys: JSet | null = map!.keySet(); if (JThrowable.pending !== null) return this;
         let keyArray: StaticArray<Object | null> | null = keys!.toArray(); if (JThrowable.pending !== null) return this;
         let size: i32 = keyArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            let key: string | null = changetype<string | null>(keyArray![index]);
+            let key: string | null = changetype<string | null>(JArrays.get(keyArray, index)); if (JThrowable.pending !== null) return this;
             let values: StaticArray<string | null> | null = changetype<StaticArray<string | null> | null>(map!.get(key)); if (JThrowable.pending !== null) return this;
-            hashMap!.put(JString.new1(key), JString.new1(values![0])); if (JThrowable.pending !== null) return this;
+            hashMap!.put(JString.new1(key), JString.new1(JArrays.get(values, 0))); if (JThrowable.pending !== null) return this;
             stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
             stringBuffer!.append("key: "); if (JThrowable.pending !== null) return this;
             stringBuffer!.append(key); if (JThrowable.pending !== null) return this;
             stringBuffer!.append(" Value: "); if (JThrowable.pending !== null) return this;
-            stringBuffer!.append(values![0]); if (JThrowable.pending !== null) return this;
+            stringBuffer!.append(JArrays.get(values, 0)); if (JThrowable.pending !== null) return this;
             this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "getFormData()"); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         this.getFormData(hashMap); if (JThrowable.pending !== null) return this;
@@ -141,6 +142,7 @@
     
 
     jinit_Initializer_1_HashMap(initHashMap: JHashMap | null): Initializer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Initializer();
         this.getFormData(initHashMap); if (JThrowable.pending !== null) return this;
@@ -149,44 +151,45 @@
     
 
     getFormData(hashMap: JHashMap | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             let initializerData: InitializerData | null = InitializerData.getInstance(); if (JThrowable.pending !== null) break;
-            this.userJdbcDriver = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERJDBCDRIVER)); if (JThrowable.pending !== null) break;
-            this.userName = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERNAME)); if (JThrowable.pending !== null) break;
-            this.userUserName = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERUSERNAME)); if (JThrowable.pending !== null) break;
-            this.userPassword = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERPASSWORD)); if (JThrowable.pending !== null) break;
-            this.userSchema = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERSCHEMA)); if (JThrowable.pending !== null) break;
-            this.userServer = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERSERVER)); if (JThrowable.pending !== null) break;
-            this.userPort = changetype<string | null>(hashMap!.get(initializerData!.CUSTOMERPORT)); if (JThrowable.pending !== null) break;
-            this.historyJdbcDriver = changetype<string | null>(hashMap!.get(initializerData!.HISTORYJDBCDRIVER)); if (JThrowable.pending !== null) break;
-            this.historyName = changetype<string | null>(hashMap!.get(initializerData!.HISTORYNAME)); if (JThrowable.pending !== null) break;
-            this.historyUserName = changetype<string | null>(hashMap!.get(initializerData!.HISTORYUSERNAME)); if (JThrowable.pending !== null) break;
-            this.historyPassword = changetype<string | null>(hashMap!.get(initializerData!.HISTORYPASSWORD)); if (JThrowable.pending !== null) break;
-            this.historySchema = changetype<string | null>(hashMap!.get(initializerData!.HISTORYSCHEMA)); if (JThrowable.pending !== null) break;
-            this.historyServer = changetype<string | null>(hashMap!.get(initializerData!.HISTORYSERVER)); if (JThrowable.pending !== null) break;
-            this.historyPort = changetype<string | null>(hashMap!.get(initializerData!.HISTORYPORT)); if (JThrowable.pending !== null) break;
-            this.logJdbcDriver = changetype<string | null>(hashMap!.get(initializerData!.LOGJDBCDRIVER)); if (JThrowable.pending !== null) break;
-            this.logName = changetype<string | null>(hashMap!.get(initializerData!.LOGNAME)); if (JThrowable.pending !== null) break;
-            this.logUserName = changetype<string | null>(hashMap!.get(initializerData!.LOGUSERNAME)); if (JThrowable.pending !== null) break;
-            this.logPassword = changetype<string | null>(hashMap!.get(initializerData!.LOGPASSWORD)); if (JThrowable.pending !== null) break;
-            this.logSchema = changetype<string | null>(hashMap!.get(initializerData!.LOGSCHEMA)); if (JThrowable.pending !== null) break;
-            this.logServer = changetype<string | null>(hashMap!.get(initializerData!.LOGSERVER)); if (JThrowable.pending !== null) break;
-            this.logPort = changetype<string | null>(hashMap!.get(initializerData!.LOGPORT)); if (JThrowable.pending !== null) break;
-            this.inventoryJdbcDriver = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYJDBCDRIVER)); if (JThrowable.pending !== null) break;
-            this.inventoryName = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYNAME)); if (JThrowable.pending !== null) break;
-            this.inventoryUserName = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYUSERNAME)); if (JThrowable.pending !== null) break;
-            this.inventoryPassword = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYPASSWORD)); if (JThrowable.pending !== null) break;
-            this.inventorySchema = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYSCHEMA)); if (JThrowable.pending !== null) break;
-            this.inventoryServer = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYSERVER)); if (JThrowable.pending !== null) break;
-            this.inventoryPort = changetype<string | null>(hashMap!.get(initializerData!.INVENTORYPORT)); if (JThrowable.pending !== null) break;
-            this.staticPagesJdbcDriver = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESJDBCDRIVER)); if (JThrowable.pending !== null) break;
-            this.staticPagesName = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESNAME)); if (JThrowable.pending !== null) break;
-            this.staticPagesUserName = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESUSERNAME)); if (JThrowable.pending !== null) break;
-            this.staticPagesPassword = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESPASSWORD)); if (JThrowable.pending !== null) break;
-            this.staticPagesSchema = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESSCHEMA)); if (JThrowable.pending !== null) break;
-            this.staticPagesServer = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESSERVER)); if (JThrowable.pending !== null) break;
-            this.staticPagesPort = changetype<string | null>(hashMap!.get(initializerData!.STATICPAGESPORT)); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERJDBCDRIVER)); if (JThrowable.pending !== null) break; this.userJdbcDriver = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERNAME)); if (JThrowable.pending !== null) break; this.userName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERUSERNAME)); if (JThrowable.pending !== null) break; this.userUserName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERPASSWORD)); if (JThrowable.pending !== null) break; this.userPassword = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERSCHEMA)); if (JThrowable.pending !== null) break; this.userSchema = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERSERVER)); if (JThrowable.pending !== null) break; this.userServer = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).CUSTOMERPORT)); if (JThrowable.pending !== null) break; this.userPort = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYJDBCDRIVER)); if (JThrowable.pending !== null) break; this.historyJdbcDriver = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYNAME)); if (JThrowable.pending !== null) break; this.historyName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYUSERNAME)); if (JThrowable.pending !== null) break; this.historyUserName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYPASSWORD)); if (JThrowable.pending !== null) break; this.historyPassword = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYSCHEMA)); if (JThrowable.pending !== null) break; this.historySchema = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYSERVER)); if (JThrowable.pending !== null) break; this.historyServer = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).HISTORYPORT)); if (JThrowable.pending !== null) break; this.historyPort = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGJDBCDRIVER)); if (JThrowable.pending !== null) break; this.logJdbcDriver = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGNAME)); if (JThrowable.pending !== null) break; this.logName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGUSERNAME)); if (JThrowable.pending !== null) break; this.logUserName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGPASSWORD)); if (JThrowable.pending !== null) break; this.logPassword = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGSCHEMA)); if (JThrowable.pending !== null) break; this.logSchema = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGSERVER)); if (JThrowable.pending !== null) break; this.logServer = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).LOGPORT)); if (JThrowable.pending !== null) break; this.logPort = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYJDBCDRIVER)); if (JThrowable.pending !== null) break; this.inventoryJdbcDriver = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYNAME)); if (JThrowable.pending !== null) break; this.inventoryName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYUSERNAME)); if (JThrowable.pending !== null) break; this.inventoryUserName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYPASSWORD)); if (JThrowable.pending !== null) break; this.inventoryPassword = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYSCHEMA)); if (JThrowable.pending !== null) break; this.inventorySchema = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYSERVER)); if (JThrowable.pending !== null) break; this.inventoryServer = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).INVENTORYPORT)); if (JThrowable.pending !== null) break; this.inventoryPort = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESJDBCDRIVER)); if (JThrowable.pending !== null) break; this.staticPagesJdbcDriver = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESNAME)); if (JThrowable.pending !== null) break; this.staticPagesName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESUSERNAME)); if (JThrowable.pending !== null) break; this.staticPagesUserName = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESPASSWORD)); if (JThrowable.pending !== null) break; this.staticPagesPassword = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESSCHEMA)); if (JThrowable.pending !== null) break; this.staticPagesSchema = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESSERVER)); if (JThrowable.pending !== null) break; this.staticPagesServer = jt; }; if (JThrowable.pending !== null) break;
+            { const jt = changetype<string | null>(jnn(hashMap).get(jnn(initializerData).STATICPAGESPORT)); if (JThrowable.pending !== null) break; this.staticPagesPort = jt; }; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put("Unable to get form data", this, "getFormData()", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -194,12 +197,13 @@
     
 
     isJdbcDriverValid(jdbcDriverClassPathString: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         do {
-            JClass.forName(jdbcDriverClassPathString)!.newInstance(); if (JThrowable.pending !== null) break;
+            jnn(JClass.forName(jdbcDriverClassPathString)).newInstance(); if (JThrowable.pending !== null) break;
             return true;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).PRELOADERERROR)) { if (JThrowable.pending !== null) return false;
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return false;
                 this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.IS_VALID, e); if (JThrowable.pending !== null) return false;
             } if (JThrowable.pending !== null) return false;
@@ -210,66 +214,67 @@
     
 
     isValid(): bool {
+        if (JThrowable.pending !== null) return false;
         let isValid: bool = true;
-        if (!this.isJdbcDriverValid(this.userJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.userJdbcDriver)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
         let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.userName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.userName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.userUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.userUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidNotRequired(this.userPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.userPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!this.isJdbcDriverValid(this.historyJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.historyJdbcDriver)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.historyName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.historyName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.historyUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.historyUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidNotRequired(this.historyPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.historyPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!this.isJdbcDriverValid(this.logJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.logJdbcDriver)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.logName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.logName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.logUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.logUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidNotRequired(this.logPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.logPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!this.isJdbcDriverValid(this.inventoryJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.inventoryJdbcDriver)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.inventoryName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.inventoryName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.inventoryUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.inventoryUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidNotRequired(this.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!this.isJdbcDriverValid(this.staticPagesJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.staticPagesJdbcDriver)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.staticPagesName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.staticPagesName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidRequired(this.staticPagesUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.staticPagesUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
-        if (!stringValidationUtil!.isValidNotRequired(this.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return false;
             isValid = false;
         } if (JThrowable.pending !== null) return false;
         return isValid;
@@ -277,6 +282,7 @@
     
 
     getJdbcDriverValidationInfo(jdbcDriver: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("The JDBC driver ("); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(jdbcDriver); if (JThrowable.pending !== null) return null;
@@ -286,6 +292,7 @@
     
 
     getJdbcDriverSolutionInfo(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("1. A JDBC driver you specified is not in your classpath.<br/>"); if (JThrowable.pending !== null) return null;
@@ -301,72 +308,73 @@
     
 
     getInvalidInfo(): string | null {
+        if (JThrowable.pending !== null) return null;
         let isJdbcDriversValid: bool = true;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        if (!this.isJdbcDriverValid(this.userJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.userJdbcDriver)) { if (JThrowable.pending !== null) return null;
             isJdbcDriversValid = false;
             stringBuffer!.append(this.getJdbcDriverValidationInfo(this.userJdbcDriver)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         let stringValidationUtil: StringValidationUtil | null = StringValidationUtil.getInstance(); if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.userName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.userName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("User db name should be < ") + jstr(Initializer.MAXDB)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.userUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.userUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("User db username should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidNotRequired(this.userPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.userPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("User DB password should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MINPASSWORD)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!this.isJdbcDriverValid(this.historyJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.historyJdbcDriver)) { if (JThrowable.pending !== null) return null;
             isJdbcDriversValid = false;
             stringBuffer!.append(this.getJdbcDriverValidationInfo(this.historyJdbcDriver)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.historyName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.historyName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("History db should be < ") + jstr(Initializer.MAXDB)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.historyUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.historyUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("History db username should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidNotRequired(this.historyPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.historyPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("History db password should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MINPASSWORD)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!this.isJdbcDriverValid(this.logJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.logJdbcDriver)) { if (JThrowable.pending !== null) return null;
             isJdbcDriversValid = false;
             stringBuffer!.append(this.getJdbcDriverValidationInfo(this.logJdbcDriver)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.logName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.logName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Log db should be < ") + jstr(Initializer.MAXDB)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.logUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.logUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Log db username should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidNotRequired(this.logPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.logPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Log db password should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MINPASSWORD)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!this.isJdbcDriverValid(this.inventoryJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.inventoryJdbcDriver)) { if (JThrowable.pending !== null) return null;
             isJdbcDriversValid = false;
             stringBuffer!.append(this.getJdbcDriverValidationInfo(this.inventoryJdbcDriver)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.inventoryName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.inventoryName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Inventory db should be < ") + jstr(Initializer.MAXDB)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.inventoryUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.inventoryUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Inventory db username should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidNotRequired(this.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.inventoryPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Inventory DB password should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MINPASSWORD)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!this.isJdbcDriverValid(this.staticPagesJdbcDriver)) {
+        if (!this.isJdbcDriverValid(this.staticPagesJdbcDriver)) { if (JThrowable.pending !== null) return null;
             isJdbcDriversValid = false;
             stringBuffer!.append(this.getJdbcDriverValidationInfo(this.staticPagesJdbcDriver)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.staticPagesName, Initializer.MIN, Initializer.MAXDB)) {
+        if (!stringValidationUtil!.isValidRequired(this.staticPagesName, Initializer.MIN, Initializer.MAXDB)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Static Pages db should be < ") + jstr(Initializer.MAXDB)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidRequired(this.staticPagesUserName, Initializer.MIN, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidRequired(this.staticPagesUserName, Initializer.MIN, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Static Pages db username should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MIN)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        if (!stringValidationUtil!.isValidNotRequired(this.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX)) {
+        if (!stringValidationUtil!.isValidNotRequired(this.staticPagesPassword, Initializer.MINPASSWORD, Initializer.MAX)) { if (JThrowable.pending !== null) return null;
             stringBuffer!.append(jstr(jstr(jstr(jstr("Static Pages DB password should be < ") + jstr(Initializer.MAX)) + jstr(" and > ")) + jstr(Initializer.MINPASSWORD)) + jstr(" characters in length.<br />")); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         if (!isJdbcDriversValid) {
@@ -377,6 +385,7 @@
     
 
     set(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF("Creating DB connection files", this, "set()"); if (JThrowable.pending !== null) return;
         let userDbInitInfo: UserDbInitInfo | null = new UserDbInitInfo().jinit_UserDbInitInfo_1(false); if (JThrowable.pending !== null) return;
         userDbInitInfo!.setJdbcDriver(this.userJdbcDriver); if (JThrowable.pending !== null) return;

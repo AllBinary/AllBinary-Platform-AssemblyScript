@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (SubDirectory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SubDirectory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SubDirectory.jclinitDone = true;
         SubDirectory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -58,6 +61,7 @@
     
 
     jinit_SubDirectory_0(): SubDirectory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SubDirectory();
         return this;
@@ -65,28 +69,33 @@
     
 
     search_2_FileFilterAbFile(fileFilter: FileFilter | null, file: AbFile | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.directory!.search_3_FileFilterAbFileboolean(fileFilter, file, true);
     }
     
 
     search_1(file: AbFile | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.directory!.search_2_AbFileboolean(file, true);
     }
     
 
     search_2_StringAbFile(searchValue: string | null, file: AbFile | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.directory!.search_3_StringAbFileboolean(searchValue, file, true);
     }
     
 
     search_2_intAbFile(level: i32, file: AbFile | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.directory!.search_3_intAbFileboolean(level, file, true);
     }
     
 
     static toString1(files: BasicArrayList | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        let NEW_LINE: string | null = CommonSeps.getInstance()!.NEW_LINE; if (JThrowable.pending !== null) return null;
+        let NEW_LINE: string | null = jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE; if (JThrowable.pending !== null) return null;
         let size: i32 = files!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
             let file: AbFile | null = changetype<AbFile | null>(files!.get(index)); if (JThrowable.pending !== null) return null;

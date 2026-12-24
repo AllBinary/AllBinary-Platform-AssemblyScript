@@ -27,12 +27,14 @@
     
 
     jinit_ComboSequenceAI_3(artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ComboSequenceAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SequenceAI_3(artificialIntelligenceInterface, ownerLayerInterface, gameInput);
         return this;
     }
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let artificialIntelligenceInterfaceArray: StaticArray<ArtificialIntelligenceInterface | null> | null = this.getArtificialIntelligenceInterface(); if (JThrowable.pending !== null) return;
         let size: i32 = artificialIntelligenceInterfaceArray!.length;
         for (let index: i32 = 0; index < size; index++) {

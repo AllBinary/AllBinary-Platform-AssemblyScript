@@ -31,6 +31,7 @@
     
 
     jinit_DirectoryOrIncludeFileExtensionBooleanFileVisitor_1(filterStringBasicArrayList: BasicArrayList | null): DirectoryOrIncludeFileExtensionBooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IncludeFileExtensionsBooleanFileVisitor_1(filterStringBasicArrayList);
         this.jfields_DirectoryOrIncludeFileExtensionBooleanFileVisitor();
         this.includesString = null;
@@ -39,6 +40,7 @@
     
 
     jinit_DirectoryOrIncludeFileExtensionBooleanFileVisitor_2(filterStringBasicArrayList: BasicArrayList | null, includesString: string | null): DirectoryOrIncludeFileExtensionBooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IncludeFileExtensionsBooleanFileVisitor_1(filterStringBasicArrayList);
         this.jfields_DirectoryOrIncludeFileExtensionBooleanFileVisitor();
         this.includesString = includesString;
@@ -47,12 +49,13 @@
     
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
-        if (file!.isDirectory()) {
+        if (JThrowable.pending !== null) return null;
+        if (file!.isDirectory()) { if (JThrowable.pending !== null) return null;
             return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
-        if (this.includesString == null || JString.indexOf1(file!.getAbsolutePath(), this.includesString) >= 0) {
+        if (this.includesString == null || JString.indexOf1(jsnp(file!.getAbsolutePath()), this.includesString) >= 0) { if (JThrowable.pending !== null) return null;
             return super.visit_1_AbFile(file);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return JBoolean.FALSE;
         } if (JThrowable.pending !== null) return null;
         return null;

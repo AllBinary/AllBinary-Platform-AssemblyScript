@@ -50,6 +50,7 @@
     
 
     jinit_SimpleTextPaintable_2(text: string | null, basicColor: BasicColor | null): SimpleTextPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_SimpleTextPaintable();
         this.text = text;
@@ -59,22 +60,25 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.topScoresWidth = (font!.stringWidth(this.text) >> 1); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = (font!.stringWidth(this.text) >> 1); if (JThrowable.pending !== null) return; this.topScoresWidth = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
-        let width: i32 = this.displayInfoSingleton!.getLast()![this.displayInfoSingleton!.WIDTH]; if (JThrowable.pending !== null) return;
-        graphics!.setColor(this.getBasicColorP()!.intValue()); if (JThrowable.pending !== null) return;
+        let width: i32 = JArrays.get(this.displayInfoSingleton!.getLast(), this.displayInfoSingleton!.WIDTH); if (JThrowable.pending !== null) return;
+        graphics!.setColor(jnp(this.getBasicColorP()).intValue()); if (JThrowable.pending !== null) return;
         graphics!.drawString(this.text, (width >> 1) - this.topScoresWidth, this.fontHeight, this.anchor); if (JThrowable.pending !== null) return;
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
     
@@ -85,6 +89,7 @@
     
 
     setText(text: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.text = text;
         this.myFontProcessor = this.updateMyFontProcessor;
     }

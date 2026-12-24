@@ -31,6 +31,7 @@
     
 
     jinit_EmailData_0(): EmailData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

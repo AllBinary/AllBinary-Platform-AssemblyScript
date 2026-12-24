@@ -31,6 +31,7 @@
     
 
     jinit_SpeedTechnology_1(maxLevel: i32): SpeedTechnology {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SpeedTechnology();
         this.maxLevel = maxLevel;
@@ -78,14 +79,16 @@
     
 
     getUpgradeCost(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return (this.getLevel() * this.getLevel()) * 1000;
     }
     
 
     isUpgradeable(): bool {
-        if (this.getLevel() < this.getMaxLevel()) {
+        if (JThrowable.pending !== null) return false;
+        if (this.getLevel() < this.getMaxLevel()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -93,6 +96,7 @@
     
 
     upgrade(): void {
+        if (JThrowable.pending !== null) return;
         this.level++;
         let unitTechnologySingletonFactory: UnitTechnologySingletonFactory | null = UnitTechnologySingletonFactory.getInstance(); if (JThrowable.pending !== null) return;
         unitTechnologySingletonFactory!.setSpeed(unitTechnologySingletonFactory!.getSpeed() + (this.getLevel() * 100)); if (JThrowable.pending !== null) return;

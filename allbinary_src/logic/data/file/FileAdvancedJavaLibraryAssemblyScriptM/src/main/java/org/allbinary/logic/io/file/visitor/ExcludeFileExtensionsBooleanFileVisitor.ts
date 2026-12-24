@@ -25,13 +25,15 @@
     
 
     jinit_ExcludeFileExtensionsBooleanFileVisitor_1(filterStringBasicArrayList: BasicArrayList | null): ExcludeFileExtensionsBooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BooleanFileVisitor_1(filterStringBasicArrayList);
         return this;
     }
     
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
-        if (this.getFilterStringBasicArrayList()!.size() == 0) {
+        if (JThrowable.pending !== null) return null;
+        if (jnp(this.getFilterStringBasicArrayList()).size() == 0) { if (JThrowable.pending !== null) return null;
             return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
         return super.visit_1_AbFile(file);
@@ -39,11 +41,12 @@
     
 
     visit_2(file: AbFile | null, fileNameString: string | null): JBoolean | null {
+        if (JThrowable.pending !== null) return null;
         let fileNameAndExtension: string | null = file!.getPath(); if (JThrowable.pending !== null) return null;
-        if (JString.length0(fileNameAndExtension) > JString.length0(fileNameString)) {
+        if (JString.length0(fileNameAndExtension) > JString.length0(fileNameString)) { if (JThrowable.pending !== null) return null;
             let startIndex: i32 = JString.length0(fileNameAndExtension) - JString.length0(fileNameString); if (JThrowable.pending !== null) return null;
             let fileName: string | null = JString.substring1(fileNameAndExtension, startIndex); if (JThrowable.pending !== null) return null;
-            if (JString.compareTo1(fileName, fileNameString) == 0) {
+            if (JString.compareTo1(fileName, fileNameString) == 0) { if (JThrowable.pending !== null) return null;
                 return JBoolean.FALSE;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

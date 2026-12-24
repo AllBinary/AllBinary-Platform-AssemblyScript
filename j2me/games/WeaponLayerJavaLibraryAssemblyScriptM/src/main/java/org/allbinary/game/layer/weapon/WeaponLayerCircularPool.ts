@@ -27,12 +27,14 @@
     
 
     jinit_WeaponLayerCircularPool_0(): WeaponLayerCircularPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryLayerCircularPool_0();
         return this;
     }
     
 
     getInstanceWeaponLayer(sourceLayerInterface: AllBinaryLayer | null, x: i32, y: i32, z: i32, angle: i32, otherAngle: i32, weaponProperties: WeaponProperties | null, scoreable: ScoreableInterface | null): WeaponLayer | null {
+        if (JThrowable.pending !== null) return null;
         let weaponLayer: WeaponLayer | null = changetype<WeaponLayer | null>(super.getNextInstance()); if (JThrowable.pending !== null) return null;
         weaponLayer!.initXYZ(x, y, z); if (JThrowable.pending !== null) return null;
         weaponLayer!.init(sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable); if (JThrowable.pending !== null) return null;

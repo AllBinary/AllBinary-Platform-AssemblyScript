@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (BasicGroupFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicGroupFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicGroupFactory.jclinitDone = true;
         BasicGroupFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         BasicGroupFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        BasicGroupFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        BasicGroupFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     NAME: string | null = null;
     NO_SUCH_GROUP: string | null = null;
@@ -73,8 +76,9 @@
     
 
     static getInstance(): BasicGroupFactory | null {
-        if (BasicGroupFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            BasicGroupFactory.instance = new BasicGroupFactory().jinit_BasicGroupFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (BasicGroupFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new BasicGroupFactory().jinit_BasicGroupFactory_0(); if (JThrowable.pending !== null) return null; BasicGroupFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<BasicGroupFactory | null>(BasicGroupFactory.instance);
     }

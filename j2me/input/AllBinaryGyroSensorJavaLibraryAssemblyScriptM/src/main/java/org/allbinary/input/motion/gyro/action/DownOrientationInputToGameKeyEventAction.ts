@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (DownOrientationInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); DownOrientationInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DownOrientationInputToGameKeyEventAction.jclinitDone = true;
         DownOrientationInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         DownOrientationInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        DownOrientationInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        DownOrientationInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (DownOrientationInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            DownOrientationInputToGameKeyEventAction.instance = new DownOrientationInputToGameKeyEventAction().jinit_DownOrientationInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (DownOrientationInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new DownOrientationInputToGameKeyEventAction().jinit_DownOrientationInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; DownOrientationInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(DownOrientationInputToGameKeyEventAction.instance);
     }
     
 
     jinit_DownOrientationInputToGameKeyEventAction_0(): DownOrientationInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Down Action", OrientationMotionGestureFactory.getInstance()!.DOWN, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Down Action", jnp<OrientationMotionGestureFactory | null>(OrientationMotionGestureFactory.getInstance()).DOWN, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

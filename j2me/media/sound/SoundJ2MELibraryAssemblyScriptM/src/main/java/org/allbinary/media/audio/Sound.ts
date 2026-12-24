@@ -33,6 +33,7 @@
     
 
     jinit_Sound_1(resource: string | null): Sound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Sound();
         this.resource = resource;
@@ -51,6 +52,7 @@
     
 
     setPlayerP(player: Player | null): void {
+        if (JThrowable.pending !== null) return;
         this.player = player;
     }
     
@@ -60,14 +62,16 @@
     
 
     getDuration(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.player!.start(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.player).start(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             PreLogUtil.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN); if (JThrowable.pending !== null) return;

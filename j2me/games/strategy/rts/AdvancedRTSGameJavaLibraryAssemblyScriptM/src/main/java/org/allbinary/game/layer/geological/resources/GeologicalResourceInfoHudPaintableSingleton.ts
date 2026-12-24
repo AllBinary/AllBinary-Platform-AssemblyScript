@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GeologicalResourceInfoHudPaintableSingleton.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeologicalResourceInfoHudPaintableSingleton.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeologicalResourceInfoHudPaintableSingleton.jclinitDone = true;
         GeologicalResourceInfoHudPaintableSingleton.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

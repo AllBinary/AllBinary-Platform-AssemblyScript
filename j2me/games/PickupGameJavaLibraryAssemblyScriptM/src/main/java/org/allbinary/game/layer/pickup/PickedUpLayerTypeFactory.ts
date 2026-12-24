@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (PickedUpLayerTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PickedUpLayerTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PickedUpLayerTypeFactory.jclinitDone = true;
         PickedUpLayerTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,7 +56,7 @@
     POINTS: PickedUpLayerType | null = null;
 
     jfields_PickedUpLayerTypeFactory(): void {
-    this.NONE = new PickedUpLayerType().jinit_PickedUpLayerType_1(StringUtil.getInstance()!.NULL_STRING);
+    this.NONE = new PickedUpLayerType().jinit_PickedUpLayerType_1(jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING);
     this.BEAM = new PickedUpLayerType().jinit_PickedUpLayerType_1("BEAM");
     this.MINE = new PickedUpLayerType().jinit_PickedUpLayerType_1("MINE");
     this.PROJECTILE = new PickedUpLayerType().jinit_PickedUpLayerType_1("PROJECTILE");

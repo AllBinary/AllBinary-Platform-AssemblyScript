@@ -28,6 +28,7 @@
     
 
     jinit_ScrollMapGameInputProcessor_1(scrollMapPlayerGameInput: ScrollMapPlayerGameInput | null): ScrollMapGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameInputProcessor_0();
         this.jfields_ScrollMapGameInputProcessor();
         this.scrollMapPlayerGameInput = scrollMapPlayerGameInput;

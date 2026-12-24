@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ForwardData.jclinitDone) return;
+        const jsaved = JThrowable.take(); ForwardData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ForwardData.jclinitDone = true;
         ForwardData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -52,6 +55,7 @@
     
 
     jinit_ForwardData_0(): ForwardData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ForwardData();
         return this;

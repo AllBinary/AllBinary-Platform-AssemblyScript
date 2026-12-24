@@ -25,18 +25,21 @@
     
 
     jinit_DirectoryBooleanFileVisitor_0(): DirectoryBooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     visit_1_Object(anyType: Object | null): Object | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<Object | null>(this.visit_1_AbFile(changetype<AbFile | null>(anyType)));
     }
     
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
-        if (file!.isDirectory()) {
+        if (JThrowable.pending !== null) return null;
+        if (file!.isDirectory()) { if (JThrowable.pending !== null) return null;
             return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
         return JBoolean.FALSE;

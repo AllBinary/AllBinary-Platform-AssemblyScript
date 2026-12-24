@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (RightOrientationInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); RightOrientationInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RightOrientationInputToGameKeyEventAction.jclinitDone = true;
         RightOrientationInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         RightOrientationInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        RightOrientationInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        RightOrientationInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (RightOrientationInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            RightOrientationInputToGameKeyEventAction.instance = new RightOrientationInputToGameKeyEventAction().jinit_RightOrientationInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (RightOrientationInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new RightOrientationInputToGameKeyEventAction().jinit_RightOrientationInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; RightOrientationInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(RightOrientationInputToGameKeyEventAction.instance);
     }
     
 
     jinit_RightOrientationInputToGameKeyEventAction_0(): RightOrientationInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", OrientationMotionGestureFactory.getInstance()!.RIGHT, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Right Action", jnp<OrientationMotionGestureFactory | null>(OrientationMotionGestureFactory.getInstance()).RIGHT, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

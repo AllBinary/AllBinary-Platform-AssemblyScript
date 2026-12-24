@@ -27,11 +27,12 @@
 
     jfields_Input(): void {
     this.id = 0;
-    this.name = StringUtil.getInstance()!.EMPTY_STRING;
+    this.name = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_Input_2(id: i32, name: string | null): Input {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Input();
         this.setId(id); if (JThrowable.pending !== null) return this;
@@ -46,6 +47,7 @@
     
 
     setId(key: i32): void {
+        if (JThrowable.pending !== null) return;
         this.id = key;
     }
     
@@ -56,11 +58,13 @@
     
 
     setName(keyName: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = keyName;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("Name: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getName()); if (JThrowable.pending !== null) return null;

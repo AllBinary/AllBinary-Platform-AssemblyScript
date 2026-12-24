@@ -28,6 +28,7 @@
     
 
     getInstance1(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new BasicArrayListCacheable().jinit_BasicArrayListCacheable_0();
     }
 }

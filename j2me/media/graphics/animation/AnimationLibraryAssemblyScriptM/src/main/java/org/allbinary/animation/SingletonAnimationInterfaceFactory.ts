@@ -29,6 +29,7 @@
     
 
     jinit_SingletonAnimationInterfaceFactory_1(animationInterface: Animation | null): SingletonAnimationInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SingletonAnimationInterfaceFactory();
         this.animationInterface = animationInterface;

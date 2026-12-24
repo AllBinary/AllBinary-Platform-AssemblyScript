@@ -34,14 +34,16 @@
     
 
     jinit_CustomGravityConstantVelocityMovement_2(speedBasicDecimal: BasicDecimal | null, customGravity: i32): CustomGravityConstantVelocityMovement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicConstantVelocityMovement_2(speedBasicDecimal, new VelocityProperties().jinit_VelocityProperties_2((<i32>(speedBasicDecimal!.getUnscaled())), (<i32>(speedBasicDecimal!.getUnscaled()))));
-        this.jfields_CustomGravityConstantVelocityMovement();
+        this.jfields_CustomGravityConstantVelocityMovement(); if (JThrowable.pending !== null) return this;
         this.customGravity = customGravity;
         return this;
     }
     
 
     process(layer: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         super.process(layer); if (JThrowable.pending !== null) return;
         this.gravityUtil!.process(this.getVelocityProperties(), this.customGravity); if (JThrowable.pending !== null) return;
         let velocityProperties: VelocityProperties | null = changetype<VelocityProperties | null>(this.getVelocityProperties()); if (JThrowable.pending !== null) return;

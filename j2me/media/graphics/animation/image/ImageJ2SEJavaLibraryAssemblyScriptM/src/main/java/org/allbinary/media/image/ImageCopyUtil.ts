@@ -25,18 +25,28 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageCopyUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageCopyUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageCopyUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ImageCopyUtil.jclinitDone = true;
+        ImageCopyUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageCopyUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageCopyUtil | null {
-        if (!ImageCopyUtil.js_instance) {
-            ImageCopyUtil.js_instance = true;
-            ImageCopyUtil.jv_instance = new ImageCopyUtil().jinit_ImageCopyUtil_0();
-        }
+        ImageCopyUtil.jclinit();
         return ImageCopyUtil.jv_instance;
     }
     static set instance(value: ImageCopyUtil | null) {
-        ImageCopyUtil.js_instance = true;
+        ImageCopyUtil.jclinit();
         ImageCopyUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageCopyUtil.jv_instance = new ImageCopyUtil().jinit_ImageCopyUtil_0();
     }
     logUtil: LogUtil | null = null;
     imageUtil: ImageUtil | null = null;
@@ -57,6 +67,7 @@
     
 
     jinit_ImageCopyUtil_0(): ImageCopyUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ImageCopyUtil();
         return this;
@@ -64,16 +75,18 @@
     
 
     createImageForRotation(originalImage: Image | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         return this.createImage(originalImage);
     }
     
 
     createImage(originalImage: Image | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         let image: Image | null = this.imageCreationUtil!.createImageWH(originalImage!.getWidth(), originalImage!.getHeight()); if (JThrowable.pending !== null) return null;
-        if (image!.isMutable()) {
-            image!.getGraphics()!.drawImage(originalImage, 0, 0, this.anchor); if (JThrowable.pending !== null) return null;
+        if (image!.isMutable()) { if (JThrowable.pending !== null) return null;
+            jnp<Graphics | null>(image!.getGraphics()).drawImage(originalImage, 0, 0, this.anchor); if (JThrowable.pending !== null) return null;
             return image;
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             { JThrowable.raise(new JException().jinit_JException_1("Not Mutable")); return null; }
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -81,8 +94,9 @@
     
 
     createImageScale(originalImage: Image | null, canvasScale: f32, resize: bool): Image | null {
-        let newWidth: i32 = JMath.toInt(((<f32>(originalImage!.getWidth())) * canvasScale)); if (JThrowable.pending !== null) return null;
-        let newHeight: i32 = JMath.toInt(((<f32>(originalImage!.getHeight())) * canvasScale)); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let newWidth: i32 = JMath.toInt(((<f32>((<f32>(originalImage!.getWidth())))) * canvasScale)); if (JThrowable.pending !== null) return null;
+        let newHeight: i32 = JMath.toInt(((<f32>((<f32>(originalImage!.getHeight())))) * canvasScale)); if (JThrowable.pending !== null) return null;
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;

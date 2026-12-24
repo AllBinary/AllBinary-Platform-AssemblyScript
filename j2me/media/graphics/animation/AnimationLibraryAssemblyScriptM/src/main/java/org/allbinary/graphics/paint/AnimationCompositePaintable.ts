@@ -30,6 +30,7 @@
     
 
     jinit_AnimationCompositePaintable_1(animationInterface: Animation | null): AnimationCompositePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitUpdatePaintable_0();
         this.jfields_AnimationCompositePaintable();
         this.animationInterface = animationInterface;
@@ -38,11 +39,13 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintXY(graphics, 0, 0); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreed(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintThreedXYZ(graphics, 0, 0, 0); if (JThrowable.pending !== null) return;
     }
 }

@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (TerrainEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); TerrainEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TerrainEventHandler.jclinitDone = true;
         TerrainEventHandler.jclinit_hashtable(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
         TerrainEventHandler.jv_hashtable = value;
     }
     static jclinit_hashtable(): void {
-        TerrainEventHandler.jv_hashtable = StdUtil.getInstance()!.NULL_TABLE;
+        TerrainEventHandler.jv_hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
     list: BasicArrayList | null = null;
 
@@ -56,14 +59,16 @@
     
 
     static init(): void {
-        TerrainEventHandler.hashtable = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(); if (JThrowable.pending !== null) return; TerrainEventHandler.hashtable = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     static getInstance1(anyType: Object | null): TerrainEventHandler | null {
+        if (JThrowable.pending !== null) return null;
         let eventHandlerCanBeNull: Object | null = changetype<Object | null>(TerrainEventHandler.hashtable!.get(anyType)); if (JThrowable.pending !== null) return null;
         if (eventHandlerCanBeNull == null) {
-            eventHandlerCanBeNull = new TerrainEventHandler().jinit_TerrainEventHandler_0(); if (JThrowable.pending !== null) return null;
+            { const jt = new TerrainEventHandler().jinit_TerrainEventHandler_0(); if (JThrowable.pending !== null) return null; eventHandlerCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
             TerrainEventHandler.hashtable!.put(anyType, eventHandlerCanBeNull); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<TerrainEventHandler | null>(eventHandlerCanBeNull);
@@ -71,6 +76,7 @@
     
 
     jinit_TerrainEventHandler_0(): TerrainEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         this.jfields_TerrainEventHandler();
         return this;
@@ -78,32 +84,36 @@
     
 
     addListener(terrainEventListener: TerrainEventListener | null): void {
-        if (!this.list!.contains(terrainEventListener)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(terrainEventListener)) { if (JThrowable.pending !== null) return;
             this.list!.add(terrainEventListener); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeAllListeners(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
         super.removeAllListeners(); if (JThrowable.pending !== null) return;
     }
     
 
     removeListener(eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.list!.remove(eventListenerInterface); if (JThrowable.pending !== null) return;
         super.removeListener(eventListenerInterface); if (JThrowable.pending !== null) return;
     }
     
 
     fireEvent(eventObject: AllBinaryEventObject | null): void {
-        for (let index: i32 = this.list!.size(); --index >= 0; ) {
+        if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.list!.size(); (--index >= 0) && JThrowable.pending === null; ) {
             do {
-                let terrainEventListener: TerrainEventListener | null = changetype<TerrainEventListener | null>(this.list!.get(index)); if (JThrowable.pending !== null) break;
-                terrainEventListener!.onTerrainEvent(changetype<TerrainEvent | null>(eventObject)); if (JThrowable.pending !== null) break;
-            } while (false); if (JThrowable.pending != null) {
+                let terrainEventListener: TerrainEventListener | null = changetype<TerrainEventListener | null>(jnn(this.list).get(index)); if (JThrowable.pending !== null) break;
+                jnn(terrainEventListener).onTerrainEvent(changetype<TerrainEvent | null>(eventObject)); if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
-                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, EventStrings.getInstance()!.FIRE_EVENT, e); if (JThrowable.pending !== null) return;
+                this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<EventStrings | null>(EventStrings.getInstance()).FIRE_EVENT, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.fireEvent(eventObject); if (JThrowable.pending !== null) return;
@@ -111,6 +121,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let terrainEventListenerInterface: TerrainEventListenerInterface | null = changetype<TerrainEventListenerInterface | null>(eventListenerInterface);
         terrainEventListenerInterface!.onTerrainEvent(changetype<TerrainEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

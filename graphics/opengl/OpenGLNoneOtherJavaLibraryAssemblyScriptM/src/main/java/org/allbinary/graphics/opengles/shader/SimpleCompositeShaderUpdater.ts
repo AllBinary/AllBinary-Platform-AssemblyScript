@@ -23,6 +23,7 @@
     
 
     jinit_SimpleCompositeShaderUpdater_4(uniformBlockArray: StaticArray<string | null> | null, uniformArray: StaticArray<string | null> | null, attributeArray: StaticArray<string | null> | null, attributeHandleArray: StaticArray<i32> | null): SimpleCompositeShaderUpdater {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeShaderUpdater_4(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray);
         return this;
     }

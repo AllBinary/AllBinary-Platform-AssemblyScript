@@ -61,15 +61,16 @@
     
 
     jinit_TrueTypeFontUtilBase_1(scale: i32): TrueTypeFontUtilBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TrueTypeFontUtilBase();
-        let shortPattern: string | null = StringUtil.getInstance()!.EMPTY_STRING; if (JThrowable.pending !== null) return this;
-        if (AvianUtil.isAvian()) {
+        let shortPattern: string | null = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING; if (JThrowable.pending !== null) return this;
+        if (AvianUtil.isAvian()) { if (JThrowable.pending !== null) return this;
             let shortPatterAsByteArray: StaticArray<i8> | null = StaticArray.fromArray<i8>([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, (<i8>(-62)), (<i8>(-84)), (<i8>(-62)), (<i8>(-84)), 34, (<i8>(-62)), (<i8>(-93)), (<i8>(-62)), (<i8>(-93)), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, (<i8>(-62)), (<i8>(-82)), (<i8>(-62)), (<i8>(-82)), (<i8>(-62)), (<i8>(-87)), (<i8>(-62)), (<i8>(-87))]);
-            shortPattern = JString.new1(shortPatterAsByteArray); if (JThrowable.pending !== null) return this;
-        } else {
+            { const jt = JString.new1(shortPatterAsByteArray); if (JThrowable.pending !== null) return this; shortPattern = jt; }; if (JThrowable.pending !== null) return this;
+        } else { if (JThrowable.pending !== null) return this;
             let shortPatterAsByteArray: StaticArray<i8> | null = StaticArray.fromArray<i8>([32, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 46, 63, 33, 36, 37, 96, (<i8>(-62)), (<i8>(-84)), 34, (<i8>(-62)), (<i8>(-93)), 94, 38, 42, 40, 41, 95, 43, 45, 61, 91, 93, 123, 125, 59, 39, 35, 58, 64, 126, 44, 47, 60, 62, 92, 124, (<i8>(-62)), (<i8>(-82)), (<i8>(-62)), (<i8>(-87))]);
-            shortPattern = JString.new1(shortPatterAsByteArray); if (JThrowable.pending !== null) return this;
+            { const jt = JString.new1(shortPatterAsByteArray); if (JThrowable.pending !== null) return this; shortPattern = jt; }; if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         this.shortPattern = shortPattern;
         this.scale = scale;
@@ -77,13 +78,14 @@
         this.fontSize = (20 + 6) * this.scale;
         this.baseCharWidth = this.fontSize + (6 * this.scale);
         this.cellSize = this.fontSize + (6 * this.scale);
-        this.textureSize = this.getAsTextureSize(this.CELLS_PER_ROW * this.cellSize); if (JThrowable.pending !== null) return this;
-        this.actualCellsPerRow = this.textureSize / this.cellSize;
+        { const jt = this.getAsTextureSize(this.CELLS_PER_ROW * this.cellSize); if (JThrowable.pending !== null) return this; this.textureSize = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = jidiv(<i32>(this.textureSize), <i32>(this.cellSize)); if (JThrowable.pending !== null) return this; this.actualCellsPerRow = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getAsTextureSize(textureSize: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (textureSize <= 64) {
             textureSize = 64;
         } else if (textureSize <= 128) {
@@ -100,6 +102,7 @@
     
 
     getCellSize(cellSize: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (cellSize <= 16) {
             cellSize = 16;
         } else if (cellSize <= 32) {

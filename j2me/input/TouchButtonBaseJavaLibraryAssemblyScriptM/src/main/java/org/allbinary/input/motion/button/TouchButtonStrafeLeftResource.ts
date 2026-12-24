@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchButtonStrafeLeftResource.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchButtonStrafeLeftResource.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchButtonStrafeLeftResource.jclinitDone = true;
         TouchButtonStrafeLeftResource.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_TouchButtonStrafeLeftResource_0(): TouchButtonStrafeLeftResource {
+        if (JThrowable.pending !== null) return this;
         super.jinit_TouchButtonResource_2("/touch_button_strafe_left_arrow_64_by_64.png", "/touch_button_strafe_left_arrow_hint_64_by_64.png");
         return this;
     }

@@ -34,9 +34,10 @@
     
 
     jinit_Line_2(p1: GPoint | null, p2: GPoint | null): Line {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Line();
-        this.p1 = PointFactory.getInstance()!.ZERO_ZERO; if (JThrowable.pending !== null) return this;
+        { const jt = jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO; if (JThrowable.pending !== null) return this; this.p1 = jt; }; if (JThrowable.pending !== null) return this;
         this.p2 = this.p1;
         this.setP1(p1); if (JThrowable.pending !== null) return this;
         this.setP2(p2); if (JThrowable.pending !== null) return this;
@@ -45,13 +46,15 @@
     
 
     getGradient(): f64 {
+        if (JThrowable.pending !== null) return 0.0;
         return this.getDeltaY() / this.getDeltaX();
     }
     
 
     update(): void {
-        this.deltaX = (<f64>(this.getP1()!.getX())) - (<f64>((<f64>(this.getP2()!.getX())))); if (JThrowable.pending !== null) return;
-        this.deltaY = (<f64>(this.getP1()!.getY())) - (<f64>((<f64>(this.getP2()!.getY())))); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = (<f64>(jnp(this.getP1()).getX())) - (<f64>((<f64>(jnp(this.getP2()).getX())))); if (JThrowable.pending !== null) return; this.deltaX = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (<f64>(jnp(this.getP1()).getY())) - (<f64>((<f64>(jnp(this.getP2()).getY())))); if (JThrowable.pending !== null) return; this.deltaY = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -76,12 +79,14 @@
     
 
     setP1(p1: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.p1 = p1;
         this.update(); if (JThrowable.pending !== null) return;
     }
     
 
     setP2(p2: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.p2 = p2;
         this.update(); if (JThrowable.pending !== null) return;
     }

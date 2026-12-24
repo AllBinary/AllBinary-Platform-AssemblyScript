@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (UpTrackballInputToGameKeyEventAction.jclinitDone) return;
+        const jsaved = JThrowable.take(); UpTrackballInputToGameKeyEventAction.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         UpTrackballInputToGameKeyEventAction.jclinitDone = true;
         UpTrackballInputToGameKeyEventAction.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -42,20 +45,22 @@
         UpTrackballInputToGameKeyEventAction.jv_instance = value;
     }
     static jclinit_instance(): void {
-        UpTrackballInputToGameKeyEventAction.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        UpTrackballInputToGameKeyEventAction.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): GameKeyCompleteMotionGestureInputEvent | null {
-        if (UpTrackballInputToGameKeyEventAction.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            UpTrackballInputToGameKeyEventAction.instance = new UpTrackballInputToGameKeyEventAction().jinit_UpTrackballInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (UpTrackballInputToGameKeyEventAction.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new UpTrackballInputToGameKeyEventAction().jinit_UpTrackballInputToGameKeyEventAction_0(); if (JThrowable.pending !== null) return null; UpTrackballInputToGameKeyEventAction.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameKeyCompleteMotionGestureInputEvent | null>(UpTrackballInputToGameKeyEventAction.instance);
     }
     
 
     jinit_UpTrackballInputToGameKeyEventAction_0(): UpTrackballInputToGameKeyEventAction {
-        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Up Action", TrackballMotionGestureFactory.getInstance()!.UP, PlatformInputMappingFactory.getInstance()!.getPersistentInputMappingInstance()!.getInputMapping());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_GameKeyCompleteMotionGestureInputEvent_3("Up Action", jnp<TrackballMotionGestureFactory | null>(TrackballMotionGestureFactory.getInstance()).UP, jnp<PersistentInputMapping | null>(jnp<PlatformInputMappingFactory | null>(PlatformInputMappingFactory.getInstance()).getPersistentInputMappingInstance()).getInputMapping()); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

@@ -64,44 +64,47 @@
     
 
     jinit_TouchButtonsPaintableComposite_2(inputMappingInterface: InputMappingInterface | null, basicColor: BasicColor | null): TouchButtonsPaintableComposite {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ProcessPaintable_0();
         this.jfields_TouchButtonsPaintableComposite();
         this.inputMappingInterface = inputMappingInterface;
-        CompleteMotionGestureInputEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
-        this.touchButtonsPaintable = new TouchButtonsMappingPaintable().jinit_TouchButtonsMappingPaintable_1(basicColor); if (JThrowable.pending !== null) return this;
+        jnp<CompleteMotionGestureInputEventHandler | null>(CompleteMotionGestureInputEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonsMappingPaintable().jinit_TouchButtonsMappingPaintable_1(basicColor); if (JThrowable.pending !== null) return this; this.touchButtonsPaintable = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF(this.commonStrings!.START, this, "onCompleteMotionGestureInputEvent"); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(this.commonStrings).START, this, "onCompleteMotionGestureInputEvent"); if (JThrowable.pending !== null) break;
             let touchMotionGestureFactory: TouchMotionGestureFactory | null = TouchMotionGestureFactory.getInstance(); if (JThrowable.pending !== null) break;
             let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent | null = changetype<GameKeyCompleteMotionGestureInputEvent | null>(completeMotionGestureInputEvent);
-            let gameKey: GameKey | null = gameKeyCompleteMotionGestureInputEvent!.getGameKey(); if (JThrowable.pending !== null) break;
-            let motionGestureInput: MotionGestureInput | null = completeMotionGestureInputEvent!.getMotionGestureInput(); if (JThrowable.pending !== null) break;
-            if (motionGestureInput == touchMotionGestureFactory!.RELEASED) {
-                this.logUtil!.putF(this.RELEASE, this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
+            let gameKey: GameKey | null = jnn(gameKeyCompleteMotionGestureInputEvent).getGameKey(); if (JThrowable.pending !== null) break;
+            let motionGestureInput: MotionGestureInput | null = jnn(completeMotionGestureInputEvent).getMotionGestureInput(); if (JThrowable.pending !== null) break;
+            if (motionGestureInput == jnn(touchMotionGestureFactory).RELEASED) { if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).putF(this.RELEASE, this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
                 this.released = true;
                 return;
             } if (JThrowable.pending !== null) break;
-            if (motionGestureInput == TouchMotionGestureFactory.getInstance()!.NO_MOTION && !this.timeHelper!.isTimeTNT()) {
-                this.logUtil!.putF(this.FAST_REPEAT, this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
+            if (motionGestureInput == jnn(TouchMotionGestureFactory.getInstance()).NO_MOTION && !jnn(this.timeHelper).isTimeTNT()) { if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).putF(this.FAST_REPEAT, this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
                 return;
             } if (JThrowable.pending !== null) break;
             if (!this.released) {
-                this.logUtil!.putF(this.IGNORE, this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
+                jnn(this.logUtil).putF(this.IGNORE, this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
                 return;
             } if (JThrowable.pending !== null) break;
             this.released = false;
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("GameKey: ")!.append(StringUtil.getInstance()!.toString1(gameKey))!.append(" MotionGestureInput: ")!.append(StringUtil.getInstance()!.toString1(motionGestureInput))), this, this.METHOD_NAME); if (JThrowable.pending !== null) break;
-            this.inputMappingInterface!.processInputMapping(gameKey, motionGestureInput); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jarg1 = JObject.jtoString(jnn(jnn(jnn(jnn(new StringMaker().jinit_StringMaker_0()).append("GameKey: ")).append(jnn(StringUtil.getInstance()).toString1(gameKey))).append(" MotionGestureInput: ")).append(jnn(StringUtil.getInstance()).toString1(motionGestureInput))); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, this.METHOD_NAME); } if (JThrowable.pending !== null) break;
+            jnn(this.inputMappingInterface).processInputMapping(gameKey, motionGestureInput); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.METHOD_NAME, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -109,7 +112,8 @@
     
 
     process(): void {
-        CompleteMotionGestureInputEventHandler.getInstance()!.removeListener(this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<CompleteMotionGestureInputEventHandler | null>(CompleteMotionGestureInputEventHandler.getInstance()).removeListener(this); if (JThrowable.pending !== null) return;
     }
 }
 

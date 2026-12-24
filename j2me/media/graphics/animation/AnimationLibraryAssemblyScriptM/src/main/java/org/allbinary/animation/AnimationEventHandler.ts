@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (AnimationEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnimationEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnimationEventHandler.jclinitDone = true;
         AnimationEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_AnimationEventHandler_0(): AnimationEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }

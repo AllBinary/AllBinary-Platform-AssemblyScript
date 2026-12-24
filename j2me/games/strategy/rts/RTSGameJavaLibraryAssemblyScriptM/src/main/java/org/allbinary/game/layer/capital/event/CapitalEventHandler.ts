@@ -25,12 +25,14 @@
     
 
     jinit_CapitalEventHandler_0(): CapitalEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let capitalEventListenerInterface: CapitalEventListenerInterface | null = (changetype<CapitalEventListenerInterface | null>(eventListenerInterface));
         capitalEventListenerInterface!.onCapitalChangeEvent(changetype<CapitalEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

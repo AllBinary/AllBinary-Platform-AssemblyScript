@@ -31,6 +31,7 @@
     
 
     jinit_DestroyableSimpleBehavior_1(ownerLayer: CollidableCompositeLayer | null): DestroyableSimpleBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_DestroyableBaseBehavior_0();
         this.jfields_DestroyableSimpleBehavior();
         this.ownerLayer = ownerLayer;
@@ -44,9 +45,10 @@
     
 
     setDestroyed(destroyed: bool): void {
+        if (JThrowable.pending !== null) return;
         this.destroyed = destroyed;
-        if (this.isDestroyed()) {
-            DestroyedLayerProcessor.getInstance()!.add(this.ownerLayer); if (JThrowable.pending !== null) return;
+        if (this.isDestroyed()) { if (JThrowable.pending !== null) return;
+            jnp<BasicLayerProcessor | null>(DestroyedLayerProcessor.getInstance()).add(this.ownerLayer); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

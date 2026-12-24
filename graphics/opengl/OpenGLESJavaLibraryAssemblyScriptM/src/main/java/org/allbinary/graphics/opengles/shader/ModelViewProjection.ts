@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ModelViewProjection.jclinitDone) return;
+        const jsaved = JThrowable.take(); ModelViewProjection.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ModelViewProjection.jclinitDone = true;
         ModelViewProjection.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

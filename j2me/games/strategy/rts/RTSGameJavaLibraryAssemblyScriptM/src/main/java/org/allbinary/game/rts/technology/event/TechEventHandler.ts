@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (TechEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); TechEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TechEventHandler.jclinitDone = true;
         TechEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
     }
@@ -45,6 +48,7 @@
     
 
     jinit_TechEventHandler_0(): TechEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
@@ -56,6 +60,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let techEventListenerInterface: TechEventListenerInterface | null = (changetype<TechEventListenerInterface | null>(eventListenerInterface));
         techEventListenerInterface!.onTechEvent(eventObject); if (JThrowable.pending !== null) return;
     }

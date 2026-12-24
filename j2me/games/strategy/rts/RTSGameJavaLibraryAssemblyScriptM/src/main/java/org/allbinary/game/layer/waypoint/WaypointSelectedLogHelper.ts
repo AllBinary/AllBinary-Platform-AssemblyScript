@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (WaypointSelectedLogHelper.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointSelectedLogHelper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointSelectedLogHelper.jclinitDone = true;
         WaypointSelectedLogHelper.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -73,11 +76,12 @@
     
 
     onWaypointEvent(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, advancedRTSGameLayer: PathFindingLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" onWaypointEvent: "); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(advancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
-        if (advancedRTSGameLayer!.getParentLayer() != null) {
+        if (advancedRTSGameLayer!.getParentLayer() != null) { if (JThrowable.pending !== null) return;
             stringBuffer!.append(" With Parent: "); if (JThrowable.pending !== null) return;
             stringBuffer!.append(changetype<NamedInterface | null>(advancedRTSGameLayer!.getParentLayer())!.getName()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -86,11 +90,12 @@
     
 
     addWaypointFromBuilding(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, advancedRTSGameLayer: PathFindingLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" Adding Waypoint: "); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(advancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
-        if (advancedRTSGameLayer!.getParentLayer() != null) {
+        if (advancedRTSGameLayer!.getParentLayer() != null) { if (JThrowable.pending !== null) return;
             stringBuffer!.append(" With Parent: "); if (JThrowable.pending !== null) return;
             stringBuffer!.append(changetype<NamedInterface | null>(advancedRTSGameLayer!.getParentLayer())!.getName()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -99,6 +104,7 @@
     
 
     addWaypointFromBuildingList(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, advancedRTSGameLayer: PathFindingLayerInterface | null, list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" Waypoints: "); if (JThrowable.pending !== null) return;
@@ -108,6 +114,7 @@
     
 
     insertWaypoint(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, index: i32, rtsLayer: CollidableDestroyableDamageableLayer | null, waypointName: string | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.commonSeps!.SPACE); if (JThrowable.pending !== null) return;
@@ -120,6 +127,7 @@
     
 
     insertWaypointList(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, index: i32, rtsLayer: CollidableDestroyableDamageableLayer | null, waypointName: string | null, list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.commonSeps!.SPACE); if (JThrowable.pending !== null) return;
@@ -133,11 +141,12 @@
     
 
     setRandomGeographicMapCellHistoryList(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, pathsList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = pathsList!.size(); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.commonSeps!.SPACE); if (JThrowable.pending !== null) return;
-        stringBuffer!.append(CommonLabels.getInstance()!.START); if (JThrowable.pending !== null) return;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START); if (JThrowable.pending !== null) return;
         stringBuffer!.appendint(size); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" -> "); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.stringUtil!.toString1(pathsList)); if (JThrowable.pending !== null) return;
@@ -146,30 +155,35 @@
     
 
     moveAwayFromBuilding(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())!.append(" Trying to move away from building")), this, "selected: moveAwayFromBuilding"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())).append(" Trying to move away from building")), this, "selected: moveAwayFromBuilding"); if (JThrowable.pending !== null) return;
     }
     
 
     needToMove(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, unitWaypointBehavior: WaypointBehaviorBase | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())!.append(unitWaypointBehavior!.getMovementLogicAsString())), this, "needToMove"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())).append(unitWaypointBehavior!.getMovementLogicAsString())), this, "needToMove"); if (JThrowable.pending !== null) return;
     }
     
 
     setRandomGeographicMapCellHistory(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())!.append(" pathsList is null")), this, "setRandomGeographicMapCellHistory"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())).append(" pathsList is null")), this, "setRandomGeographicMapCellHistory"); if (JThrowable.pending !== null) return;
     }
     
 
     setCurrentPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, existingCurrentPathGeographicMapCellPosition: GeographicMapCellPosition | null, currentPathGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         if (existingCurrentPathGeographicMapCellPosition == null) {
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())!.append(" currentPathGeographicMapCellPosition: ")!.append(this.stringUtil!.toString1(currentPathGeographicMapCellPosition))), this, "setCurrentPathGeographicMapCellPosition"); if (JThrowable.pending !== null) return;
+            this.logUtil!.putF(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())).append(" currentPathGeographicMapCellPosition: ")).append(this.stringUtil!.toString1(currentPathGeographicMapCellPosition))), this, "setCurrentPathGeographicMapCellPosition"); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setNextUnvisitedPathGeographicMapCellPosition(associatedAdvancedRTSGameLayer: PathFindingLayerInterface | null, existingNextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition | null, nextUnvisitedPathGeographicMapCellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         if (existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())!.append(" nextUnvisitedPathGeographicMapCellPosition: ")!.append(this.stringUtil!.toString1(nextUnvisitedPathGeographicMapCellPosition))), this, "setNextUnvisitedPathGeographicMapCellPosition"); if (JThrowable.pending !== null) return;
+            this.logUtil!.putF(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(changetype<NamedInterface | null>(associatedAdvancedRTSGameLayer)!.getName())).append(" nextUnvisitedPathGeographicMapCellPosition: ")).append(this.stringUtil!.toString1(nextUnvisitedPathGeographicMapCellPosition))), this, "setNextUnvisitedPathGeographicMapCellPosition"); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

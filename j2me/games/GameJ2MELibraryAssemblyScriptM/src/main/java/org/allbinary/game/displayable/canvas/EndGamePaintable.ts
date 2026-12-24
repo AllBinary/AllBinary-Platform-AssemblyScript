@@ -30,6 +30,7 @@
     
 
     jinit_EndGamePaintable_1(gameCanvas: AllBinaryGameCanvas | null): EndGamePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_EndGamePaintable();
         this.gameCanvas = gameCanvas;
@@ -38,6 +39,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameCanvas!.paintGameOver(graphics); if (JThrowable.pending !== null) return;
     }
 }

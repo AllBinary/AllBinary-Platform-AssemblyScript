@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AndroidInfoFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AndroidInfoFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AndroidInfoFactory.jclinitDone = true;
         AndroidInfoFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

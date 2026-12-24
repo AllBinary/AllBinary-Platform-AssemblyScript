@@ -44,10 +44,11 @@
     
 
     jinit_GameKeyCompleteMotionGestureInputEvent_3(name: string | null, motionGestureInput: MotionGestureInput | null, inputToGameKeyMapping: InputToGameKeyMapping | null): GameKeyCompleteMotionGestureInputEvent {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompleteMotionGestureInputEvent_2(name, motionGestureInput);
         this.jfields_GameKeyCompleteMotionGestureInputEvent();
         this.inputToGameKeyMapping = inputToGameKeyMapping;
-        GameKeyCompleteMotionGestureInputEventFactory.getInstance()!.add(this); if (JThrowable.pending !== null) return this;
+        jnp<GameKeyCompleteMotionGestureInputEventFactory | null>(GameKeyCompleteMotionGestureInputEventFactory.getInstance()).add(this); if (JThrowable.pending !== null) return this;
         this.update(); if (JThrowable.pending !== null) return this;
         return this;
     }
@@ -59,10 +60,11 @@
     
 
     update(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.setGameKey(this.inputToGameKeyMapping!.getInstance1(this.getMotionGestureInput()!.getId())); if (JThrowable.pending !== null) break;
-            this.setGameKeyEvent(this.gameKeyEventFactory!.getInstanceForInput(this, this.getGameKey())); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            this.setGameKey(jnn(this.inputToGameKeyMapping).getInstance1(jnn(this.getMotionGestureInput()).getId())); if (JThrowable.pending !== null) break;
+            this.setGameKeyEvent(jnn(this.gameKeyEventFactory).getInstanceForInput(this, this.getGameKey())); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.UPDATE, e); if (JThrowable.pending !== null) return;
@@ -71,6 +73,7 @@
     
 
     setGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameKeyEvent = gameKeyEvent;
     }
     
@@ -81,6 +84,7 @@
     
 
     setGameKey(gameKey: GameKey | null): void {
+        if (JThrowable.pending !== null) return;
         this.gameKey = gameKey;
     }
     

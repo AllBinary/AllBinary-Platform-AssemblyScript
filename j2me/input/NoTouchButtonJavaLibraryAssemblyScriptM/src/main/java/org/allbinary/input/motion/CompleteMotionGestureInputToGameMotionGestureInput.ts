@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (CompleteMotionGestureInputToGameMotionGestureInput.jclinitDone) return;
+        const jsaved = JThrowable.take(); CompleteMotionGestureInputToGameMotionGestureInput.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CompleteMotionGestureInputToGameMotionGestureInput.jclinitDone = true;
         CompleteMotionGestureInputToGameMotionGestureInput.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         PreLogUtil.put("No Touch Button = No Compound Motion Gestures", this, this.commonStrings!.INIT); if (JThrowable.pending !== null) return;
     }
 }

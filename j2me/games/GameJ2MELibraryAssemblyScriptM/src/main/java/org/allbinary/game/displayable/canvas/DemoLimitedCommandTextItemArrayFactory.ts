@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (DemoLimitedCommandTextItemArrayFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); DemoLimitedCommandTextItemArrayFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DemoLimitedCommandTextItemArrayFactory.jclinitDone = true;
         DemoLimitedCommandTextItemArrayFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

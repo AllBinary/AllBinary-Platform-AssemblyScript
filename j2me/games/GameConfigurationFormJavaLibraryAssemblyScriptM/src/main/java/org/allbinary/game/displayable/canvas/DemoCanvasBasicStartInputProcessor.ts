@@ -31,20 +31,22 @@
     
 
     jinit_DemoCanvasBasicStartInputProcessor_2(gameKeyEventList: BasicArrayList | null, gameCanvas: RunnableCanvas | null): DemoCanvasBasicStartInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicMenuInputProcessor_3(gameKeyEventList, -1, gameCanvas);
         return this;
     }
     
 
     processInputList(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let list: BasicArrayList | null = this.getGameKeyEventList(); if (JThrowable.pending !== null) return 0;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return 0;
         let gameKeyEvent: GameKeyEvent | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            gameKeyEvent = changetype<GameKeyEvent | null>(list!.objectArray![index]);
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Start GameKey: ")!.append(StringUtil.getInstance()!.toString1(gameKeyEvent))), this, GameInputStrings.getInstance()!.PROCESS_INPUT); if (JThrowable.pending !== null) return 0;
+            gameKeyEvent = changetype<GameKeyEvent | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return 0;
+            this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Start GameKey: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(gameKeyEvent))), this, jnp<GameInputStrings | null>(GameInputStrings.getInstance()).PROCESS_INPUT); if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
-        this.getCanvas()!.getCustomCommandListener()!.commandAction(GameCommandsFactory.getInstance()!.START_COMMAND, NullCanvas.NULL_CANVAS); if (JThrowable.pending !== null) return 0;
+        jnp(jnp(this.getCanvas()).getCustomCommandListener()).commandAction(jnp<GameCommandsFactory | null>(GameCommandsFactory.getInstance()).START_COMMAND, NullCanvas.NULL_CANVAS); if (JThrowable.pending !== null) return 0;
         return size;
     }
 }

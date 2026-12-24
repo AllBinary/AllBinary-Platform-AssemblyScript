@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (CommonSeps.jclinitDone) return;
+        const jsaved = JThrowable.take(); CommonSeps.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CommonSeps.jclinitDone = true;
         CommonSeps.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -80,8 +83,8 @@
     this.COLON = ":";
     this.PERIOD = ".";
     this.UNDERSCORE = "_";
-    this.COLON_SEP = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.COLON)!.append(this.SPACE));
-    this.COMMA_SEP = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.COMMA)!.append(this.SPACE));
+    this.COLON_SEP = JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.COLON)).append(this.SPACE));
+    this.COMMA_SEP = JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.COMMA)).append(this.SPACE));
     this.PARENTHESIS_OPEN = "(";
     this.PARENTHESIS_CLOSE = ")";
     this.BRACE_OPEN = "{";

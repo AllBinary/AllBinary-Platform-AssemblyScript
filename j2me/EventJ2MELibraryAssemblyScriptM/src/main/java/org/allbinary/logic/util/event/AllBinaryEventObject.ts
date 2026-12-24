@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (AllBinaryEventObject.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryEventObject.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryEventObject.jclinitDone = true;
         AllBinaryEventObject.jclinit_NULL_EVENT(); if (JThrowable.pending !== null) return;
     }
@@ -43,7 +46,7 @@
         AllBinaryEventObject.jv_NULL_EVENT = value;
     }
     static jclinit_NULL_EVENT(): void {
-        AllBinaryEventObject.jv_NULL_EVENT = new AllBinaryEventObject().jinit_AllBinaryEventObject_1(NullUtil.getInstance()!.NULL_OBJECT);
+        AllBinaryEventObject.jv_NULL_EVENT = new AllBinaryEventObject().jinit_AllBinaryEventObject_1(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT);
     }
     source: Object | null = null;
 
@@ -53,6 +56,7 @@
     
 
     jinit_AllBinaryEventObject_1(anyType: Object | null): AllBinaryEventObject {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AllBinaryEventObject();
         this.source = anyType;
@@ -66,6 +70,7 @@
     
 
     setSource(source: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.source = source;
     }
 }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (HealthVectorData.jclinitDone) return;
+        const jsaved = JThrowable.take(); HealthVectorData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HealthVectorData.jclinitDone = true;
         HealthVectorData.jclinit_points(); if (JThrowable.pending !== null) return;
     }

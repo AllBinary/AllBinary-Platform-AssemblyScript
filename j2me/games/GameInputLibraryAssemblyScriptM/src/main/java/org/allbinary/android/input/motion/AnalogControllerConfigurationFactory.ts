@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AnalogControllerConfigurationFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnalogControllerConfigurationFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnalogControllerConfigurationFactory.jclinitDone = true;
         AnalogControllerConfigurationFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,8 +52,8 @@
     analogControllerConfigurationEvent: AnalogControllerConfigurationEvent | null = null;
 
     jfields_AnalogControllerConfigurationFactory(): void {
-    this.SCALE_FACTOR = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_FACTOR;
-    this.SCALE_VALUE = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_VALUE;
+    this.SCALE_FACTOR = jnp<ScaleFactorFactory | null>(ScaleFactorFactory.getInstance()).DEFAULT_SCALE_FACTOR;
+    this.SCALE_VALUE = jnp<ScaleFactorFactory | null>(ScaleFactorFactory.getInstance()).DEFAULT_SCALE_VALUE;
     this.available = false;
     this.analogControllerConfigurationEvent = new AnalogControllerConfigurationEvent().jinit_AnalogControllerConfigurationEvent_1(this);
     }
@@ -62,6 +65,7 @@
     
 
     jinit_AnalogControllerConfigurationFactory_0(): AnalogControllerConfigurationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AnalogControllerConfigurationFactory();
         return this;
@@ -74,8 +78,9 @@
     
 
     setAvailable(available: bool): void {
+        if (JThrowable.pending !== null) return;
         this.available = available;
-        AnalogControllerConfigurationEventHandler.getInstance()!.fireEvent(this.analogControllerConfigurationEvent); if (JThrowable.pending !== null) return;
+        jnp<AnalogControllerConfigurationEventHandler | null>(AnalogControllerConfigurationEventHandler.getInstance()).fireEvent(this.analogControllerConfigurationEvent); if (JThrowable.pending !== null) return;
     }
 }
 

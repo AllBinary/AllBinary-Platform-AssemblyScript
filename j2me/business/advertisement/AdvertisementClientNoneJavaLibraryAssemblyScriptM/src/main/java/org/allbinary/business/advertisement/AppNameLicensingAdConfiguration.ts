@@ -10,7 +10,8 @@
     
 
     jinit_AppNameLicensingAdConfiguration_0(): AppNameLicensingAdConfiguration {
-        super.jinit_AdConfiguration_1(StaticArray.fromArray<Object | null>([StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING, StringUtil.getInstance()!.EMPTY_STRING]));
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AdConfiguration_1(StaticArray.fromArray<Object | null>([jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING])); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

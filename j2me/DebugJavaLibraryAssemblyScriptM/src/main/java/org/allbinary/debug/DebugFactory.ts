@@ -28,6 +28,7 @@
     
 
     static getInstance(): DebugInterface | null {
+        if (JThrowable.pending !== null) return null;
         return NoDebug.getInstance();
     }
 }

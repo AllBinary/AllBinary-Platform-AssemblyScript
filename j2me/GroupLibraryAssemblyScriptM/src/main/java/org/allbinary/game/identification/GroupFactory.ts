@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GroupFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GroupFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GroupFactory.jclinitDone = true;
         GroupFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,13 +73,15 @@
     
 
     getNextGroup(): Group | null {
-        let group: Group | null = changetype<Group | null>(this.list!.objectArray![this.index]);
+        if (JThrowable.pending !== null) return null;
+        let group: Group | null = changetype<Group | null>(JArrays.get(this.list!.objectArray, this.index)); if (JThrowable.pending !== null) return null;
         this.index++;
         return group;
     }
     
 
     getNextGroupByName(name: string | null): Group | null {
+        if (JThrowable.pending !== null) return null;
         let group: Group | null = this.getNextGroup(); if (JThrowable.pending !== null) return null;
         group!.setName(name); if (JThrowable.pending !== null) return null;
         return group;
@@ -84,6 +89,7 @@
     
 
     init(groups: i16, nameArray: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) return;
         let TEAM: string | null = "Team ";
@@ -94,10 +100,10 @@
         while (size < (<i32>(groups))) {
             name = stringUtil!.EMPTY_STRING;
             if (size < nameArray!.length) {
-                name = nameArray![size];
+                name = JArrays.get(nameArray, size); if (JThrowable.pending !== null) return;
             } else {
                 stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return;
-                name = JObject.jtoString(stringMaker!.append(TEAM)!.appendint(size)); if (JThrowable.pending !== null) return;
+                { const jt = JObject.jtoString(jnp<StringMaker | null>(stringMaker!.append(TEAM)).appendint(size)); if (JThrowable.pending !== null) return; name = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             this.list!.add(new Group().jinit_Group_2(name, (<i16>((size + 3))))); if (JThrowable.pending !== null) return;
             size++;

@@ -24,12 +24,14 @@
     
 
     jinit_TestRemoteHighScoresNotFinished_0(): TestRemoteHighScoresNotFinished {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static main(args: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         new TestRemoteHighScoresNotFinished().jinit_TestRemoteHighScoresNotFinished_0(); if (JThrowable.pending !== null) return;
     }
 }

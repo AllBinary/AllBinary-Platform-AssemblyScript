@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BooleanFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); BooleanFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BooleanFactory.jclinitDone = true;
         BooleanFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

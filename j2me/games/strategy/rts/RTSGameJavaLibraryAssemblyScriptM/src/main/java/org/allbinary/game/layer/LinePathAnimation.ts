@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (LinePathAnimation.jclinitDone) return;
+        const jsaved = JThrowable.take(); LinePathAnimation.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LinePathAnimation.jclinitDone = true;
         LinePathAnimation.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     paint(graphics: Graphics | null, point: GPoint | null, nextPoint: GPoint | null, tiledLayer: Layer | null): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawLine(nextPoint!.getX(), nextPoint!.getY(), point!.getX(), point!.getY()); if (JThrowable.pending !== null) return;
     }
 }

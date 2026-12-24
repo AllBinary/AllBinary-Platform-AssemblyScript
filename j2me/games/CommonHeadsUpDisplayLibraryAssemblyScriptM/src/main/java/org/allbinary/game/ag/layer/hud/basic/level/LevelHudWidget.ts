@@ -39,7 +39,7 @@
     
     
     
-    this.levelNumberCharArray = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
+    this.levelNumberCharArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_CHAR_ARRAY;
     this.levelNumberTotalDigits = 0;
     this.offset = 0;
     
@@ -47,16 +47,18 @@
     
 
     static createHud(maxlevel: i32, location: i32, direction: i32): LevelHudWidget | null {
+        if (JThrowable.pending !== null) return null;
         return new LevelHudWidget().jinit_LevelHudWidget_3(maxlevel, location, direction);
     }
     
 
     jinit_LevelHudWidget_3(maxlevel: i32, location: i32, direction: i32): LevelHudWidget {
-        super.jinit_BasicHud_4(location, direction, 2, BasicColorFactory.getInstance()!.GREY);
-        this.jfields_LevelHudWidget();
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(1000); if (JThrowable.pending !== null) return this;
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BasicHud_4(location, direction, 2, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).GREY);
+        this.jfields_LevelHudWidget(); if (JThrowable.pending !== null) return this;
+        { const jt = PrimitiveLongUtil.createPowerOfTen(1000); if (JThrowable.pending !== null) return this; this.primitiveLongUtil = jt; }; if (JThrowable.pending !== null) return this;
         let LEVEL: string | null = "Lv ";
-        this.levelString = JString.toCharArray0(LEVEL); if (JThrowable.pending !== null) return this;
+        { const jt = JString.toCharArray0(LEVEL); if (JThrowable.pending !== null) return this; this.levelString = jt; }; if (JThrowable.pending !== null) return this;
         this.maxlevel = maxlevel;
         this.level = maxlevel;
         this.update(); if (JThrowable.pending !== null) return this;
@@ -66,32 +68,37 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.updateMaxWidth = font!.getSize() * 4; if (JThrowable.pending !== null) return;
-        this.offset = font!.charsWidth(this.levelString, 0, this.levelString!.length) + font!.getSize(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getSize() * 4; if (JThrowable.pending !== null) return; this.updateMaxWidth = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = font!.charsWidth(this.levelString, 0, this.levelString!.length) + font!.getSize(); if (JThrowable.pending !== null) return; this.offset = jt; }; if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
     }
     
 
     update(): void {
-        this.levelNumberCharArray = this.primitiveLongUtil!.getCharArray(this.level); if (JThrowable.pending !== null) return;
-        this.levelNumberTotalDigits = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCharArray(this.level); if (JThrowable.pending !== null) return; this.levelNumberCharArray = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCurrentTotalDigits(); if (JThrowable.pending !== null) return; this.levelNumberTotalDigits = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     setLevel(level: i32): void {
+        if (JThrowable.pending !== null) return;
         this.level = level;
         this.update(); if (JThrowable.pending !== null) return;
     }
     
 
     nextLevel(): void {
+        if (JThrowable.pending !== null) return;
         this.level++;
         this.update(); if (JThrowable.pending !== null) return;
     }
     
 
     previousLevel(): void {
+        if (JThrowable.pending !== null) return;
         this.level--;
         if (this.level < 0) {
             this.level = 0;
@@ -111,6 +118,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         super.paintDX(graphics, this.levelString, 0, this.levelString!.length, this.levelNumberCharArray, 0, this.levelNumberTotalDigits, this.offset); if (JThrowable.pending !== null) return;
     }
     

@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (InputProbability.jclinitDone) return;
+        const jsaved = JThrowable.take(); InputProbability.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InputProbability.jclinitDone = true;
         InputProbability.jclinit_INPUT_PROBABILITY(); if (JThrowable.pending !== null) return;
     }
@@ -42,7 +45,7 @@
         InputProbability.jv_INPUT_PROBABILITY = value;
     }
     static jclinit_INPUT_PROBABILITY(): void {
-        InputProbability.jv_INPUT_PROBABILITY = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
+        InputProbability.jv_INPUT_PROBABILITY = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
     }
     likelyhoodIntegerArray: StaticArray<StaticArray<JInteger | null> | null> | null = null;
     repeatLikelyhoodIntegerArray: StaticArray<JInteger | null> | null = null;
@@ -58,6 +61,7 @@
     
 
     jinit_InputProbability_4(likelyhoodIntegerArray: StaticArray<StaticArray<JInteger | null> | null> | null, repeatLikelyhoodIntegerArray: StaticArray<JInteger | null> | null, max_: i32, timeDelayHelper: TimeDelayHelper | null): InputProbability {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InputProbability();
         this.likelyhoodIntegerArray = likelyhoodIntegerArray;
@@ -89,7 +93,8 @@
     
 
     toHashtable(): ABHashtable | null {
-        let hashtable: ABHashtable | null = StdUtil.getInstance()!.createHashtable(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let hashtable: ABHashtable | null = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable(); if (JThrowable.pending !== null) return null;
         hashtable!.put(InputProbability.INPUT_PROBABILITY, this); if (JThrowable.pending !== null) return null;
         return hashtable;
     }

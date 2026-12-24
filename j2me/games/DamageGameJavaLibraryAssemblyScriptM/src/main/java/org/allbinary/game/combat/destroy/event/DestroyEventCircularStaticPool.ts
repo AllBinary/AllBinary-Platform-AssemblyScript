@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (DestroyEventCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); DestroyEventCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DestroyEventCircularStaticPool.jclinitDone = true;
         DestroyEventCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     jinit_DestroyEventCircularStaticPool_0(): DestroyEventCircularStaticPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DestroyEventCircularStaticPool();
         return this;
@@ -63,11 +67,13 @@
     
 
     init(combatGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         this.EVENT_POOL!.initAllBinaryEventCircularPool(new DestroyEventFactory().jinit_DestroyEventFactory_1(combatGameCanvas)); if (JThrowable.pending !== null) return;
     }
     
 
     getInstanceForLayer(layerInterface: AllBinaryLayer | null): DestroyedEvent | null {
+        if (JThrowable.pending !== null) return null;
         let destroyedEvent: DestroyedEvent | null = changetype<DestroyedEvent | null>(this.EVENT_POOL!.getNextInstance()); if (JThrowable.pending !== null) return null;
         destroyedEvent!.setLayerInterfaceForCircularStaticPool(layerInterface); if (JThrowable.pending !== null) return null;
         return destroyedEvent;

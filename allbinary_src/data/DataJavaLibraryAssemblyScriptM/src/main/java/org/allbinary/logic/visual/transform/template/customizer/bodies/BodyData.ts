@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (BodyData.jclinitDone) return;
+        const jsaved = JThrowable.take(); BodyData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BodyData.jclinitDone = true;
         BodyData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -52,6 +55,7 @@
     
 
     jinit_BodyData_0(): BodyData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BodyData();
         return this;

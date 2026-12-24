@@ -32,6 +32,7 @@
     
 
     jinit_AllBinaryMediaManager_0(): AllBinaryMediaManager {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
@@ -52,22 +53,25 @@
     
 
     static init(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
         let commonString: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         logUtil!.putF(commonString!.START, AllBinaryMediaManager.THIS, commonString!.INIT); if (JThrowable.pending !== null) return;
-        ProgressCanvasFactory.getInstance()!.addNormalPortion(50, "Media Manager"); if (JThrowable.pending !== null) return;
+        jnp(ProgressCanvasFactory.getInstance()).addNormalPortion(50, "Media Manager"); if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.init(); if (JThrowable.pending !== null) return;
     }
     
 
     static shutdown(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.stopAll(); if (JThrowable.pending !== null) return;
         new Sounds().jinit_Sounds_1(soundsFactoryInterface)!.closeAll(); if (JThrowable.pending !== null) return;
-        TsUtil.getInstance()!.gc(); if (JThrowable.pending !== null) return;
+        jnp<TsUtil | null>(TsUtil.getInstance()).gc(); if (JThrowable.pending !== null) return;
     }
     
 
     static createPlayerFromInputStream(stream: JInputStream | null, type: string | null): Player | null {
+        if (JThrowable.pending !== null) return null;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let commonString: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
         logUtil!.putF(commonString!.START, AllBinaryMediaManager.THIS, "creatPlayer(InputStream)"); if (JThrowable.pending !== null) return null;
@@ -76,6 +80,7 @@
     
 
     static createPlayer(locator: string | null): Player | null {
+        if (JThrowable.pending !== null) return null;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let commonString: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
         logUtil!.putF(commonString!.START, AllBinaryMediaManager.THIS, "creatPlayer(locator)"); if (JThrowable.pending !== null) return null;
@@ -88,12 +93,14 @@
     
 
     static getSupportedContentTypes(protocol: string | null): StaticArray<string | null> | null {
-        return StringUtil.getInstance()!.getArrayInstance();
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance();
     }
     
 
     static getSupportedProtocols(content_type: string | null): StaticArray<string | null> | null {
-        return StringUtil.getInstance()!.getArrayInstance();
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance();
     }
 }
 

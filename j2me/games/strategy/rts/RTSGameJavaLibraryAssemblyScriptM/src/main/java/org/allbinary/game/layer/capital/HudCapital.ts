@@ -29,6 +29,7 @@
     
 
     jinit_HudCapital_1(moneyGraphic: NumberStringHud | null): HudCapital {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Capital_0();
         this.jfields_HudCapital();
         this.capitalGraphic = moneyGraphic;
@@ -37,17 +38,20 @@
     
 
     removeMoney(points: i32): void {
+        if (JThrowable.pending !== null) return;
         super.removeMoney(points); if (JThrowable.pending !== null) return;
         this.capitalGraphic!.reduce(points); if (JThrowable.pending !== null) return;
     }
     
 
     getTotalMoney(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.capitalGraphic!.get();
     }
     
 
     addMoney(points: i32): void {
+        if (JThrowable.pending !== null) return;
         super.addMoney(points); if (JThrowable.pending !== null) return;
         this.capitalGraphic!.add(points); if (JThrowable.pending !== null) return;
     }

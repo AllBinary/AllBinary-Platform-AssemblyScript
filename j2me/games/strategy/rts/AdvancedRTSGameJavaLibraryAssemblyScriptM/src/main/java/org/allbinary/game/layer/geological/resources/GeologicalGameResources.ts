@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GeologicalGameResources.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeologicalGameResources.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeologicalGameResources.jclinitDone = true;
         GeologicalGameResources.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -43,19 +46,21 @@
         GeologicalGameResources.jv_instance = value;
     }
     static jclinit_instance(): void {
-        GeologicalGameResources.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        GeologicalGameResources.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     static getInstance(): BasicGameResources | null {
-        if (GeologicalGameResources.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            GeologicalGameResources.instance = new GeologicalGameResources().jinit_GeologicalGameResources_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (GeologicalGameResources.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new GeologicalGameResources().jinit_GeologicalGameResources_0(); if (JThrowable.pending !== null) return null; GeologicalGameResources.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GeologicalGameResources | null>(GeologicalGameResources.instance);
     }
     
 
     jinit_GeologicalGameResources_0(): GeologicalGameResources {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicGameResources_0();
         let ROOT: string | null = "/resource";
         let SMALL: string | null = "_20_by_20.png";
@@ -70,14 +75,16 @@
     
 
     append(ROOT: string | null, sizeString: string | null): void {
+        if (JThrowable.pending !== null) return;
         super.append(ROOT, sizeString); if (JThrowable.pending !== null) return;
     }
     
 
     getString(): string | null {
-        if (AndroidUtil.isAndroid()) {
-            return GameGraphicsResourceUtil.getInstance()!.getStringForFeature(GraphicsFeatureFactory.getInstance()!.SPRITE_QUARTER_ROTATION_GRAPHICS);
-        } else {
+        if (JThrowable.pending !== null) return null;
+        if (AndroidUtil.isAndroid()) { if (JThrowable.pending !== null) return null;
+            return jnp<GameGraphicsResourceUtil | null>(GameGraphicsResourceUtil.getInstance()).getStringForFeature(jnp<GraphicsFeatureFactory | null>(GraphicsFeatureFactory.getInstance()).SPRITE_QUARTER_ROTATION_GRAPHICS);
+        } else { if (JThrowable.pending !== null) return null;
             return super.getString();
         } if (JThrowable.pending !== null) return null;
         return null;

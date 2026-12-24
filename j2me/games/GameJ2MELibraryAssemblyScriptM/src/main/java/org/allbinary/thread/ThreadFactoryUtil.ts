@@ -36,6 +36,9 @@
 
     static jclinit(): void {
         if (ThreadFactoryUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThreadFactoryUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThreadFactoryUtil.jclinitDone = true;
         ThreadFactoryUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -70,25 +73,28 @@
     
 
     getInstanceGameCanvasRunnable(runnable: GameCanvasRunnableInterface | null): JThread | null {
+        if (JThrowable.pending !== null) return null;
         return this.getInstanceType(runnable, runnable!.getType());
     }
     
 
     getInstanceForRunnable(runnable: ABRunnable | null): JThread | null {
+        if (JThrowable.pending !== null) return null;
         return this.getInstanceType(runnable, runnable!.getType());
     }
     
 
     getInstanceType(runnable: JRunnable | null, type: i32): JThread | null {
+        if (JThrowable.pending !== null) return null;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
-        if (J2MEUtil.isHTML()) {
+        if (J2MEUtil.isHTML()) { if (JThrowable.pending !== null) return null;
             if (type == DemoCanvas.TYPE || type == AllBinaryGameCanvas.TYPE) {
                 let demoGameSingleThreadStartRunnable: RunnableCanvasSingleThreadStartRunnable | null = new RunnableCanvasSingleThreadStartRunnable().jinit_RunnableCanvasSingleThreadStartRunnable_1(changetype<RunnableCanvas | null>(runnable)); if (JThrowable.pending !== null) return null;
-                PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")!.append(StringUtil.getInstance()!.toString1(runnable))), this, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return null;
+                PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(runnable))), this, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return null;
                 let primaryThreadPool: ThreadPool | null = PrimaryThreadPool.getInstance(); if (JThrowable.pending !== null) return null;
                 primaryThreadPool!.runTask(demoGameSingleThreadStartRunnable); if (JThrowable.pending !== null) return null;
             } else {
-                PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Using Pseudo Thread for Runnable under PlayN/HTML5: ")!.append(StringUtil.getInstance()!.toString1(runnable))), this, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return null;
+                PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Using Pseudo Thread for Runnable under PlayN/HTML5: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(runnable))), this, commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return null;
                 let primaryThreadPool: ThreadPool | null = PrimaryThreadPool.getInstance(); if (JThrowable.pending !== null) return null;
                 primaryThreadPool!.runTask(runnable); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
@@ -100,6 +106,7 @@
     
 
     start(thread: JThread | null): void {
+        if (JThrowable.pending !== null) return;
         thread!.start(); if (JThrowable.pending !== null) return;
     }
 }

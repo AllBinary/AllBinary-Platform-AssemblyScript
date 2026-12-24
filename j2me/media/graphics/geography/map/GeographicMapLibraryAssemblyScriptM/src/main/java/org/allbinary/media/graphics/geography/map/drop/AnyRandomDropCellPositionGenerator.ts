@@ -35,7 +35,7 @@
 
     jfields_AnyRandomDropCellPositionGenerator(): void {
     this.list = new BasicArrayListD().jinit_BasicArrayListD_0();
-    this.geographicMapInterface = NullUtil.getInstance()!.NULL_OBJECT;
+    this.geographicMapInterface = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
 
     jinit_AnyRandomDropCellPositionGenerator_0(): AnyRandomDropCellPositionGenerator {
@@ -46,6 +46,7 @@
     
 
     update(allBinaryGameLayerManager: AllBinaryGameLayerManager | null, geographicMapInterface: BasicGeographicMap | null): void {
+        if (JThrowable.pending !== null) return;
         this.geographicMapInterface = geographicMapInterface;
         let basicGeographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = geographicMapInterface!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return;
         let randomFactory: MyRandomFactory | null = MyRandomFactory.getInstance(); if (JThrowable.pending !== null) return;
@@ -55,10 +56,10 @@
         let randomRow: i32 = 0;
         let geographicMapCellPosition: GeographicMapCellPosition | null = null;
         for (let index: i32 = total; --index >= 0; ) {
-            randomColumn = randomFactory!.getAbsoluteNextInt(tiledLayer!.getColumns()); if (JThrowable.pending !== null) return;
-            randomRow = randomFactory!.getAbsoluteNextInt(tiledLayer!.getRows()); if (JThrowable.pending !== null) return;
-            geographicMapCellPosition = basicGeographicMapCellPositionFactory!.getAt(randomColumn, randomRow); if (JThrowable.pending !== null) return;
-            if (this.isDropAllowedAt(geographicMapCellPosition)) {
+            { const jt = randomFactory!.getAbsoluteNextInt(tiledLayer!.getColumns()); if (JThrowable.pending !== null) return; randomColumn = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = randomFactory!.getAbsoluteNextInt(tiledLayer!.getRows()); if (JThrowable.pending !== null) return; randomRow = jt; }; if (JThrowable.pending !== null) return;
+            { const jt = basicGeographicMapCellPositionFactory!.getAt(randomColumn, randomRow); if (JThrowable.pending !== null) return; geographicMapCellPosition = jt; }; if (JThrowable.pending !== null) return;
+            if (this.isDropAllowedAt(geographicMapCellPosition)) { if (JThrowable.pending !== null) return;
                 this.list!.add(geographicMapCellPosition); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

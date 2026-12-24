@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NullAnimationFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullAnimationFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullAnimationFactory.jclinitDone = true;
         NullAnimationFactory.jclinit_NULL_NOT_FOR_USE_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
         NullAnimationFactory.jclinit_NULL_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
@@ -65,6 +68,7 @@
     
 
     jinit_NullAnimationFactory_0(): NullAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NullAnimationFactory();
         return this;
@@ -98,6 +102,7 @@
         
 
         jinit_NullAnimationFactory_Anon_NULL_ANIMATION_1_0(): NullAnimationFactory_Anon_NULL_ANIMATION_1 {
+            if (JThrowable.pending !== null) return this;
             super.jinit_Animation_0();
             return this;
         }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (InitEmulatorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); InitEmulatorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InitEmulatorFactory.jclinitDone = true;
         InitEmulatorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     setInitEmulator(initEmulator: bool): void {
+        if (JThrowable.pending !== null) return;
         this.initEmulator = initEmulator;
     }
     

@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (WebappClassLoaderInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); WebappClassLoaderInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WebappClassLoaderInfo.jclinitDone = true;
         WebappClassLoaderInfo.jclinit_classLoader(); if (JThrowable.pending !== null) return;
     }
@@ -39,17 +42,19 @@
         WebappClassLoaderInfo.jv_classLoader = value;
     }
     static jclinit_classLoader(): void {
-        WebappClassLoaderInfo.jv_classLoader = NullUtil.getInstance()!.NULL_OBJECT;
+        WebappClassLoaderInfo.jv_classLoader = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     
 
     jinit_WebappClassLoaderInfo_0(): WebappClassLoaderInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static setLoader(classLoader: JClassLoader | null): void {
+        if (JThrowable.pending !== null) return;
         WebappClassLoaderInfo.classLoader = classLoader;
     }
     

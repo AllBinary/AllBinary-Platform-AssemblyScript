@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ImageScaleUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageScaleUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageScaleUtil.jclinitDone = true;
         ImageScaleUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,12 +53,14 @@
     
 
     jinit_ImageScaleUtil_0(): ImageScaleUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     createImage2(imageCache: ImageCache | null, originalImage: Image | null, scaleNominatorX: f32, scaleDenominatorX: f32, scaleNominatorY: f32, scaleDenominatorY: f32, cached: bool): Image | null {
+        if (JThrowable.pending !== null) return null;
         return this.createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true);
     }
     

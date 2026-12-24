@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (ImageArrayRotationAnimationPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageArrayRotationAnimationPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ImageArrayRotationAnimationPool.jclinitDone = true;
         ImageArrayRotationAnimationPool.jclinit_IMAGE_ROTATION_ANIMATION_POOL(); if (JThrowable.pending !== null) return;
     }
@@ -47,6 +50,7 @@
     
 
     jinit_ImageArrayRotationAnimationPool_1(cacheableInterfaceFactoryInterface: CacheableInterfaceFactoryInterface | null): ImageArrayRotationAnimationPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicArrayListResetablePool_1(cacheableInterfaceFactoryInterface);
         return this;
     }
@@ -58,6 +62,7 @@
     
 
     remove(key: Object | null): CacheableInterface | null {
+        if (JThrowable.pending !== null) return null;
         let cacheableInterface: CacheableInterface | null = super.remove(key); if (JThrowable.pending !== null) return null;
         let allBinaryImageRotationAnimationInfo: ImageArrayRotationAnimationInfo | null = changetype<ImageArrayRotationAnimationInfo | null>(key);
         let imageArrayRotationAnimationCacheable: ImageArrayRotationAnimationCacheable | null = (changetype<ImageArrayRotationAnimationCacheable | null>(cacheableInterface));

@@ -42,44 +42,51 @@
     
 
     jinit_ImageSegmentAnimation_3(image: Image | null, sequenceArray: StaticArray<i32> | null, animationBehavior: AnimationBehavior | null): ImageSegmentAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ImageAnimation_2(image, animationBehavior);
         this.jfields_ImageSegmentAnimation();
         this.startX = 0;
         this.startY = 0;
-        this.drawWidth = this.getImage()!.getWidth(); if (JThrowable.pending !== null) return this;
-        this.drawHeight = this.getImage()!.getHeight(); if (JThrowable.pending !== null) return this;
-        this.circularIndexUtil = CircularIndexUtil.createInstance(this.drawHeight); if (JThrowable.pending !== null) return this;
+        { const jt = jnp(this.getImage()).getWidth(); if (JThrowable.pending !== null) return this; this.drawWidth = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = jnp(this.getImage()).getHeight(); if (JThrowable.pending !== null) return this; this.drawHeight = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = CircularIndexUtil.createInstance(this.drawHeight); if (JThrowable.pending !== null) return this; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.sequenceArray = sequenceArray;
         return this;
     }
     
 
     nextFrame(): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.next(); if (JThrowable.pending !== null) return;
     }
     
 
     previousFrame(): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.previous(); if (JThrowable.pending !== null) return;
     }
     
 
     setFrame(index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.setIndex(index); if (JThrowable.pending !== null) return;
     }
     
 
     getFrame(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.circularIndexUtil!.getIndex();
     }
     
 
     getSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.circularIndexUtil!.getSize();
     }
     
 
     setSequence(sequenceArray: StaticArray<i32> | null): void {
+        if (JThrowable.pending !== null) return;
         this.sequenceArray = sequenceArray;
     }
     
@@ -99,6 +106,7 @@
     
 
     setStartX(startX: i32): void {
+        if (JThrowable.pending !== null) return;
         this.startX = startX;
     }
     
@@ -109,6 +117,7 @@
     
 
     setStartY(startY: i32): void {
+        if (JThrowable.pending !== null) return;
         this.startY = startY;
     }
     
@@ -119,6 +128,7 @@
     
 
     setDrawWidth(drawWidth: i32): void {
+        if (JThrowable.pending !== null) return;
         this.drawWidth = drawWidth;
     }
     
@@ -129,6 +139,7 @@
     
 
     setDrawHeight(drawHeight: i32): void {
+        if (JThrowable.pending !== null) return;
         this.drawHeight = drawHeight;
     }
 }

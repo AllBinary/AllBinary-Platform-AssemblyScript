@@ -34,7 +34,8 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
-        hashtable!.put(BasePatrolAI.MAX_DISTANCE, SmallIntegerSingletonFactory.getInstance()!.getAt(220)); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        hashtable!.put(BasePatrolAI.MAX_DISTANCE, jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(220)); if (JThrowable.pending !== null) return null;
         return new PacePatrolAI().jinit_PacePatrolAI_3(hashtable, ownerLayerInterface, gameInput);
     }
 }

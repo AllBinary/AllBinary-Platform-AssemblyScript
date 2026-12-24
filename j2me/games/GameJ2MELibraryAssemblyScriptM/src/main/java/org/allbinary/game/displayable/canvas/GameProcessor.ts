@@ -29,6 +29,7 @@
     
 
     jinit_GameProcessor_1(gameCanvas: AllBinaryGameCanvas | null): GameProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_GameProcessor();
         this.gameCanvas = gameCanvas;
@@ -37,6 +38,7 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.gameCanvas!.processPlayingGame(); if (JThrowable.pending !== null) return;
     }
 }

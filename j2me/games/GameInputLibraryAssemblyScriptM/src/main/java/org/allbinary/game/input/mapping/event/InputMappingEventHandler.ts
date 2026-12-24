@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (InputMappingEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); InputMappingEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InputMappingEventHandler.jclinitDone = true;
         InputMappingEventHandler.jclinit_gameKeyEventHandler(); if (JThrowable.pending !== null) return;
     }
@@ -46,6 +49,7 @@
     
 
     jinit_InputMappingEventHandler_0(): InputMappingEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
@@ -57,6 +61,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let inputMappingEventListenerInterface: InputMappingEventListenerInterface | null = changetype<InputMappingEventListenerInterface | null>(eventListenerInterface);
         inputMappingEventListenerInterface!.onInputMappingEvent(changetype<InputMappingEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

@@ -26,13 +26,14 @@
     drops: JInteger | null = null;
 
     jfields_Aggression(): void {
-    this.ram = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
-    this.projectile = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
-    this.drops = SmallIntegerSingletonFactory.getInstance()!.getAt(0);
+    this.ram = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
+    this.projectile = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
+    this.drops = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(0);
     }
     
 
     jinit_Aggression_3(ram: JInteger | null, projectile: JInteger | null, drops: JInteger | null): Aggression {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Aggression();
         this.setRam(ram); if (JThrowable.pending !== null) return this;
@@ -48,6 +49,7 @@
     
 
     setRam(ram: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.ram = ram;
     }
     
@@ -58,6 +60,7 @@
     
 
     setProjectile(projectile: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.projectile = projectile;
     }
     
@@ -68,6 +71,7 @@
     
 
     setDrops(drops: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.drops = drops;
     }
 }

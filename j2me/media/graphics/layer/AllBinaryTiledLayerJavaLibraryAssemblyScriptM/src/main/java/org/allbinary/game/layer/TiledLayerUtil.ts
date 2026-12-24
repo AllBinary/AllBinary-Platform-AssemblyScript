@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TiledLayerUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); TiledLayerUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TiledLayerUtil.jclinitDone = true;
         TiledLayerUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,6 +56,7 @@
     
 
     keepOnBorderdMapX(terrainTiledLayer: AllBinaryTiledLayer | null, x: i32, width: i32, mapBorderBufferWidth: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let newX: i32 = x;
         let maxRight: i32 = terrainTiledLayer!.getWidth() - width - mapBorderBufferWidth; if (JThrowable.pending !== null) return 0;
         if (x + width > maxRight) {
@@ -66,6 +70,7 @@
     
 
     keepOnBorderdMapY(terrainTiledLayer: AllBinaryTiledLayer | null, y: i32, height: i32, mapBorderBufferHeight: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let newY: i32 = y;
         let maxBottom: i32 = terrainTiledLayer!.getHeight() - height - mapBorderBufferHeight; if (JThrowable.pending !== null) return 0;
         if (y + height > maxBottom) {
@@ -79,6 +84,7 @@
     
 
     keepOnMapX(terrainTiledLayer: AllBinaryTiledLayer | null, x: i32, width: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let newX: i32 = x;
         let maxRight: i32 = terrainTiledLayer!.getWidth() - width; if (JThrowable.pending !== null) return 0;
         if (x >= maxRight) {
@@ -92,6 +98,7 @@
     
 
     keepOnMapY(terrainTiledLayer: AllBinaryTiledLayer | null, y: i32, height: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let newY: i32 = y;
         let maxBottom: i32 = terrainTiledLayer!.getHeight() - height; if (JThrowable.pending !== null) return 0;
         if (y >= maxBottom) {

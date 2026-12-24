@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (NullRotationAnimationFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullRotationAnimationFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullRotationAnimationFactory.jclinitDone = true;
         NullRotationAnimationFactory.jclinit_NULL_ROTATION_ANIMATION_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -51,6 +54,7 @@
     
 
     jinit_NullRotationAnimationFactory_0(): NullRotationAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_NullRotationAnimationFactory();
         return this;

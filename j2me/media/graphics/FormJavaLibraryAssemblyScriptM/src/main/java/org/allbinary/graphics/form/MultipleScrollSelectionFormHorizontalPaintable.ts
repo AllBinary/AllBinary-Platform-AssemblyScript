@@ -30,6 +30,7 @@
     
 
     jinit_MultipleScrollSelectionFormHorizontalPaintable_1(multipleScrollSelectionForm: MultipleScrollSelectionHorizontalForm | null): MultipleScrollSelectionFormHorizontalPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ItemIndexPaintable_0();
         this.jfields_MultipleScrollSelectionFormHorizontalPaintable();
         this.multipleScrollSelectionForm = multipleScrollSelectionForm;
@@ -38,6 +39,7 @@
     
 
     paint(graphics: Graphics | null, index: i32, item: ABCustomItem | null, dx: i32, dy: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.multipleScrollSelectionForm!.paintHorizontal(graphics, index, item, dx, dy);
     }
 }

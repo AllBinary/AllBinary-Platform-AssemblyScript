@@ -22,6 +22,7 @@
     
 
     jinit_ABCustomForm_4(title: string | null, items: StaticArray<ABCustomItem | null> | null, backgroundBasicColor: BasicColor | null, foregroundBasicColor: BasicColor | null): ABCustomForm {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryCustomScreen_0();
         this.jfields_ABCustomForm();
         return this;
@@ -56,6 +57,7 @@
     
 
     append(item: ABCustomItem | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
@@ -69,11 +71,13 @@
     
 
     get(itemNum: i32): ABCustomItem | null {
+        if (JThrowable.pending !== null) return null;
         return ABCustomItem.getNullInstance();
     }
     
 
     getWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
@@ -84,7 +88,8 @@
     
 
     getTitle(): string | null {
-        return StringUtil.getInstance()!.EMPTY_STRING;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
 }
 

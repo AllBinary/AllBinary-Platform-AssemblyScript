@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (FilePathData.jclinitDone) return;
+        const jsaved = JThrowable.take(); FilePathData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FilePathData.jclinitDone = true;
         FilePathData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_FilePathData_0(): FilePathData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FilePathData();
         return this;

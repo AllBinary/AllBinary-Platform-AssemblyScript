@@ -32,6 +32,7 @@
     
 
     jinit_MainGameDemoStatePaintable_2(ownershipPaintableInterface: Paintable | null, menuPaintableInterface: Paintable | null): MainGameDemoStatePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Paintable_0();
         this.jfields_MainGameDemoStatePaintable();
         this.ownershipPaintableInterface = ownershipPaintableInterface;
@@ -41,6 +42,7 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.menuPaintableInterface!.paint(graphics); if (JThrowable.pending !== null) return;
         this.ownershipPaintableInterface!.paint(graphics); if (JThrowable.pending !== null) return;
     }

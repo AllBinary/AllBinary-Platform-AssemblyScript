@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (FeaturedResourceRelativeRelationshipFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FeaturedResourceRelativeRelationshipFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FeaturedResourceRelativeRelationshipFactory.jclinitDone = true;
         FeaturedResourceRelativeRelationshipFactory.jclinit_INSTANCE(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     jinit_FeaturedResourceRelativeRelationshipFactory_0(): FeaturedResourceRelativeRelationshipFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_FeaturedResourceFactory_0();
         this.jfields_FeaturedResourceRelativeRelationshipFactory();
         return this;
@@ -68,29 +72,31 @@
     
 
     getRelativeRelationshipList(resource: string | null, layer: AllBinaryLayer | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let featureReleaseList: BasicArrayList | null = this.getList(); if (JThrowable.pending !== null) return null;
-        let size: i32 = this.getList()!.size(); if (JThrowable.pending !== null) return null;
+        let size: i32 = jnp(this.getList()).size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
-            let featureInterface: ResourceRelativeRelationshipFactoryInterface | null = changetype<ResourceRelativeRelationshipFactoryInterface | null>(featureReleaseList!.objectArray![index]);
-            if (featureInterface!.isFeature()) {
+            let featureInterface: ResourceRelativeRelationshipFactoryInterface | null = changetype<ResourceRelativeRelationshipFactoryInterface | null>(JArrays.get(featureReleaseList!.objectArray, index)); if (JThrowable.pending !== null) return null;
+            if (featureInterface!.isFeature()) { if (JThrowable.pending !== null) return null;
                 let list: BasicArrayList | null = featureInterface!.getResourceRelativeRelationshipList(resource); if (JThrowable.pending !== null) return null;
-                if (list != this.basicArrayListUtil!.getImmutableInstance()) {
+                if (list != this.basicArrayListUtil!.getImmutableInstance()) { if (JThrowable.pending !== null) return null;
                     return this.duplicate(list, layer);
                 } if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Not available for current feature selection or Resource: ")!.append(resource)))); return null; }
+        { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Not available for current feature selection or Resource: ")).append(resource)))); return null; }
         return null;
     }
     
 
     duplicate(list: BasicArrayList | null, layer: AllBinaryLayer | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let pointFactory: PointFactory | null = PointFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let newList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
-            let relativeRelationship: RelativeRelationship | null = changetype<RelativeRelationship | null>(list!.objectArray![index]);
-            newList!.add(new RelativeLayerRelationship().jinit_RelativeLayerRelationship_3(layer, pointFactory!.createXY(relativeRelationship!.getX(), relativeRelationship!.getY()), BasicArrayListUtil.getInstance()!.getImmutableInstance())); if (JThrowable.pending !== null) return null;
+            let relativeRelationship: RelativeRelationship | null = changetype<RelativeRelationship | null>(JArrays.get(list!.objectArray, index)); if (JThrowable.pending !== null) return null;
+            newList!.add(new RelativeLayerRelationship().jinit_RelativeLayerRelationship_3(layer, pointFactory!.createXY(relativeRelationship!.getX(), relativeRelationship!.getY()), jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance())); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return newList;
     }

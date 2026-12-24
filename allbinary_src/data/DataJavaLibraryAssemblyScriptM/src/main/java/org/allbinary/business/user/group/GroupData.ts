@@ -24,6 +24,7 @@
     
 
     jinit_GroupData_0(): GroupData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

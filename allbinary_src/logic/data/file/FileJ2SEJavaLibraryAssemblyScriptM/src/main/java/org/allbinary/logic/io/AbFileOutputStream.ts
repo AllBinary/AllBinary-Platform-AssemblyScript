@@ -27,26 +27,31 @@
     
 
     static createFromAbFile(file: AbFile | null): AbFileOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         return new AbFileOutputStream().jinit_AbFileOutputStream_2(file!.getPath(), false);
     }
     
 
     static createFromAbFileAppend(file: AbFile | null, append: bool): AbFileOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         return new AbFileOutputStream().jinit_AbFileOutputStream_2(file!.getPath(), append);
     }
     
 
     static createFromFilePath(name: string | null): AbFileOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         return new AbFileOutputStream().jinit_AbFileOutputStream_2(name, false);
     }
     
 
     static createFromFilePathAppend(name: string | null, append: bool): AbFileOutputStream | null {
+        if (JThrowable.pending !== null) return null;
         return new AbFileOutputStream().jinit_AbFileOutputStream_2(name, append);
     }
     
 
     jinit_AbFileOutputStream_2(name: string | null, append: bool): AbFileOutputStream {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JFileOutputStream_2(name, append);
         return this;
     }

@@ -29,12 +29,13 @@
     serverList: BasicArrayList | null = null;
 
     jfields_LicenseInitInfo(): void {
-    this.id = StringUtil.getInstance()!.EMPTY_STRING;
+    this.id = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     this.serverList = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     
 
     jinit_LicenseInitInfo_0(): LicenseInitInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LicenseInitInfo();
         return this;
@@ -47,31 +48,37 @@
     
 
     getServer(index: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<string | null>(this.serverList!.get(index));
     }
     
 
     getNumberOfServers(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.serverList!.size();
     }
     
 
     setLicenseId(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.id = value;
     }
     
 
     clearServers(): void {
+        if (JThrowable.pending !== null) return;
         this.serverList!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     setServer(value: string | null, index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.serverList!.addAt(index, value); if (JThrowable.pending !== null) return;
     }
     
 
     addServer(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.serverList!.add(value); if (JThrowable.pending !== null) return;
     }
     
@@ -82,7 +89,8 @@
     
 
     setServerList(servers: BasicArrayList | null): void {
-        if (DebugFactory.getInstance() == NoDebug.getInstance()) {
+        if (JThrowable.pending !== null) return;
+        if (DebugFactory.getInstance() == NoDebug.getInstance()) { if (JThrowable.pending !== null) return;
             this.serverList = servers;
         } if (JThrowable.pending !== null) return;
     }

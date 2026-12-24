@@ -38,6 +38,7 @@
     
 
     jinit_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1(filterStringBasicArrayList: BasicArrayList | null): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IncludeFileExtensionsBooleanFileVisitor_1(filterStringBasicArrayList);
         this.jfields_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor();
         this.includesString = null;
@@ -46,6 +47,7 @@
     
 
     jinit_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_2(filterStringBasicArrayList: BasicArrayList | null, includesString: string | null): DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_IncludeFileExtensionsBooleanFileVisitor_1(filterStringBasicArrayList);
         this.jfields_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor();
         this.includesString = includesString;
@@ -54,12 +56,13 @@
     
 
     visit_1_AbFile(file: AbFile | null): JBoolean | null {
-        if (file!.isDirectory()) {
+        if (JThrowable.pending !== null) return null;
+        if (file!.isDirectory()) { if (JThrowable.pending !== null) return null;
             return JBoolean.TRUE;
         } if (JThrowable.pending !== null) return null;
-        if (this.includesString == null || JString.indexOf1(file!.getAbsolutePath(), this.includesString) >= 0) {
+        if (this.includesString == null || JString.indexOf1(jsnp(file!.getAbsolutePath()), this.includesString) >= 0) { if (JThrowable.pending !== null) return null;
             return super.visit_1_AbFile(file);
-        } else {
+        } else { if (JThrowable.pending !== null) return null;
             return JBoolean.FALSE;
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -67,17 +70,18 @@
     
 
     visit_2(file: AbFile | null, fileNameString: string | null): JBoolean | null {
+        if (JThrowable.pending !== null) return null;
         let filePath: string | null = file!.getPath(); if (JThrowable.pending !== null) return null;
-        if (super.visit_2(file, fileNameString)) {
-            if (!(JString.contains1(filePath, this.trackedStrings!.APPLICATION) || JString.contains1(filePath, this.trackedStrings!.APP) || JString.contains1(filePath, this.trackedStrings!.HTML_TEMP))) {
-                if (!(JString.contains1(filePath, this.trackedStrings!.TARGET_PATH_WINDOWS) || JString.contains1(filePath, this.trackedStrings!.TARGET_PATH_UNIX))) {
-                    if (this.gitProcessHelper!.isTracked(file)) {
+        if (super.visit_2(file, fileNameString)) { if (JThrowable.pending !== null) return null;
+            if (!(JString.contains1(filePath, this.trackedStrings!.APPLICATION) || JString.contains1(filePath, this.trackedStrings!.APP) || JString.contains1(filePath, this.trackedStrings!.HTML_TEMP))) { if (JThrowable.pending !== null) return null;
+                if (!(JString.contains1(filePath, this.trackedStrings!.TARGET_PATH_WINDOWS) || JString.contains1(filePath, this.trackedStrings!.TARGET_PATH_UNIX))) { if (JThrowable.pending !== null) return null;
+                    if (this.gitProcessHelper!.isTracked(file)) { if (JThrowable.pending !== null) return null;
                         return JBoolean.TRUE;
-                    } else {
+                    } else { if (JThrowable.pending !== null) return null;
                     } if (JThrowable.pending !== null) return null;
-                } else {
+                } else { if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
-            } else {
+            } else { if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JBoolean.FALSE;
@@ -85,11 +89,12 @@
     
 
     static main(args: StaticArray<string | null> | null): void {
+        if (JThrowable.pending !== null) return;
         let commonFileStrings: CommonDataFileStrings | null = CommonDataFileStrings.getInstance(); if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return;
         list!.add(commonFileStrings!.JAVA); if (JThrowable.pending !== null) return;
         let filePath: string | null = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java";
-        let result: bool = (new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor().jinit_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1(list)!.visit_1_AbFile(AbFile.createAbFileFromRawPath(filePath)))!.booleanValue(); if (JThrowable.pending !== null) return;
+        let result: bool = jnp(new DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor().jinit_DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_1(list)!.visit_1_AbFile(AbFile.createAbFileFromRawPath(filePath))).booleanValue(); if (JThrowable.pending !== null) return;
         JSystem.println(jstr(jstr(jstr(filePath) + jstr(" is Tracked: ")) + jstr(result))); if (JThrowable.pending !== null) return;
     }
 }

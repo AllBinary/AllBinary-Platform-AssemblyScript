@@ -14,6 +14,9 @@
 
     static jclinit(): void {
         if (NullDisplayable.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullDisplayable.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullDisplayable.jclinitDone = true;
         NullDisplayable.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -37,6 +40,7 @@
     
 
     jinit_NullDisplayable_0(): NullDisplayable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Canvas_0();
         return this;
     }

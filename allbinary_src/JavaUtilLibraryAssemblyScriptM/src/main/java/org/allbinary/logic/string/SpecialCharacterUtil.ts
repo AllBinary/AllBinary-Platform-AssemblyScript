@@ -34,10 +34,11 @@
     
 
     static getHashMap(): JHashMap | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
         let commonPhoneStrings: CommonPhoneStrings | null = CommonPhoneStrings.getInstance(); if (JThrowable.pending !== null) return null;
         let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) return null;
-        let hashMap: JHashMap | null = StdUtil.getInstance()!.createHashMap(); if (JThrowable.pending !== null) return null;
+        let hashMap: JHashMap | null = jnp<StdUtil | null>(StdUtil.getInstance()).createHashMap(); if (JThrowable.pending !== null) return null;
         hashMap!.put("!", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("@", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put(commonPhoneStrings!.POUND, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
@@ -50,16 +51,16 @@
         hashMap!.put(commonSeps!.PARENTHESIS_CLOSE, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put(commonSeps!.DASH, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put(commonSeps!.UNDERSCORE, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
-        hashMap!.put(MathData.getInstance()!.PLUS, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
+        hashMap!.put(jnp<MathData | null>(MathData.getInstance()).PLUS, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put(commonSeps!.EQUALS, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("\\", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("|", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
-        hashMap!.put(AbPathData.getInstance()!.EXTENSION_SEP, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
+        hashMap!.put(jnp<AbPathData | null>(AbPathData.getInstance()).EXTENSION_SEP, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put(",", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("<", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put(">", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("?", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
-        hashMap!.put(AbPathData.getInstance()!.SEPARATOR, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
+        hashMap!.put(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR, stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("~", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         hashMap!.put("`", stringUtil!.EMPTY_STRING); if (JThrowable.pending !== null) return null;
         return hashMap;

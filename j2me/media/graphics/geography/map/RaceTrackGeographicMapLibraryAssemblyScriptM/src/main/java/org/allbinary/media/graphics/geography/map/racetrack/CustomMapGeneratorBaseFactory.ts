@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CustomMapGeneratorBaseFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CustomMapGeneratorBaseFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CustomMapGeneratorBaseFactory.jclinitDone = true;
         CustomMapGeneratorBaseFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,12 +51,14 @@
     
 
     jinit_CustomMapGeneratorBaseFactory_0(): CustomMapGeneratorBaseFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     create(raceTrackGeographicMap: RaceTrackGeographicMap | null): CustomMapGeneratorBase | null {
+        if (JThrowable.pending !== null) return null;
         return new CustomMapGeneratorBase().jinit_CustomMapGeneratorBase_0();
     }
 }

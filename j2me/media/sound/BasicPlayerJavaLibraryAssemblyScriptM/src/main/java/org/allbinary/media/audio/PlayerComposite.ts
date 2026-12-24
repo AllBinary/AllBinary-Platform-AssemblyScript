@@ -46,6 +46,7 @@
     
 
     jinit_PlayerComposite_2(player: Player | null, repeatTime: i32): PlayerComposite {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PlayerComposite();
         this.player = player;
@@ -55,44 +56,52 @@
     
 
     addPlayerListener(playerListener: PlayerListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.player!.addPlayerListener(playerListener); if (JThrowable.pending !== null) return;
     }
     
 
     removePlayerListener(playerListener: PlayerListener | null): void {
+        if (JThrowable.pending !== null) return;
         this.player!.removePlayerListener(playerListener); if (JThrowable.pending !== null) return;
     }
     
 
     close(): void {
+        if (JThrowable.pending !== null) return;
         this.player!.close(); if (JThrowable.pending !== null) return;
     }
     
 
     deallocate(): void {
+        if (JThrowable.pending !== null) return;
         this.player!.deallocate(); if (JThrowable.pending !== null) return;
     }
     
 
     getContentType(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.player!.getContentType();
     }
     
 
     getDuration(): i64 {
+        if (JThrowable.pending !== null) return 0;
         return this.player!.getDuration();
     }
     
 
     getMediaTime(): i64 {
+        if (JThrowable.pending !== null) return 0;
         return this.player!.getMediaTime();
     }
     
 
     prefetch(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.player!.prefetch(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.player).prefetch(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "prefetch", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -100,9 +109,10 @@
     
 
     realize(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.player!.realize(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.player).realize(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "realize", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -110,19 +120,22 @@
     
 
     getState(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.player!.getState();
     }
     
 
     setLoopCount(count: i32): void {
+        if (JThrowable.pending !== null) return;
         this.player!.setLoopCount(count); if (JThrowable.pending !== null) return;
     }
     
 
     setMediaTime(now: i64): i64 {
+        if (JThrowable.pending !== null) return 0;
         do {
-            return this.player!.setMediaTime(now);
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = jnn(this.player).setMediaTime(now); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "setMediaTime", e); if (JThrowable.pending !== null) return 0;
             return (<i64>(-1));
@@ -132,11 +145,12 @@
     
 
     start(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            if (this.timeElapsedHelper!.isTime(this.gameTickTimeDelayHelper!.startTime)) {
-                this.player!.start(); if (JThrowable.pending !== null) break;
+            if (jnn(this.timeElapsedHelper).isTime(jnn(this.gameTickTimeDelayHelper).startTime)) { if (JThrowable.pending !== null) break;
+                jnn(this.player).start(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.START_METHOD_NAME, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -144,9 +158,10 @@
     
 
     stop(): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.player!.stop(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(this.player).stop(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "stop", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -154,17 +169,20 @@
     
 
     getControl(controlType: string | null): Control | null {
+        if (JThrowable.pending !== null) return null;
         return this.player!.getControl(controlType);
     }
     
 
     getControls(): StaticArray<Control | null> | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     setVolume(leftVolume: i32, rightVolume: i32): void {
+        if (JThrowable.pending !== null) return;
         let controllable2: Controllable2 | null = (changetype<Controllable2 | null>(this.player));
         controllable2!.setVolume(leftVolume, rightVolume); if (JThrowable.pending !== null) return;
     }

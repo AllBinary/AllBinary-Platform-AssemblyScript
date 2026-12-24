@@ -40,8 +40,9 @@
     
 
     jinit_PooledThread_1(threadPool: ThreadPool | null): PooledThread {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JThread_1(threadPool!.createName());
-        this.jfields_PooledThread();
+        this.jfields_PooledThread(); if (JThrowable.pending !== null) return this;
         this.logUtil!.putF(this.commonStrings!.CONSTRUCTOR, this, this.commonStrings!.CONSTRUCTOR); if (JThrowable.pending !== null) return this;
         this.threadPool = threadPool;
         return this;
@@ -49,11 +50,12 @@
     
 
     run(): void {
+        if (JThrowable.pending !== null) return;
         this.threadPool!.threadStarted(); if (JThrowable.pending !== null) return;
         while (true) {
             let task2: JRunnable | null = this.threadObjectUtil!.NULL_PRIORITY_RUNNABLE;
             do {
-                task2 = this.threadPool!.getTask(); if (JThrowable.pending !== null) break;
+                { const jt = this.threadPool!.getTask(); if (JThrowable.pending !== null) break; task2 = jt; }; if (JThrowable.pending !== null) break;
                 this.threadPool!.runningTask = true;
                 this.threadPool!.startTask(task2); if (JThrowable.pending !== null) break;
             } while (false); if (JThrowable.pending != null && JThrowable.pending instanceof JInterruptedException) {
@@ -66,13 +68,13 @@
                 break;
             }
             do {
-                task2!.run(); if (JThrowable.pending !== null) break;
-                this.threadPool!.completedTask(task2); if (JThrowable.pending !== null) break;
-                this.threadPool!.runningTask = false;
-            } while (false); if (JThrowable.pending != null) {
+                jnn(task2).run(); if (JThrowable.pending !== null) break;
+                jnn(this.threadPool).completedTask(task2); if (JThrowable.pending !== null) break;
+                jnn(this.threadPool).runningTask = false; if (JThrowable.pending !== null) break;
+            } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
                 let e: JException | null = changetype<JException | null>(JThrowable.take());
                 let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
-                logUtil!.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.commonStrings!.EXCEPTION_LABEL)!.append(StringUtil.getInstance()!.toString1(task2))), this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
+                logUtil!.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.commonStrings!.EXCEPTION_LABEL)).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(task2))), this, this.commonStrings!.RUN, e); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.threadPool!.threadStopped(); if (JThrowable.pending !== null) return;

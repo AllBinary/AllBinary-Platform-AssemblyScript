@@ -31,6 +31,7 @@
     
 
     jinit_DestroyEventFactory_1(combatGameCanvas: AllBinaryGameCanvas | null): DestroyEventFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DestroyEventFactory();
         this.combatGameCanvas = combatGameCanvas;
@@ -39,6 +40,7 @@
     
 
     getInstance(): AllBinaryEventObject | null {
+        if (JThrowable.pending !== null) return null;
         return new DestroyedEvent().jinit_DestroyedEvent_1(this.combatGameCanvas);
     }
 }

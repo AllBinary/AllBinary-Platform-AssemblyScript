@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (HighScoreCommandsFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); HighScoreCommandsFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HighScoreCommandsFactory.jclinitDone = true;
         HighScoreCommandsFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -49,7 +52,8 @@
     
 
     jinit_HighScoreCommandsFactory_0(): HighScoreCommandsFactory {
-        super.jinit_HighScoreCommandsBaseFactory_1(StaticArray.fromArray<Command | null>([HighScoreCommands.getInstance()!.PERSONAL, HighScoreCommands.getInstance()!.WORLD]));
+        if (JThrowable.pending !== null) return this;
+        super.jinit_HighScoreCommandsBaseFactory_1(StaticArray.fromArray<Command | null>([jnp<HighScoreCommands | null>(HighScoreCommands.getInstance()).PERSONAL, jnp<HighScoreCommands | null>(HighScoreCommands.getInstance()).WORLD])); if (JThrowable.pending !== null) return this;
         return this;
     }
 }

@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (GameInfoData.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameInfoData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameInfoData.jclinitDone = true;
         GameInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,6 +66,7 @@
     
 
     jinit_GameInfoData_0(): GameInfoData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameInfoData();
         return this;

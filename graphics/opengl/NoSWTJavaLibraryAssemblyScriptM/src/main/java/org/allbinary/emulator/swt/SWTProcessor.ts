@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (SWTProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); SWTProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SWTProcessor.jclinitDone = true;
         SWTProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     process(display: EclipseDisplay | null): void {
+        if (JThrowable.pending !== null) return;
         display!.sleep(); if (JThrowable.pending !== null) return;
     }
 }

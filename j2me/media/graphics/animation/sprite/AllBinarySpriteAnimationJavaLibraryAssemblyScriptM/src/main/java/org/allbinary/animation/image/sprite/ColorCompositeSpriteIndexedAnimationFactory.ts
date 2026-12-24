@@ -39,20 +39,23 @@
     
 
     jinit_ColorCompositeSpriteIndexedAnimationFactory_5(image: Image | null, basicColorArray: StaticArray<BasicColor | null> | null, width: i32, height: i32, animationBehaviorFactory: AnimationBehaviorFactory | null): ColorCompositeSpriteIndexedAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
-        this.jfields_ColorCompositeSpriteIndexedAnimationFactory();
+        this.jfields_ColorCompositeSpriteIndexedAnimationFactory(); if (JThrowable.pending !== null) return this;
         this.basicColorArray = basicColorArray;
         return this;
     }
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         let sprite: Sprite | null = this.animationFactorySpriteScaleUtil!.createImage(this.getImage(), this.animationFactoryInitializationVisitor!.width, this.animationFactoryInitializationVisitor!.height, this.scaleProperties!.scaleWidth, this.scaleProperties!.scaleHeight); if (JThrowable.pending !== null) return null;
         return new SpriteIndexedAnimation().jinit_SpriteIndexedAnimation_4(sprite, this.getImage(), this.basicColorArray, this.animationBehaviorFactory!.getOrCreateInstance());
     }
     
 
     getInstanceAnimation(animationInterface: Animation | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return this.getInstance1(0);
     }
 }

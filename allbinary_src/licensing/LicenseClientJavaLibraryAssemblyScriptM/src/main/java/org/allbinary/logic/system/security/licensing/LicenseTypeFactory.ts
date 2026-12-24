@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (LicenseTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LicenseTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LicenseTypeFactory.jclinitDone = true;
         LicenseTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -46,7 +49,7 @@
     NORMAL: LicenseType | null = null;
 
     jfields_LicenseTypeFactory(): void {
-    this.UNKNOWN = new LicenseType().jinit_LicenseType_1(CommonStrings.getInstance()!.UNKNOWN);
+    this.UNKNOWN = new LicenseType().jinit_LicenseType_1(jnp<CommonStrings | null>(CommonStrings.getInstance()).UNKNOWN);
     this.DEMO = new LicenseType().jinit_LicenseType_1("Demo");
     this.NORMAL = new LicenseType().jinit_LicenseType_1("Normal");
     }
@@ -64,11 +67,12 @@
     
 
     getInstance1(name: string | null): LicenseType | null {
-        if (JString.compareTo1(this.DEMO!.getName(), name) == 0) {
+        if (JThrowable.pending !== null) return null;
+        if (JString.compareTo1(jsnp(this.DEMO!.getName()), name) == 0) { if (JThrowable.pending !== null) return null;
             return this.DEMO;
-        } else if (JString.compareTo1(this.NORMAL!.getName(), name) == 0) {
+        } else { if (JThrowable.pending !== null) return null; if (JString.compareTo1(jsnp(this.NORMAL!.getName()), name) == 0) { if (JThrowable.pending !== null) return null;
             return this.NORMAL;
-        } if (JThrowable.pending !== null) return null;
+        } } if (JThrowable.pending !== null) return null;
         return this.UNKNOWN;
     }
 }

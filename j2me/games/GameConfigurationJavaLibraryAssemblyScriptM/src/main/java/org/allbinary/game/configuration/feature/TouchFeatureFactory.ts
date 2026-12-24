@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchFeatureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchFeatureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchFeatureFactory.jclinitDone = true;
         TouchFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -59,6 +62,7 @@
     
 
     jinit_TouchFeatureFactory_0(): TouchFeatureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchFeatureFactory();
         return this;

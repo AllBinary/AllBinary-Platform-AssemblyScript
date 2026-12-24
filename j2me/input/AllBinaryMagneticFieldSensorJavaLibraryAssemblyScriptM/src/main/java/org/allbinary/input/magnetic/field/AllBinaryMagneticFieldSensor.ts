@@ -24,6 +24,7 @@
     
 
     jinit_AllBinaryMagneticFieldSensor_0(): AllBinaryMagneticFieldSensor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinarySensor_0();
         return this;
     }

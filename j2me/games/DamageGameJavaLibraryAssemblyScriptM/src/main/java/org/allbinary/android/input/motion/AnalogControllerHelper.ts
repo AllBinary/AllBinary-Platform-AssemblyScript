@@ -31,7 +31,7 @@
 
     jfields_AnalogControllerHelper(): void {
     
-    this.SCALE_VALUE = AnalogControllerConfigurationFactory.getInstance()!.SCALE_VALUE;
+    this.SCALE_VALUE = jnp<AnalogControllerConfigurationFactory | null>(AnalogControllerConfigurationFactory.getInstance()).SCALE_VALUE;
     this.rightTimeElapsedHelper = new TimeDelayHelper().jinit_TimeDelayHelper_1(0);
     this.leftTimeElapsedHelper = new TimeDelayHelper().jinit_TimeDelayHelper_1(0);
     this.downTimeElapsedHelper = new TimeDelayHelper().jinit_TimeDelayHelper_1(0);
@@ -40,6 +40,7 @@
     
 
     jinit_AnalogControllerHelper_1(reduceTimeFactor: i32): AnalogControllerHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_AnalogControllerHelper();
         this.reduceTimeFactor = reduceTimeFactor;
@@ -48,32 +49,36 @@
     
 
     right(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null, xAnalogValue: i32): void {
+        if (JThrowable.pending !== null) return;
         this.rightTimeElapsedHelper!.delay = ((this.SCALE_VALUE - xAnalogValue) >> this.reduceTimeFactor);
-        if (this.rightTimeElapsedHelper!.isTimeTNT()) {
+        if (this.rightTimeElapsedHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             collidableDestroyableDamageableLayer!.right(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     left(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null, xAnalogValue: i32): void {
+        if (JThrowable.pending !== null) return;
         this.leftTimeElapsedHelper!.delay = ((this.SCALE_VALUE + xAnalogValue) >> this.reduceTimeFactor);
-        if (this.leftTimeElapsedHelper!.isTimeTNT()) {
+        if (this.leftTimeElapsedHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             collidableDestroyableDamageableLayer!.left(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     up(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null, xAnalogValue: i32): void {
+        if (JThrowable.pending !== null) return;
         this.upTimeElapsedHelper!.delay = ((this.SCALE_VALUE - xAnalogValue) >> this.reduceTimeFactor);
-        if (this.upTimeElapsedHelper!.isTimeTNT()) {
+        if (this.upTimeElapsedHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             collidableDestroyableDamageableLayer!.up(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     down(collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null, xAnalogValue: i32): void {
+        if (JThrowable.pending !== null) return;
         this.downTimeElapsedHelper!.delay = ((this.SCALE_VALUE + xAnalogValue) >> this.reduceTimeFactor);
-        if (this.downTimeElapsedHelper!.isTimeTNT()) {
+        if (this.downTimeElapsedHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
             collidableDestroyableDamageableLayer!.down(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

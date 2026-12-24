@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AnimationFrameToImageUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AnimationFrameToImageUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AnimationFrameToImageUtil.jclinitDone = true;
         AnimationFrameToImageUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,7 +59,8 @@
     
 
     getInstanceTranslate(width: i32, height: i32, animationInterface: Animation | null): Image | null {
-        let image: Image | null = GameFeatureImageCacheFactory.getInstance()!.get(JObject.jclassOf(AnimationFrameToImageUtil.instance)!.getName(), ((width * 3) >> 1), ((height * 3) >> 1)); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<ImageCache | null>(GameFeatureImageCacheFactory.getInstance()).get(jnp(JObject.jclassOf(AnimationFrameToImageUtil.instance)).getName(), ((width * 3) >> 1), ((height * 3) >> 1)); if (JThrowable.pending !== null) return null;
         let graphics: Graphics | null = image!.getGraphics(); if (JThrowable.pending !== null) return null;
         let tranlateX: i32 = (width >> 2);
         let tranlateY: i32 = (height >> 2);
@@ -68,7 +72,8 @@
     
 
     getInstanceWH(width: i32, height: i32, animationInterface: Animation | null): Image | null {
-        let image: Image | null = GameFeatureImageCacheFactory.getInstance()!.get(JObject.jclassOf(AnimationFrameToImageUtil.instance)!.getName(), width, height); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        let image: Image | null = jnp<ImageCache | null>(GameFeatureImageCacheFactory.getInstance()).get(jnp(JObject.jclassOf(AnimationFrameToImageUtil.instance)).getName(), width, height); if (JThrowable.pending !== null) return null;
         let graphics: Graphics | null = image!.getGraphics(); if (JThrowable.pending !== null) return null;
         animationInterface!.paintXY(graphics, 0, 0); if (JThrowable.pending !== null) return null;
         return image;

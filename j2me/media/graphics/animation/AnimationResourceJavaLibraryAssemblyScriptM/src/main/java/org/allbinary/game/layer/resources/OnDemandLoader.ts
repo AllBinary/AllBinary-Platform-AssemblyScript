@@ -42,6 +42,7 @@
     
 
     jinit_OnDemandLoader_3(onDemandResourcesFactory: OnDemandResourcesFactory | null, gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory: GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory | null, resourceAnimationInterfaceFactoryInterfaceFactory: BaseResourceAnimationInterfaceFactoryInterfaceFactory | null): OnDemandLoader {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OnDemandLoader();
         this.onDemandResourcesFactory = onDemandResourcesFactory;
@@ -52,43 +53,46 @@
     
 
     init(imageCache: ImageCache | null, level: i32, loadingString: string | null): void {
+        if (JThrowable.pending !== null) return;
         let resourceLoadingLevelFactory: ResourceLoadingLevelFactory | null = ResourceLoadingLevelFactory.getInstance(); if (JThrowable.pending !== null) return;
-        if (Features.getInstance()!.isFeature(MainFeatureFactory.getInstance()!.LOAD_ALL)) {
-            if (this.resourceAnimationInterfaceFactoryInterfaceFactory!.isInitialized()) {
+        if (jnp<Features | null>(Features.getInstance()).isFeature(jnp<MainFeatureFactory | null>(MainFeatureFactory.getInstance()).LOAD_ALL)) { if (JThrowable.pending !== null) return;
+            if (this.resourceAnimationInterfaceFactoryInterfaceFactory!.isInitialized()) { if (JThrowable.pending !== null) return;
                 return;
             } if (JThrowable.pending !== null) return;
             this.initAll(imageCache, loadingString); if (JThrowable.pending !== null) return;
-        } else if (level != resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()) {
+        } else { if (JThrowable.pending !== null) return; if (level != resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()) { if (JThrowable.pending !== null) return;
             let layerPlacementInterfaceBasicArrayListFactoryInterface: LayerPlacementInterfaceBasicArrayListFactoryInterface | null = this.gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory!.getInstance1(level); if (JThrowable.pending !== null) return;
             this.initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCache, level, loadingString); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        } } if (JThrowable.pending !== null) return;
     }
     
 
     initAll(imageCache: ImageCache | null, loadingString: string | null): void {
+        if (JThrowable.pending !== null) return;
         let index: i32 = 0;
         let portion: i32 = 120;
         let onDemandResources: OnDemandResources | null = null;
-        for (let onDemandIndex: i32 = this.onDemandResourcesFactory!.size(); --onDemandIndex >= 0; ) {
-            onDemandResources = this.onDemandResourcesFactory!.remove(onDemandIndex); if (JThrowable.pending !== null) return;
+        for (let onDemandIndex: i32 = this.onDemandResourcesFactory!.size(); (--onDemandIndex >= 0) && JThrowable.pending === null; ) {
+            { const jt = this.onDemandResourcesFactory!.remove(onDemandIndex); if (JThrowable.pending !== null) return; onDemandResources = jt; }; if (JThrowable.pending !== null) return;
             if (onDemandResources != OnDemandResources.NULL_ON_DEMAND_RESOURCES) {
-                index = onDemandResources!.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index); if (JThrowable.pending !== null) return;
+                { const jt = onDemandResources!.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index); if (JThrowable.pending !== null) return; index = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface: LayerPlacementInterfaceBasicArrayListFactoryInterface | null, imageCache: ImageCache | null, level: i32, loadingString: string | null): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         let portion: i32 = 120;
         let index: i32 = 0;
         let onDemandArray: StaticArray<i32> | null = layerPlacementInterfaceBasicArrayListFactoryInterface!.getOnDemandResources(); if (JThrowable.pending !== null) return;
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(commonStrings!.START)!.appendint(onDemandArray!.length)), this, "initLevel"); if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(commonStrings!.START)).appendint(onDemandArray!.length)), this, "initLevel"); if (JThrowable.pending !== null) return;
         let onDemandResources: OnDemandResources | null = null;
         for (let onDemandIndex: i32 = onDemandArray!.length; --onDemandIndex >= 0; ) {
-            onDemandResources = this.onDemandResourcesFactory!.remove(onDemandArray![onDemandIndex]); if (JThrowable.pending !== null) return;
+            { const jt = this.onDemandResourcesFactory!.remove(JArrays.get(onDemandArray, onDemandIndex)); if (JThrowable.pending !== null) return; onDemandResources = jt; }; if (JThrowable.pending !== null) return;
             if (onDemandResources != OnDemandResources.NULL_ON_DEMAND_RESOURCES) {
-                index = onDemandResources!.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index); if (JThrowable.pending !== null) return;
+                { const jt = onDemandResources!.initAt(imageCache, this.resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index); if (JThrowable.pending !== null) return; index = jt; }; if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

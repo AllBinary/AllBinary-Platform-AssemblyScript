@@ -39,7 +39,7 @@
 
     jfields_NonPlayerTopViewCharacterBehavior(): void {
     this.geographicMapBehavior = new MultiGeographicMapBehavior().jinit_MultiGeographicMapBehavior_0();
-    this.CLIFF = new BasicTerrainInfo().jinit_BasicTerrainInfo_1(AngleFactory.getInstance()!.DOWN);
+    this.CLIFF = new BasicTerrainInfo().jinit_BasicTerrainInfo_1(jnp<AngleFactory | null>(AngleFactory.getInstance()).DOWN);
     }
 
     jinit_NonPlayerTopViewCharacterBehavior_0(): NonPlayerTopViewCharacterBehavior {
@@ -50,26 +50,28 @@
     
 
     terrainEvent_7(layer: AllBinaryLayer | null, direction: Direction | null, x: i32, y: i32, geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, geographicMapCellTypeArray: StaticArray<GeographicMapCellType | null> | null, geographicMapCellPosition: GeographicMapCellPosition | null): void {
-        let maxColumns: i32 = geographicMapInterfaceArray![0]!.getAllBinaryTiledLayer()!.getColumns(); if (JThrowable.pending !== null) return;
-        if (geographicMapCellPosition!.getColumn() > 0 && geographicMapCellPosition!.getColumn() < maxColumns) {
+        if (JThrowable.pending !== null) return;
+        let maxColumns: i32 = jnp(jnp(JArrays.get(geographicMapInterfaceArray, 0)).getAllBinaryTiledLayer()).getColumns(); if (JThrowable.pending !== null) return;
+        if (geographicMapCellPosition!.getColumn() > 0 && geographicMapCellPosition!.getColumn() < maxColumns) { if (JThrowable.pending !== null) return;
             let nextTerrainGeographicMapCellPosition: GeographicMapCellPosition | null = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-            let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = geographicMapInterfaceArray![0]!.getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return;
-            if (direction == DirectionFactory.getInstance()!.LEFT) {
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(geographicMapCellPosition!.getColumn() - 1, geographicMapCellPosition!.getRow()); if (JThrowable.pending !== null) return;
-            } else if (direction == DirectionFactory.getInstance()!.RIGHT) {
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory!.getAt(geographicMapCellPosition!.getColumn() + 1, geographicMapCellPosition!.getRow()); if (JThrowable.pending !== null) return;
-            } if (JThrowable.pending !== null) return;
+            let geographicMapCellPositionFactory: BasicGeographicMapCellPositionFactory | null = jnp(JArrays.get(geographicMapInterfaceArray, 0)).getGeographicMapCellPositionFactory(); if (JThrowable.pending !== null) return;
+            if (direction == jnp<DirectionFactory | null>(DirectionFactory.getInstance()).LEFT) { if (JThrowable.pending !== null) return;
+                { const jt = geographicMapCellPositionFactory!.getAt(geographicMapCellPosition!.getColumn() - 1, geographicMapCellPosition!.getRow()); if (JThrowable.pending !== null) return; nextTerrainGeographicMapCellPosition = jt; }; if (JThrowable.pending !== null) return;
+            } else { if (JThrowable.pending !== null) return; if (direction == jnp<DirectionFactory | null>(DirectionFactory.getInstance()).RIGHT) { if (JThrowable.pending !== null) return;
+                { const jt = geographicMapCellPositionFactory!.getAt(geographicMapCellPosition!.getColumn() + 1, geographicMapCellPosition!.getRow()); if (JThrowable.pending !== null) return; nextTerrainGeographicMapCellPosition = jt; }; if (JThrowable.pending !== null) return;
+            } } if (JThrowable.pending !== null) return;
             this.geographicMapBehavior!.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition); if (JThrowable.pending !== null) return;
             let hasSolidBlock: bool = this.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray); if (JThrowable.pending !== null) return;
             if (!hasSolidBlock) {
-                let terrainEvent: TerrainEvent | null = TerrainEventCircularStaticPool.getInstance()!.getNext(this.CLIFF); if (JThrowable.pending !== null) return;
-                TerrainEventHandler.getInstance1(layer)!.fireEvent(terrainEvent); if (JThrowable.pending !== null) return;
+                let terrainEvent: TerrainEvent | null = jnp<TerrainEventCircularStaticPool | null>(TerrainEventCircularStaticPool.getInstance()).getNext(this.CLIFF); if (JThrowable.pending !== null) return;
+                jnp<TerrainEventHandler | null>(TerrainEventHandler.getInstance1(layer)).fireEvent(terrainEvent); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     terrainMove(layer: AllBinaryLayer | null, geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         layer!.moveDXY(x, y); if (JThrowable.pending !== null) return;
     }
 }

@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (SimulatedBuildingPropertiesFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SimulatedBuildingPropertiesFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SimulatedBuildingPropertiesFactory.jclinitDone = true;
         SimulatedBuildingPropertiesFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -65,6 +68,7 @@
     
 
     getDamageFloaters(buildingLayer: BuildingLayer | null): DamageFloaters | null {
+        if (JThrowable.pending !== null) return null;
         let damageFloaters: DamageFloaters | null = DamageFloaters.getInstance(); if (JThrowable.pending !== null) return null;
         this.damageFloatersPaintableInterface = damageFloaters;
         return damageFloaters;
@@ -72,16 +76,19 @@
     
 
     getHealthBar(buildingLayer: BuildingLayer | null): Paintable | null {
+        if (JThrowable.pending !== null) return null;
         return NullPaintable.getInstance();
     }
     
 
     getHashtable(): ABHashtable | null {
-        return StdUtil.getInstance()!.NULL_TABLE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<StdUtil | null>(StdUtil.getInstance()).NULL_TABLE;
     }
     
 
     getTrackingEvent(buildingLayer: BuildingLayer | null): TrackingEvent | null {
+        if (JThrowable.pending !== null) return null;
         return new TrackingEvent().jinit_TrackingEvent_1(TrackingEventHandler.getInstance());
     }
 }

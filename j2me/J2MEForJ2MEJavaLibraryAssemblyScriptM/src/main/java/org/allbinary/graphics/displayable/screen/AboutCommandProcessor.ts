@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (AboutCommandProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); AboutCommandProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AboutCommandProcessor.jclinitDone = true;
         AboutCommandProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -56,6 +59,7 @@
     
 
     process(midletCommandListener: CommandListener | null, command: Command | null, canvas: Canvas | null): void {
+        if (JThrowable.pending !== null) return;
         midletCommandListener!.commandAction(command, canvas); if (JThrowable.pending !== null) return;
     }
 }

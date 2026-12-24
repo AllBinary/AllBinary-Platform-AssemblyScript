@@ -12,6 +12,7 @@
     
 
     jinit_BouncyCastleProvider_0(): BouncyCastleProvider {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JProvider_3(BouncyCastleProvider.PROVIDER_NAME, 1.41, BouncyCastleProvider.info);
         return this;
     }

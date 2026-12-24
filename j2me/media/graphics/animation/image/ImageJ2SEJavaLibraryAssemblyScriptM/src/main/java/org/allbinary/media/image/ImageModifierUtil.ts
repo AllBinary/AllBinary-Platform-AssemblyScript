@@ -28,18 +28,28 @@
     jclassName(): string {
         return "org.allbinary.media.image.ImageModifierUtil";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (ImageModifierUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); ImageModifierUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        ImageModifierUtil.jclinitDone = true;
+        ImageModifierUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instance: ImageModifierUtil | null = null;
-    @lazy static js_instance: bool = false;
     static get instance(): ImageModifierUtil | null {
-        if (!ImageModifierUtil.js_instance) {
-            ImageModifierUtil.js_instance = true;
-            ImageModifierUtil.jv_instance = new ImageModifierUtil().jinit_ImageModifierUtil_0();
-        }
+        ImageModifierUtil.jclinit();
         return ImageModifierUtil.jv_instance;
     }
     static set instance(value: ImageModifierUtil | null) {
-        ImageModifierUtil.js_instance = true;
+        ImageModifierUtil.jclinit();
         ImageModifierUtil.jv_instance = value;
+    }
+    static jclinit_instance(): void {
+        ImageModifierUtil.jv_instance = new ImageModifierUtil().jinit_ImageModifierUtil_0();
     }
     imageUtil: ImageUtil | null = null;
     colorArray: StaticArray<i32> | null = null;
@@ -66,6 +76,7 @@
     
 
     setColor(unusedOriginalImage: Image | null, image: Image | null, imageIndex: i32, basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         let newBufferedImage: BufferedImage | null = this.imageUtil!.getBufferedImage(image); if (JThrowable.pending !== null) return;
         let r: i16 = basicColor!.red;
         let g: i16 = basicColor!.green;
@@ -80,14 +91,14 @@
         let bx: i32 = 0;
         for (let index: i32 = 0; index < width; index++) {
             for (let index2: i32 = 0; index2 < height; index2++) {
-                colorModel = newBufferedImage!.getColorModel(); if (JThrowable.pending !== null) return;
-                dataElements = newBufferedImage!.getRaster()!.getDataElements(index, index2, null); if (JThrowable.pending !== null) return;
-                ax = colorModel!.getAlpha(dataElements); if (JThrowable.pending !== null) return;
-                rx = colorModel!.getRed(dataElements); if (JThrowable.pending !== null) return;
-                gx = colorModel!.getGreen(dataElements); if (JThrowable.pending !== null) return;
-                bx = colorModel!.getBlue(dataElements); if (JThrowable.pending !== null) return;
+                { const jt = newBufferedImage!.getColorModel(); if (JThrowable.pending !== null) return; colorModel = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = jnp(newBufferedImage!.getRaster()).getDataElements(index, index2, null); if (JThrowable.pending !== null) return; dataElements = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getAlpha(dataElements); if (JThrowable.pending !== null) return; ax = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getRed(dataElements); if (JThrowable.pending !== null) return; rx = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getGreen(dataElements); if (JThrowable.pending !== null) return; gx = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getBlue(dataElements); if (JThrowable.pending !== null) return; bx = jt; }; if (JThrowable.pending !== null) return;
                 if (rx != 0 || gx != 0 || bx != 0) {
-                    newBufferedImage!.setRGB(index, index2, (ax << 24) | (r << 16) | (g << 8) | (<i32>((b)))); if (JThrowable.pending !== null) return;
+                    newBufferedImage!.setRGB(index, index2, (ax << 24) | ((<i32>(r)) << 16) | ((<i32>(g)) << 8) | (<i32>((b)))); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -95,11 +106,12 @@
     
 
     changeColor(unusedOriginalImage: Image | null, image: Image | null, imageIndex: i32, basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         let newBufferedImage: BufferedImage | null = this.imageUtil!.getBufferedImage(image); if (JThrowable.pending !== null) return;
         let MAX: f32 = (<f32>255.0);
-        let r: f32 = ((<f32>(basicColor!.red))) / MAX;
-        let g: f32 = ((<f32>(basicColor!.green))) / MAX;
-        let b: f32 = ((<f32>(basicColor!.blue))) / MAX;
+        let r: f32 = ((<f32>(basicColor!.red))) / MAX; if (JThrowable.pending !== null) return;
+        let g: f32 = ((<f32>(basicColor!.green))) / MAX; if (JThrowable.pending !== null) return;
+        let b: f32 = ((<f32>(basicColor!.blue))) / MAX; if (JThrowable.pending !== null) return;
         let width: i32 = image!.getWidth(); if (JThrowable.pending !== null) return;
         let height: i32 = image!.getHeight(); if (JThrowable.pending !== null) return;
         let colorModel: ColorModel | null = null;
@@ -110,12 +122,12 @@
         let bx: i32 = 0;
         for (let index: i32 = 0; index < width; index++) {
             for (let index2: i32 = 0; index2 < height; index2++) {
-                colorModel = newBufferedImage!.getColorModel(); if (JThrowable.pending !== null) return;
-                dataElements = newBufferedImage!.getRaster()!.getDataElements(index, index2, null); if (JThrowable.pending !== null) return;
-                ax = colorModel!.getAlpha(dataElements); if (JThrowable.pending !== null) return;
-                rx = colorModel!.getRed(dataElements); if (JThrowable.pending !== null) return;
-                gx = colorModel!.getGreen(dataElements); if (JThrowable.pending !== null) return;
-                bx = colorModel!.getBlue(dataElements); if (JThrowable.pending !== null) return;
+                { const jt = newBufferedImage!.getColorModel(); if (JThrowable.pending !== null) return; colorModel = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = jnp(newBufferedImage!.getRaster()).getDataElements(index, index2, null); if (JThrowable.pending !== null) return; dataElements = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getAlpha(dataElements); if (JThrowable.pending !== null) return; ax = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getRed(dataElements); if (JThrowable.pending !== null) return; rx = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getGreen(dataElements); if (JThrowable.pending !== null) return; gx = jt; }; if (JThrowable.pending !== null) return;
+                { const jt = colorModel!.getBlue(dataElements); if (JThrowable.pending !== null) return; bx = jt; }; if (JThrowable.pending !== null) return;
                 rx = JMath.toInt(rx * r);
                 gx = JMath.toInt(gx * g);
                 bx = JMath.toInt(bx * b);
@@ -126,6 +138,7 @@
     
 
     setAlpha(unusedOriginalImage: Image | null, image: Image | null, imageIndex: i32, alphaInt: i32): void {
+        if (JThrowable.pending !== null) return;
         let alpha: i8 = (<i8>(alphaInt));
         let newBufferedImage: BufferedImage | null = this.imageUtil!.getBufferedImage(image); if (JThrowable.pending !== null) return;
         let width: i32 = image!.getWidth(); if (JThrowable.pending !== null) return;
@@ -134,7 +147,7 @@
         for (let index: i32 = 0; index < width; index++) {
             for (let index2: i32 = 0; index2 < height; index2++) {
                 raster!.getPixel(index, index2, this.colorArray); if (JThrowable.pending !== null) return;
-                this.colorArray![0] = (<i32>(alpha)) & this.colorArray![0];
+                JArrays.put(this.colorArray, 0, (<i32>((<i32>(alpha)))) & JArrays.get(this.colorArray, 0)); if (JThrowable.pending !== null) return;
                 raster!.setPixel(index, index2, this.colorArray); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -142,18 +155,19 @@
     
 
     getImageArray(originalImageArray: StaticArray<Image | null> | null): StaticArray<Image | null> | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let newImageArray: StaticArray<Image | null> | null = new StaticArray<Image | null>(originalImageArray!.length);
-            let size: i32 = newImageArray!.length;
+            let newImageArray: StaticArray<Image | null> | null = new StaticArray<Image | null>(JArrays.len(originalImageArray)); if (JThrowable.pending !== null) break;
+            let size: i32 = JArrays.len(newImageArray); if (JThrowable.pending !== null) break;
             let originalImage: Image | null = null;
             for (let index: i32 = 0; index < size; index++) {
-                originalImage = originalImageArray![index];
-                let image: Image | null = ImageCreationUtil.getInstance()!.createImageWH(originalImage!.getWidth(), originalImage!.getHeight()); if (JThrowable.pending !== null) break;
-                image!.getGraphics()!.drawImage(originalImage, 0, 0, Anchor.TOP_LEFT); if (JThrowable.pending !== null) break;
-                newImageArray![index] = image;
+                { const jt = JArrays.getn(originalImageArray, index); if (JThrowable.pending !== null) break; originalImage = jt; }; if (JThrowable.pending !== null) break;
+                let image: Image | null = jnn(ImageCreationUtil.getInstance()).createImageWH(jnn(originalImage).getWidth(), jnn(originalImage).getHeight()); if (JThrowable.pending !== null) break;
+                jnn(jnn(image).getGraphics()).drawImage(originalImage, 0, 0, Anchor.TOP_LEFT); if (JThrowable.pending !== null) break;
+                JArrays.putn(newImageArray, index, image); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return newImageArray;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
             PreLogUtil.putOE(commonStrings!.EXCEPTION, this, "getImageArray", e); if (JThrowable.pending !== null) return null;

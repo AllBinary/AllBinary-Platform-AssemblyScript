@@ -48,35 +48,37 @@
     
 
     jinit_TransformInfoPropertiesDocument_1(filePath: string | null): TransformInfoPropertiesDocument {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TransformInfoPropertiesDocument();
         let xmlFile: AbFile | null = AbFile.createAbFile(filePath); if (JThrowable.pending !== null) return this;
-        this.document = DomDocumentFileHelper.createDocument(xmlFile); if (JThrowable.pending !== null) return this;
+        { const jt = DomDocumentFileHelper.createDocument(xmlFile); if (JThrowable.pending !== null) return this; this.document = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     toTransformInfoPropertiesHashMap(): JHashMap | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            let transformInfoPropertiesHashMap: JHashMap | null = StdUtil.getInstance()!.createHashMap(); if (JThrowable.pending !== null) break;
-            let transformInfosNode: Node | null = this.document!.getElementsByTagName(TransformInfosData.getInstance()!.NAME)!.item(0); if (JThrowable.pending !== null) break;
-            let transformInfosChildNodeList: NodeList | null = transformInfosNode!.getChildNodes(); if (JThrowable.pending !== null) break;
-            let transformInfoNodeVector: BasicArrayList | null = DomSearchHelper.getAllNodes(TransformInfoData.getInstance()!.NAME, transformInfosChildNodeList); if (JThrowable.pending !== null) break;
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.VIEW)) {
-                this.logUtil!.putF(jstr("Size: ") + jstr(transformInfoNodeVector!.size()), this, "toTransformInfoPropertiesHashMap()"); if (JThrowable.pending !== null) break;
+            let transformInfoPropertiesHashMap: JHashMap | null = jnn(StdUtil.getInstance()).createHashMap(); if (JThrowable.pending !== null) break;
+            let transformInfosNode: Node | null = jnn(jnn(this.document).getElementsByTagName(jnn(TransformInfosData.getInstance()).NAME)).item(0); if (JThrowable.pending !== null) break;
+            let transformInfosChildNodeList: NodeList | null = jnn(transformInfosNode).getChildNodes(); if (JThrowable.pending !== null) break;
+            let transformInfoNodeVector: BasicArrayList | null = DomSearchHelper.getAllNodes(jnn(TransformInfoData.getInstance()).NAME, transformInfosChildNodeList); if (JThrowable.pending !== null) break;
+            if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).VIEW)) { if (JThrowable.pending !== null) break;
+                { const jarg1 = jstr("Size: ") + jstr(jnn(transformInfoNodeVector).size()); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, "toTransformInfoPropertiesHashMap()"); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            let size: i32 = transformInfoNodeVector!.size(); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(transformInfoNodeVector).size(); if (JThrowable.pending !== null) break;
             let node: Node | null = null;
             let transformInfoProperties: TransformInfoProperties | null = null;
             for (let index: i32 = 0; index < size; index++) {
-                node = changetype<Node | null>(transformInfoNodeVector!.get(index)); if (JThrowable.pending !== null) break;
-                transformInfoProperties = TransformInfoPropertiesFactory.getInstance()!.getInstance1(node); if (JThrowable.pending !== null) break;
-                transformInfoPropertiesHashMap!.put(transformInfoProperties!.getName(), transformInfoProperties); if (JThrowable.pending !== null) break;
+                { const jt = changetype<Node | null>(jnn(transformInfoNodeVector).get(index)); if (JThrowable.pending !== null) break; node = jt; }; if (JThrowable.pending !== null) break;
+                { const jt = jnn(TransformInfoPropertiesFactory.getInstance()).getInstance1(node); if (JThrowable.pending !== null) break; transformInfoProperties = jt; }; if (JThrowable.pending !== null) break;
+                { const jarg1 = jnn(transformInfoProperties).getName(); if (JThrowable.pending !== null) break; jnn(transformInfoPropertiesHashMap).put(jarg1, transformInfoProperties); } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             return transformInfoPropertiesHashMap;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.VIEWERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).VIEWERROR)) { if (JThrowable.pending !== null) return null;
                 let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
                 this.logUtil!.put(commonStrings!.EXCEPTION, this, "toTransformInfoPropertiesHashMap()", e); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;

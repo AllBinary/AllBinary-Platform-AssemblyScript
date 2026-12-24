@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (Features.jclinitDone) return;
+        const jsaved = JThrowable.take(); Features.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Features.jclinitDone = true;
         Features.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -50,7 +53,7 @@
         Features.jv_SINGLETON = value;
     }
     static jclinit_SINGLETON(): void {
-        Features.jv_SINGLETON = NullUtil.getInstance()!.NULL_OBJECT;
+        Features.jv_SINGLETON = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -66,82 +69,89 @@
     
 
     static getInstance(): Features | null {
-        if (Features.SINGLETON == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            Features.SINGLETON = new Features().jinit_Features_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (Features.SINGLETON == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new Features().jinit_Features_0(); if (JThrowable.pending !== null) return null; Features.SINGLETON = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<Features | null>(Features.SINGLETON);
     }
     
 
     jinit_Features_0(): Features {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Features();
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
-        this.defaultList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.list = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.defaultList = jt; }; if (JThrowable.pending !== null) return this;
         this.init(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     addDefault(gameFeature: Feature | null): void {
+        if (JThrowable.pending !== null) return;
         this.add(gameFeature); if (JThrowable.pending !== null) return;
-        if (!this.defaultList!.contains(gameFeature)) {
+        if (!this.defaultList!.contains(gameFeature)) { if (JThrowable.pending !== null) return;
             this.defaultList!.add(gameFeature); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     add(gameFeature: Feature | null): void {
-        if (!this.list!.contains(gameFeature)) {
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.append(JObject.jtoString(gameFeature))), this, this.commonStrings!.ADD); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(gameFeature)) { if (JThrowable.pending !== null) return;
+            this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).append(JObject.jtoString(gameFeature))), this, this.commonStrings!.ADD); if (JThrowable.pending !== null) return;
             this.list!.add(gameFeature); if (JThrowable.pending !== null) return;
-            GameFeatureEventHandler.getInstance()!.fireEvent(new GameFeatureEvent().jinit_GameFeatureEvent_2(gameFeature, JObject.jtoString(gameFeature))); if (JThrowable.pending !== null) return;
+            jnp<GameFeatureEventHandler | null>(GameFeatureEventHandler.getInstance()).fireEvent(new GameFeatureEvent().jinit_GameFeatureEvent_2(gameFeature, JObject.jtoString(gameFeature))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     removeDefault(gameFeature: Feature | null): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.append(JObject.jtoString(gameFeature))), this, "removeDefault"); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).append(JObject.jtoString(gameFeature))), this, "removeDefault"); if (JThrowable.pending !== null) return;
         this.remove(gameFeature); if (JThrowable.pending !== null) return;
         this.defaultList!.remove(gameFeature); if (JThrowable.pending !== null) return;
     }
     
 
     remove(gameFeature: Feature | null): void {
-        if (this.list!.contains(gameFeature)) {
+        if (JThrowable.pending !== null) return;
+        if (this.list!.contains(gameFeature)) { if (JThrowable.pending !== null) return;
             this.logUtil!.putF(this.commonStrings!.START, this, this.commonStrings!.REMOVE); if (JThrowable.pending !== null) return;
             this.list!.remove(gameFeature); if (JThrowable.pending !== null) return;
-            GameFeatureEventHandler.getInstance()!.fireEvent(new GameFeatureEvent().jinit_GameFeatureEvent_2(gameFeature, JObject.jtoString(gameFeature))); if (JThrowable.pending !== null) return;
+            jnp<GameFeatureEventHandler | null>(GameFeatureEventHandler.getInstance()).fireEvent(new GameFeatureEvent().jinit_GameFeatureEvent_2(gameFeature, JObject.jtoString(gameFeature))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         do {
             let gameFeatureFactory: GameFeatureFactory | null = GameFeatureFactory.getInstance(); if (JThrowable.pending !== null) break;
             let inputFeatureFactory: InputFeatureFactory | null = InputFeatureFactory.getInstance(); if (JThrowable.pending !== null) break;
             let sensorFeatureFactory: SensorFeatureFactory | null = SensorFeatureFactory.getInstance(); if (JThrowable.pending !== null) break;
             let touchFeatureFactory: TouchFeatureFactory | null = TouchFeatureFactory.getInstance(); if (JThrowable.pending !== null) break;
-            this.addDefault(gameFeatureFactory!.ARTIFICIAL_INTELLEGENCE_PROCESSOR); if (JThrowable.pending !== null) break;
-            this.addDefault(gameFeatureFactory!.COLLIDABLE_INTERFACE_LAYER_PROCESSOR); if (JThrowable.pending !== null) break;
-            this.addDefault(gameFeatureFactory!.GAME_INPUT_LAYER_PROCESSOR); if (JThrowable.pending !== null) break;
-            this.addDefault(gameFeatureFactory!.TICKABLE_LAYER_PROCESSOR); if (JThrowable.pending !== null) break;
-            this.addDefault(inputFeatureFactory!.MULTI_KEY_PRESS); if (JThrowable.pending !== null) break;
-            this.addDefault(inputFeatureFactory!.REMOVE_DUPLICATE_KEY_PRESSES); if (JThrowable.pending !== null) break;
-            this.addDefault(gameFeatureFactory!.SCREEN_SHAKE); if (JThrowable.pending !== null) break;
-            this.addDefault(gameFeatureFactory!.POST_IMAGE_LOADING_MODIFICATION); if (JThrowable.pending !== null) break;
-            let operatingSystemInterface: GenericOperatingSystem | null = OperatingSystemFactory.getInstance()!.getOperatingSystemInstance(); if (JThrowable.pending !== null) break;
-            if (operatingSystemInterface!.isOverScan()) {
-                this.addDefault(sensorFeatureFactory!.NO_ORIENTATION); if (JThrowable.pending !== null) break;
-                this.addDefault(touchFeatureFactory!.HIDE_SCREEN_BUTTONS); if (JThrowable.pending !== null) break;
-            } else {
-                this.addDefault(sensorFeatureFactory!.ORIENTATION_SENSORS); if (JThrowable.pending !== null) break;
-                this.addDefault(touchFeatureFactory!.AUTO_HIDE_SHOW_SCREEN_BUTTONS); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(gameFeatureFactory).ARTIFICIAL_INTELLEGENCE_PROCESSOR); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(gameFeatureFactory).COLLIDABLE_INTERFACE_LAYER_PROCESSOR); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(gameFeatureFactory).GAME_INPUT_LAYER_PROCESSOR); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(gameFeatureFactory).TICKABLE_LAYER_PROCESSOR); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(inputFeatureFactory).MULTI_KEY_PRESS); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(inputFeatureFactory).REMOVE_DUPLICATE_KEY_PRESSES); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(gameFeatureFactory).SCREEN_SHAKE); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(gameFeatureFactory).POST_IMAGE_LOADING_MODIFICATION); if (JThrowable.pending !== null) break;
+            let operatingSystemInterface: GenericOperatingSystem | null = jnn(OperatingSystemFactory.getInstance()).getOperatingSystemInstance(); if (JThrowable.pending !== null) break;
+            if (jnn(operatingSystemInterface).isOverScan()) { if (JThrowable.pending !== null) break;
+                this.addDefault(jnn(sensorFeatureFactory).NO_ORIENTATION); if (JThrowable.pending !== null) break;
+                this.addDefault(jnn(touchFeatureFactory).HIDE_SCREEN_BUTTONS); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                this.addDefault(jnn(sensorFeatureFactory).ORIENTATION_SENSORS); if (JThrowable.pending !== null) break;
+                this.addDefault(jnn(touchFeatureFactory).AUTO_HIDE_SHOW_SCREEN_BUTTONS); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            this.addDefault(touchFeatureFactory!.TOUCH_ENABLED); if (JThrowable.pending !== null) break;
-            this.addDefault(MainFeatureFactory.getInstance()!.FULL_SCREEN); if (JThrowable.pending !== null) break;
-            this.addDefault(MainFeatureFactory.getInstance()!.LOAD_ONDEMAND); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            this.addDefault(jnn(touchFeatureFactory).TOUCH_ENABLED); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(MainFeatureFactory.getInstance()).FULL_SCREEN); if (JThrowable.pending !== null) break;
+            this.addDefault(jnn(MainFeatureFactory.getInstance()).LOAD_ONDEMAND); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             PreLogUtil.putOE(this.commonStrings!.EXCEPTION, this, this.commonStrings!.INIT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -149,19 +159,22 @@
     
 
     isDefault(gameFeature: Feature | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.defaultList!.contains(gameFeature);
     }
     
 
     isFeature(gameFeature: Feature | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.list!.contains(gameFeature);
     }
     
 
     toggle(gameFeature: Feature | null): void {
-        if (this.isFeature(gameFeature)) {
+        if (JThrowable.pending !== null) return;
+        if (this.isFeature(gameFeature)) { if (JThrowable.pending !== null) return;
             this.remove(gameFeature); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             this.add(gameFeature); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

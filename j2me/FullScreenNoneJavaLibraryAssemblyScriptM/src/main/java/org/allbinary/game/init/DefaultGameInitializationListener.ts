@@ -42,6 +42,7 @@
     
 
     jinit_DefaultGameInitializationListener_0(): DefaultGameInitializationListener {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DefaultGameInitializationListener();
         let gameInitializedEventHandler: GameInitializedEventHandler | null = GameInitializedEventHandler.getInstance(); if (JThrowable.pending !== null) return this;
@@ -52,26 +53,28 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onGameInitialized(gameInitializedEvent: GameInitializedEvent | null): void {
+        if (JThrowable.pending !== null) return;
         let ON_GAME_INITIALIZED: string | null = "onGameInitialized";
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         do {
-            this.logUtil!.putF(commonStrings!.START, this, ON_GAME_INITIALIZED); if (JThrowable.pending !== null) break;
-            while (!this.swtJOGLProcessor!.isHolderCreated()) {
-                this.logUtil!.putF(commonStrings!.UPDATE, this, ON_GAME_INITIALIZED); if (JThrowable.pending !== null) break;
+            jnn(this.logUtil).putF(jnn(commonStrings).START, this, ON_GAME_INITIALIZED); if (JThrowable.pending !== null) break;
+            while ((!jnn(this.swtJOGLProcessor).isHolderCreated()) && JThrowable.pending === null) {
+                jnn(this.logUtil).putF(jnn(commonStrings).UPDATE, this, ON_GAME_INITIALIZED); if (JThrowable.pending !== null) break;
                 JThread.sleep(20); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            FeatureResourceInitializationUtil.getInstance()!.init(gameInitializedEvent!.getLevel()); if (JThrowable.pending !== null) break;
+            jnn(FeatureResourceInitializationUtil.getInstance()).init(jnn(gameInitializedEvent).getLevel()); if (JThrowable.pending !== null) break;
             if (this.firstTime) {
                 this.firstTime = false;
             } else {
-                this.swtJOGLProcessor!.onSurfaceChanged(); if (JThrowable.pending !== null) break;
+                jnn(this.swtJOGLProcessor).onSurfaceChanged(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(commonStrings!.EXCEPTION, this, ON_GAME_INITIALIZED, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

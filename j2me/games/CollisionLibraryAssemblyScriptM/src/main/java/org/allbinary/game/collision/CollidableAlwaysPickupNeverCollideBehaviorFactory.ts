@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinitDone = true;
         CollidableAlwaysPickupNeverCollideBehaviorFactory.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }

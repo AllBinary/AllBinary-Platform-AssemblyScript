@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ThirdPartyMessageFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThirdPartyMessageFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThirdPartyMessageFactory.jclinitDone = true;
         ThirdPartyMessageFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

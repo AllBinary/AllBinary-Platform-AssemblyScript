@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (PCKeyFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PCKeyFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PCKeyFactory.jclinitDone = true;
         PCKeyFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -178,23 +181,23 @@
     this.u = new PCGameKey().jinit_PCGameKey_2(117, "u");
     this.v = new PCGameKey().jinit_PCGameKey_2(118, "v");
     this.w = new PCGameKey().jinit_PCGameKey_2(119, "w");
-    this.x = new PCGameKey().jinit_PCGameKey_2(120, PositionStrings.getInstance()!.X);
-    this.y = new PCGameKey().jinit_PCGameKey_2(121, PositionStrings.getInstance()!.Y);
+    this.x = new PCGameKey().jinit_PCGameKey_2(120, jnp<PositionStrings | null>(PositionStrings.getInstance()).X);
+    this.y = new PCGameKey().jinit_PCGameKey_2(121, jnp<PositionStrings | null>(PositionStrings.getInstance()).Y);
     this.z = new PCGameKey().jinit_PCGameKey_2(122, "z");
-    this.ZERO = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_0, CommonPhoneStrings.getInstance()!.ZERO);
-    this.ONE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_1, CommonPhoneStrings.getInstance()!.ONE);
-    this.TWO = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_2, CommonPhoneStrings.getInstance()!.TWO);
-    this.THREE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_3, CommonPhoneStrings.getInstance()!.THREE);
-    this.FOUR = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_4, CommonPhoneStrings.getInstance()!.FOUR);
-    this.FIVE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_5, CommonPhoneStrings.getInstance()!.FIVE);
-    this.SIX = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_6, CommonPhoneStrings.getInstance()!.SIX);
-    this.SEVEN = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_7, CommonPhoneStrings.getInstance()!.SEVEN);
-    this.EIGHT = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_8, CommonPhoneStrings.getInstance()!.EIGHT);
-    this.NINE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_9, CommonPhoneStrings.getInstance()!.NINE);
-    this.DPAD_UP = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_UP, CommonPhoneStrings.getInstance()!.UP);
-    this.DPAD_DOWN = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_DOWN, CommonPhoneStrings.getInstance()!.DOWN);
-    this.DPAD_LEFT = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_LEFT, CommonPhoneStrings.getInstance()!.LEFT);
-    this.DPAD_RIGHT = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_RIGHT, CommonPhoneStrings.getInstance()!.RIGHT);
+    this.ZERO = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_0, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).ZERO);
+    this.ONE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_1, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).ONE);
+    this.TWO = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_2, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).TWO);
+    this.THREE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_3, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).THREE);
+    this.FOUR = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_4, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).FOUR);
+    this.FIVE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_5, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).FIVE);
+    this.SIX = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_6, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).SIX);
+    this.SEVEN = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_7, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).SEVEN);
+    this.EIGHT = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_8, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).EIGHT);
+    this.NINE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_9, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).NINE);
+    this.DPAD_UP = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_UP, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).UP);
+    this.DPAD_DOWN = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_DOWN, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).DOWN);
+    this.DPAD_LEFT = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_LEFT, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).LEFT);
+    this.DPAD_RIGHT = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_RIGHT, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).RIGHT);
     this.DPAD_UP2 = this.DPAD_UP;
     this.DPAD_DOWN2 = this.DPAD_DOWN;
     this.DPAD_LEFT2 = this.DPAD_LEFT;
@@ -202,9 +205,9 @@
     this.COMMA = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_COMMA, "COMMA");
     this.SPACE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_SPACE, "SPACE");
     this.DEL = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_DELETE, "DEL");
-    this.STAR = new PCGameKey().jinit_PCGameKey_2(42, CommonPhoneStrings.getInstance()!.STAR);
+    this.STAR = new PCGameKey().jinit_PCGameKey_2(42, jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).STAR);
     this.QUESTION = new PCGameKey().jinit_PCGameKey_2(47, "?");
-    this.PERIOD = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_PERIOD, CommonSeps.getInstance()!.PERIOD);
+    this.PERIOD = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_PERIOD, jnp<CommonSeps | null>(CommonSeps.getInstance()).PERIOD);
     this.ESCAPE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_ESCAPE, "Esc");
     this.BACK_SPACE = new PCGameKey().jinit_PCGameKey_2(this.keyEventWrapper!.VK_BACK_SPACE, "Backspace");
     }

@@ -30,6 +30,7 @@
     
 
     jinit_MidletExitProcessor_1(midlet: MIDlet | null): MidletExitProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_MidletExitProcessor();
         this.midlet = midlet;

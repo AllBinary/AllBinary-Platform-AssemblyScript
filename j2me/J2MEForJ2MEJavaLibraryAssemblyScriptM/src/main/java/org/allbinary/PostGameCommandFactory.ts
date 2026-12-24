@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (PostGameCommandFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PostGameCommandFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PostGameCommandFactory.jclinitDone = true;
         PostGameCommandFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,7 +58,8 @@
     
 
     addCommands(canvas: MyCanvas | null): void {
-        MultiPlayerGameFeatureFactory.getInstance()!.addCommands(canvas); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<MultiPlayerGameFeatureFactory | null>(MultiPlayerGameFeatureFactory.getInstance()).addCommands(canvas); if (JThrowable.pending !== null) return;
     }
 }
 

@@ -35,8 +35,9 @@
     
 
     jinit_ImageRotationAnimationFactory_7(image: Image | null, width: i32, height: i32, dx: i32, dy: i32, angleIncrement: i16, animationBehaviorFactory: AnimationBehaviorFactory | null): ImageRotationAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseImageAnimationFactory_7(image, PrimitiveIntUtil.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
-        this.jfields_ImageRotationAnimationFactory();
+        this.jfields_ImageRotationAnimationFactory(); if (JThrowable.pending !== null) return this;
         this.angleIncrement = angleIncrement;
         this.animationFactoryInitializationVisitor!.dx = dx;
         this.animationFactoryInitializationVisitor!.dy = dy;
@@ -45,11 +46,12 @@
     
 
     getInstance1(instanceId: i32): Animation | null {
+        if (JThrowable.pending !== null) return null;
         if (this.animationFactoryInitializationVisitor!.dx != 0 || this.animationFactoryInitializationVisitor!.dy != 0) {
             this.animationFactoryImageScaleUtil!.processAdjust(this); if (JThrowable.pending !== null) return null;
-            return new AdjustedImageBaseRotationAnimation().jinit_AdjustedImageBaseRotationAnimation_6(this.getImage(), AngleInfo.getInstance1(this.angleIncrement), AngleFactory.getInstance()!.TOTAL_ANGLE, this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());
+            return new AdjustedImageBaseRotationAnimation().jinit_AdjustedImageBaseRotationAnimation_6(this.getImage(), AngleInfo.getInstance1(this.angleIncrement), jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE, this.animationFactoryInitializationVisitor!.dx, this.animationFactoryInitializationVisitor!.dy, this.animationBehaviorFactory!.getOrCreateInstance());
         } else {
-            return new ImageBaseRotationAnimation().jinit_ImageBaseRotationAnimation_4(this.getImage(), AngleInfo.getInstance1(this.angleIncrement), AngleFactory.getInstance()!.TOTAL_ANGLE, this.animationBehaviorFactory!.getOrCreateInstance());
+            return new ImageBaseRotationAnimation().jinit_ImageBaseRotationAnimation_4(this.getImage(), AngleInfo.getInstance1(this.angleIncrement), jnp<AngleFactory | null>(AngleFactory.getInstance()).TOTAL_ANGLE, this.animationBehaviorFactory!.getOrCreateInstance());
         } if (JThrowable.pending !== null) return null;
         return null;
     }

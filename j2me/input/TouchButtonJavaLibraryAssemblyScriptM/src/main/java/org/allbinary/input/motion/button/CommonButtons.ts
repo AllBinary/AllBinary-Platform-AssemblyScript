@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (CommonButtons.jclinitDone) return;
+        const jsaved = JThrowable.take(); CommonButtons.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CommonButtons.jclinitDone = true;
         CommonButtons.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -60,13 +63,14 @@
     
 
     jinit_CommonButtons_0(): CommonButtons {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CommonButtons();
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return this;
         let commonButtonSize: i32 = 128;
         while (commonButtonSize > 64) {
-            let totalColumns: i32 = displayInfo!.getLastWidth() / commonButtonSize; if (JThrowable.pending !== null) return this;
-            let totalRows: i32 = displayInfo!.getLastHeight() / commonButtonSize; if (JThrowable.pending !== null) return this;
+            let totalColumns: i32 = jidiv(<i32>(displayInfo!.getLastWidth()), <i32>(commonButtonSize)); if (JThrowable.pending !== null) return this;
+            let totalRows: i32 = jidiv(<i32>(displayInfo!.getLastHeight()), <i32>(commonButtonSize)); if (JThrowable.pending !== null) return this;
             let max_: i32 = totalColumns;
             if (totalRows > max_) {
                 max_ = totalRows;
@@ -77,8 +81,8 @@
             commonButtonSize = commonButtonSize >> 1;
         } if (JThrowable.pending !== null) return this;
         this.STANDARD_BUTTON_SIZE = commonButtonSize;
-        this.NORMAL_BUTTON = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, this.STANDARD_BUTTON_SIZE, this.STANDARD_BUTTON_SIZE); if (JThrowable.pending !== null) return this;
-        this.LARGE_BUTTON = new Rectangle().jinit_Rectangle_3(PointFactory.getInstance()!.ZERO_ZERO, this.STANDARD_BUTTON_SIZE << 1, this.STANDARD_BUTTON_SIZE << 1); if (JThrowable.pending !== null) return this;
+        { const jt = new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, this.STANDARD_BUTTON_SIZE, this.STANDARD_BUTTON_SIZE); if (JThrowable.pending !== null) return this; this.NORMAL_BUTTON = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new Rectangle().jinit_Rectangle_3(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, this.STANDARD_BUTTON_SIZE << 1, this.STANDARD_BUTTON_SIZE << 1); if (JThrowable.pending !== null) return this; this.LARGE_BUTTON = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

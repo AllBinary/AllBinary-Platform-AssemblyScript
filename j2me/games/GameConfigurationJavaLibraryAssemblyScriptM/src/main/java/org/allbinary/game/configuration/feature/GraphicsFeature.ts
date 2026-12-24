@@ -23,6 +23,7 @@
     
 
     jinit_GraphicsFeature_1(name: string | null): GraphicsFeature {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Feature_1(name);
         return this;
     }

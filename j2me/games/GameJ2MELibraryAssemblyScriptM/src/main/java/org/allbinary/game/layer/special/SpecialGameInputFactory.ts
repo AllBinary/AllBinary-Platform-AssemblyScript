@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (SpecialGameInputFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); SpecialGameInputFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SpecialGameInputFactory.jclinitDone = true;
         SpecialGameInputFactory.jclinit_NO_SPECIAL_GAME_INPUT(); if (JThrowable.pending !== null) return;
     }

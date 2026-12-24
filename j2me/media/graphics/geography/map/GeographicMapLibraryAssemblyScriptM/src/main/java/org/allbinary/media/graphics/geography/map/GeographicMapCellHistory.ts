@@ -42,6 +42,9 @@
 
     static jclinit(): void {
         if (GeographicMapCellHistory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapCellHistory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapCellHistory.jclinitDone = true;
         GeographicMapCellHistory.jclinit_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(); if (JThrowable.pending !== null) return;
     }
@@ -80,24 +83,26 @@
     this.totalVisited = 0;
     this.halfWidth = 0;
     this.fontHeight = 0;
-    this.RED = BasicColorFactory.getInstance()!.RED!.intValue();
+    this.RED = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).RED!.intValue();
     }
     
 
     jinit_GeographicMapCellHistory_0(): GeographicMapCellHistory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeographicMapCellHistory();
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
-        this.visitedList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.list = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.visitedList = jt; }; if (JThrowable.pending !== null) return this;
         this.init(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeight = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeight = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
@@ -107,29 +112,33 @@
     
 
     getTotalNotVisited(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getSize() - this.totalVisited;
     }
     
 
     getSize(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.list!.size();
     }
     
 
     trackAll(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         this.list!.ensureCapacity(size); if (JThrowable.pending !== null) return;
         this.visitedList!.ensureCapacity(size); if (JThrowable.pending !== null) return;
         let geographicMapCellPosition: GeographicMapCellPosition | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            geographicMapCellPosition = changetype<GeographicMapCellPosition | null>(list!.get(index)); if (JThrowable.pending !== null) return;
+            { const jt = changetype<GeographicMapCellPosition | null>(list!.get(index)); if (JThrowable.pending !== null) return; geographicMapCellPosition = jt; }; if (JThrowable.pending !== null) return;
             this.track(geographicMapCellPosition); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     track(geographicMapCellPosition: GeographicMapCellPosition | null): void {
-        if (!this.list!.contains(geographicMapCellPosition)) {
+        if (JThrowable.pending !== null) return;
+        if (!this.list!.contains(geographicMapCellPosition)) { if (JThrowable.pending !== null) return;
             this.list!.add(geographicMapCellPosition); if (JThrowable.pending !== null) return;
             this.visitedList!.add(this.booleanFactory!.FALSE); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -147,9 +156,10 @@
     
 
     getAfterIfNotLast(geographicMapCellPosition: GeographicMapCellPosition | null): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let localList: BasicArrayList | null = this.list;
         let index: i32 = localList!.indexOf(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
-        if (localList!.size() > index + 1) {
+        if (localList!.size() > index + 1) { if (JThrowable.pending !== null) return null;
             return changetype<GeographicMapCellPosition | null>(localList!.get(index + 1));
         } if (JThrowable.pending !== null) return null;
         return geographicMapCellPosition;
@@ -157,12 +167,13 @@
     
 
     getFirstUnvisited(): GeographicMapCellPosition | null {
+        if (JThrowable.pending !== null) return null;
         let localList: BasicArrayList | null = this.list;
         let localVisitedList: BasicArrayList | null = this.visitedList;
         let size: i32 = localVisitedList!.size(); if (JThrowable.pending !== null) return null;
         let value: JBoolean | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            value = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return null;
+            { const jt = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return null; value = jt; }; if (JThrowable.pending !== null) return null;
             if (value == this.booleanFactory!.FALSE) {
                 return changetype<GeographicMapCellPosition | null>(localList!.get(index));
             } if (JThrowable.pending !== null) return null;
@@ -172,11 +183,12 @@
     
 
     getFirstUnvisitedIndex(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let localVisitedList: BasicArrayList | null = this.visitedList;
         let size: i32 = localVisitedList!.size(); if (JThrowable.pending !== null) return 0;
         let value: JBoolean | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            value = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return 0;
+            { const jt = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return 0; value = jt; }; if (JThrowable.pending !== null) return 0;
             if (value == this.booleanFactory!.FALSE) {
                 return index;
             }
@@ -186,13 +198,14 @@
     
 
     getInPathButNotTracked(pathList: BasicArrayList | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let inPathButNotTrackedList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         let localList: BasicArrayList | null = this.list;
         let size: i32 = pathList!.size(); if (JThrowable.pending !== null) return null;
         let geographicMapCellPosition: GeographicMapCellPosition | null = null;
         for (let index: i32 = 0; index < size; index++) {
-            geographicMapCellPosition = changetype<GeographicMapCellPosition | null>(pathList!.get(index)); if (JThrowable.pending !== null) return null;
-            if (!localList!.contains(geographicMapCellPosition)) {
+            { const jt = changetype<GeographicMapCellPosition | null>(pathList!.get(index)); if (JThrowable.pending !== null) return null; geographicMapCellPosition = jt; }; if (JThrowable.pending !== null) return null;
+            if (!localList!.contains(geographicMapCellPosition)) { if (JThrowable.pending !== null) return null;
                 inPathButNotTrackedList!.add(geographicMapCellPosition); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -201,6 +214,7 @@
     
 
     isVisited(geographicMapCellPosition: GeographicMapCellPosition | null): bool {
+        if (JThrowable.pending !== null) return false;
         let index: i32 = this.list!.indexOf(geographicMapCellPosition); if (JThrowable.pending !== null) return false;
         if (index != -1) {
             let value: JBoolean | null = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return false;
@@ -214,10 +228,11 @@
     
 
     visit(geographicMapCellPosition: GeographicMapCellPosition | null): bool {
+        if (JThrowable.pending !== null) return false;
         let index: i32 = this.list!.indexOf(geographicMapCellPosition); if (JThrowable.pending !== null) return false;
         let value: JBoolean | null = null;
         if (index != -1) {
-            value = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return false;
+            { const jt = changetype<JBoolean | null>(this.visitedList!.get(index)); if (JThrowable.pending !== null) return false; value = jt; }; if (JThrowable.pending !== null) return false;
             let TRUE: JBoolean | null = this.booleanFactory!.TRUE;
             if (value != TRUE) {
                 this.visitedList!.set(index, TRUE); if (JThrowable.pending !== null) return false;
@@ -231,9 +246,10 @@
     
 
     isAllVisited(): bool {
-        if (this.totalVisited == this.getSize() - 1) {
+        if (JThrowable.pending !== null) return false;
+        if (this.totalVisited == this.getSize() - 1) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -241,9 +257,10 @@
     
 
     isAllVisited2(): bool {
-        if (this.totalVisited == this.getSize()) {
+        if (JThrowable.pending !== null) return false;
+        if (this.totalVisited == this.getSize()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -251,8 +268,9 @@
     
 
     isPortionVisited(basicDecimal: BasicDecimal | null): bool {
+        if (JThrowable.pending !== null) return false;
         let size: i32 = this.getSize(); if (JThrowable.pending !== null) return false;
-        let numberRequired: i32 = (size << basicDecimal!.getScaledFactor()) / (<i32>(basicDecimal!.getUnscaled())); if (JThrowable.pending !== null) return false;
+        let numberRequired: i32 = jidiv(<i32>((size << basicDecimal!.getScaledFactor())), <i32>((<i32>(basicDecimal!.getUnscaled())))); if (JThrowable.pending !== null) return false;
         let numberNotVisited: i32 = this.getSize() - 1 - this.totalVisited; if (JThrowable.pending !== null) return false;
         if (size - numberNotVisited > numberRequired) {
             return true;
@@ -264,6 +282,7 @@
     
 
     reset(): void {
+        if (JThrowable.pending !== null) return;
         let localVisitedList: BasicArrayList | null = this.visitedList;
         let localFalseBoolean: JBoolean | null = this.booleanFactory!.FALSE;
         let size: i32 = localVisitedList!.size(); if (JThrowable.pending !== null) return;
@@ -275,10 +294,11 @@
     
 
     paintNotVisitedRelativeToPoint(graphics: Graphics | null, tiledLayer: AllBinaryTiledLayer | null, point: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         let x: i32 = point!.getX() - tiledLayer!.getXP(); if (JThrowable.pending !== null) return;
         let y: i32 = point!.getY() - tiledLayer!.getYP(); if (JThrowable.pending !== null) return;
         if (this.halfWidth == 0) {
-            this.halfWidth = (graphics!.getFont()!.stringWidth(this.MISSED_INFO) >> 1); if (JThrowable.pending !== null) return;
+            { const jt = (jnp<Font | null>(graphics!.getFont()).stringWidth(this.MISSED_INFO) >> 1); if (JThrowable.pending !== null) return; this.halfWidth = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let height: i32 = 2 * this.fontHeight;
         this.animation!.paintXY(graphics, x + this.halfWidth, y + (height)); if (JThrowable.pending !== null) return;
@@ -286,21 +306,22 @@
     
 
     paintNotVisited(graphics: Graphics | null, geographicMapInterface: BasicGeographicMap | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) break;
-            graphics!.setColor(this.RED); if (JThrowable.pending !== null) break;
+            jnn(this.myFontProcessor).process(graphics); if (JThrowable.pending !== null) break;
+            jnn(graphics).setColor(this.RED); if (JThrowable.pending !== null) break;
             let localVisitedList: BasicArrayList | null = this.visitedList;
-            let size: i32 = localVisitedList!.size(); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(localVisitedList).size(); if (JThrowable.pending !== null) break;
             let geographicMapCellPosition: GeographicMapCellPosition | null = null;
             let isCellVisitedBoolean: JBoolean | null = null;
             for (let index: i32 = size; --index >= 0; ) {
-                geographicMapCellPosition = changetype<GeographicMapCellPosition | null>(this.list!.get(index)); if (JThrowable.pending !== null) break;
-                isCellVisitedBoolean = changetype<JBoolean | null>(localVisitedList!.get(index)); if (JThrowable.pending !== null) break;
-                if (!isCellVisitedBoolean!.booleanValue()) {
-                    this.paintNotVisitedRelativeToPoint(graphics, geographicMapInterface!.getAllBinaryTiledLayer(), geographicMapCellPosition!.getPoint()); if (JThrowable.pending !== null) break;
+                { const jt = changetype<GeographicMapCellPosition | null>(jnn(this.list).get(index)); if (JThrowable.pending !== null) break; geographicMapCellPosition = jt; }; if (JThrowable.pending !== null) break;
+                { const jt = changetype<JBoolean | null>(jnn(localVisitedList).get(index)); if (JThrowable.pending !== null) break; isCellVisitedBoolean = jt; }; if (JThrowable.pending !== null) break;
+                if (!jnn(isCellVisitedBoolean).booleanValue()) { if (JThrowable.pending !== null) break;
+                    this.paintNotVisitedRelativeToPoint(graphics, jnn(geographicMapInterface).getAllBinaryTiledLayer(), jnn(geographicMapCellPosition).getPoint()); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "paintNotVisited", e); if (JThrowable.pending !== null) return;
@@ -309,6 +330,7 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.list!.clear(); if (JThrowable.pending !== null) return;
         this.visitedList!.clear(); if (JThrowable.pending !== null) return;
         this.totalVisited = 0;

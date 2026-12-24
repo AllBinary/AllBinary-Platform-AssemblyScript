@@ -40,6 +40,9 @@
 
     static jclinit(): void {
         if (SimpleFileUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); SimpleFileUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         SimpleFileUtil.jclinitDone = true;
         SimpleFileUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -99,11 +102,13 @@
     
 
     loadFileAsList(inputStream: JInputStream | null, max_: i32, byteArray1: StaticArray<i8> | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.loadFileAsListReturnLine(inputStream, max_, byteArray1, 0);
     }
     
 
     loadFileAsListReturnLine(inputStream: JInputStream | null, max_: i32, byteArray1: StaticArray<i8> | null, includeReturnLine: i32): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let stringList: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         if (inputStream == null) {
             return stringList;
@@ -111,9 +116,9 @@
         let byteArray: StaticArray<i8> | null = this.nullUtil!.NULL_BYTE_ARRAY;
         do {
             let outputStream2: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_1(max_); if (JThrowable.pending !== null) break;
-            byteArray = this.streamUtil!.getByteArray(inputStream, outputStream2, byteArray1); if (JThrowable.pending !== null) break;
-            this.streamUtil!.close(inputStream); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            { const jt = jnn(this.streamUtil).getByteArray(inputStream, outputStream2, byteArray1); if (JThrowable.pending !== null) break; byteArray = jt; }; if (JThrowable.pending !== null) break;
+            jnn(this.streamUtil).close(inputStream); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.streamUtil!.close(inputStream); if (JThrowable.pending !== null) return null;
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.commonStrings!.ADD, e); if (JThrowable.pending !== null) return null;
@@ -127,16 +132,16 @@
         let returnLine: i32 = 0;
         while (index < size) {
             startIndex = index;
-            while (index < size - 1 && byteArray![index] != (<i8>((<u16>0x0A)))) {
+            while ((index < size - 1 && JArrays.get(byteArray, index) != (<i8>((<u16>0x0A)))) && JThrowable.pending === null) {
                 index++;
-            }
+            } if (JThrowable.pending !== null) return null;
             if (includeReturnLine == 0) {
-                if (index > 0 && byteArray![index - 1] == (<i8>((<u16>0x0D)))) {
+                if (index > 0 && JArrays.get(byteArray, index - 1) == (<i8>((<u16>0x0D)))) { if (JThrowable.pending !== null) return null;
                     returnLine = 1;
-                } else {
+                } else { if (JThrowable.pending !== null) return null;
                     returnLine = 0;
-                }
-            }
+                } if (JThrowable.pending !== null) return null;
+            } if (JThrowable.pending !== null) return null;
             let s: string | null = JString.new3(byteArray, startIndex, (index + includeReturnLine - returnLine - startIndex)); if (JThrowable.pending !== null) return null;
             stringList!.add(s); if (JThrowable.pending !== null) return null;
             index++;
@@ -146,10 +151,11 @@
     
 
     createStringFromArrayOfStrings(stringArray: StaticArray<string | null> | null): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let size: i32 = stringArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            stringMaker!.append(stringArray![index]); if (JThrowable.pending !== null) return null;
+            stringMaker!.append(JArrays.get(stringArray, index)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringMaker);
     }

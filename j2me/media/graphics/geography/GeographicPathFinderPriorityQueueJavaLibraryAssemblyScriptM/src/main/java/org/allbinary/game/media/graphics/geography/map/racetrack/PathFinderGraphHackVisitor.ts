@@ -26,12 +26,14 @@
     
 
     jinit_PathFinderGraphHackVisitor_4(geographicMapInterface: BasicGeographicMap | null, edgeMinimum: i32, minPathWeight: i32, maxPathWeight: i32): PathFinderGraphHackVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasePathFinderGraphVisitor_4(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight);
         return this;
     }
     
 
     visit(graph: Object | null, startPathFindingNodeList: BasicArrayList | null, endPathFindingNodeList: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         this.fixStart(graph, startPathFindingNodeList); if (JThrowable.pending !== null) return;
         this.fixEnd(graph, endPathFindingNodeList); if (JThrowable.pending !== null) return;
         this.fixOverPassEdges(graph); if (JThrowable.pending !== null) return;

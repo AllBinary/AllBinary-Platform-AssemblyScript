@@ -30,6 +30,7 @@
     
 
     jinit_ImmutableBasicArrayList_2(name: string | null, size: i32): ImmutableBasicArrayList {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicArrayListS_1(size);
         this.jfields_ImmutableBasicArrayList();
         this.name = name;
@@ -38,12 +39,14 @@
     
 
     add(e: Object | null): bool {
+        if (JThrowable.pending !== null) return false;
         ForcedLogUtil.log(this.name, this); if (JThrowable.pending !== null) return false;
         return true;
     }
     
 
     addAt(index: i32, element: Object | null): void {
+        if (JThrowable.pending !== null) return;
         ForcedLogUtil.log(this.name, this); if (JThrowable.pending !== null) return;
     }
     

@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (MultiplayerBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); MultiplayerBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MultiplayerBehavior.jclinitDone = true;
         MultiplayerBehavior.jclinit_NULL_MULTIPLAYER_BEHAVIOR(); if (JThrowable.pending !== null) return;
     }
@@ -39,11 +42,12 @@
         MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR = value;
     }
     static jclinit_NULL_MULTIPLAYER_BEHAVIOR(): void {
-        MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR = new MultiplayerBehavior().jinit_MultiplayerBehavior_1(StringUtil.getInstance()!.EMPTY_STRING);
+        MultiplayerBehavior.jv_NULL_MULTIPLAYER_BEHAVIOR = new MultiplayerBehavior().jinit_MultiplayerBehavior_1(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING);
     }
     
 
     jinit_MultiplayerBehavior_1(username: string | null): MultiplayerBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

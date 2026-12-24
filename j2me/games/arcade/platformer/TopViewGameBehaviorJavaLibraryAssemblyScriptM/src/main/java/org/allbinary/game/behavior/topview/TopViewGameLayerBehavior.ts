@@ -39,6 +39,7 @@
     
 
     jinit_TopViewGameLayerBehavior_1(maxGravityActionIndex: i32): TopViewGameLayerBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameLayerBehavior_0();
         this.jfields_TopViewGameLayerBehavior();
         this.maxGravityActionIndex = maxGravityActionIndex;
@@ -47,6 +48,7 @@
     
 
     gravity(): void {
+        if (JThrowable.pending !== null) return;
         if (this.gravityActionIndex == 0) {
             this.gravityActionIndex++;
             this.isFallingWithoutJumpAttempt = true;
@@ -55,12 +57,14 @@
     
 
     land(velocityProperties: VelocityProperties | null): void {
-        velocityProperties!.getVelocityYBasicDecimalP()!.setint(0); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(velocityProperties!.getVelocityYBasicDecimalP()).setint(0); if (JThrowable.pending !== null) return;
         this.landReset(); if (JThrowable.pending !== null) return;
     }
     
 
     landReset(): void {
+        if (JThrowable.pending !== null) return;
         this.gravityActionIndex = 0;
         this.isFallingWithoutJumpAttempt = false;
         this.isJumpAction = true;
@@ -69,10 +73,11 @@
     
 
     up(velocityProperties: VelocityProperties | null, acceleration: BasicAccelerationProperties | null, jumpBehavior: InitialJumpBehavior | null, accelerationMultiplier: i32): void {
+        if (JThrowable.pending !== null) return;
         if (!this.isJumpOver) {
             if (this.gravityActionIndex < this.maxGravityActionIndex) {
                 let acceleration2: i32 = -acceleration!.getForward() * accelerationMultiplier; if (JThrowable.pending !== null) return;
-                velocityProperties!.getVelocityYBasicDecimalP()!.addint(acceleration2); if (JThrowable.pending !== null) return;
+                jnp(velocityProperties!.getVelocityYBasicDecimalP()).addint(acceleration2); if (JThrowable.pending !== null) return;
                 velocityProperties!.limitXYToForwardAndReverseMaxVelocity(); if (JThrowable.pending !== null) return;
                 this.gravityActionIndex++;
             } else {
@@ -87,7 +92,8 @@
     
 
     inputFrames(velocityProperties: VelocityProperties | null): void {
-        if (this.gravityActionIndex > 0 && velocityProperties!.getVelocityYBasicDecimalP()!.getUnscaled() > (<i64>0)) {
+        if (JThrowable.pending !== null) return;
+        if (this.gravityActionIndex > 0 && jnp(velocityProperties!.getVelocityYBasicDecimalP()).getUnscaled() > (<i64>0)) { if (JThrowable.pending !== null) return;
             this.isJumpOver = true;
         } if (JThrowable.pending !== null) return;
     }

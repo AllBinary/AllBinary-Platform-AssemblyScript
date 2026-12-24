@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoDragVelocityBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoDragVelocityBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoDragVelocityBehavior.jclinitDone = true;
         NoDragVelocityBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

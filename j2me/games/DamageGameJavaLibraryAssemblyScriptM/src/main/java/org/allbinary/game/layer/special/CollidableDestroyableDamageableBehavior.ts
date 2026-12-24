@@ -33,6 +33,7 @@
     
 
     jinit_CollidableDestroyableDamageableBehavior_1(collidable: bool): CollidableDestroyableDamageableBehavior {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollidableBaseBehavior_1(collidable);
         this.jfields_CollidableDestroyableDamageableBehavior();
         return this;
@@ -40,7 +41,8 @@
     
 
     isCollision(ownerLayer: CollidableCompositeLayer | null, collisionLayer: CollidableCompositeLayer | null): bool {
-        if (ownerLayer!.getGroupInterface()![0] != collisionLayer!.getGroupInterface()![0]) {
+        if (JThrowable.pending !== null) return false;
+        if (JArrays.get(ownerLayer!.getGroupInterface(), 0) != JArrays.get(collisionLayer!.getGroupInterface(), 0)) { if (JThrowable.pending !== null) return false;
             return super.isCollision(ownerLayer, collisionLayer);
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -48,6 +50,7 @@
     
 
     collide(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableCompositeLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let ownerCollidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(ownerLayer);
         let collidableDestroyableDamageableLayer: CollidableDestroyableDamageableLayer | null = changetype<CollidableDestroyableDamageableLayer | null>(collidableInterfaceCompositeInterface);
         ownerCollidableDestroyableDamageableLayer!.damage(collidableDestroyableDamageableLayer!.getDamage(0), 0); if (JThrowable.pending !== null) return;
@@ -55,12 +58,14 @@
     
 
     isCollisionInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): bool {
+        if (JThrowable.pending !== null) return false;
         ForcedLogUtil.log("No Longer Used", this); if (JThrowable.pending !== null) return false;
         return false;
     }
     
 
     collideInterface(ownerLayer: CollidableCompositeLayer | null, collidableInterfaceCompositeInterface: CollidableInterfaceCompositeInterface | null): void {
+        if (JThrowable.pending !== null) return;
         ForcedLogUtil.log("No Longer Used", this); if (JThrowable.pending !== null) return;
     }
 }

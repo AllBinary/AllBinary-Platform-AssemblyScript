@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GameConfigurationUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameConfigurationUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameConfigurationUtil.jclinitDone = true;
         GameConfigurationUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -74,6 +77,7 @@
     
 
     change(gameOptionsForm: GameOptionsForm | null, gauge: GameConfigurationGauge | null): void {
+        if (JThrowable.pending !== null) return;
         this.update(gauge); if (JThrowable.pending !== null) return;
         let gameConfigurationSingleton: GameConfigurationSingleton | null = GameConfigurationSingleton.getInstance(); if (JThrowable.pending !== null) return;
         let gameConfiguration: GameConfiguration | null = gameConfigurationSingleton!.getInstanceByName(gauge!.getLabel()); if (JThrowable.pending !== null) return;
@@ -82,15 +86,16 @@
     
 
     update(gauge: GameConfigurationGauge | null): void {
+        if (JThrowable.pending !== null) return;
         let gameConfigurationSingleton: GameConfigurationSingleton | null = GameConfigurationSingleton.getInstance(); if (JThrowable.pending !== null) return;
         let gameConfiguration: GameConfiguration | null = gameConfigurationSingleton!.getInstanceByName(gauge!.getLabel()); if (JThrowable.pending !== null) return;
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return;
-        let value: JInteger | null = smallIntegerSingletonFactory!.getAt(gauge!.getValue() + gameConfiguration!.getMinValue()!.intValue()); if (JThrowable.pending !== null) return;
+        let value: JInteger | null = smallIntegerSingletonFactory!.getAt(gauge!.getValue() + jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.GAUGE_UPDATE); if (JThrowable.pending !== null) return;
         stringBuffer!.append(gameConfiguration!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.FROM); if (JThrowable.pending !== null) return;
-        stringBuffer!.appendint((<i32>(gameConfiguration!.getValue()!.intValue()))); if (JThrowable.pending !== null) return;
+        stringBuffer!.appendint((<i32>(jnp(gameConfiguration!.getValue()).intValue()))); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.TO); if (JThrowable.pending !== null) return;
         stringBuffer!.appendint((<i32>(value!.intValue()))); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, this.commonStrings!.UPDATE); if (JThrowable.pending !== null) return;
@@ -99,20 +104,22 @@
     
 
     setDefault(gauge: GameConfigurationGauge | null): void {
+        if (JThrowable.pending !== null) return;
         let gameConfigurationSingleton: GameConfigurationSingleton | null = GameConfigurationSingleton.getInstance(); if (JThrowable.pending !== null) return;
         let gameConfiguration: GameConfiguration | null = gameConfigurationSingleton!.getInstanceByName(gauge!.getLabel()); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append("Gauge Default: "); if (JThrowable.pending !== null) return;
         stringBuffer!.append(gameConfiguration!.getName()); if (JThrowable.pending !== null) return;
         stringBuffer!.append(this.TO); if (JThrowable.pending !== null) return;
-        stringBuffer!.appendint((<i32>(gameConfiguration!.getDefaultValue()!.intValue()))); if (JThrowable.pending !== null) return;
+        stringBuffer!.appendint((<i32>(jnp(gameConfiguration!.getDefaultValue()).intValue()))); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "setDefault"); if (JThrowable.pending !== null) return;
-        gauge!.setValue(gameConfiguration!.getDefaultValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue()); if (JThrowable.pending !== null) return;
+        gauge!.setValue(jnp(gameConfiguration!.getDefaultValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return;
         gameConfiguration!.setValue(gameConfiguration!.getDefaultValue()); if (JThrowable.pending !== null) return;
     }
     
 
     updateChallange(gameOptionsForm: GameOptionsForm | null, gameConfiguration: GameConfiguration | null): void {
+        if (JThrowable.pending !== null) return;
         let gameConfigurationSingleton: GameConfigurationSingleton | null = GameConfigurationSingleton.getInstance(); if (JThrowable.pending !== null) return;
         let gameConfigurationCentral: GameConfigurationCentral | null = GameConfigurationCentral.getInstance(); if (JThrowable.pending !== null) return;
         if (gameConfiguration == gameConfigurationCentral!.CHALLENGE_LEVEL) {
@@ -129,13 +136,13 @@
                     let name: string | null = item!.getLabel(); if (JThrowable.pending !== null) return;
                     let nextGameConfiguration: GameConfiguration | null = gameConfigurationSingleton!.getInstanceByName(name); if (JThrowable.pending !== null) return;
                     if (nextGameConfiguration == gameConfigurationCentral!.COLLIDE_DAMAGE) {
-                        gauge!.setValue(gameConfigurationCentral!.COLLIDE_DAMAGE!.getValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue()); if (JThrowable.pending !== null) return;
+                        gauge!.setValue(jnp(gameConfigurationCentral!.COLLIDE_DAMAGE!.getValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return;
                     } else if (nextGameConfiguration == gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL) {
-                        gauge!.setValue(gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL!.getValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue()); if (JThrowable.pending !== null) return;
+                        gauge!.setValue(jnp(gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL!.getValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return;
                     } else if (nextGameConfiguration == gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL) {
-                        gauge!.setValue(gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL!.getValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue()); if (JThrowable.pending !== null) return;
+                        gauge!.setValue(jnp(gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL!.getValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return;
                     } else if (nextGameConfiguration == gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL) {
-                        gauge!.setValue(gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL!.getValue()!.intValue() - gameConfiguration!.getMinValue()!.intValue()); if (JThrowable.pending !== null) return;
+                        gauge!.setValue(jnp(gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL!.getValue()).intValue() - jnp(gameConfiguration!.getMinValue()).intValue()); if (JThrowable.pending !== null) return;
                     } if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -144,9 +151,10 @@
     
 
     updateCompetitionValue(): void {
+        if (JThrowable.pending !== null) return;
         this.logUtil!.putF(this.commonStrings!.START, this, "updateCompetitionValue"); if (JThrowable.pending !== null) return;
         let gameConfigurationCentral: GameConfigurationCentral | null = GameConfigurationCentral.getInstance(); if (JThrowable.pending !== null) return;
-        this.COMPETITION_VALUE = gameConfigurationCentral!.COLLIDE_DAMAGE!.getValue()!.intValue() + gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL!.getValue()!.intValue() + gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL!.getValue()!.intValue() + gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL!.getValue()!.intValue(); if (JThrowable.pending !== null) return;
+        { const jt = jnp(gameConfigurationCentral!.COLLIDE_DAMAGE!.getValue()).intValue() + jnp(gameConfigurationCentral!.ATTACK_CHALLENGE_LEVEL!.getValue()).intValue() + jnp(gameConfigurationCentral!.DURABILITY_CHALLENGE_LEVEL!.getValue()).intValue() + jnp(gameConfigurationCentral!.SPEED_CHALLENGE_LEVEL!.getValue()).intValue(); if (JThrowable.pending !== null) return; this.COMPETITION_VALUE = jt; }; if (JThrowable.pending !== null) return;
         this.COMPETITION_VALUE = (this.COMPETITION_VALUE >> 2);
     }
     

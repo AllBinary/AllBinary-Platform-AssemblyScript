@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (CompositeShaderUpdater.jclinitDone) return;
+        const jsaved = JThrowable.take(); CompositeShaderUpdater.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CompositeShaderUpdater.jclinitDone = true;
         CompositeShaderUpdater.jclinit_instanceC(); if (JThrowable.pending !== null) return;
     }
@@ -43,7 +46,7 @@
         CompositeShaderUpdater.jv_instanceC = value;
     }
     static jclinit_instanceC(): void {
-        CompositeShaderUpdater.jv_instanceC = new CompositeShaderUpdater().jinit_CompositeShaderUpdater_4(StringUtil.getInstance()!.getArrayInstance(), StringUtil.getInstance()!.getArrayInstance(), StringUtil.getInstance()!.getArrayInstance(), NullUtil.getInstance()!.NULL_INT_ARRAY);
+        CompositeShaderUpdater.jv_instanceC = new CompositeShaderUpdater().jinit_CompositeShaderUpdater_4(jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance(), jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance(), jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance(), jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY);
     }
     commonSeps: CommonSeps | null = null;
 
@@ -58,6 +61,7 @@
     
 
     jinit_CompositeShaderUpdater_4(uniformBlockArray: StaticArray<string | null> | null, uniformArray: StaticArray<string | null> | null, attributeArray: StaticArray<string | null> | null, attributeHandleArray: StaticArray<i32> | null): CompositeShaderUpdater {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ShaderUpdater_0();
         this.jfields_CompositeShaderUpdater();
         return this;

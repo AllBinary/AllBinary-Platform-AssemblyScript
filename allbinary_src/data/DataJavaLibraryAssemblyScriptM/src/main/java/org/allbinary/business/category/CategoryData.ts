@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (CategoryData.jclinitDone) return;
+        const jsaved = JThrowable.take(); CategoryData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CategoryData.jclinitDone = true;
         CategoryData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,8 +64,8 @@
     this.LEVEL = "CATEGORY_LEVEL";
     this.REQUEST = "request";
     this.ROOTCATEGORY = "Category";
-    this.UNCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.UNCRYPTED_EXTENSION;
-    this.ENCRYPTED_EXTENSION = CommonDataFileStrings.getInstance()!.ENCRYPTED_EXTENSION;
+    this.UNCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).UNCRYPTED_EXTENSION;
+    this.ENCRYPTED_EXTENSION = jnp<CommonDataFileStrings | null>(CommonDataFileStrings.getInstance()).ENCRYPTED_EXTENSION;
     }
     
 
@@ -72,6 +75,7 @@
     
 
     jinit_CategoryData_0(): CategoryData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CategoryData();
         return this;

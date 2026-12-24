@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (LocalPlayerBuildingEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); LocalPlayerBuildingEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LocalPlayerBuildingEventHandler.jclinitDone = true;
         LocalPlayerBuildingEventHandler.jclinit_eventHandler(); if (JThrowable.pending !== null) return;
     }
@@ -46,6 +49,7 @@
     
 
     jinit_LocalPlayerBuildingEventHandler_0(): LocalPlayerBuildingEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
@@ -57,6 +61,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let buildingEventListenerInterface: BuildingEventListenerInterface | null = (changetype<BuildingEventListenerInterface | null>(eventListenerInterface));
         buildingEventListenerInterface!.onBuildingEvent(changetype<RTSLayerEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

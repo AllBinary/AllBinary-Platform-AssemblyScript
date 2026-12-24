@@ -33,6 +33,7 @@
     
 
     getInstance3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         return new UpDownVectorAI().jinit_UpDownVectorAI_2(ownerLayerInterface, gameInput);
     }
 }

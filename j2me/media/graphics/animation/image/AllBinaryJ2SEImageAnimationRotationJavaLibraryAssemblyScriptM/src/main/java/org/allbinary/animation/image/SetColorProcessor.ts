@@ -23,18 +23,28 @@
     jclassName(): string {
         return "org.allbinary.animation.image.SetColorProcessor";
     }
+
+    @lazy static jclinitDone: bool = false;
+
+    static jclinit(): void {
+        if (SetColorProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); SetColorProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
+        SetColorProcessor.jclinitDone = true;
+        SetColorProcessor.jclinit_instanceC(); if (JThrowable.pending !== null) return;
+    }
     @lazy static jv_instanceC: SetColorProcessor | null = null;
-    @lazy static js_instanceC: bool = false;
     static get instanceC(): SetColorProcessor | null {
-        if (!SetColorProcessor.js_instanceC) {
-            SetColorProcessor.js_instanceC = true;
-            SetColorProcessor.jv_instanceC = new SetColorProcessor().jinit_SetColorProcessor_0();
-        }
+        SetColorProcessor.jclinit();
         return SetColorProcessor.jv_instanceC;
     }
     static set instanceC(value: SetColorProcessor | null) {
-        SetColorProcessor.js_instanceC = true;
+        SetColorProcessor.jclinit();
         SetColorProcessor.jv_instanceC = value;
+    }
+    static jclinit_instanceC(): void {
+        SetColorProcessor.jv_instanceC = new SetColorProcessor().jinit_SetColorProcessor_0();
     }
 
     jinit_SetColorProcessor_0(): SetColorProcessor {
@@ -49,6 +59,7 @@
     
 
     updateColor(imageModifierUtil: ImageModifierUtil | null, originalImage: Image | null, imageToShow: Image | null, index: i32, basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         imageModifierUtil!.setColor(originalImage, imageToShow, index, basicColor); if (JThrowable.pending !== null) return;
     }
 }

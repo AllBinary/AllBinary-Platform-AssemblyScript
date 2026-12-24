@@ -23,17 +23,20 @@
     
 
     jinit_TrueTypeFontUtilBase_1(scale: i32): TrueTypeFontUtilBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     getAsTextureSize(textureSize: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
     
 
     getCellSize(cellSize: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

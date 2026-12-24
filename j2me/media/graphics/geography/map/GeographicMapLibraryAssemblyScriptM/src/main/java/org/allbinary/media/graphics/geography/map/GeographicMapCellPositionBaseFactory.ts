@@ -28,6 +28,7 @@
     
 
     getInstance1(geographicMapInterface: BasicGeographicMap | null): BasicGeographicMapCellPositionFactory | null {
+        if (JThrowable.pending !== null) return null;
         return new BasicGeographicMapCellPositionFactory().jinit_BasicGeographicMapCellPositionFactory_1(geographicMapInterface);
     }
 }

@@ -31,6 +31,9 @@
 
     static jclinit(): void {
         if (OpenGLUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLUtil.jclinitDone = true;
         OpenGLUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -87,12 +90,13 @@
     
 
     onSurfaceCreated_1(gl: GL10 | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             if (!this.created) {
                 this.created = true;
-                PreLogUtil.put(jstr(CommonLabels.getInstance()!.START_LABEL) + jstr(JObject.jtoString(OpenGLCapabilities.getInstance())), this, this.renderStrings!.ON_SURFACE_CREATED); if (JThrowable.pending !== null) break;
+                PreLogUtil.put(jstr(jnn(CommonLabels.getInstance()).START_LABEL) + jstr(JObject.jtoString(OpenGLCapabilities.getInstance())), this, jnn(this.renderStrings).ON_SURFACE_CREATED); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.renderStrings!.ON_SURFACE_CREATED, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -100,10 +104,11 @@
     
 
     onSurfaceCreated_2(gl: GL10 | null, loadTextures: LoadTextures | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            loadTextures!.load(gl); if (JThrowable.pending !== null) break;
-            OpenGLLogUtil.getInstance()!.logError_1(gl); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(loadTextures).load(gl); if (JThrowable.pending !== null) break;
+            jnn(OpenGLLogUtil.getInstance()).logError_1(gl); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.renderStrings!.ON_SURFACE_CREATED, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -111,6 +116,7 @@
     
 
     onSurfaceChanged(gl: GL10 | null, graphics: OpenGLESGraphics | null): void {
+        if (JThrowable.pending !== null) return;
         if (!this.surfaceCreatedAndInitialized) {
             graphics!.init(); if (JThrowable.pending !== null) return;
             this.surfaceCreatedAndInitialized = true;
@@ -118,13 +124,14 @@
         graphics!.update(); if (JThrowable.pending !== null) return;
         let progressCanvas: ProgressCanvas | null = ProgressCanvasFactory.getInstance(); if (JThrowable.pending !== null) return;
         progressCanvas!.update(graphics); if (JThrowable.pending !== null) return;
-        (changetype<OpenGLImageCache | null>(OpenGLImageCacheFactory.getInstance()))!.update(gl); if (JThrowable.pending !== null) return;
+        jnp((changetype<OpenGLImageCache | null>(OpenGLImageCacheFactory.getInstance()))).update(gl); if (JThrowable.pending !== null) return;
         this.processRunnables(); if (JThrowable.pending !== null) return;
         this.set(gl); if (JThrowable.pending !== null) return;
     }
     
 
     addImage(image: Image | null): Image | null {
+        if (JThrowable.pending !== null) return null;
         let encapsulateImage: Image | null = this.preResourceImageUtil!.encapsulate(image); if (JThrowable.pending !== null) return null;
         if (encapsulateImage != image) {
             {
@@ -137,6 +144,7 @@
     
 
     clear(): void {
+        if (JThrowable.pending !== null) return;
         {
             this.list!.clear(); if (JThrowable.pending !== null) return;
         }
@@ -144,8 +152,9 @@
     
 
     addRunnable(runnable: JRunnable | null): void {
+        if (JThrowable.pending !== null) return;
         {
-            if (!this.runnableList!.contains(runnable)) {
+            if (!this.runnableList!.contains(runnable)) { if (JThrowable.pending !== null) return;
                 this.runnableList!.add(runnable); if (JThrowable.pending !== null) return;
                 this.displayInfoSingleton!.add(this.canvasStrings!.SCALED_IMAGES); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -154,11 +163,12 @@
     
 
     processRunnables(): void {
+        if (JThrowable.pending !== null) return;
         {
             let runnable: JRunnable | null = null;
             let size: i32 = this.runnableList!.size(); if (JThrowable.pending !== null) return;
             for (let index: i32 = 0; index < size; index++) {
-                runnable = changetype<JRunnable | null>(this.runnableList!.get(index)); if (JThrowable.pending !== null) return;
+                { const jt = changetype<JRunnable | null>(this.runnableList!.get(index)); if (JThrowable.pending !== null) return; runnable = jt; }; if (JThrowable.pending !== null) return;
                 runnable!.run(); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             this.runnableList!.clear(); if (JThrowable.pending !== null) return;
@@ -167,10 +177,11 @@
     
 
     set(gl: GL10 | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = this.list!.size(); if (JThrowable.pending !== null) return;
         let image: OpenGLESImage | null = null;
         for (let index2: i32 = 0; index2 < size; index2++) {
-            image = changetype<OpenGLESImage | null>(this.list!.get(index2)); if (JThrowable.pending !== null) return;
+            { const jt = changetype<OpenGLESImage | null>(this.list!.get(index2)); if (JThrowable.pending !== null) return; image = jt; }; if (JThrowable.pending !== null) return;
             image!.set(gl); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

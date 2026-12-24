@@ -28,6 +28,7 @@
     
 
     jinit_OpenGLBitmapConfig_1(bitmapConfig: Object | null): OpenGLBitmapConfig {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OpenGLBitmapConfig();
         this.bitmapConfig = bitmapConfig;

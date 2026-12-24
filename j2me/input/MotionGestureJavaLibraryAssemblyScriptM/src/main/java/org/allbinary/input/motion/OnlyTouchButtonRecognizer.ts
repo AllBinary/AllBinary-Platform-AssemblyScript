@@ -31,31 +31,35 @@
     
 
     jinit_OnlyTouchButtonRecognizer_0(): OnlyTouchButtonRecognizer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_MotionRecognizer_0();
         this.jfields_OnlyTouchButtonRecognizer();
-        this.touchButtonRecognizer = new TouchButtonRecognizer().jinit_TouchButtonRecognizer_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonRecognizer().jinit_TouchButtonRecognizer_0(); if (JThrowable.pending !== null) return this; this.touchButtonRecognizer = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processStartMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
-        if (this.touchButtonRecognizer!.pressTouchButtonInput(x, y, deviceId)) {
+        if (JThrowable.pending !== null) return;
+        if (this.touchButtonRecognizer!.pressTouchButtonInput(x, y, deviceId)) { if (JThrowable.pending !== null) return;
             this.touchButtonProcessing = true;
         } if (JThrowable.pending !== null) return;
     }
     
 
     processEndMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.touchButtonProcessing) {
             this.touchButtonProcessing = false;
         }
-        if (this.touchButtonRecognizer!.releaseTouchButtonInput(x, y, deviceId)) {
+        if (this.touchButtonRecognizer!.releaseTouchButtonInput(x, y, deviceId)) { if (JThrowable.pending !== null) return;
             return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     processDraggedMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.touchButtonProcessing) {
             this.touchButtonRecognizer!.pressTouchButtonInput(x, y, deviceId); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

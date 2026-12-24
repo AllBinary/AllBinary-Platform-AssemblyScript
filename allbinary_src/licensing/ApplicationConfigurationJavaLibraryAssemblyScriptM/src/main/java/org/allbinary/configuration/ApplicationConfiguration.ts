@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ApplicationConfiguration.jclinitDone) return;
+        const jsaved = JThrowable.take(); ApplicationConfiguration.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ApplicationConfiguration.jclinitDone = true;
         ApplicationConfiguration.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -41,7 +44,7 @@
         ApplicationConfiguration.jv_instance = value;
     }
     static jclinit_instance(): void {
-        ApplicationConfiguration.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        ApplicationConfiguration.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     fullscreen: bool = false;
@@ -59,23 +62,25 @@
     
 
     static getInstance(): ApplicationConfiguration | null {
-        if (ApplicationConfiguration.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            ApplicationConfiguration.instance = new ApplicationConfiguration().jinit_ApplicationConfiguration_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (ApplicationConfiguration.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new ApplicationConfiguration().jinit_ApplicationConfiguration_0(); if (JThrowable.pending !== null) return null; ApplicationConfiguration.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<ApplicationConfiguration | null>(ApplicationConfiguration.instance);
     }
     
 
     jinit_ApplicationConfiguration_0(): ApplicationConfiguration {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ApplicationConfiguration();
         do {
-            if (FileFactory.getInstance()!.isFile(this.FILE)) {
+            if (jnn(FileFactory.getInstance()).isFile(this.FILE)) { if (JThrowable.pending !== null) break;
                 this.read(); if (JThrowable.pending !== null) break;
-            } else {
+            } else { if (JThrowable.pending !== null) break;
                 this.write(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.CONSTRUCTOR, e); if (JThrowable.pending !== null) return this;
@@ -85,8 +90,9 @@
     
 
     read(): void {
+        if (JThrowable.pending !== null) return;
         let fileInputStreamFactory: FileStreamFactory | null = FileStreamFactory.getInstance(); if (JThrowable.pending !== null) return;
-        let fileInputStream: JInputStream | null = fileInputStreamFactory!.getFileInputStreamInstance(StringUtil.getInstance()!.EMPTY_STRING, this.FILE); if (JThrowable.pending !== null) return;
+        let fileInputStream: JInputStream | null = fileInputStreamFactory!.getFileInputStreamInstance(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, this.FILE); if (JThrowable.pending !== null) return;
         let dataInputStream: AbDataInputStream | null = new AbDataInputStream().jinit_AbDataInputStream_1(fileInputStream); if (JThrowable.pending !== null) return;
         let fullScreen: i32 = dataInputStream!.readInt(); if (JThrowable.pending !== null) return;
         if (fullScreen == 0) {
@@ -117,49 +123,51 @@
     
 
     write(): void {
+        if (JThrowable.pending !== null) return;
         let closeable: JCloseable | null = NullCloseable.NULL_CLOSEABLE;
-        do {
-            this.logUtil!.putF(jstr("Write Configuration: ") + jstr(this.toString()), this, "write"); if (JThrowable.pending !== null) break;
+        { do {
+            { const jarg1 = jstr("Write Configuration: ") + jstr(this.toString()); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, "write"); } if (JThrowable.pending !== null) break;
             let fileInputStreamFactory: FileStreamFactory | null = FileStreamFactory.getInstance(); if (JThrowable.pending !== null) break;
-            let fileOutputStream: JOutputStream | null = fileInputStreamFactory!.getFileOutputStreamInstance(StringUtil.getInstance()!.EMPTY_STRING, this.FILE); if (JThrowable.pending !== null) break;
+            let fileOutputStream: JOutputStream | null = jnn(fileInputStreamFactory).getFileOutputStreamInstance(jnn(StringUtil.getInstance()).EMPTY_STRING, this.FILE); if (JThrowable.pending !== null) break;
             let dataOutputStream: AbDataOutputStream | null = new AbDataOutputStream().jinit_AbDataOutputStream_1(fileOutputStream); if (JThrowable.pending !== null) break;
             closeable = dataOutputStream;
-            if (this.isFullscreen()) {
-                dataOutputStream!.writeInt(1); if (JThrowable.pending !== null) break;
-            } else {
-                dataOutputStream!.writeInt(0); if (JThrowable.pending !== null) break;
+            if (this.isFullscreen()) { if (JThrowable.pending !== null) break;
+                jnn(dataOutputStream).writeInt(1); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                jnn(dataOutputStream).writeInt(0); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            if (this.isProgressBarView()) {
-                dataOutputStream!.writeInt(1); if (JThrowable.pending !== null) break;
-            } else {
-                dataOutputStream!.writeInt(0); if (JThrowable.pending !== null) break;
+            if (this.isProgressBarView()) { if (JThrowable.pending !== null) break;
+                jnn(dataOutputStream).writeInt(1); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                jnn(dataOutputStream).writeInt(0); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            if (this.isShowTitleBar()) {
-                dataOutputStream!.writeInt(1); if (JThrowable.pending !== null) break;
-            } else {
-                dataOutputStream!.writeInt(0); if (JThrowable.pending !== null) break;
+            if (this.isShowTitleBar()) { if (JThrowable.pending !== null) break;
+                jnn(dataOutputStream).writeInt(1); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                jnn(dataOutputStream).writeInt(0); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            dataOutputStream!.flush(); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(dataOutputStream).flush(); if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) { do {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            { JThrowable.raise(e); return; }
+            { JThrowable.raise(e); break; } } while (false);
         }
-        {
-            StreamUtil.getInstance()!.close(closeable); if (JThrowable.pending !== null) return;
-        } if (JThrowable.pending !== null) return;
+        { const jfin_N70563 = JThrowable.take();
+            jnp<StreamUtil | null>(StreamUtil.getInstance()).close(closeable); if (JThrowable.pending !== null) return; if (JThrowable.pending === null) JThrowable.pending = jfin_N70563;
+        } if (JThrowable.pending === JThrowable.RETURN_SIGNAL) { JThrowable.pending = null; return; } if (JThrowable.pending !== null) return; }
     }
     
 
     update(gameFeature: Feature | null): void {
-        if (gameFeature == MainFeatureFactory.getInstance()!.FULL_SCREEN) {
+        if (JThrowable.pending !== null) return;
+        if (gameFeature == jnp<MainFeatureFactory | null>(MainFeatureFactory.getInstance()).FULL_SCREEN) { if (JThrowable.pending !== null) return;
             let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) return;
-            if (features!.isFeature(gameFeature)) {
-                if (!this.isFullscreen()) {
+            if (features!.isFeature(gameFeature)) { if (JThrowable.pending !== null) return;
+                if (!this.isFullscreen()) { if (JThrowable.pending !== null) return;
                     this.setFullscreen(true); if (JThrowable.pending !== null) return;
                     this.write(); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
-            } else {
-                if (this.isFullscreen()) {
+            } else { if (JThrowable.pending !== null) return;
+                if (this.isFullscreen()) { if (JThrowable.pending !== null) return;
                     this.setFullscreen(false); if (JThrowable.pending !== null) return;
                     this.write(); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
@@ -169,6 +177,7 @@
     
 
     setFullscreen(fullscreen: bool): void {
+        if (JThrowable.pending !== null) return;
         this.fullscreen = fullscreen;
     }
     
@@ -179,6 +188,7 @@
     
 
     setShowTitleBar(showTitleBar: bool): void {
+        if (JThrowable.pending !== null) return;
         this.showTitleBar = showTitleBar;
     }
     
@@ -189,6 +199,7 @@
     
 
     setProgressBarView(progressBarView: bool): void {
+        if (JThrowable.pending !== null) return;
         this.progressBarView = progressBarView;
     }
     
@@ -199,6 +210,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("isFullscreen: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendboolean(this.isFullscreen()); if (JThrowable.pending !== null) return null;

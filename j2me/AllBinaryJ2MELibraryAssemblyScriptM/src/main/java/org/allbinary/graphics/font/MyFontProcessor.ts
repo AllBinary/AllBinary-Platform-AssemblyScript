@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (MyFontProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); MyFontProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MyFontProcessor.jclinitDone = true;
         MyFontProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,11 +53,13 @@
     
 
     static defaultCharWidth(font: Font | null): i32 {
+        if (JThrowable.pending !== null) return 0;
         return font!.charWidth((<u16>0x43));
     }
     
 
     static defaultStringWidth(font: Font | null, size: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return MyFontProcessor.defaultCharWidth(font) * size;
     }
     

@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (NoPlayerGameInput.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoPlayerGameInput.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoPlayerGameInput.jclinitDone = true;
         NoPlayerGameInput.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -50,7 +53,8 @@
     
 
     jinit_NoPlayerGameInput_0(): NoPlayerGameInput {
-        super.jinit_PlayerGameInput_3(new BasicArrayListD().jinit_BasicArrayListD_0(), new BasicArrayListD().jinit_BasicArrayListD_0(), -1);
+        if (JThrowable.pending !== null) return this;
+        super.jinit_PlayerGameInput_3(new BasicArrayListD().jinit_BasicArrayListD_0(), new BasicArrayListD().jinit_BasicArrayListD_0(), -1); if (JThrowable.pending !== null) return this;
         return this;
     }
     

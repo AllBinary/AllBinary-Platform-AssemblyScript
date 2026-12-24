@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (DirectionUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); DirectionUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DirectionUtil.jclinitDone = true;
         DirectionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -57,29 +60,32 @@
     
 
     jinit_DirectionUtil_0(): DirectionUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_DirectionUtil();
         let angleFactory: AngleFactory | null = AngleFactory.getInstance(); if (JThrowable.pending !== null) return this;
         let directionFactory: DirectionFactory | null = DirectionFactory.getInstance(); if (JThrowable.pending !== null) return this;
-        this.directionArray![directionFactory!.LEFT!.getValue()] = angleFactory!.LEFT; if (JThrowable.pending !== null) return this;
-        this.directionArray![directionFactory!.RIGHT!.getValue()] = angleFactory!.RIGHT; if (JThrowable.pending !== null) return this;
-        this.directionArray![directionFactory!.UP!.getValue()] = angleFactory!.UP; if (JThrowable.pending !== null) return this;
-        this.directionArray![directionFactory!.DOWN!.getValue()] = angleFactory!.DOWN; if (JThrowable.pending !== null) return this;
-        this.directionArray2![directionFactory!.LEFT!.getValue()] = angleFactory!.LEFT; if (JThrowable.pending !== null) return this;
-        this.directionArray2![directionFactory!.RIGHT!.getValue()] = angleFactory!.RIGHT; if (JThrowable.pending !== null) return this;
-        this.directionArray2![directionFactory!.UP!.getValue()] = angleFactory!.UP; if (JThrowable.pending !== null) return this;
-        this.directionArray2![directionFactory!.DOWN!.getValue()] = angleFactory!.DOWN; if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray, directionFactory!.LEFT!.getValue(), angleFactory!.LEFT); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray, directionFactory!.RIGHT!.getValue(), angleFactory!.RIGHT); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray, directionFactory!.UP!.getValue(), angleFactory!.UP); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray, directionFactory!.DOWN!.getValue(), angleFactory!.DOWN); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray2, directionFactory!.LEFT!.getValue(), angleFactory!.LEFT); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray2, directionFactory!.RIGHT!.getValue(), angleFactory!.RIGHT); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray2, directionFactory!.UP!.getValue(), angleFactory!.UP); if (JThrowable.pending !== null) return this;
+        JArrays.put(this.directionArray2, directionFactory!.DOWN!.getValue(), angleFactory!.DOWN); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     getAngle(direction: Direction | null): Angle | null {
-        return this.directionArray2![direction!.getValue()];
+        if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.directionArray2, direction!.getValue());
     }
     
 
     getFrameAngle(direction: Direction | null): Angle | null {
-        return this.directionArray![direction!.getValue()];
+        if (JThrowable.pending !== null) return null;
+        return JArrays.get(this.directionArray, direction!.getValue());
     }
 }
 

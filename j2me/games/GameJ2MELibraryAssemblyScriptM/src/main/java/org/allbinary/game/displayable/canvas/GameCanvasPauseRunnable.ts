@@ -35,6 +35,7 @@
     
 
     jinit_GameCanvasPauseRunnable_1(allBinaryGameCanvas: AllBinaryGameCanvas | null): GameCanvasPauseRunnable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_GameRunnable_0();
         this.jfields_GameCanvasPauseRunnable();
         this.allBinaryGameCanvas = allBinaryGameCanvas;
@@ -47,13 +48,14 @@
     
 
     processLoopSleep(): void {
+        if (JThrowable.pending !== null) return;
         do {
             let features: Features | null = Features.getInstance(); if (JThrowable.pending !== null) break;
-            let isOpenGL: bool = features!.isDefault(OpenGLFeatureFactory.getInstance()!.OPENGL); if (JThrowable.pending !== null) break;
+            let isOpenGL: bool = jnn(features).isDefault(jnn(OpenGLFeatureFactory.getInstance()).OPENGL); if (JThrowable.pending !== null) break;
             if (isOpenGL) {
-                this.allBinaryGameCanvas!.processSleep(); if (JThrowable.pending !== null) break;
+                jnn(this.allBinaryGameCanvas).processSleep(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, commonStrings!.RUN, e); if (JThrowable.pending !== null) return;

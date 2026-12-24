@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OpenGLESImageExclusionUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLESImageExclusionUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLESImageExclusionUtil.jclinitDone = true;
         OpenGLESImageExclusionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

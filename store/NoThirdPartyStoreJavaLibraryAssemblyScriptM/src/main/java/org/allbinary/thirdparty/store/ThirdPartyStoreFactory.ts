@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ThirdPartyStoreFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ThirdPartyStoreFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ThirdPartyStoreFactory.jclinitDone = true;
         ThirdPartyStoreFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_ThirdPartyStoreFactory_0(): ThirdPartyStoreFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

@@ -41,13 +41,14 @@
     
 
     jinit_HighScore_4(id: i32, name: string | null, gameInfo: GameInfo | null, score: i64): HighScore {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HighScore();
         this.id = id;
         this.name = name;
         this.gameInfo = gameInfo;
         this.score = score;
-        this.scoreString = JLong.toString1(this.score); if (JThrowable.pending !== null) return this;
+        { const jt = JLong.toString1(this.score); if (JThrowable.pending !== null) return this; this.scoreString = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -68,6 +69,7 @@
     
 
     getAsBytes(): StaticArray<i8> | null {
+        if (JThrowable.pending !== null) return null;
         let byteArrayOutputStream: JByteArrayOutputStream | null = new JByteArrayOutputStream().jinit_JByteArrayOutputStream_0(); if (JThrowable.pending !== null) return null;
         let outputStream: JDataOutputStream | null = new JDataOutputStream().jinit_JDataOutputStream_1(byteArrayOutputStream); if (JThrowable.pending !== null) return null;
         outputStream!.writeUTF(this.getName()); if (JThrowable.pending !== null) return null;
@@ -87,13 +89,15 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return null;
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.name)!.append(commonSeps!.COLON)!.appendlong(this.score)!.append(commonSeps!.FORWARD_SLASH)!.append(this.scoreString));
+        return JObject.jtoString(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.name)).append(commonSeps!.COLON)).appendlong(this.score)).append(commonSeps!.FORWARD_SLASH)).append(this.scoreString));
     }
 }
 

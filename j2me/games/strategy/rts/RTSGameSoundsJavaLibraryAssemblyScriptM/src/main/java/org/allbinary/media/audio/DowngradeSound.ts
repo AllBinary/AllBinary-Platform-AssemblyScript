@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (DowngradeSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); DowngradeSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DowngradeSound.jclinitDone = true;
         DowngradeSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_DowngradeSound_0(): DowngradeSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/downgrade.wav");
         return this;
     }

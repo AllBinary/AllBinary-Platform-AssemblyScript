@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (PlatformBitmapBaseFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PlatformBitmapBaseFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PlatformBitmapBaseFactory.jclinitDone = true;
         PlatformBitmapBaseFactory.jclinit_NULL_PLATFORM_BITMAP_BASE_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -49,6 +52,7 @@
     
 
     createBitmap(image: Image | null): PlatformBitmapBase | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

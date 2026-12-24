@@ -29,6 +29,7 @@
     
 
     jinit_NextUnremoveableProcessor_1(updateMeasurementProcessor: PlayerGameNotificationHud | null): NextUnremoveableProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_NextUnremoveableProcessor();
         this.updateMeasurementProcessor = updateMeasurementProcessor;
@@ -37,6 +38,7 @@
     
 
     process(): void {
+        if (JThrowable.pending !== null) return;
         this.updateMeasurementProcessor!.setNextUnremoveableProcess(); if (JThrowable.pending !== null) return;
     }
 }

@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (BasicMotionGesturesHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicMotionGesturesHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicMotionGesturesHandler.jclinitDone = true;
         BasicMotionGesturesHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -51,12 +54,14 @@
     
 
     jinit_BasicMotionGesturesHandler_0(): BasicMotionGesturesHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let baseMotionGestureEventListener: BaseMotionGestureEventListener | null = changetype<BaseMotionGestureEventListener | null>(eventListenerInterface);
         baseMotionGestureEventListener!.onMotionGestureEvent(changetype<MotionGestureEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

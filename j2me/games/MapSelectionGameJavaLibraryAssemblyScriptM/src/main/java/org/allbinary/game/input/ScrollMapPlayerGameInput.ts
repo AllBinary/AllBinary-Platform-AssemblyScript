@@ -44,10 +44,10 @@
     scrollMapEvent: ScrollMapEvent | null = null;
 
     jfields_ScrollMapPlayerGameInput(): void {
-    this.inputProcessorArray = new StaticArray<GameInputProcessor | null>(InputFactory.getInstance()!.MAX);
+    this.inputProcessorArray = new StaticArray<GameInputProcessor | null>(jnp<InputFactory | null>(InputFactory.getInstance()).MAX);
     this.border = 150;
     
-    this.isSingleKeyProcessing = Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_REPEAT_PRESS) || Features.getInstance()!.isFeature(InputFeatureFactory.getInstance()!.SINGLE_KEY_PRESS);
+    this.isSingleKeyProcessing = jnp<Features | null>(Features.getInstance()).isFeature(jnp<InputFeatureFactory | null>(InputFeatureFactory.getInstance()).SINGLE_KEY_REPEAT_PRESS) || jnp<Features | null>(Features.getInstance()).isFeature(jnp<InputFeatureFactory | null>(InputFeatureFactory.getInstance()).SINGLE_KEY_PRESS);
     
     this.maxBottom = 0;
     this.maxRight = 0;
@@ -56,8 +56,9 @@
     
 
     jinit_ScrollMapPlayerGameInput_3(geographicMapInterface: BasicGeographicMap | null, list: BasicArrayList | null, playerInputId: i32): ScrollMapPlayerGameInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_PlayerGameInput_3(list, new BasicArrayListD().jinit_BasicArrayListD_0(), playerInputId);
-        this.jfields_ScrollMapPlayerGameInput();
+        this.jfields_ScrollMapPlayerGameInput(); if (JThrowable.pending !== null) return this;
         this.initInputProcessors(); if (JThrowable.pending !== null) return this;
         this.geographicMapInterface = geographicMapInterface;
         this.inputList = list;
@@ -67,27 +68,30 @@
     
 
     move(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         let terrainTiledLayer: AllBinaryTiledLayer | null = this.geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return;
         terrainTiledLayer!.moveDXY(-dx, -dy); if (JThrowable.pending !== null) return;
         this.scrollMapEvent!.setDxDy(-dx, -dy); if (JThrowable.pending !== null) return;
-        ScrollMapEventHandler.getInstance()!.fireEvent(this.scrollMapEvent); if (JThrowable.pending !== null) return;
+        jnp<ScrollMapEventHandler | null>(ScrollMapEventHandler.getInstance()).fireEvent(this.scrollMapEvent); if (JThrowable.pending !== null) return;
     }
     
 
     init(): void {
-        this.maxBottom = this.getSpecialHeight(); if (JThrowable.pending !== null) return;
-        this.maxRight = this.getSpecialWidth(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        { const jt = this.getSpecialHeight(); if (JThrowable.pending !== null) return; this.maxBottom = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = this.getSpecialWidth(); if (JThrowable.pending !== null) return; this.maxRight = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     scrollMiddleX(): void {
+        if (JThrowable.pending !== null) return;
         let terrainTiledLayer: AllBinaryTiledLayer | null = this.geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
         this.move(-terrainTiledLayer!.getXP(), 0); if (JThrowable.pending !== null) return;
-        if (terrainTiledLayer!.getWidth() < displayInfo!.getLastWidth()) {
+        if (terrainTiledLayer!.getWidth() < displayInfo!.getLastWidth()) { if (JThrowable.pending !== null) return;
             let diffX: i32 = ((displayInfo!.getLastWidth() - terrainTiledLayer!.getWidth()) >> 1); if (JThrowable.pending !== null) return;
             this.move(-diffX, 0); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             let diffX: i32 = ((terrainTiledLayer!.getWidth() - displayInfo!.getLastWidth()) >> 1); if (JThrowable.pending !== null) return;
             this.move(diffX, 0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -95,6 +99,7 @@
     
 
     scrollY(anchor: i32): void {
+        if (JThrowable.pending !== null) return;
         let terrainTiledLayer: AllBinaryTiledLayer | null = this.geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return;
         if (anchor == Graphics.TOP) {
@@ -114,58 +119,65 @@
     
 
     up(): void {
-        let y: i32 = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() - 10; if (JThrowable.pending !== null) return;
-        if (this.keepOnMapMinY(y)) {
+        if (JThrowable.pending !== null) return;
+        let y: i32 = jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getYP() - 10; if (JThrowable.pending !== null) return;
+        if (this.keepOnMapMinY(y)) { if (JThrowable.pending !== null) return;
             this.move(0, -10); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     down(): void {
-        let y: i32 = -this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() + 10; if (JThrowable.pending !== null) return;
-        if (this.keepOnMapMaxY(y)) {
+        if (JThrowable.pending !== null) return;
+        let y: i32 = -jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getYP() + 10; if (JThrowable.pending !== null) return;
+        if (this.keepOnMapMaxY(y)) { if (JThrowable.pending !== null) return;
             this.move(0, 10); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     right(): void {
-        let x: i32 = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() + 10; if (JThrowable.pending !== null) return;
-        if (this.keepOnMapMinX(x)) {
+        if (JThrowable.pending !== null) return;
+        let x: i32 = jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getYP() + 10; if (JThrowable.pending !== null) return;
+        if (this.keepOnMapMinX(x)) { if (JThrowable.pending !== null) return;
             this.move(10, 0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     left(): void {
-        let x: i32 = -this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP() - 10; if (JThrowable.pending !== null) return;
-        if (this.keepOnMapMaxX(x)) {
+        if (JThrowable.pending !== null) return;
+        let x: i32 = -jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getYP() - 10; if (JThrowable.pending !== null) return;
+        if (this.keepOnMapMaxX(x)) { if (JThrowable.pending !== null) return;
             this.move(-10, 0); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     initInputProcessors(): void {
-        this.inputProcessorArray![Canvas.UP] = new ScrollMapUpGameInputProcessor().jinit_ScrollMapUpGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.DOWN] = new ScrollMapDownGameInputProcessor().jinit_ScrollMapDownGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.KEY_NUM9] = new ScrollMapRightGameInputProcessor().jinit_ScrollMapRightGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
-        this.inputProcessorArray![Canvas.KEY_NUM7] = new ScrollMapLeftGameInputProcessor().jinit_ScrollMapLeftGameInputProcessor_1(this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.UP, new ScrollMapUpGameInputProcessor().jinit_ScrollMapUpGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.DOWN, new ScrollMapDownGameInputProcessor().jinit_ScrollMapDownGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.KEY_NUM9, new ScrollMapRightGameInputProcessor().jinit_ScrollMapRightGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputProcessorArray, Canvas.KEY_NUM7, new ScrollMapLeftGameInputProcessor().jinit_ScrollMapLeftGameInputProcessor_1(this)); if (JThrowable.pending !== null) return;
         GameInputProcessorUtil.init(this.inputProcessorArray); if (JThrowable.pending !== null) return;
     }
     
 
     processInputKey(key: i32): void {
-        this.inputProcessorArray![key]!.processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp(JArrays.get(this.inputProcessorArray, key)).processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE); if (JThrowable.pending !== null) return;
     }
     
 
     processInput(layerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let size: i32 = this.inputList!.size(); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(this.inputList).size(); if (JThrowable.pending !== null) break;
             let key: i32 = 0;
             for (let index: i32 = 0; index < size; index++) {
-                let gameKeyEvent: GameKeyEvent | null = changetype<GameKeyEvent | null>(this.inputList!.get(index)); if (JThrowable.pending !== null) break;
-                key = gameKeyEvent!.getKey(); if (JThrowable.pending !== null) break;
+                let gameKeyEvent: GameKeyEvent | null = changetype<GameKeyEvent | null>(jnn(this.inputList).get(index)); if (JThrowable.pending !== null) break;
+                { const jt = jnn(gameKeyEvent).getKey(); if (JThrowable.pending !== null) break; key = jt; }; if (JThrowable.pending !== null) break;
                 this.processInputKey(key); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
             if (this.isSingleKeyProcessing) {
@@ -173,7 +185,7 @@
             } else {
                 this.update(); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.PROCESS_INPUT, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -181,11 +193,12 @@
     
 
     getSpecialHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let terrainTiledLayer: AllBinaryTiledLayer | null = this.geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return 0;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return 0;
-        if (terrainTiledLayer!.getHeight() > displayInfo!.getLastHeight()) {
+        if (terrainTiledLayer!.getHeight() > displayInfo!.getLastHeight()) { if (JThrowable.pending !== null) return 0;
             return terrainTiledLayer!.getHeight() - displayInfo!.getLastHeight();
-        } else {
+        } else { if (JThrowable.pending !== null) return 0;
             return displayInfo!.getLastHeight() - terrainTiledLayer!.getHeight() + terrainTiledLayer!.getCellHeight();
         } if (JThrowable.pending !== null) return 0;
         return 0;
@@ -193,11 +206,12 @@
     
 
     getSpecialWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let terrainTiledLayer: AllBinaryTiledLayer | null = this.geographicMapInterface!.getAllBinaryTiledLayer(); if (JThrowable.pending !== null) return 0;
         let displayInfo: DisplayInfoSingleton | null = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return 0;
-        if (terrainTiledLayer!.getWidth() > displayInfo!.getLastWidth()) {
+        if (terrainTiledLayer!.getWidth() > displayInfo!.getLastWidth()) { if (JThrowable.pending !== null) return 0;
             return terrainTiledLayer!.getWidth() - displayInfo!.getLastWidth();
-        } else {
+        } else { if (JThrowable.pending !== null) return 0;
             return displayInfo!.getLastWidth() - terrainTiledLayer!.getWidth() + terrainTiledLayer!.getCellWidth();
         } if (JThrowable.pending !== null) return 0;
         return 0;
@@ -205,7 +219,8 @@
     
 
     keepOnMapMaxY(newY: i32): bool {
-        let y: i32 = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP(); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let y: i32 = jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getYP(); if (JThrowable.pending !== null) return false;
         if (y > this.maxBottom + this.border) {
             return false;
         } else {
@@ -216,7 +231,8 @@
     
 
     keepOnMapMinY(newY: i32): bool {
-        let y: i32 = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getYP(); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let y: i32 = jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getYP(); if (JThrowable.pending !== null) return false;
         if (y < -this.border) {
             return false;
         } else {
@@ -227,7 +243,8 @@
     
 
     keepOnMapMaxX(newX: i32): bool {
-        let x: i32 = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getXP(); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let x: i32 = jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getXP(); if (JThrowable.pending !== null) return false;
         if (x < -this.maxRight - this.border) {
             return false;
         } else {
@@ -238,7 +255,8 @@
     
 
     keepOnMapMinX(newX: i32): bool {
-        let x: i32 = this.geographicMapInterface!.getAllBinaryTiledLayer()!.getXP(); if (JThrowable.pending !== null) return false;
+        if (JThrowable.pending !== null) return false;
+        let x: i32 = jnp<AllBinaryTiledLayer | null>(this.geographicMapInterface!.getAllBinaryTiledLayer()).getXP(); if (JThrowable.pending !== null) return false;
         if (x > this.border) {
             return false;
         } else {

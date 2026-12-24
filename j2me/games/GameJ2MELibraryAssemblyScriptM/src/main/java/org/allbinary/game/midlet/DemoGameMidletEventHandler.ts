@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (DemoGameMidletEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); DemoGameMidletEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DemoGameMidletEventHandler.jclinitDone = true;
         DemoGameMidletEventHandler.jclinit_gameKeyEventHandler(); if (JThrowable.pending !== null) return;
     }
@@ -46,6 +49,7 @@
     
 
     jinit_DemoGameMidletEventHandler_0(): DemoGameMidletEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
@@ -57,6 +61,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let demoGameMidletEventListener: DemoGameMidletEventListener | null = changetype<DemoGameMidletEventListener | null>(eventListenerInterface);
         demoGameMidletEventListener!.onDemoGameMidletEvent(changetype<DemoGameMidletEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

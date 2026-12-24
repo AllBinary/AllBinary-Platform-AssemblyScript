@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ABKeyEventWrapper.jclinitDone) return;
+        const jsaved = JThrowable.take(); ABKeyEventWrapper.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ABKeyEventWrapper.jclinitDone = true;
         ABKeyEventWrapper.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

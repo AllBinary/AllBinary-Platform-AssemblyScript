@@ -25,6 +25,7 @@
     
 
     jinit_SourceCollisionHelper_1(layerInterface: AllBinaryLayer | null): SourceCollisionHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CollisionHelper_1(layerInterface);
         return this;
     }

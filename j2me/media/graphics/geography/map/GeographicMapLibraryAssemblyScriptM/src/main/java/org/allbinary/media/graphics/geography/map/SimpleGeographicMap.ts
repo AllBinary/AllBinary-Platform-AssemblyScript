@@ -39,13 +39,14 @@
     
     
     
-    this.foregroundBasicColor = BasicColorFactory.getInstance()!.NULL_COLOR;
-    this.backgroundBasicColor = BasicColorFactory.getInstance()!.NULL_COLOR;
+    this.foregroundBasicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).NULL_COLOR;
+    this.backgroundBasicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).NULL_COLOR;
     this.geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance();
     }
     
 
     jinit_SimpleGeographicMap_6(id: JInteger | null, name: string | null, cellTypeIdToGeographicMapCellType: StaticArray<i32> | null, tiledLayer: AllBinaryTiledLayer | null, foregroundBasicColor: BasicColor | null, backgroundBasicColor: BasicColor | null): SimpleGeographicMap {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_SimpleGeographicMap();
         this.id = id;
@@ -78,18 +79,19 @@
     
 
     getCellTypeAt(cellPosition: GeographicMapCellPosition | null): GeographicMapCellType | null {
+        if (JThrowable.pending !== null) return null;
         let i_column: i32 = cellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
         let i_row: i32 = cellPosition!.getRow(); if (JThrowable.pending !== null) return null;
         let cellTypeId: i32 = this.tiledLayer!.getCell(i_column, i_row); if (JThrowable.pending !== null) return null;
         if (cellTypeId < 0) {
-            cellTypeId = this.tiledLayer!.getAnimatedTile(cellTypeId); if (JThrowable.pending !== null) return null;
+            { const jt = this.tiledLayer!.getAnimatedTile(cellTypeId); if (JThrowable.pending !== null) return null; cellTypeId = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        return this.geographicMapCellTypeFactory!.get(this.cellTypeIdToGeographicMapCellType![cellTypeId]);
+        return this.geographicMapCellTypeFactory!.get(JArrays.get(this.cellTypeIdToGeographicMapCellType, cellTypeId));
     }
     
 
     getCellTypeFromMapCellTypeInt(cellTypeId: i32): i32 {
-        return this.cellTypeIdToGeographicMapCellType![cellTypeId];
+        return JArrays.get(this.cellTypeIdToGeographicMapCellType, cellTypeId);
     }
     
 
@@ -99,6 +101,7 @@
     
 
     setForegroundBasicColor(foregroundBasicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.foregroundBasicColor = foregroundBasicColor;
     }
     
@@ -109,6 +112,7 @@
     
 
     setBackgroundBasicColor(backgroundBasicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.backgroundBasicColor = backgroundBasicColor;
     }
 }

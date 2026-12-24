@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (ComponentFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ComponentFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ComponentFactory.jclinitDone = true;
         ComponentFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -68,7 +71,7 @@
     this.SMBUS = new Component().jinit_Component_1("SMBus");
     this.PIC = new Component().jinit_Component_1("PIC");
     this.Class = new Component().jinit_Component_1("Class");
-    this.UNKNOWN = new Component().jinit_Component_1(CommonStrings.getInstance()!.UNKNOWN);
+    this.UNKNOWN = new Component().jinit_Component_1(jnp<CommonStrings | null>(CommonStrings.getInstance()).UNKNOWN);
     }
 
     jinit_ComponentFactory_0(): ComponentFactory {

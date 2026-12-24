@@ -28,6 +28,7 @@
     
 
     jinit_GameState_2(name: string | null, state: i32): GameState {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameState();
         this.name = name;

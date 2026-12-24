@@ -31,6 +31,7 @@
     
 
     getInstance(): ClientInformation | null {
+        if (JThrowable.pending !== null) return null;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return null;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
         logUtil!.putF(commonStrings!.NOT_IMPLEMENTED, this, commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) return null;

@@ -24,12 +24,14 @@
     
 
     jinit_ABHashtable_1(initialCapacity: i32): ABHashtable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JHashtable_1(initialCapacity);
         return this;
     }
     
 
     jinit_ABHashtable_0(): ABHashtable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JHashtable_0();
         return this;
     }

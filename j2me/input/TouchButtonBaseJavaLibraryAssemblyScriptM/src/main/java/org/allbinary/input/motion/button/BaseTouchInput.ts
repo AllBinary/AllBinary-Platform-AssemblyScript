@@ -33,6 +33,7 @@
     
 
     jinit_BaseTouchInput_0(): BaseTouchInput {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BaseTouchInput();
         return this;
@@ -40,12 +41,14 @@
     
 
     getList(): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         return this.basicArrayListUtil!.getImmutableInstance();
     }
     
 
     toString(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
 }
 

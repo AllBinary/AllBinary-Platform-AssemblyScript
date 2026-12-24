@@ -25,18 +25,20 @@
     
 
     jinit_AllBinaryEventCircularPool_1(max_: i32): AllBinaryEventCircularPool {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BaseCircularPool_0();
         this.OBJECT_ARRAY = new StaticArray<Object | null>(max_);
-        this.circularIndexUtil = CircularIndexUtil.createInstance(max_); if (JThrowable.pending !== null) return this;
+        { const jt = CircularIndexUtil.createInstance(max_); if (JThrowable.pending !== null) return this; this.circularIndexUtil = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     initAllBinaryEventCircularPool(allBinaryEventObjectFactoryInterface: AllBinaryEventObjectFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.circularIndexUtil!.setIndex(0); if (JThrowable.pending !== null) return;
         let size: i32 = this.circularIndexUtil!.getSize(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
-            this.OBJECT_ARRAY![index] = allBinaryEventObjectFactoryInterface!.getInstance(); if (JThrowable.pending !== null) return;
+            JArrays.put(this.OBJECT_ARRAY, index, allBinaryEventObjectFactoryInterface!.getInstance()); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

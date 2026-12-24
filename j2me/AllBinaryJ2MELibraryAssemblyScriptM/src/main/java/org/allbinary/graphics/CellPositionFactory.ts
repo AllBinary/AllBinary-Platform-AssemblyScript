@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (CellPositionFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); CellPositionFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CellPositionFactory.jclinitDone = true;
         CellPositionFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -64,6 +67,7 @@
     
 
     jinit_CellPositionFactory_0(): CellPositionFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CellPositionFactory();
         return this;
@@ -71,6 +75,7 @@
     
 
     init(columns: i32, rows: i32): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         stringBuffer!.append("Init: columns: "); if (JThrowable.pending !== null) return;
@@ -90,12 +95,13 @@
     
 
     getInstanceColRow(i_column: i32, i_row: i32): CellPosition | null {
+        if (JThrowable.pending !== null) return null;
         do {
-            return this.cellPositionArray![i_column]![i_row];
-        } while (false); if (JThrowable.pending != null) {
+            { const jrv = JArrays.getn(JArrays.getn(this.cellPositionArray, i_column), i_row); if (JThrowable.pending !== null) break; return jrv; }
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return null;
-            this.logUtil!.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("columns: ")!.appendint(this.getColumns())!.append(" rows: ")!.appendint(this.getRows())!.append(" col: ")!.appendint(i_column)!.append(" row: ")!.appendint(i_row)), this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
+            this.logUtil!.put(JObject.jtoString(jnp(jnp(jnp(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append("columns: ")).appendint(this.getColumns())).append(" rows: ")).appendint(this.getRows())).append(" col: ")).appendint(i_column)).append(" row: ")).appendint(i_row)), this, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return null;
             return this.NONE;
         } if (JThrowable.pending !== null) return null;
         return null;
@@ -103,10 +109,11 @@
     
 
     createInstance(i_column: i32, i_row: i32): CellPosition | null {
-        let cellPositionCanBeNull: CellPosition | null = this.cellPositionArray![i_column]![i_row];
+        if (JThrowable.pending !== null) return null;
+        let cellPositionCanBeNull: CellPosition | null = JArrays.get(JArrays.get(this.cellPositionArray, i_column), i_row); if (JThrowable.pending !== null) return null;
         if (cellPositionCanBeNull == null) {
-            cellPositionCanBeNull = new CellPosition().jinit_CellPosition_4(i_column, i_row, this.columns, this.rows); if (JThrowable.pending !== null) return null;
-            this.cellPositionArray![i_column]![i_row] = cellPositionCanBeNull;
+            { const jt = new CellPosition().jinit_CellPosition_4(i_column, i_row, this.columns, this.rows); if (JThrowable.pending !== null) return null; cellPositionCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
+            JArrays.put(JArrays.get(this.cellPositionArray, i_column), i_row, cellPositionCanBeNull); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return cellPositionCanBeNull;
     }

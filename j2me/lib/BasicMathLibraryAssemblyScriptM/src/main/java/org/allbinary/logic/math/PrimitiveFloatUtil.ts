@@ -23,6 +23,7 @@
     
 
     jinit_PrimitiveFloatUtil_0(): PrimitiveFloatUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

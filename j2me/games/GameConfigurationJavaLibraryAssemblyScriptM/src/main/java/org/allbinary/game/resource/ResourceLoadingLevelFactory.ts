@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ResourceLoadingLevelFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ResourceLoadingLevelFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ResourceLoadingLevelFactory.jclinitDone = true;
         ResourceLoadingLevelFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -71,9 +74,10 @@
     
 
     getLevelString(level: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < this.RESOURCE_LOADING_LEVEL_ARRAY!.length; index++) {
-            if (level == this.RESOURCE_LOADING_LEVEL_ARRAY![index]!.getLevel()) {
-                return this.RESOURCE_LOADING_LEVEL_ARRAY![index]!.getName();
+            if (level == jnp(JArrays.get(this.RESOURCE_LOADING_LEVEL_ARRAY, index)).getLevel()) { if (JThrowable.pending !== null) return null;
+                return jnp(JArrays.get(this.RESOURCE_LOADING_LEVEL_ARRAY, index)).getName();
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return JInteger.toString1(level);

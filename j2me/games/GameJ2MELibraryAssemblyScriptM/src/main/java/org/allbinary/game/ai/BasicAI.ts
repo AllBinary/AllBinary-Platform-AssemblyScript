@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (BasicAI.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicAI.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicAI.jclinitDone = true;
         BasicAI.jclinit_AI_VISITOR(); if (JThrowable.pending !== null) return;
         BasicAI.jclinit_ID(); if (JThrowable.pending !== null) return;
@@ -51,7 +54,7 @@
         BasicAI.jv_AI_VISITOR = value;
     }
     static jclinit_AI_VISITOR(): void {
-        BasicAI.jv_AI_VISITOR = SmallIntegerSingletonFactory.getInstance()!.getAt(2);
+        BasicAI.jv_AI_VISITOR = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(2);
     }
     @lazy static jv_ID: JInteger | null = null;
     static get ID(): JInteger | null {
@@ -63,7 +66,7 @@
         BasicAI.jv_ID = value;
     }
     static jclinit_ID(): void {
-        BasicAI.jv_ID = SmallIntegerSingletonFactory.getInstance()!.getAt(1);
+        BasicAI.jv_ID = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getAt(1);
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -83,6 +86,7 @@
     
 
     jinit_BasicAI_2(ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): BasicAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ArtificialIntelligence_0();
         this.jfields_BasicAI();
         this.ownerLayerInterface = ownerLayerInterface;
@@ -92,11 +96,13 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     processKeyAI(key: i32): void {
+        if (JThrowable.pending !== null) return;
         if (key != -1) {
             this.gameInput!.add(this.gameKeyEventFactory!.getInstanceForKey(this, key)); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -104,6 +110,7 @@
     
 
     setLastKey(lastKey: i32): void {
+        if (JThrowable.pending !== null) return;
         this.lastKey = lastKey;
     }
     
@@ -124,13 +131,15 @@
     
 
     getName(): string | null {
-        return JObject.jclassOf(this)!.getName();
+        if (JThrowable.pending !== null) return null;
+        return jnp(JObject.jclassOf(this)).getName();
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.NEW_LINE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).NEW_LINE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(this.getName()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" LastKey: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(CanvasUtil.getKeyName(this.getLastKey())); if (JThrowable.pending !== null) return null;

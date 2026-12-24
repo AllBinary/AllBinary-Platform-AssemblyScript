@@ -31,6 +31,7 @@
     
 
     jinit_ThirdPartyStore_1(name: string | null): ThirdPartyStore {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_ThirdPartyStore();
         this.name = name;
@@ -48,6 +49,7 @@
     
 
     setAuthorized(authorized: bool): void {
+        if (JThrowable.pending !== null) return;
         this.authorized = authorized;
     }
     

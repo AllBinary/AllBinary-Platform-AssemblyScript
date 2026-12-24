@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (OpenGLFeatureFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLFeatureFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLFeatureFactory.jclinitDone = true;
         OpenGLFeatureFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -95,6 +98,7 @@
     
 
     jinit_OpenGLFeatureFactory_0(): OpenGLFeatureFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_OpenGLFeatureFactory();
         return this;

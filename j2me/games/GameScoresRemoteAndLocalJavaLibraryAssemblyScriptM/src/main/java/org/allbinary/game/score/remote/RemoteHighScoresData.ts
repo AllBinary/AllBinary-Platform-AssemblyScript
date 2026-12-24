@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (RemoteHighScoresData.jclinitDone) return;
+        const jsaved = JThrowable.take(); RemoteHighScoresData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         RemoteHighScoresData.jclinitDone = true;
         RemoteHighScoresData.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }

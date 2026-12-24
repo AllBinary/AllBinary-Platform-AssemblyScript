@@ -32,6 +32,7 @@
     
 
     jinit_CachePolicy_3(name: string | null, maxTime: i64, maxSize: i64): CachePolicy {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CachePolicy();
         this.name = name;
@@ -47,6 +48,7 @@
     
 
     setMaxTime(maxTime: i64): void {
+        if (JThrowable.pending !== null) return;
         this.maxTime = maxTime;
     }
     
@@ -57,6 +59,7 @@
     
 
     setMaxSize(maxSize: i64): void {
+        if (JThrowable.pending !== null) return;
         this.maxSize = maxSize;
     }
     

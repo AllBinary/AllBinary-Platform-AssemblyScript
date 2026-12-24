@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (InstallerInfo.jclinitDone) return;
+        const jsaved = JThrowable.take(); InstallerInfo.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InstallerInfo.jclinitDone = true;
         InstallerInfo.jclinit_instance(); if (JThrowable.pending !== null) return;
         InstallerInfo.jclinit_PACKAGE(); if (JThrowable.pending !== null) return;
@@ -69,7 +72,7 @@
         InstallerInfo.jv_PACKAGE = value;
     }
     static jclinit_PACKAGE(): void {
-        InstallerInfo.jv_PACKAGE = PATH_GLOBALS.getInstance()!.INIT_PATH;
+        InstallerInfo.jv_PACKAGE = jnp<PATH_GLOBALS | null>(PATH_GLOBALS.getInstance()).INIT_PATH;
     }
     @lazy static jv_userName: string | null = null;
     static get userName(): string | null {
@@ -81,7 +84,7 @@
         InstallerInfo.jv_userName = value;
     }
     static jclinit_userName(): void {
-        InstallerInfo.jv_userName = StringUtil.getInstance()!.EMPTY_STRING;
+        InstallerInfo.jv_userName = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     @lazy static jv_password: string | null = null;
     static get password(): string | null {
@@ -93,7 +96,7 @@
         InstallerInfo.jv_password = value;
     }
     static jclinit_password(): void {
-        InstallerInfo.jv_password = StringUtil.getInstance()!.EMPTY_STRING;
+        InstallerInfo.jv_password = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     @lazy static jv_hasRead: bool = false;
     static get hasRead(): bool {
@@ -115,6 +118,7 @@
     
 
     jinit_InstallerInfo_0(): InstallerInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InstallerInfo();
         return this;
@@ -122,19 +126,20 @@
     
 
     write(): void {
+        if (JThrowable.pending !== null) return;
         let FILEABPATH: AbPath | null = new AbPath().jinit_AbPath_2(jstr(URLGLOBALS.getMainPath()) + jstr(InstallerInfo.PACKAGE), InstallerInfo.INITFILENAME); if (JThrowable.pending !== null) return;
         do {
             let newFile: AbFile | null = AbFile.createAbFileFromAbPath(FILEABPATH); if (JThrowable.pending !== null) break;
-            newFile!.createNewFile(); if (JThrowable.pending !== null) break;
-            let dataOutputStream: AbDataOutputStream | null = DataOutputStreamFactory.getInstance()!.getInstanceForAbFile(newFile); if (JThrowable.pending !== null) break;
-            let cryptedUserName: StaticArray<i8> | null = JString.getBytes0(new WeakCrypt().jinit_WeakCrypt_1(1)!.encrypt(this.getUserName())); if (JThrowable.pending !== null) break;
-            let cryptedPassword: StaticArray<i8> | null = JString.getBytes0(new WeakCrypt().jinit_WeakCrypt_1(2)!.encrypt(this.getPassword())); if (JThrowable.pending !== null) break;
-            dataOutputStream!.writeUTF(DatabaseEncoder.encode(cryptedUserName)); if (JThrowable.pending !== null) break;
-            dataOutputStream!.writeUTF(DatabaseEncoder.encode(cryptedPassword)); if (JThrowable.pending !== null) break;
-            InstallerInfo.hasRead = false;
-        } while (false); if (JThrowable.pending != null) {
+            jnn(newFile).createNewFile(); if (JThrowable.pending !== null) break;
+            let dataOutputStream: AbDataOutputStream | null = jnn(DataOutputStreamFactory.getInstance()).getInstanceForAbFile(newFile); if (JThrowable.pending !== null) break;
+            let cryptedUserName: StaticArray<i8> | null = JString.getBytes0(jsnn(jnn(new WeakCrypt().jinit_WeakCrypt_1(1)).encrypt(this.getUserName()))); if (JThrowable.pending !== null) break;
+            let cryptedPassword: StaticArray<i8> | null = JString.getBytes0(jsnn(jnn(new WeakCrypt().jinit_WeakCrypt_1(2)).encrypt(this.getPassword()))); if (JThrowable.pending !== null) break;
+            { const jarg1 = DatabaseEncoder.encode(cryptedUserName); if (JThrowable.pending !== null) break; jnn(dataOutputStream).writeUTF(jarg1); } if (JThrowable.pending !== null) break;
+            { const jarg1 = DatabaseEncoder.encode(cryptedPassword); if (JThrowable.pending !== null) break; jnn(dataOutputStream).writeUTF(jarg1); } if (JThrowable.pending !== null) break;
+            InstallerInfo.hasRead = false; if (JThrowable.pending !== null) break;
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).PRELOADERERROR)) { if (JThrowable.pending !== null) return;
                 this.logUtil!.putF("Failed", this, "write"); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             { JThrowable.raise(e); return; }
@@ -143,24 +148,25 @@
     
 
     read(): void {
+        if (JThrowable.pending !== null) return;
         let FILEABPATH: AbPath | null = new AbPath().jinit_AbPath_2(jstr(URLGLOBALS.getMainPath()) + jstr(InstallerInfo.PACKAGE), InstallerInfo.INITFILENAME); if (JThrowable.pending !== null) return;
         do {
             let file: AbFile | null = AbFile.createAbFileFromAbPath(FILEABPATH); if (JThrowable.pending !== null) break;
-            if (file!.isFile()) {
+            if (jnn(file).isFile()) { if (JThrowable.pending !== null) break;
                 let iFile: AbFileLocalInputStream | null = new AbFileLocalInputStream().jinit_AbFileLocalInputStream_1(file); if (JThrowable.pending !== null) break;
                 let iData: AbDataInputStream | null = new AbDataInputStream().jinit_AbDataInputStream_1(iFile); if (JThrowable.pending !== null) break;
-                let decryptedUserName: string | null = JString.new1(DatabaseEncoder.decode(iData!.readUTF())); if (JThrowable.pending !== null) break;
-                let decryptedPassword: string | null = JString.new1(DatabaseEncoder.decode(iData!.readUTF())); if (JThrowable.pending !== null) break;
-                this.setUserName(new WeakCrypt().jinit_WeakCrypt_1(1)!.decrypt(decryptedUserName)); if (JThrowable.pending !== null) break;
-                this.setPassword(new WeakCrypt().jinit_WeakCrypt_1(2)!.decrypt(decryptedPassword)); if (JThrowable.pending !== null) break;
-            } else {
-                if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADER)) {
-                    this.logUtil!.putF(jstr("Not a File - Failed Loading: ") + jstr(JObject.jtoString(FILEABPATH)), this, "read"); if (JThrowable.pending !== null) break;
+                let decryptedUserName: string | null = JString.new1(DatabaseEncoder.decode(jnn(iData).readUTF())); if (JThrowable.pending !== null) break;
+                let decryptedPassword: string | null = JString.new1(DatabaseEncoder.decode(jnn(iData).readUTF())); if (JThrowable.pending !== null) break;
+                this.setUserName(jnn(new WeakCrypt().jinit_WeakCrypt_1(1)).decrypt(decryptedUserName)); if (JThrowable.pending !== null) break;
+                this.setPassword(jnn(new WeakCrypt().jinit_WeakCrypt_1(2)).decrypt(decryptedPassword)); if (JThrowable.pending !== null) break;
+            } else { if (JThrowable.pending !== null) break;
+                if (jnn(LogConfigTypes.LOGGING).contains(jnn(LogConfigTypeFactory.getInstance()).PRELOADER)) { if (JThrowable.pending !== null) break;
+                    { const jarg1 = jstr("Not a File - Failed Loading: ") + jstr(JObject.jtoString(FILEABPATH)); if (JThrowable.pending !== null) break; jnn(this.logUtil).putF(jarg1, this, "read"); } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADERERROR)) {
+            if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).PRELOADERERROR)) { if (JThrowable.pending !== null) return;
                 this.logUtil!.putF("Failed", this, "read"); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -168,26 +174,30 @@
     
 
     static setHasRead(value: bool): void {
+        if (JThrowable.pending !== null) return;
         InstallerInfo.hasRead = value;
     }
     
 
     setUserName(userName: string | null): void {
+        if (JThrowable.pending !== null) return;
         InstallerInfo.userName = userName;
     }
     
 
     setPassword(password: string | null): void {
+        if (JThrowable.pending !== null) return;
         InstallerInfo.password = password;
     }
     
 
     updateIfNeeded(): void {
+        if (JThrowable.pending !== null) return;
         if (!InstallerInfo.hasRead) {
             InstallerInfo.hasRead = true;
             this.read(); if (JThrowable.pending !== null) return;
             if (InstallerInfo.userName == null || InstallerInfo.password == null) {
-                if (LogConfigTypes.LOGGING!.contains(LogConfigTypeFactory.getInstance()!.PRELOADER)) {
+                if (LogConfigTypes.LOGGING!.contains(jnp<LogConfigTypeFactory | null>(LogConfigTypeFactory.getInstance()).PRELOADER)) { if (JThrowable.pending !== null) return;
                     this.logUtil!.putF("Failed", this, "updateIfNeeded"); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -196,20 +206,23 @@
     
 
     getUserName(): string | null {
+        if (JThrowable.pending !== null) return null;
         this.updateIfNeeded(); if (JThrowable.pending !== null) return null;
         return InstallerInfo.userName;
     }
     
 
     getPassword(): string | null {
+        if (JThrowable.pending !== null) return null;
         this.updateIfNeeded(); if (JThrowable.pending !== null) return null;
         return InstallerInfo.password;
     }
     
 
     isValid(userName: string | null, password: string | null): bool {
+        if (JThrowable.pending !== null) return false;
         this.updateIfNeeded(); if (JThrowable.pending !== null) return false;
-        if (InstallerInfo.userName != null && JString.compareTo1(InstallerInfo.userName, userName) == 0 && InstallerInfo.password != null && JString.compareTo1(InstallerInfo.password, password) == 0) {
+        if (InstallerInfo.userName != null && JString.compareTo1(InstallerInfo.userName, userName) == 0 && InstallerInfo.password != null && JString.compareTo1(InstallerInfo.password, password) == 0) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;

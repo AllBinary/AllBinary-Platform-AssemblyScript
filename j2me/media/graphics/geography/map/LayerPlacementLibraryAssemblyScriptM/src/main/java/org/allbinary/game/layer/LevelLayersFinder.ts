@@ -32,6 +32,9 @@
 
     static jclinit(): void {
         if (LevelLayersFinder.jclinitDone) return;
+        const jsaved = JThrowable.take(); LevelLayersFinder.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LevelLayersFinder.jclinitDone = true;
         LevelLayersFinder.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -66,17 +69,18 @@
     
 
     get(hashtable: ABHashtable | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let smallIntegerSingletonFactory: SmallIntegerSingletonFactory | null = SmallIntegerSingletonFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
         let enumeration: JEnumeration | null = changetype<JEnumeration | null>(hashtable!.keys()); if (JThrowable.pending !== null) return null;
         let layerHashtableCanBeNull: ABHashtable | null = null;
         let integerCanBeNull: JInteger | null = null;
         let cachedIntegerCanBeNull: JInteger | null = null;
-        while (this.enumerationUtil!.hasMoreElements(enumeration)) {
-            layerHashtableCanBeNull = changetype<ABHashtable | null>(hashtable!.get(changetype<Object | null>(this.enumerationUtil!.nextElement(enumeration)))); if (JThrowable.pending !== null) return null;
-            integerCanBeNull = changetype<JInteger | null>(layerHashtableCanBeNull!.get(changetype<Object | null>(Layer.ID))); if (JThrowable.pending !== null) return null;
-            cachedIntegerCanBeNull = smallIntegerSingletonFactory!.getAt(integerCanBeNull!.intValue()); if (JThrowable.pending !== null) return null;
-            if (!list!.contains(cachedIntegerCanBeNull)) {
+        while ((this.enumerationUtil!.hasMoreElements(enumeration)) && JThrowable.pending === null) {
+            { const jt = changetype<ABHashtable | null>(hashtable!.get(changetype<Object | null>(this.enumerationUtil!.nextElement(enumeration)))); if (JThrowable.pending !== null) return null; layerHashtableCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = changetype<JInteger | null>(layerHashtableCanBeNull!.get(changetype<Object | null>(Layer.ID))); if (JThrowable.pending !== null) return null; integerCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = smallIntegerSingletonFactory!.getAt(integerCanBeNull!.intValue()); if (JThrowable.pending !== null) return null; cachedIntegerCanBeNull = jt; }; if (JThrowable.pending !== null) return null;
+            if (!list!.contains(cachedIntegerCanBeNull)) { if (JThrowable.pending !== null) return null;
                 list!.add(cachedIntegerCanBeNull); if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;

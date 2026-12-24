@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (MediaTypeData.jclinitDone) return;
+        const jsaved = JThrowable.take(); MediaTypeData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MediaTypeData.jclinitDone = true;
         MediaTypeData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_MediaTypeData_0(): MediaTypeData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MediaTypeData();
         return this;

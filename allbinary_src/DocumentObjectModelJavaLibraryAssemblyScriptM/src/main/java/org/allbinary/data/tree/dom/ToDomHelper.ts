@@ -24,14 +24,16 @@
     
 
     jinit_ToDomHelper_0(): ToDomHelper {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static convertNull(value: string | null): string | null {
+        if (JThrowable.pending !== null) return null;
         if (value == null) {
-            value = StringUtil.getInstance()!.NULL_STRING; if (JThrowable.pending !== null) return null;
+            { const jt = jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING; if (JThrowable.pending !== null) return null; value = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return value;
     }

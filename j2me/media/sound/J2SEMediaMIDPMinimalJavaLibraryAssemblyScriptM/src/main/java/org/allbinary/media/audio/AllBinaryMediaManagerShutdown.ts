@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (AllBinaryMediaManagerShutdown.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryMediaManagerShutdown.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryMediaManagerShutdown.jclinitDone = true;
         AllBinaryMediaManagerShutdown.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -50,6 +53,7 @@
     
 
     static shutdown(soundsFactoryInterface: SoundsFactoryInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let logUtil: LogUtil | null = LogUtil.getInstance(); if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
         logUtil!.putF(commonStrings!.START, AllBinaryMediaManagerShutdown.instance, "shutdown"); if (JThrowable.pending !== null) return;

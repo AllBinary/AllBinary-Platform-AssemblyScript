@@ -33,11 +33,13 @@
     
 
     getCustomMapArray(): StaticArray<StaticArray<i32> | null> | null {
-        return NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
+        if (JThrowable.pending !== null) return null;
+        return jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY_ARRAY;
     }
     
 
     getCustomType(column: i32, row: i32, currentType: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return -1;
     }
 }

@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (GeographicMapDirectionUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapDirectionUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapDirectionUtil.jclinitDone = true;
         GeographicMapDirectionUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_GeographicMapDirectionUtil_0(): GeographicMapDirectionUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GeographicMapDirectionUtil();
         return this;
@@ -68,6 +72,7 @@
     
 
     getDirectionFromCellPositionToAdjacentCellPosition(fromGeographicMapCellPosition: GeographicMapCellPosition | null, toGeographicMapCellPosition: GeographicMapCellPosition | null): Direction | null {
+        if (JThrowable.pending !== null) return null;
         let fromColumn: i32 = fromGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
         let fromRow: i32 = fromGeographicMapCellPosition!.getRow(); if (JThrowable.pending !== null) return null;
         let goColumn: i32 = toGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
@@ -91,6 +96,7 @@
     
 
     getEightDirectionFromCellPositionToAdjacentCellPosition(fromGeographicMapCellPosition: GeographicMapCellPosition | null, toGeographicMapCellPosition: GeographicMapCellPosition | null): Direction | null {
+        if (JThrowable.pending !== null) return null;
         let fromColumn: i32 = fromGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
         let fromRow: i32 = fromGeographicMapCellPosition!.getRow(); if (JThrowable.pending !== null) return null;
         let goColumn: i32 = toGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
@@ -130,6 +136,7 @@
     
 
     getDirectionFromCellPositionToCellPosition(fromGeographicMapCellPosition: GeographicMapCellPosition | null, toGeographicMapCellPosition: GeographicMapCellPosition | null): Direction | null {
+        if (JThrowable.pending !== null) return null;
         let fromColumn: i32 = fromGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
         let fromRow: i32 = fromGeographicMapCellPosition!.getRow(); if (JThrowable.pending !== null) return null;
         let goColumn: i32 = toGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
@@ -145,14 +152,15 @@
             return directionFactory!.DOWN;
         }
         let stringMaker: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
-        let string: string | null = JObject.jtoString(stringMaker!.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition))!.append(" == ")!.append(CellPosition.toStringCellPosition(toGeographicMapCellPosition))); if (JThrowable.pending !== null) return null;
+        let string: string | null = JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.append(CellPosition.toStringCellPosition(fromGeographicMapCellPosition))).append(" == ")).append(CellPosition.toStringCellPosition(toGeographicMapCellPosition))); if (JThrowable.pending !== null) return null;
         stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return null;
-        { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(stringMaker!.append("Error: ")!.append(string)))); return null; }
+        { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp<StringMaker | null>(stringMaker!.append("Error: ")).append(string)))); return null; }
         return null;
     }
     
 
     getEightDirectionFromCellPositionToCellPosition(fromGeographicMapCellPosition: GeographicMapCellPosition | null, toGeographicMapCellPosition: GeographicMapCellPosition | null): Direction | null {
+        if (JThrowable.pending !== null) return null;
         let fromColumn: i32 = fromGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;
         let fromRow: i32 = fromGeographicMapCellPosition!.getRow(); if (JThrowable.pending !== null) return null;
         let goColumn: i32 = toGeographicMapCellPosition!.getColumn(); if (JThrowable.pending !== null) return null;

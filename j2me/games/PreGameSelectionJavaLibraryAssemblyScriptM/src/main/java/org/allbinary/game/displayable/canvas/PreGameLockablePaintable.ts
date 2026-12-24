@@ -36,17 +36,19 @@
     
 
     jinit_PreGameLockablePaintable_2(paintableForm: ScrollCurrentSelectionForm | null, lockedIndex: i32): PreGameLockablePaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_LockablePaintable_1(lockedIndex);
         this.jfields_PreGameLockablePaintable();
         this.paintableForm = paintableForm;
-        this.halfWidth = GameFeatureImageCacheFactory.getInstance()!.getWithKey(LockedResources.getInstance()!.LOCKED_DEMO_GAME_FEATURE_RESOURCE)!.getWidth() / 2; if (JThrowable.pending !== null) return this;
+        { const jt = jnp(jnp<ImageCache | null>(GameFeatureImageCacheFactory.getInstance()).getWithKey(jnp<LockedResources | null>(LockedResources.getInstance()).LOCKED_DEMO_GAME_FEATURE_RESOURCE)).getWidth() / 2; if (JThrowable.pending !== null) return this; this.halfWidth = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     paint(graphics: Graphics | null, currentIndex: i32, x: i32, y: i32): void {
-        if (LockedUtil.getInstance()!.isLocked() && this.getPaintableForm()!.getSelectedIndex() >= this.getLockedIndex()) {
-            this.getAnimation()!.paintXY(graphics, this.getPaintableForm()!.getDx() - this.halfWidth, this.getPaintableForm()!.getDy() + 34); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (jnp<LockedUtil | null>(LockedUtil.getInstance()).isLocked() && jnp(this.getPaintableForm()).getSelectedIndex() >= this.getLockedIndex()) { if (JThrowable.pending !== null) return;
+            jnp(this.getAnimation()).paintXY(graphics, jnp(this.getPaintableForm()).getDx() - this.halfWidth, jnp(this.getPaintableForm()).getDy() + 34); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

@@ -38,7 +38,8 @@
     
 
     isTestingMode(): bool {
-        return InitInfo.getInstance()!.isTesting();
+        if (JThrowable.pending !== null) return false;
+        return jnp<InitInfo | null>(InitInfo.getInstance()).isTesting();
     }
     
 
@@ -48,25 +49,28 @@
     
 
     setWebappPath(path: string | null): void {
+        if (JThrowable.pending !== null) return;
         path = path;
         this.isWebappPathSet = true;
     }
     
 
     getTestHtmlPath(): string | null {
-        return InitInfo.getInstance()!.getTestHtmlPath();
+        if (JThrowable.pending !== null) return null;
+        return jnp<InitInfo | null>(InitInfo.getInstance()).getTestHtmlPath();
     }
     
 
     getMainPath(): string | null {
-        let mainPath: string | null = InitInfo.getInstance()!.getMainPath(); if (JThrowable.pending !== null) return null;
-        if (!StringValidationUtil.getInstance()!.isEmpty(mainPath)) {
+        if (JThrowable.pending !== null) return null;
+        let mainPath: string | null = jnp<InitInfo | null>(InitInfo.getInstance()).getMainPath(); if (JThrowable.pending !== null) return null;
+        if (!jnp<StringValidationUtil | null>(StringValidationUtil.getInstance()).isEmpty(mainPath)) { if (JThrowable.pending !== null) return null;
             return mainPath;
-        } else if (this.isWebappPathSet) {
+        } else { if (JThrowable.pending !== null) return null; if (this.isWebappPathSet) {
             return this.getWebappPath();
         } else {
             { JThrowable.raise(new JException().jinit_JException_1("Webapp Path is not set")); return null; }
-        } if (JThrowable.pending !== null) return null;
+        } } if (JThrowable.pending !== null) return null;
         return null;
     }
 }

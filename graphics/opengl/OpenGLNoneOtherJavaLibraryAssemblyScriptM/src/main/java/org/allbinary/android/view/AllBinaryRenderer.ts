@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AllBinaryRenderer.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryRenderer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryRenderer.jclinitDone = true;
         AllBinaryRenderer.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

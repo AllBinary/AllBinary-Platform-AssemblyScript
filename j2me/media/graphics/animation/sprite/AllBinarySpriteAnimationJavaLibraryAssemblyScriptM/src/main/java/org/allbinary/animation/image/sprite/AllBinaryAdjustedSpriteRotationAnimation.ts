@@ -34,6 +34,7 @@
     
 
     jinit_AllBinaryAdjustedSpriteRotationAnimation_5(sprite: Sprite | null, image: Image | null, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AllBinaryAdjustedSpriteRotationAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinarySpriteRotationAnimation_3(sprite, image, animationBehavior);
         this.jfields_AllBinaryAdjustedSpriteRotationAnimation();
         this.dx = dx;
@@ -43,6 +44,7 @@
     
 
     paintXY(g: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.sprite!.setPosition(x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
         this.paint(g); if (JThrowable.pending !== null) return;
     }

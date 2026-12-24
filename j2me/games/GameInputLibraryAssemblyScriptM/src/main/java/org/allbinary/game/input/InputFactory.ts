@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (InputFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); InputFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         InputFactory.jclinitDone = true;
         InputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -43,7 +46,7 @@
         InputFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        InputFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        InputFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     logUtil: LogUtil | null = null;
     commonStrings: CommonStrings | null = null;
@@ -58,45 +61,49 @@
     this.commonStrings = CommonStrings.getInstance();
     this.KEY_CODE_LABEL = "KeyCode: ";
     this.DEVICE_ID_LABEL = "DeviceId: ";
-    this.MAX = SmallIntegerSingletonFactory.getInstance()!.getMin();
+    this.MAX = jnp<SmallIntegerSingletonFactory | null>(SmallIntegerSingletonFactory.getInstance()).getMin();
     this.inputIntegerArray = new StaticArray<Input | null>(this.MAX);
     this.NO_INPUT = new Input().jinit_Input_2(0, this.commonStrings!.UNKNOWN);
     }
     
 
     static getInstance(): InputFactory | null {
-        if (InputFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            InputFactory.instance = new InputFactory().jinit_InputFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (InputFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new InputFactory().jinit_InputFactory_0(); if (JThrowable.pending !== null) return null; InputFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<InputFactory | null>(InputFactory.instance);
     }
     
 
     jinit_InputFactory_0(): InputFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InputFactory();
         let size: i32 = this.inputIntegerArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            this.inputIntegerArray![index] = this.NO_INPUT;
-        }
+            JArrays.put(this.inputIntegerArray, index, this.NO_INPUT); if (JThrowable.pending !== null) return this;
+        } if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     add(id: i32, input: Input | null): void {
-        this.inputIntegerArray![id] = input;
+        if (JThrowable.pending !== null) return;
+        JArrays.put(this.inputIntegerArray, id, input); if (JThrowable.pending !== null) return;
     }
     
 
     getInstanceById(id: i32): Input | null {
+        if (JThrowable.pending !== null) return null;
         if (id < 0) {
             id = -id;
         }
         if (id > this.inputIntegerArray!.length) {
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Warning id: ")!.appendint(id)), this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) return null;
+            this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Warning id: ")).appendint(id)), this, this.commonStrings!.GET_INSTANCE); if (JThrowable.pending !== null) return null;
             return this.NO_INPUT;
         } if (JThrowable.pending !== null) return null;
-        return this.inputIntegerArray![id];
+        return JArrays.get(this.inputIntegerArray, id);
     }
 }
 

@@ -38,6 +38,9 @@
 
     static jclinit(): void {
         if (WaypointBase.jclinitDone) return;
+        const jsaved = JThrowable.take(); WaypointBase.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         WaypointBase.jclinitDone = true;
         WaypointBase.jclinit_NULL_WAYPOINT_BASE(); if (JThrowable.pending !== null) return;
     }
@@ -65,6 +68,7 @@
     
 
     jinit_WaypointBase_1(sound: Sound | null): WaypointBase {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_WaypointBase();
         this.sound = sound;
@@ -78,6 +82,7 @@
     
 
     setAllBinaryGameLayerManager(allBinaryGameLayerManager: AllBinaryGameLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         this.allBinaryGameLayerManagerP = allBinaryGameLayerManager;
     }
     
@@ -88,29 +93,34 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     getPathFindingInfo(geographicMapCellPosition: GeographicMapCellPosition | null): PathFindingInfo | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getPathsList(geographicMapCellPosition: GeographicMapCellPosition | null, pathFindingInfo: PathFindingInfo | null, multipassState: MultipassState | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getPathsListRunnable(geographicMapCellPosition: GeographicMapCellPosition | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }
     
 
     getPathsListFromCacheOnly(geographicMapCellPosition: GeographicMapCellPosition | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return null; }
         return null;
     }

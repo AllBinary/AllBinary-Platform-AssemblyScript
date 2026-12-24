@@ -35,17 +35,20 @@
     
 
     static createAdjustedImageArrayRotationAnimationInfo(anyType: Object | null, animationBehavior: AnimationBehavior | null): AdjustedImageArrayRotationAnimation | null {
+        if (JThrowable.pending !== null) return null;
         let imageRotationAnimationInfo: ImageArrayRotationAnimationInfo | null = changetype<ImageArrayRotationAnimationInfo | null>(anyType);
         return new AdjustedImageArrayRotationAnimation().jinit_AdjustedImageArrayRotationAnimation_6(imageRotationAnimationInfo!.getImageArray(), imageRotationAnimationInfo!.getAngleInfoP(), imageRotationAnimationInfo!.getTotalAngle(), imageRotationAnimationInfo!.getDx(), imageRotationAnimationInfo!.getDy(), animationBehavior);
     }
     
 
     static createAnimation_4(imageArray: StaticArray<Image | null> | null, angleInfo: AngleInfo | null, totalAngle: i32, animationBehavior: AnimationBehavior | null): AdjustedImageArrayRotationAnimation | null {
-        return new AdjustedImageArrayRotationAnimation().jinit_AdjustedImageArrayRotationAnimation_6(imageArray, angleInfo, totalAngle, -(imageArray![0]!.getWidth() >> 2), -(imageArray![0]!.getHeight() >> 2), animationBehavior);
+        if (JThrowable.pending !== null) return null;
+        return new AdjustedImageArrayRotationAnimation().jinit_AdjustedImageArrayRotationAnimation_6(imageArray, angleInfo, totalAngle, -(jnp(JArrays.get(imageArray, 0)).getWidth() >> 2), -(jnp(JArrays.get(imageArray, 0)).getHeight() >> 2), animationBehavior);
     }
     
 
     jinit_AdjustedImageArrayRotationAnimation_6(imageArray: StaticArray<Image | null> | null, angleInfo: AngleInfo | null, totalAngle: i32, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustedImageArrayRotationAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ImageArrayRotationAnimation_4(imageArray, angleInfo, totalAngle, animationBehavior);
         this.jfields_AdjustedImageArrayRotationAnimation();
         this.init(dx, dy); if (JThrowable.pending !== null) return this;
@@ -54,17 +57,20 @@
     
 
     init(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setDx(dx); if (JThrowable.pending !== null) return;
         this.setDy(dy); if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
     
 
     setDx(dx: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
     }
     
@@ -75,6 +81,7 @@
     
 
     setDy(dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dy = dy;
     }
     

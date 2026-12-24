@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (MediaData.jclinitDone) return;
+        const jsaved = JThrowable.take(); MediaData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MediaData.jclinitDone = true;
         MediaData.jclinit_hashMap(); if (JThrowable.pending !== null) return;
     }
@@ -40,7 +43,7 @@
         MediaData.jv_hashMap = value;
     }
     static jclinit_hashMap(): void {
-        MediaData.jv_hashMap = StdUtil.getInstance()!.createHashMap();
+        MediaData.jv_hashMap = jnp<StdUtil | null>(StdUtil.getInstance()).createHashMap();
     }
     name: string | null = null;
     type: string | null = null;
@@ -54,11 +57,12 @@
     
 
     jinit_MediaData_1(a_Name: string | null): MediaData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MediaData();
         this.name = a_Name;
         this.extension = jstr(".") + jstr(this.name);
-        this.type = MediaTypeData.getInstance()!.NOT_RESIZABLE_MEDIA; if (JThrowable.pending !== null) return this;
+        { const jt = jnp<MediaTypeData | null>(MediaTypeData.getInstance()).NOT_RESIZABLE_MEDIA; if (JThrowable.pending !== null) return this; this.type = jt; }; if (JThrowable.pending !== null) return this;
         MediaData.hashMap!.put(a_Name, this); if (JThrowable.pending !== null) return this;
         return this;
     }
@@ -80,7 +84,8 @@
     
 
     isConvertableTo(mediaData: MediaData | null): bool {
-        if (this == MediaDataFactory.getInstance()!.GIF && mediaData == MediaDataFactory.getInstance()!.JPG) {
+        if (JThrowable.pending !== null) return false;
+        if (this == jnp<MediaDataFactory | null>(MediaDataFactory.getInstance()).GIF && mediaData == jnp<MediaDataFactory | null>(MediaDataFactory.getInstance()).JPG) { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -88,11 +93,13 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.getName();
     }
     
 
     static get(a_Name: string | null): MediaData | null {
+        if (JThrowable.pending !== null) return null;
         let mediaData: MediaData | null = changetype<MediaData | null>(MediaData.hashMap!.get(a_Name)); if (JThrowable.pending !== null) return null;
         if (mediaData != null) {
             return mediaData;
@@ -104,7 +111,8 @@
     
 
     static getDefault(): MediaData | null {
-        return MediaDataFactory.getInstance()!.JPG;
+        if (JThrowable.pending !== null) return null;
+        return jnp<MediaDataFactory | null>(MediaDataFactory.getInstance()).JPG;
     }
     
 

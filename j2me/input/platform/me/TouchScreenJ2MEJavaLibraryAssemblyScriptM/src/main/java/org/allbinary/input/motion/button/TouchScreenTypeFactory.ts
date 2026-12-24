@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TouchScreenTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchScreenTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchScreenTypeFactory.jclinitDone = true;
         TouchScreenTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -48,6 +51,7 @@
     
 
     jinit_TouchScreenTypeFactory_0(): TouchScreenTypeFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         let touchScreenFactory: TouchScreenFactory | null = TouchScreenFactory.getInstance(); if (JThrowable.pending !== null) return this;
         touchScreenFactory!.setTouch(true); if (JThrowable.pending !== null) return this;

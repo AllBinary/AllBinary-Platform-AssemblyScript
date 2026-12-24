@@ -29,6 +29,7 @@
     
 
     jinit_StringLocationPaintable_1(value: string | null): StringLocationPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_LocationPaintable_0();
         this.jfields_StringLocationPaintable();
         this.value = value;
@@ -37,6 +38,7 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         graphics!.drawString(this.value, x, y, 0); if (JThrowable.pending !== null) return;
     }
 }

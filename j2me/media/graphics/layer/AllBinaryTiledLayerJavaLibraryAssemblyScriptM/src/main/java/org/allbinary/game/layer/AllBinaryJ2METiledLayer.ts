@@ -37,8 +37,9 @@
     
 
     jinit_AllBinaryJ2METiledLayer_4(dataId: JInteger | null, tiledLayer: TiledLayer | null, mapTwoDArray: StaticArray<StaticArray<i32> | null> | null, debugColor: i32): AllBinaryJ2METiledLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryTiledLayer_5(dataId, tiledLayer!.getWidth(), tiledLayer!.getHeight(), tiledLayer!.getCellWidth(), tiledLayer!.getCellHeight());
-        this.jfields_AllBinaryJ2METiledLayer();
+        this.jfields_AllBinaryJ2METiledLayer(); if (JThrowable.pending !== null) return this;
         this.tiledLayerP = tiledLayer;
         this.debugColor = debugColor;
         this.setCells(mapTwoDArray); if (JThrowable.pending !== null) return this;
@@ -47,11 +48,13 @@
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.tiledLayerP!.paint(graphics); if (JThrowable.pending !== null) return;
     }
     
 
     paintDebug(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         graphics!.setFont(this.font2); if (JThrowable.pending !== null) return;
         graphics!.setColor(this.debugColor); if (JThrowable.pending !== null) return;
@@ -70,16 +73,16 @@
         for (let rowIndex: i32 = firstRow; rowIndex < totalRows; rowIndex++, y += tileHeight) {
             x = x0;
             for (let columnIndex: i32 = firstColumn; columnIndex < totalColumns; columnIndex++, x += tileWidth) {
-                tile = this.tiledLayerP!.getCell(columnIndex, rowIndex); if (JThrowable.pending !== null) return;
+                { const jt = this.tiledLayerP!.getCell(columnIndex, rowIndex); if (JThrowable.pending !== null) return; tile = jt; }; if (JThrowable.pending !== null) return;
                 if (tile < 0) {
-                    tile = this.tiledLayerP!.getAnimatedTile(tile); if (JThrowable.pending !== null) return;
+                    { const jt = this.tiledLayerP!.getAnimatedTile(tile); if (JThrowable.pending !== null) return; tile = jt; }; if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;
                 if (tile == 0) {
                     continue;
                 }
                 tile--;
                 stringMaker!.delete_(0, stringMaker!.length()); if (JThrowable.pending !== null) return;
-                graphics!.drawString(JObject.jtoString(stringMaker!.appendint(columnIndex)!.append(commonSeps!.COMMA)!.appendint(rowIndex)!.append(commonSeps!.COLON)!.appendint(tile)), x + 5, y + 10, 0); if (JThrowable.pending !== null) return;
+                graphics!.drawString(JObject.jtoString(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(jnp<StringMaker | null>(stringMaker!.appendint(columnIndex)).append(commonSeps!.COMMA)).appendint(rowIndex)).append(commonSeps!.COLON)).appendint(tile)), x + 5, y + 10, 0); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         graphics!.setFont(font); if (JThrowable.pending !== null) return;
@@ -87,12 +90,14 @@
     
 
     moveDXY(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.tiledLayerP!.move(dx, dy); if (JThrowable.pending !== null) return;
         super.moveDXY(-dx, -dy); if (JThrowable.pending !== null) return;
     }
     
 
     setPosition(x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.tiledLayerP!.setPosition(x, y); if (JThrowable.pending !== null) return;
         super.setPosition(-x, -y, z); if (JThrowable.pending !== null) return;
     }
@@ -104,36 +109,43 @@
     
 
     getCellWidth(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.tiledLayerP!.getCellWidth();
     }
     
 
     getCellHeight(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.tiledLayerP!.getCellHeight();
     }
     
 
     getCell(col: i32, row: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.tiledLayerP!.getCell(col, row);
     }
     
 
     getColumns(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.tiledLayerP!.getColumns();
     }
     
 
     getRows(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.tiledLayerP!.getRows();
     }
     
 
     setCell(col: i32, row: i32, index: i32): void {
+        if (JThrowable.pending !== null) return;
         this.tiledLayerP!.setCell(col, row, index); if (JThrowable.pending !== null) return;
     }
     
 
     getAnimatedTile(animationTileIndex: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.tiledLayerP!.getAnimatedTile(animationTileIndex);
     }
 }

@@ -25,22 +25,26 @@
     
 
     jinit_PreLogUtil_0(): PreLogUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }
     
 
     static put(specialMessage: string | null, anyType: Object | null, functionName: string | null): void {
-        PreLogUtil.putOE(specialMessage, anyType, functionName, NullUtil.getInstance()!.NULL_OBJECT); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        PreLogUtil.putOE(specialMessage, anyType, functionName, jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT); if (JThrowable.pending !== null) return;
     }
     
 
     static putOE(specialMessage: string | null, anyType: Object | null, functionName: string | null, exception: Object | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
     
 
     static putSE(specialMessage: string | null, className: string | null, functionName: string | null, exception: Object | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return; }
     }
 }

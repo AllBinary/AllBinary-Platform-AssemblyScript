@@ -39,11 +39,13 @@
     
 
     static getInstance1(point: GPoint | null): GPoint | null {
+        if (JThrowable.pending !== null) return null;
         return new GPoint().jinit_GPoint_3(point!.getX(), point!.getY(), point!.getZ());
     }
     
 
     jinit_GPoint_3(x: i32, y: i32, z: i32): GPoint {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GPoint();
         this.x = x;
@@ -84,20 +86,22 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return GPoint.toStringStatic(this.getX(), this.getY(), this.getZ());
     }
     
 
     static toStringStatic(x: i32, y: i32, z: i32): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         let positionStrings: PositionStrings | null = PositionStrings.getInstance(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(GPoint.POINT_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.X_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(x); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.Y_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(y); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(CommonSeps.getInstance()!.SPACE); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(positionStrings!.Z_LABEL); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendint(z); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);

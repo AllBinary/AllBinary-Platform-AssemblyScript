@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (HudGraphicsPosition.jclinitDone) return;
+        const jsaved = JThrowable.take(); HudGraphicsPosition.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         HudGraphicsPosition.jclinitDone = true;
         HudGraphicsPosition.jclinit_NULL_HUD_GRAPHICS_POSITION(); if (JThrowable.pending !== null) return;
     }
@@ -40,18 +43,19 @@
         HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION = value;
     }
     static jclinit_NULL_HUD_GRAPHICS_POSITION(): void {
-        HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION = new HudGraphicsPosition().jinit_HudGraphicsPosition_2(PointFactory.getInstance()!.ZERO_ZERO, 9);
+        HudGraphicsPosition.jv_NULL_HUD_GRAPHICS_POSITION = new HudGraphicsPosition().jinit_HudGraphicsPosition_2(jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO, 9);
     }
     anchor: i32 = 0;
     point: GPoint | null = null;
 
     jfields_HudGraphicsPosition(): void {
     this.anchor = 0;
-    this.point = PointFactory.getInstance()!.ZERO_ZERO;
+    this.point = jnp<PointFactory | null>(PointFactory.getInstance()).ZERO_ZERO;
     }
     
 
     jinit_HudGraphicsPosition_2(point: GPoint | null, anchor: i32): HudGraphicsPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_HudGraphicsPosition();
         this.setAnchor(anchor); if (JThrowable.pending !== null) return this;
@@ -66,6 +70,7 @@
     
 
     setAnchor(anchor: i32): void {
+        if (JThrowable.pending !== null) return;
         this.anchor = anchor;
     }
     
@@ -76,6 +81,7 @@
     
 
     setPoint(point: GPoint | null): void {
+        if (JThrowable.pending !== null) return;
         this.point = point;
     }
 }

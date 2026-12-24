@@ -35,6 +35,9 @@
 
     static jclinit(): void {
         if (AssignWaypointsUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); AssignWaypointsUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AssignWaypointsUtil.jclinitDone = true;
         AssignWaypointsUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -71,20 +74,21 @@
     
 
     set(unitLayer: UnitLayer | null, ownerAdvancedRTSGameLayer: AdvancedRTSGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         do {
-            let list: BasicArrayList | null = ownerAdvancedRTSGameLayer!.getWaypointBehavior()!.getOwnedWaypointList(); if (JThrowable.pending !== null) break;
-            let unitWaypointBehavior: UnitWaypointBehavior | null = changetype<UnitWaypointBehavior | null>(unitLayer!.getWaypointBehavior()); if (JThrowable.pending !== null) break;
-            for (let index: i32 = list!.size() - 1; index >= 0; index--) {
-                let ownedWaypointLayer: RTSLayer | null = changetype<RTSLayer | null>(list!.get(index)); if (JThrowable.pending !== null) break;
-                this.WAYPOINT_EVENT!.setRtsLayer(changetype<PathFindingLayerInterface | null>(ownedWaypointLayer)); if (JThrowable.pending !== null) break;
-                unitWaypointBehavior!.onWaypointEvent(this.WAYPOINT_EVENT); if (JThrowable.pending !== null) break;
+            let list: BasicArrayList | null = jnn(jnn(ownerAdvancedRTSGameLayer).getWaypointBehavior()).getOwnedWaypointList(); if (JThrowable.pending !== null) break;
+            let unitWaypointBehavior: UnitWaypointBehavior | null = changetype<UnitWaypointBehavior | null>(jnn(unitLayer).getWaypointBehavior()); if (JThrowable.pending !== null) break;
+            for (let index: i32 = jnn(list).size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+                let ownedWaypointLayer: RTSLayer | null = changetype<RTSLayer | null>(jnn(list).get(index)); if (JThrowable.pending !== null) break;
+                jnn(this.WAYPOINT_EVENT).setRtsLayer(changetype<PathFindingLayerInterface | null>(ownedWaypointLayer)); if (JThrowable.pending !== null) break;
+                jnn(unitWaypointBehavior).onWaypointEvent(this.WAYPOINT_EVENT); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-            let waypointLayer: PathFindingLayerInterface | null = PrimaryWaypointHelper.getInstance()!.getWaypointLayer(); if (JThrowable.pending !== null) break;
-            if (changetype<Object | null>(waypointLayer) != changetype<Object | null>(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)) {
-                this.WAYPOINT_EVENT!.setRtsLayer(waypointLayer); if (JThrowable.pending !== null) break;
-                unitWaypointBehavior!.onWaypointEvent(this.WAYPOINT_EVENT); if (JThrowable.pending !== null) break;
+            let waypointLayer: PathFindingLayerInterface | null = jnn(PrimaryWaypointHelper.getInstance()).getWaypointLayer(); if (JThrowable.pending !== null) break;
+            if (changetype<Object | null>(waypointLayer) != changetype<Object | null>(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)) { if (JThrowable.pending !== null) break;
+                jnn(this.WAYPOINT_EVENT).setRtsLayer(waypointLayer); if (JThrowable.pending !== null) break;
+                jnn(unitWaypointBehavior).onWaypointEvent(this.WAYPOINT_EVENT); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "set", e); if (JThrowable.pending !== null) return;

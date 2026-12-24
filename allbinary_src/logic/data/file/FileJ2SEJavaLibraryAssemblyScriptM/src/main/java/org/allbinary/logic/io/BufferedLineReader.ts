@@ -32,9 +32,10 @@
     
 
     jinit_BufferedLineReader_1(file: AbFile | null): BufferedLineReader {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BufferedLineReader();
-        this.tmpIn = new JBufferedReader().jinit_JBufferedReader_1(new JFileReader().jinit_JFileReader_1(AbFileNativeUtil.get(file))); if (JThrowable.pending !== null) return this;
+        { const jt = new JBufferedReader().jinit_JBufferedReader_1(new JFileReader().jinit_JFileReader_1(AbFileNativeUtil.get(file))); if (JThrowable.pending !== null) return this; this.tmpIn = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -44,11 +45,13 @@
     
 
     readLine(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.tmpIn!.readLine();
     }
     
 
     ready(): bool {
+        if (JThrowable.pending !== null) return false;
         return this.tmpIn!.ready();
     }
     

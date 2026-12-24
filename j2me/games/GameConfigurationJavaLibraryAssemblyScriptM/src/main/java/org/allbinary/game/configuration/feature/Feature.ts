@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (Feature.jclinitDone) return;
+        const jsaved = JThrowable.take(); Feature.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         Feature.jclinitDone = true;
         Feature.jclinit_hashtable(); if (JThrowable.pending !== null) return;
     }
@@ -41,7 +44,7 @@
         Feature.jv_hashtable = value;
     }
     static jclinit_hashtable(): void {
-        Feature.jv_hashtable = StdUtil.getInstance()!.createHashtable();
+        Feature.jv_hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     }
     name: string | null = null;
 
@@ -51,26 +54,30 @@
     
 
     jinit_Feature_1(name: string | null): Feature {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_Feature();
         this.name = name;
         Feature.add(name, this); if (JThrowable.pending !== null) return this;
-        ChangedGameFeatureListener.getInstance()!.add(this); if (JThrowable.pending !== null) return this;
+        jnp<ChangedGameFeatureListener | null>(ChangedGameFeatureListener.getInstance()).add(this); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     static getInstance1(name: string | null): Feature | null {
+        if (JThrowable.pending !== null) return null;
         return changetype<Feature | null>(Feature.hashtable!.get(name));
     }
     
 
     static add(name: string | null, gameFeature: Feature | null): void {
+        if (JThrowable.pending !== null) return;
         Feature.hashtable!.put(name, gameFeature); if (JThrowable.pending !== null) return;
     }
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         return this.getName();
     }
     

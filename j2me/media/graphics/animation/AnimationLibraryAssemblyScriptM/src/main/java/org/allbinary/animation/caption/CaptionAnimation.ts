@@ -40,6 +40,7 @@
     
 
     jinit_CaptionAnimation_6(animationInterface: Animation | null, overlayAnimationInterface: Animation | null, captionDx: i32, captionDy: i32, dx: i32, dy: i32): CaptionAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Animation_0();
         this.jfields_CaptionAnimation();
         this.animationInterface = animationInterface;
@@ -57,12 +58,14 @@
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintXY(graphics, x + this.captionDx, y + this.captionDy); if (JThrowable.pending !== null) return;
         this.overlayAnimationInterface!.paintXY(graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy); if (JThrowable.pending !== null) return;
     }
     
 
     paintThreedXYZ(graphics: Graphics | null, x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface!.paintThreedXYZ(graphics, x + this.captionDx, y + this.captionDy, z); if (JThrowable.pending !== null) return;
         this.overlayAnimationInterface!.paintThreedXYZ(graphics, x + this.captionDx + this.dx, y + this.captionDy + this.dy, z); if (JThrowable.pending !== null) return;
     }

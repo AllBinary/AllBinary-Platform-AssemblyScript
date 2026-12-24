@@ -32,6 +32,7 @@
     
 
     jinit_AdjustCustomTextAnimation_5(text: string | null, fontSize: i32, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustCustomTextAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CustomTextAnimation_3(text, fontSize, animationBehavior);
         this.jfields_AdjustCustomTextAnimation();
         this.dx = dx;
@@ -46,6 +47,7 @@
     
 
     setDx(dx: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
     }
     
@@ -56,11 +58,13 @@
     
 
     setDy(dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dy = dy;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
 }

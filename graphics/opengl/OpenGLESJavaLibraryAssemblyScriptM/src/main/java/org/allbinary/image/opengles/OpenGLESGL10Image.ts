@@ -36,13 +36,14 @@
     openGLESImageDraw: OpenGLESImageDraw | null = null;
 
     jfields_OpenGLESGL10Image(): void {
-    this.textureVertexFloatBuffer = JByteBuffer.allocateDirect(4 * 4 * 2)!.order(JByteOrder.nativeOrder())!.asFloatBuffer();
+    this.textureVertexFloatBuffer = jnp(jnp(JByteBuffer.allocateDirect(4 * 4 * 2)).order(JByteOrder.nativeOrder())).asFloatBuffer();
     this.realOpenGLESImageDraw = new OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1().jinit_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1_1(this);
     this.openGLESImageDraw = OpenGLESImageDraw.getInstance();
     }
     
 
     jinit_OpenGLESGL10Image_3(image: Image | null, bitmapFactory: PlatformBitmapBaseFactory | null, textureFactory: PlatformTextureBaseFactory | null): OpenGLESGL10Image {
+        if (JThrowable.pending !== null) return this;
         super.jinit_OpenGLESImage_3(image, bitmapFactory, textureFactory);
         this.jfields_OpenGLESGL10Image();
         this.initVertices(); if (JThrowable.pending !== null) return this;
@@ -51,6 +52,7 @@
     
 
     initVertices(): void {
+        if (JThrowable.pending !== null) return;
         this.textureVertexFloatBuffer!.put1((<f32>0.0)); if (JThrowable.pending !== null) return;
         this.textureVertexFloatBuffer!.put1((<f32>1.0)); if (JThrowable.pending !== null) return;
         this.textureVertexFloatBuffer!.put1((<f32>1.0)); if (JThrowable.pending !== null) return;
@@ -64,22 +66,25 @@
     
 
     set(gl: GL | null): void {
+        if (JThrowable.pending !== null) return;
         let gl10: GL10 | null = changetype<GL10 | null>(gl);
-        if (super.initTexture(gl10)) {
+        if (super.initTexture(gl10)) { if (JThrowable.pending !== null) return;
             this.textureFactory!.load(gl10, GL10_JStatics.GL_TEXTURE_2D, 0, this, 0, true); if (JThrowable.pending !== null) return;
             gl10!.glDisable(GL10_JStatics.GL_TEXTURE_2D); if (JThrowable.pending !== null) return;
             this.openGLESImageDraw = this.realOpenGLESImageDraw;
-            OpenGLLogUtil.getInstance()!.logError_2(gl10, this); if (JThrowable.pending !== null) return;
+            jnp<OpenGLLogUtil | null>(OpenGLLogUtil.getInstance()).logError_2(gl10, this); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     drawRegion(gl: GL10 | null, viewHeight: i32, x_src: f32, y_src: f32, width: f32, height: f32, x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.openGLESImageDraw!.drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z); if (JThrowable.pending !== null) return;
     }
     
 
     draw(gl: GL10 | null, x: i32, y: i32, z: i32): void {
+        if (JThrowable.pending !== null) return;
         this.openGLESImageDraw!.draw(gl, x, y, z); if (JThrowable.pending !== null) return;
     }
 }
@@ -113,40 +118,42 @@
         
 
         jinit_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1_1(jouter: OpenGLESGL10Image | null): OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1 {
+            if (JThrowable.pending !== null) return this;
             super.jinit_OpenGLESImageDraw_0();
             this.jfields_OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1();
             this.jouter = jouter;
-            this.glUtil = GLUtil.getInstance(); if (JThrowable.pending !== null) return this;
-            this.displayInfoSingleton = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return this;
+            { const jt = GLUtil.getInstance(); if (JThrowable.pending !== null) return this; this.glUtil = jt; }; if (JThrowable.pending !== null) return this;
+            { const jt = DisplayInfoSingleton.getInstance(); if (JThrowable.pending !== null) return this; this.displayInfoSingleton = jt; }; if (JThrowable.pending !== null) return this;
             this.textureVertexFloatBuffer = jouter!.textureVertexFloatBuffer;
             this.regionTextureRectangleFloatArray = new StaticArray<f32>(8);
-            this.regionTextureVertexFloatBuffer = JByteBuffer.allocateDirect(4 * 4 * 2)!.order(JByteOrder.nativeOrder())!.asFloatBuffer(); if (JThrowable.pending !== null) return this;
+            { const jt = jnp(jnp(JByteBuffer.allocateDirect(4 * 4 * 2)).order(JByteOrder.nativeOrder())).asFloatBuffer(); if (JThrowable.pending !== null) return this; this.regionTextureVertexFloatBuffer = jt; }; if (JThrowable.pending !== null) return this;
             this.regionRectangleFloatArray = StaticArray.fromArray<f32>([(<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0), (<f32>0.0)]);
-            this.regionRectangleVertexFloatBuffer = JByteBuffer.allocateDirect(4 * 4 * 3)!.order(JByteOrder.nativeOrder())!.asFloatBuffer(); if (JThrowable.pending !== null) return this;
+            { const jt = jnp(jnp(JByteBuffer.allocateDirect(4 * 4 * 3)).order(JByteOrder.nativeOrder())).asFloatBuffer(); if (JThrowable.pending !== null) return this; this.regionRectangleVertexFloatBuffer = jt; }; if (JThrowable.pending !== null) return this;
             this.openGLESImageProperties = jouter!.openGLESImageProperties;
             return this;
         }
         
 
         drawRegion(gl: GL10 | null, viewHeight: i32, x_src: f32, y_src: f32, width: f32, height: f32, x: i32, y: i32, z: i32): void {
+            if (JThrowable.pending !== null) return;
             let imageWidth: i32 = this.jouter!.getWidth(); if (JThrowable.pending !== null) return;
             let imageHeight: i32 = this.jouter!.getHeight(); if (JThrowable.pending !== null) return;
-            this.regionRectangleFloatArray![7] = (<f32>(viewHeight));
-            this.regionRectangleFloatArray![1] = this.regionRectangleFloatArray![7] - height;
-            this.regionRectangleFloatArray![3] = width;
-            this.regionRectangleFloatArray![4] = this.regionRectangleFloatArray![1];
-            this.regionRectangleFloatArray![9] = this.regionRectangleFloatArray![3];
-            this.regionRectangleFloatArray![10] = this.regionRectangleFloatArray![7];
-            this.regionTextureRectangleFloatArray![0] = x_src / (<f32>(imageWidth));
-            this.regionTextureRectangleFloatArray![1] = (y_src + height) / (<f32>(imageHeight));
-            this.regionTextureRectangleFloatArray![2] = (x_src + width) / (<f32>(imageWidth));
-            this.regionTextureRectangleFloatArray![3] = this.regionTextureRectangleFloatArray![1];
-            this.regionTextureRectangleFloatArray![4] = this.regionTextureRectangleFloatArray![0];
-            this.regionTextureRectangleFloatArray![5] = y_src / (<f32>(imageHeight));
-            this.regionTextureRectangleFloatArray![6] = this.regionTextureRectangleFloatArray![2];
-            this.regionTextureRectangleFloatArray![7] = this.regionTextureRectangleFloatArray![5];
-            let u_center: f32 = (this.regionTextureRectangleFloatArray![0] + this.regionTextureRectangleFloatArray![2]) / (<f32>2.0);
-            let v_center: f32 = (this.regionTextureRectangleFloatArray![5] + this.regionTextureRectangleFloatArray![1]) / (<f32>2.0);
+            JArrays.put(this.regionRectangleFloatArray, 7, (<f32>(viewHeight))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 1, JArrays.get(this.regionRectangleFloatArray, 7) - height); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 3, width); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 4, JArrays.get(this.regionRectangleFloatArray, 1)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 9, JArrays.get(this.regionRectangleFloatArray, 3)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 10, JArrays.get(this.regionRectangleFloatArray, 7)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 0, x_src / (<f32>(imageWidth))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 1, (y_src + height) / (<f32>(imageHeight))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 2, (x_src + width) / (<f32>(imageWidth))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 3, JArrays.get(this.regionTextureRectangleFloatArray, 1)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 4, JArrays.get(this.regionTextureRectangleFloatArray, 0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 5, y_src / (<f32>(imageHeight))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 6, JArrays.get(this.regionTextureRectangleFloatArray, 2)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 7, JArrays.get(this.regionTextureRectangleFloatArray, 5)); if (JThrowable.pending !== null) return;
+            let u_center: f32 = (JArrays.get(this.regionTextureRectangleFloatArray, 0) + JArrays.get(this.regionTextureRectangleFloatArray, 2)) / (<f32>2.0); if (JThrowable.pending !== null) return;
+            let v_center: f32 = (JArrays.get(this.regionTextureRectangleFloatArray, 5) + JArrays.get(this.regionTextureRectangleFloatArray, 1)) / (<f32>2.0); if (JThrowable.pending !== null) return;
             this.glUtil!.rotateUVs(this.regionTextureRectangleFloatArray, (<f32>(-this.openGLESImageProperties!.angle)), u_center, v_center); if (JThrowable.pending !== null) return;
             gl!.glPushMatrix(); if (JThrowable.pending !== null) return;
             let imageProcessor: OpenGLESImageProcessor | null = this.jouter!.imageProcessor;
@@ -173,22 +180,23 @@
         
 
         draw(gl: GL10 | null, x: i32, y: i32, z: i32): void {
+            if (JThrowable.pending !== null) return;
             let width: i32 = this.jouter!.getWidth(); if (JThrowable.pending !== null) return;
             let height: i32 = this.jouter!.getHeight(); if (JThrowable.pending !== null) return;
-            this.regionRectangleFloatArray![7] = (<f32>(this.displayInfoSingleton!.getLastHeight())); if (JThrowable.pending !== null) return;
-            this.regionRectangleFloatArray![1] = this.regionRectangleFloatArray![7] - (<f32>(height));
-            this.regionRectangleFloatArray![3] = (<f32>(width));
-            this.regionRectangleFloatArray![4] = this.regionRectangleFloatArray![1];
-            this.regionRectangleFloatArray![9] = this.regionRectangleFloatArray![3];
-            this.regionRectangleFloatArray![10] = this.regionRectangleFloatArray![7];
-            this.regionTextureRectangleFloatArray![0] = (<f32>0.0);
-            this.regionTextureRectangleFloatArray![1] = (<f32>1.0);
-            this.regionTextureRectangleFloatArray![2] = (<f32>1.0);
-            this.regionTextureRectangleFloatArray![3] = (<f32>1.0);
-            this.regionTextureRectangleFloatArray![4] = (<f32>0.0);
-            this.regionTextureRectangleFloatArray![5] = (<f32>0.0);
-            this.regionTextureRectangleFloatArray![6] = (<f32>1.0);
-            this.regionTextureRectangleFloatArray![7] = (<f32>0.0);
+            JArrays.put(this.regionRectangleFloatArray, 7, (<f32>(this.displayInfoSingleton!.getLastHeight()))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 1, JArrays.get(this.regionRectangleFloatArray, 7) - (<f32>(height))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 3, (<f32>(width))); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 4, JArrays.get(this.regionRectangleFloatArray, 1)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 9, JArrays.get(this.regionRectangleFloatArray, 3)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionRectangleFloatArray, 10, JArrays.get(this.regionRectangleFloatArray, 7)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 0, (<f32>0.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 1, (<f32>1.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 2, (<f32>1.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 3, (<f32>1.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 4, (<f32>0.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 5, (<f32>0.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 6, (<f32>1.0)); if (JThrowable.pending !== null) return;
+            JArrays.put(this.regionTextureRectangleFloatArray, 7, (<f32>0.0)); if (JThrowable.pending !== null) return;
             gl!.glPushMatrix(); if (JThrowable.pending !== null) return;
             this.jouter!.openGLESImageTranslate!.translate(gl, this.jouter, (<f32>(x)), (<f32>(-y))); if (JThrowable.pending !== null) return;
             let imageProcessor: OpenGLESImageProcessor | null = this.jouter!.imageProcessor;

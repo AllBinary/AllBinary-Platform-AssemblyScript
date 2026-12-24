@@ -33,6 +33,7 @@
     
 
     jinit_ArrayAI_3(artificialIntelligenceInterface: StaticArray<ArtificialIntelligenceInterface | null> | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): ArrayAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicAI_2(ownerLayerInterface, gameInput);
         this.jfields_ArrayAI();
         this.artificialIntelligenceInterfaceArray = artificialIntelligenceInterface;
@@ -41,9 +42,10 @@
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = this.artificialIntelligenceInterfaceArray!.length;
         for (let index: i32 = 0; index < size; index++) {
-            this.artificialIntelligenceInterfaceArray![index]!.processAI(allBinaryLayerManager); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.artificialIntelligenceInterfaceArray, index)).processAI(allBinaryLayerManager); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

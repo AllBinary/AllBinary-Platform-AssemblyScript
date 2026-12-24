@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (BasicWeaponPart.jclinitDone) return;
+        const jsaved = JThrowable.take(); BasicWeaponPart.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         BasicWeaponPart.jclinitDone = true;
         BasicWeaponPart.jclinit_NULL_BASIC_WEAPON_PART(); if (JThrowable.pending !== null) return;
     }
@@ -50,7 +53,7 @@
         BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART = value;
     }
     static jclinit_NULL_BASIC_WEAPON_PART(): void {
-        BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART = BasicWeaponPart.createBasicWeaponPart(NullAnimationFactory.getFactoryInstance()!.getInstance1(0));
+        BasicWeaponPart.jv_NULL_BASIC_WEAPON_PART = BasicWeaponPart.createBasicWeaponPart(jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0));
     }
     animationInterface: Animation | null = null;
     ownerLayerInterface: AllBinaryLayer | null = null;
@@ -59,7 +62,7 @@
     relativeRelationship: RelativeRelationship | null = null;
 
     jfields_BasicWeaponPart(): void {
-    this.animationInterface = NullAnimationFactory.getFactoryInstance()!.getInstance1(0);
+    this.animationInterface = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0);
     this.ownerLayerInterface = AllBinaryLayer.NULL_ALLBINARY_LAYER;
     this.weaponProperties = WeaponProperties.NULL_WEAPON_PROPERTIES;
     this.scoreableInterface = NoScoreable.getInstance();
@@ -68,11 +71,13 @@
     
 
     static createBasicWeaponPart(animationInterface: Animation | null): BasicWeaponPart | null {
+        if (JThrowable.pending !== null) return null;
         return new BasicWeaponPart().jinit_BasicWeaponPart_5(animationInterface, AllBinaryLayer.NULL_ALLBINARY_LAYER, WeaponProperties.NULL_WEAPON_PROPERTIES, NoScoreable.getInstance(), RelativeRelationship.NULL_RELATIVE_RELATIONSHIP);
     }
     
 
     jinit_BasicWeaponPart_5(animationInterface: Animation | null, sourceLayerInterface: AllBinaryLayer | null, weaponProperties: WeaponProperties | null, scoreableInterface: ScoreableInterface | null, relativeRelationship: RelativeRelationship | null): BasicWeaponPart {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BasicWeaponPart();
         this.init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship); if (JThrowable.pending !== null) return this;
@@ -82,6 +87,7 @@
     
 
     init(sourceLayerInterface: AllBinaryLayer | null, weaponProperties: WeaponProperties | null, scoreableInterface: ScoreableInterface | null, relativeRelationship: RelativeRelationship | null): void {
+        if (JThrowable.pending !== null) return;
         this.setOwnerLayerInterface(sourceLayerInterface); if (JThrowable.pending !== null) return;
         this.setWeaponProperties(weaponProperties); if (JThrowable.pending !== null) return;
         this.scoreableInterface = scoreableInterface;
@@ -90,12 +96,14 @@
     
 
     process(allbinaryLayerManager: AllBinaryLayerManager | null, angle: i16, otherAngle: i16): void {
+        if (JThrowable.pending !== null) return;
         this.processScore(allbinaryLayerManager, angle, otherAngle, this.getWeaponProperties(), this.scoreableInterface); if (JThrowable.pending !== null) return;
     }
     
 
     processScore(allbinaryLayerManager: AllBinaryLayerManager | null, angle: i16, otherAngle: i16, weaponProperties: WeaponProperties | null, scoreableInterface: ScoreableInterface | null): void {
-        { JThrowable.raise(new JException().jinit_JException_1(CommonStrings.getInstance()!.NOT_IMPLEMENTED)); return; }
+        if (JThrowable.pending !== null) return;
+        { JThrowable.raise(new JException().jinit_JException_1(jnp<CommonStrings | null>(CommonStrings.getInstance()).NOT_IMPLEMENTED)); return; }
     }
     
 
@@ -105,6 +113,7 @@
     
 
     setOwnerLayerInterface(ownerLayerInterface: AllBinaryLayer | null): void {
+        if (JThrowable.pending !== null) return;
         this.ownerLayerInterface = ownerLayerInterface;
     }
     
@@ -115,12 +124,14 @@
     
 
     setAnimationInterface(animationInterface: Animation | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface = animationInterface;
     }
     
 
     paint(graphics: Graphics | null): void {
-        let viewPosition: ViewPositionBase | null = this.getOwnerLayerInterface()!.getViewPosition(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let viewPosition: ViewPositionBase | null = jnp(this.getOwnerLayerInterface()).getViewPosition(); if (JThrowable.pending !== null) return;
         let viewX: i32 = viewPosition!.getX(); if (JThrowable.pending !== null) return;
         let viewY: i32 = viewPosition!.getY(); if (JThrowable.pending !== null) return;
         this.animationInterface!.paintXY(graphics, viewX, viewY); if (JThrowable.pending !== null) return;
@@ -137,6 +148,7 @@
     
 
     setWeaponProperties(weaponProperties: WeaponProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.weaponProperties = weaponProperties;
     }
 }

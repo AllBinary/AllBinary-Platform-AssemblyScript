@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (FREEBLISKET_PATH_GLOBALS.jclinitDone) return;
+        const jsaved = JThrowable.take(); FREEBLISKET_PATH_GLOBALS.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FREEBLISKET_PATH_GLOBALS.jclinitDone = true;
         FREEBLISKET_PATH_GLOBALS.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -58,11 +61,11 @@
     jfields_FREEBLISKET_PATH_GLOBALS(): void {
     
     
-    this.TEMPLATEPATH = jstr("template") + jstr(AbPathData.getInstance()!.SEPARATOR);
-    this.STYLEPATH = jstr(jstr(this.TEMPLATEPATH) + jstr("style")) + jstr(AbPathData.getInstance()!.SEPARATOR);
-    this.THEMEPATH = jstr(jstr(this.STYLEPATH) + jstr("theme")) + jstr(AbPathData.getInstance()!.SEPARATOR);
-    this.DBINITPATH = jstr(jstr(PATH_GLOBALS.getInstance()!.INIT_PATH) + jstr("db")) + jstr(AbPathData.getInstance()!.SEPARATOR);
-    this.LINEDATAPATH = jstr(jstr(PATH_GLOBALS.getInstance()!.INIT_PATH) + jstr("lineData")) + jstr(AbPathData.getInstance()!.SEPARATOR);
+    this.TEMPLATEPATH = jstr("template") + jstr(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR);
+    this.STYLEPATH = jstr(jstr(this.TEMPLATEPATH) + jstr("style")) + jstr(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR);
+    this.THEMEPATH = jstr(jstr(this.STYLEPATH) + jstr("theme")) + jstr(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR);
+    this.DBINITPATH = jstr(jstr(jnp<PATH_GLOBALS | null>(PATH_GLOBALS.getInstance()).INIT_PATH) + jstr("db")) + jstr(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR);
+    this.LINEDATAPATH = jstr(jstr(jnp<PATH_GLOBALS | null>(PATH_GLOBALS.getInstance()).INIT_PATH) + jstr("lineData")) + jstr(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR);
     
     
     
@@ -77,32 +80,33 @@
     
 
     jinit_FREEBLISKET_PATH_GLOBALS_0(): FREEBLISKET_PATH_GLOBALS {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_FREEBLISKET_PATH_GLOBALS();
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return this;
         stringBuffer!.append("install"); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR); if (JThrowable.pending !== null) return this;
-        this.INSTALLPATH = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this; this.INSTALLPATH = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(PATH_GLOBALS.getInstance()!.INIT_PATH); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(jnp<PATH_GLOBALS | null>(PATH_GLOBALS.getInstance()).INIT_PATH); if (JThrowable.pending !== null) return this;
         stringBuffer!.append("views"); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR); if (JThrowable.pending !== null) return this;
-        this.XSLPATH = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this; this.XSLPATH = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.XSLPATH); if (JThrowable.pending !== null) return this;
         stringBuffer!.append("configuration"); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR); if (JThrowable.pending !== null) return this;
-        this.CONFIGURATIONPATH = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this; this.CONFIGURATIONPATH = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.CONFIGURATIONPATH); if (JThrowable.pending !== null) return this;
         stringBuffer!.append("user"); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR); if (JThrowable.pending !== null) return this;
-        this.USERCONFIGURATIONPATH = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this; this.USERCONFIGURATIONPATH = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
         stringBuffer!.append(this.CONFIGURATIONPATH); if (JThrowable.pending !== null) return this;
         stringBuffer!.append("context"); if (JThrowable.pending !== null) return this;
-        stringBuffer!.append(AbPathData.getInstance()!.SEPARATOR); if (JThrowable.pending !== null) return this;
-        this.CONTEXTCONFIGURATIONPATH = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this;
+        stringBuffer!.append(jnp<AbPathData | null>(AbPathData.getInstance()).SEPARATOR); if (JThrowable.pending !== null) return this;
+        { const jt = JObject.jtoString(stringBuffer); if (JThrowable.pending !== null) return this; this.CONTEXTCONFIGURATIONPATH = jt; }; if (JThrowable.pending !== null) return this;
         stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return this;
         return this;
     }

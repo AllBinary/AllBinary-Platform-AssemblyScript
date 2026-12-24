@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (AllMotionRecognizer.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllMotionRecognizer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllMotionRecognizer.jclinitDone = true;
         AllMotionRecognizer.jclinit_index(); if (JThrowable.pending !== null) return;
         AllMotionRecognizer.jclinit_pointCircularPool(); if (JThrowable.pending !== null) return;
@@ -78,17 +81,19 @@
     
 
     jinit_AllMotionRecognizer_0(): AllMotionRecognizer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_MotionRecognizer_0();
         this.jfields_AllMotionRecognizer();
         this.id = AllMotionRecognizer.index++;
-        this.motionGestureRecognizer = new MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id); if (JThrowable.pending !== null) return this;
-        this.touchButtonRecognizer = new TouchButtonRecognizer().jinit_TouchButtonRecognizer_0(); if (JThrowable.pending !== null) return this;
+        { const jt = new MotionGestureRecognizer().jinit_MotionGestureRecognizer_1(this.id); if (JThrowable.pending !== null) return this; this.motionGestureRecognizer = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = new TouchButtonRecognizer().jinit_TouchButtonRecognizer_0(); if (JThrowable.pending !== null) return this; this.touchButtonRecognizer = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processStartMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
-        if (this.touchButtonRecognizer!.pressTouchButtonInput(x, y, deviceId)) {
+        if (JThrowable.pending !== null) return;
+        if (this.touchButtonRecognizer!.pressTouchButtonInput(x, y, deviceId)) { if (JThrowable.pending !== null) return;
             this.touchButtonProcessing = true;
         } if (JThrowable.pending !== null) return;
         if (!this.touchButtonProcessing) {
@@ -101,7 +106,8 @@
     
 
     processEndMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
-        if (this.touchButtonRecognizer!.releaseTouchButtonInput(x, y, deviceId)) {
+        if (JThrowable.pending !== null) return;
+        if (this.touchButtonRecognizer!.releaseTouchButtonInput(x, y, deviceId)) { if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         if (!this.touchButtonProcessing) {
             let point: CustomGPoint | null = changetype<CustomGPoint | null>(AllMotionRecognizer.pointCircularPool!.getNextInstance()); if (JThrowable.pending !== null) return;
@@ -116,6 +122,7 @@
     
 
     processDraggedMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         if (this.touchButtonProcessing) {
             this.touchButtonRecognizer!.pressTouchButtonInput(x, y, deviceId); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -129,6 +136,7 @@
     
 
     processMovedMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         if (x != this.lastX || y != this.lastY) {
             this.lastX = x;
             this.lastY = y;
@@ -141,6 +149,7 @@
     
 
     processScrolledMotionEvent(x: i32, y: i32, deviceId: i32, modifiers: i32): void {
+        if (JThrowable.pending !== null) return;
         let point: CustomGPoint | null = changetype<CustomGPoint | null>(AllMotionRecognizer.pointCircularPool!.getNextInstance()); if (JThrowable.pending !== null) return;
         point!.setX(x); if (JThrowable.pending !== null) return;
         point!.setY(y); if (JThrowable.pending !== null) return;

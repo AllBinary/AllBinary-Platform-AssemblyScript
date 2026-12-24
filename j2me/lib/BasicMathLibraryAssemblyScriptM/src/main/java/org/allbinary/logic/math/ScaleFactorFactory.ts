@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ScaleFactorFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScaleFactorFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScaleFactorFactory.jclinitDone = true;
         ScaleFactorFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

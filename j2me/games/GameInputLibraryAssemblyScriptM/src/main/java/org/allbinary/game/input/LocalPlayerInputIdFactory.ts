@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (LocalPlayerInputIdFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); LocalPlayerInputIdFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LocalPlayerInputIdFactory.jclinitDone = true;
         LocalPlayerInputIdFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -63,11 +66,12 @@
     
 
     jinit_LocalPlayerInputIdFactory_0(): LocalPlayerInputIdFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LocalPlayerInputIdFactory();
         for (let index: i32 = this.deviceIdToplayerId!.length - 1; index >= 0; index--) {
-            this.deviceIdToplayerId![index] = -1;
-        }
+            JArrays.put(this.deviceIdToplayerId, index, -1); if (JThrowable.pending !== null) return this;
+        } if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -78,63 +82,67 @@
     
 
     getDeviceId(playerInputId: i32): i32 {
-        return this.playerIdToDeviceId![playerInputId];
+        return JArrays.get(this.playerIdToDeviceId, playerInputId);
     }
     
 
     getPlayerForDevice(deviceId: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         let index: i32 = 0;
         if (deviceId < this.MAX_FAST_DEVICEID) {
-            let playerInputId: i32 = this.deviceIdToplayerId![deviceId];
+            let playerInputId: i32 = JArrays.get(this.deviceIdToplayerId, deviceId); if (JThrowable.pending !== null) return 0;
             if (playerInputId != -1) {
                 return playerInputId;
             }
         } else {
             for (index = this.totalDevicesMapped - 1; index >= 0; index--) {
-                if (this.playerIdToDeviceId![index] == deviceId) {
+                if (JArrays.get(this.playerIdToDeviceId, index) == deviceId) { if (JThrowable.pending !== null) return 0;
                     return index;
-                }
-            }
-        }
+                } if (JThrowable.pending !== null) return 0;
+            } if (JThrowable.pending !== null) return 0;
+        } if (JThrowable.pending !== null) return 0;
         index = this.totalDevicesMapped;
         if (deviceId < this.MAX_FAST_DEVICEID) {
-            this.deviceIdToplayerId![deviceId] = index;
+            JArrays.put(this.deviceIdToplayerId, deviceId, index); if (JThrowable.pending !== null) return 0;
         } else {
-            this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Added DeviceId: ")!.appendint(deviceId)!.append(" beyond fast Id list")), this, "getPlayerForDevice"); if (JThrowable.pending !== null) return 0;
+            this.logUtil!.putF(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append("Added DeviceId: ")).appendint(deviceId)).append(" beyond fast Id list")), this, "getPlayerForDevice"); if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
-        this.playerIdToDeviceId![index] = deviceId;
-        AnalogLocationInputFactory.getInstance()!.addPlayer(this.totalDevicesMapped); if (JThrowable.pending !== null) return 0;
+        JArrays.put(this.playerIdToDeviceId, index, deviceId); if (JThrowable.pending !== null) return 0;
+        jnp<AnalogLocationInputFactory | null>(AnalogLocationInputFactory.getInstance()).addPlayer(this.totalDevicesMapped); if (JThrowable.pending !== null) return 0;
         this.totalDevicesMapped++;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Added DeviceId: ")!.appendint(deviceId)!.append(" at: ")!.appendint(index)!.append(" Total: ")!.appendint(this.totalDevicesMapped)), this, "getPlayerForDevice"); if (JThrowable.pending !== null) return 0;
+        this.logUtil!.putF(JObject.jtoString(jnp(jnp(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append("Added DeviceId: ")).appendint(deviceId)).append(" at: ")).appendint(index)).append(" Total: ")).appendint(this.totalDevicesMapped)), this, "getPlayerForDevice"); if (JThrowable.pending !== null) return 0;
         return index;
     }
     
 
     getTotalDevicesInPlay(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let total: i32 = 0;
         for (let index: i32 = this.totalDevicesMapped - 1; index >= 0; index--) {
-            if (this.playersInPlay![index] == true) {
+            if (JArrays.get(this.playersInPlay, index) == true) { if (JThrowable.pending !== null) return 0;
                 total++;
-            }
-        }
+            } if (JThrowable.pending !== null) return 0;
+        } if (JThrowable.pending !== null) return 0;
         return total;
     }
     
 
     isPlayerInPlay(playerInputId: i32): bool {
-        return this.playersInPlay![playerInputId];
+        return JArrays.get(this.playersInPlay, playerInputId);
     }
     
 
     setPlayerInPlay(playerInputId: i32): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Setting PlayerInPlay with playerInputId: ")!.appendint(playerInputId)), this, "setPlayerInPlay"); if (JThrowable.pending !== null) return;
-        this.playersInPlay![playerInputId] = true;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Setting PlayerInPlay with playerInputId: ")).appendint(playerInputId)), this, "setPlayerInPlay"); if (JThrowable.pending !== null) return;
+        JArrays.put(this.playersInPlay, playerInputId, true); if (JThrowable.pending !== null) return;
     }
     
 
     setPlayerOutOfPlay(playerInputId: i32): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Setting PlayerOutOfPlay with playerInputId: ")!.appendint(playerInputId)), this, "setPlayerOutOfPlay"); if (JThrowable.pending !== null) return;
-        this.playersInPlay![playerInputId] = false;
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Setting PlayerOutOfPlay with playerInputId: ")).appendint(playerInputId)), this, "setPlayerOutOfPlay"); if (JThrowable.pending !== null) return;
+        JArrays.put(this.playersInPlay, playerInputId, false); if (JThrowable.pending !== null) return;
     }
     
 

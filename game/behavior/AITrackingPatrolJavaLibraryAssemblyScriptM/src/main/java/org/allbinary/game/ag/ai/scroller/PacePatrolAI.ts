@@ -49,15 +49,17 @@
     
 
     jinit_PacePatrolAI_3(hashtable: ABHashtable | null, ownerLayerInterface: AllBinaryLayer | null, gameInput: GameInput | null): PacePatrolAI {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasePatrolAI_3(hashtable, ownerLayerInterface, gameInput);
         this.jfields_PacePatrolAI();
-        TrackingEventHandler.getInstance()!.addListenerInterface(this); if (JThrowable.pending !== null) return this;
-        this.trackingList = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this;
+        jnp<TrackingEventHandler | null>(TrackingEventHandler.getInstance()).addListenerInterface(this); if (JThrowable.pending !== null) return this;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return this; this.trackingList = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     processAI(allBinaryLayerManager: AllBinaryLayerManager | null): void {
+        if (JThrowable.pending !== null) return;
         this.update(); if (JThrowable.pending !== null) return;
         let direction: Direction | null = this.setFiringDirectionForTargetIfInRange(); if (JThrowable.pending !== null) return;
         let directionFactory: DirectionFactory | null = DirectionFactory.getInstance(); if (JThrowable.pending !== null) return;
@@ -84,6 +86,7 @@
     
 
     setFiringDirectionForTargetIfInRange(): Direction | null {
+        if (JThrowable.pending !== null) return null;
         let directionFactory: DirectionFactory | null = DirectionFactory.getInstance(); if (JThrowable.pending !== null) return null;
         let ownerLayerInterface: AllBinaryLayer | null = this.getOwnerLayerInterface(); if (JThrowable.pending !== null) return null;
         let direction: Direction | null = directionFactory!.NOT_BORDERED_WITH;
@@ -92,8 +95,8 @@
         let directionCompositeInterface: DirectionCompositeInterface | null = null;
         let size: i32 = this.trackingList!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
-            lastTrackingEvent = changetype<TrackingEvent | null>(this.trackingList!.get(0)); if (JThrowable.pending !== null) return null;
-            lastTrackingLayerInterface = lastTrackingEvent!.getLayerInterface(); if (JThrowable.pending !== null) return null;
+            { const jt = changetype<TrackingEvent | null>(this.trackingList!.get(0)); if (JThrowable.pending !== null) return null; lastTrackingEvent = jt; }; if (JThrowable.pending !== null) return null;
+            { const jt = lastTrackingEvent!.getLayerInterface(); if (JThrowable.pending !== null) return null; lastTrackingLayerInterface = jt; }; if (JThrowable.pending !== null) return null;
             let x: i32 = lastTrackingLayerInterface!.getXP(); if (JThrowable.pending !== null) return null;
             let y: i32 = lastTrackingLayerInterface!.getYP(); if (JThrowable.pending !== null) return null;
             let yDistance: i32 = ownerLayerInterface!.getYP() - y - ownerLayerInterface!.getHeight(); if (JThrowable.pending !== null) return null;
@@ -101,13 +104,13 @@
             let absXDistance: i32 = JMath.abs(xDistance); if (JThrowable.pending !== null) return null;
             let absYDistance: i32 = JMath.abs(yDistance); if (JThrowable.pending !== null) return null;
             if (absYDistance <= 100) {
-                if (absXDistance < this.getFiringDistance() / 2) {
-                    directionCompositeInterface = changetype<DirectionCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return null;
-                    if (xDistance < 0 && directionCompositeInterface!.getDirection() == directionFactory!.RIGHT) {
+                if (absXDistance < this.getFiringDistance() / 2) { if (JThrowable.pending !== null) return null;
+                    { const jt = changetype<DirectionCompositeInterface | null>(this.getOwnerLayerInterface()); if (JThrowable.pending !== null) return null; directionCompositeInterface = jt; }; if (JThrowable.pending !== null) return null;
+                    if (xDistance < 0 && directionCompositeInterface!.getDirection() == directionFactory!.RIGHT) { if (JThrowable.pending !== null) return null;
                         direction = directionFactory!.RIGHT;
-                    } else if (xDistance > 0 && directionCompositeInterface!.getDirection() == directionFactory!.LEFT) {
+                    } else { if (JThrowable.pending !== null) return null; if (xDistance > 0 && directionCompositeInterface!.getDirection() == directionFactory!.LEFT) { if (JThrowable.pending !== null) return null;
                         direction = directionFactory!.LEFT;
-                    } if (JThrowable.pending !== null) return null;
+                    } } if (JThrowable.pending !== null) return null;
                 } if (JThrowable.pending !== null) return null;
             } if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
@@ -120,11 +123,13 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onMovement(trackingEvent: TrackingEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.trackingList!.clear(); if (JThrowable.pending !== null) return;
         this.trackingList!.add(trackingEvent); if (JThrowable.pending !== null) return;
     }
@@ -136,6 +141,7 @@
     
 
     setFiringDistance(firingDistance: i32): void {
+        if (JThrowable.pending !== null) return;
         this.firingDistance = firingDistance;
     }
 }

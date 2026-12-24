@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (LogConfigType.jclinitDone) return;
+        const jsaved = JThrowable.take(); LogConfigType.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         LogConfigType.jclinitDone = true;
         LogConfigType.jclinit_availableLogConfigTypes(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     jinit_LogConfigType_2(name: string | null, description: string | null): LogConfigType {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_LogConfigType();
         this.name = name;
@@ -75,11 +79,13 @@
     
 
     setName(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = value;
     }
     
 
     setDescription(value: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.description = value;
     }
 }

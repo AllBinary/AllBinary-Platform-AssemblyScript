@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (ScreenCaptureNoneFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScreenCaptureNoneFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScreenCaptureNoneFactory.jclinitDone = true;
         ScreenCaptureNoneFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

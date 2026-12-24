@@ -25,6 +25,7 @@
     
 
     jinit_AllBinaryPlatformImageRotationAnimationFactory_6(image: Image | null, width: i32, height: i32, angleIncrement: i16, animationBehaviorFactory: AnimationBehaviorFactory | null, resizeCanvasForRotation: bool): AllBinaryPlatformImageRotationAnimationFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryJ2SEImageRotationAnimationFactory_6(image, width, height, angleIncrement, animationBehaviorFactory, resizeCanvasForRotation);
         return this;
     }

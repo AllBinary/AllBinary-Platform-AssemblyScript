@@ -17,6 +17,9 @@
 
     static jclinit(): void {
         if (OpenGLLogUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLLogUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLLogUtil.jclinitDone = true;
         OpenGLLogUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,19 +58,20 @@
     
 
     logError_1(gl: GL10 | null): void {
+        if (JThrowable.pending !== null) return;
         let error: i32 = gl!.glGetError(); if (JThrowable.pending !== null) return;
         if (error != GL10_JStatics.GL_NO_ERROR) {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
-            stringBuffer!.append(OpenGLStrings.getInstance()!.GL_ERROR_LABEL); if (JThrowable.pending !== null) return;
+            stringBuffer!.append(jnp<OpenGLStrings | null>(OpenGLStrings.getInstance()).GL_ERROR_LABEL); if (JThrowable.pending !== null) return;
             stringBuffer!.appendint(error); if (JThrowable.pending !== null) return;
             if (error == 1281) {
                 stringBuffer!.append(this.MAX_TEXTURE); if (JThrowable.pending !== null) return;
                 let maxTextureSize: StaticArray<i32> | null = new StaticArray<i32>(1);
                 gl!.glGetIntegerv_3(GL10_JStatics.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0); if (JThrowable.pending !== null) return;
-                stringBuffer!.appendint(maxTextureSize![0]); if (JThrowable.pending !== null) return;
+                stringBuffer!.appendint(JArrays.get(maxTextureSize, 0)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             if (error == 1280) {
-                PreLogUtil.put(JObject.jtoString(stringBuffer), this, OpenGLStrings.getInstance()!.SET); if (JThrowable.pending !== null) return;
+                PreLogUtil.put(JObject.jtoString(stringBuffer), this, jnp<OpenGLStrings | null>(OpenGLStrings.getInstance()).SET); if (JThrowable.pending !== null) return;
             } else {
                 ForcedLogUtil.log(JObject.jtoString(stringBuffer), this); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
@@ -76,16 +80,17 @@
     
 
     logError_2(gl: GL10 | null, image: Image | null): void {
+        if (JThrowable.pending !== null) return;
         let error: i32 = gl!.glGetError(); if (JThrowable.pending !== null) return;
         if (error != GL10_JStatics.GL_NO_ERROR) {
             let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
-            stringBuffer!.append(OpenGLStrings.getInstance()!.GL_ERROR_LABEL); if (JThrowable.pending !== null) return;
+            stringBuffer!.append(jnp<OpenGLStrings | null>(OpenGLStrings.getInstance()).GL_ERROR_LABEL); if (JThrowable.pending !== null) return;
             stringBuffer!.appendint(error); if (JThrowable.pending !== null) return;
             if (error == 1281) {
                 stringBuffer!.append(this.MAX_TEXTURE); if (JThrowable.pending !== null) return;
                 let maxTextureSize: StaticArray<i32> | null = new StaticArray<i32>(1);
                 gl!.glGetIntegerv_3(GL10_JStatics.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0); if (JThrowable.pending !== null) return;
-                stringBuffer!.appendint(maxTextureSize![0]); if (JThrowable.pending !== null) return;
+                stringBuffer!.appendint(JArrays.get(maxTextureSize, 0)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
             stringBuffer!.append(this.IMAGE); if (JThrowable.pending !== null) return;
             stringBuffer!.append(JObject.jtoString(image)); if (JThrowable.pending !== null) return;

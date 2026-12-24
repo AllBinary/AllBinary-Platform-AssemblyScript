@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NullOpenGLTextureProcessor.jclinitDone) return;
+        const jsaved = JThrowable.take(); NullOpenGLTextureProcessor.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NullOpenGLTextureProcessor.jclinitDone = true;
         NullOpenGLTextureProcessor.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

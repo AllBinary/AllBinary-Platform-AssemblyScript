@@ -28,8 +28,9 @@
     
 
     jinit_CompoundRotationAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray: StaticArray<AnimationInterfaceFactoryInterface | null> | null, animationBehaviorFactory: AnimationBehaviorFactory | null): CompoundRotationAnimationInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompoundAnimationInterfaceFactory_2(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory);
-        if (animationBehaviorFactory == AnimationBehaviorFactory.getInstance()) {
+        if (animationBehaviorFactory == AnimationBehaviorFactory.getInstance()) { if (JThrowable.pending !== null) return this;
             ForcedLogUtil.log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
@@ -42,6 +43,7 @@
     
 
     createAnimation(animationInterfaceArray: StaticArray<Animation | null> | null): Animation | null {
+        if (JThrowable.pending !== null) return null;
         return new CompoundRotationAnimation().jinit_CompoundRotationAnimation_2(changetype<StaticArray<RotationAnimation | null> | null>(animationInterfaceArray), this.animationBehaviorFactory!.getOrCreateInstance());
     }
 }

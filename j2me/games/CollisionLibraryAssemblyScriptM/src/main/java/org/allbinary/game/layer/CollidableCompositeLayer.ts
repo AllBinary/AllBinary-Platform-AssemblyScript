@@ -39,6 +39,9 @@
 
     static jclinit(): void {
         if (CollidableCompositeLayer.jclinitDone) return;
+        const jsaved = JThrowable.take(); CollidableCompositeLayer.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CollidableCompositeLayer.jclinitDone = true;
         CollidableCompositeLayer.jclinit_NULL_COLLIDABLE_COMPOSITE_LAYER(); if (JThrowable.pending !== null) return;
     }
@@ -52,27 +55,29 @@
         CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER = value;
     }
     static jclinit_NULL_COLLIDABLE_COMPOSITE_LAYER(): void {
-        CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil.getInstance()!.NULL_OBJECT;
+        CollidableCompositeLayer.jv_NULL_COLLIDABLE_COMPOSITE_LAYER = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     collidableInferface: CollidableBaseBehavior | null = null;
 
     jfields_CollidableCompositeLayer(): void {
-    this.collidableInferface = CollidableNeverCollideBehaviorFactory.getInstance()!.createBehavior();
+    this.collidableInferface = jnp<CollidableNeverCollideBehaviorFactory | null>(CollidableNeverCollideBehaviorFactory.getInstance()).createBehavior();
     }
     
 
     static getNullInstance(): CollidableCompositeLayer | null {
-        if (CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER = new CollidableCompositeLayer().jinit_CollidableCompositeLayer_4(StringUtil.getInstance()!.EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory.getInstance()); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new CollidableCompositeLayer().jinit_CollidableCompositeLayer_4(jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING, RectangleFactory.SINGLETON, ViewPositionBase.NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory.getInstance()); if (JThrowable.pending !== null) return null; CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<CollidableCompositeLayer | null>(CollidableCompositeLayer.NULL_COLLIDABLE_COMPOSITE_LAYER);
     }
     
 
     jinit_CollidableCompositeLayer_4(name: string | null, layerInfo: Rectangle | null, viewPosition: ViewPositionBase | null, collidableBaseBehaviorFactory: CollidableBaseBehaviorFactory | null): CollidableCompositeLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryGameLayer_3(name, layerInfo, viewPosition);
         this.jfields_CollidableCompositeLayer();
-        if (collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.getInstance()) {
+        if (collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory.getInstance()) { if (JThrowable.pending !== null) return this;
             this.setCollidableInferface(collidableBaseBehaviorFactory!.createBehavior()); if (JThrowable.pending !== null) return this;
         } if (JThrowable.pending !== null) return this;
         return this;
@@ -80,6 +85,7 @@
     
 
     getArtificialIntelligenceInterface(): ArtificialIntelligenceInterface | null {
+        if (JThrowable.pending !== null) return null;
         ForcedLogUtil.log(this.commonStrings!.NOT_IMPLEMENTED, this); if (JThrowable.pending !== null) return null;
         return ArtificialIntelligence.getInstance();
     }
@@ -91,6 +97,7 @@
     
 
     setCollidableInferface(collidableInferface: CollidableBaseBehavior | null): void {
+        if (JThrowable.pending !== null) return;
         this.collidableInferface = collidableInferface;
     }
     
@@ -101,6 +108,7 @@
     
 
     toStringAppend(stringBuffer: StringMaker | null): void {
+        if (JThrowable.pending !== null) return;
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return;
         super.toStringAppend(stringBuffer); if (JThrowable.pending !== null) return;
         stringBuffer!.append(commonSeps!.NEW_LINE); if (JThrowable.pending !== null) return;
@@ -109,6 +117,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         this.toStringAppend(stringBuffer); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);

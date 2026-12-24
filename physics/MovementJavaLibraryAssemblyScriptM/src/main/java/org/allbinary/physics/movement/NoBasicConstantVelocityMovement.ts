@@ -26,7 +26,8 @@
     
 
     jinit_NoBasicConstantVelocityMovement_0(): NoBasicConstantVelocityMovement {
-        super.jinit_BasicConstantVelocityMovement_2(BasicDecimal.ZERO_BIGDECIMAL, new BasicVelocityProperties().jinit_BasicVelocityProperties_0());
+        if (JThrowable.pending !== null) return this;
+        super.jinit_BasicConstantVelocityMovement_2(BasicDecimal.ZERO_BIGDECIMAL, new BasicVelocityProperties().jinit_BasicVelocityProperties_0()); if (JThrowable.pending !== null) return this;
         return this;
     }
     

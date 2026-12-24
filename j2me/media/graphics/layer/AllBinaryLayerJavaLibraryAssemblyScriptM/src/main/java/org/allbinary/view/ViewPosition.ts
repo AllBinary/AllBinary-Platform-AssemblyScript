@@ -29,11 +29,13 @@
     
 
     static getInstanceD(): ViewPosition | null {
+        if (JThrowable.pending !== null) return null;
         return new ViewPosition().jinit_ViewPosition_3(0, 0, 0);
     }
     
 
     jinit_ViewPosition_3(x: i32, y: i32, z: i32): ViewPosition {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ViewPositionBase_3(x, y, z);
         this.jfields_ViewPosition();
         return this;
@@ -41,36 +43,43 @@
     
 
     getX(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.allbinaryLayer!.getXP();
     }
     
 
     getY(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.allbinaryLayer!.getYP();
     }
     
 
     getZ(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.allbinaryLayer!.getZP();
     }
     
 
     getX2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getX() + this.allbinaryLayer!.getWidth();
     }
     
 
     getY2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.getY() + this.allbinaryLayer!.getHeight();
     }
     
 
     getZ2(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return (<i32>(((<i64>(this.getZ())) + this.allbinaryLayer!.getDepth())));
     }
     
 
     setAllbinaryLayer(allbinaryLayer: Object | null): void {
+        if (JThrowable.pending !== null) return;
         this.allbinaryLayer = changetype<AllBinaryLayer | null>(allbinaryLayer);
     }
 }

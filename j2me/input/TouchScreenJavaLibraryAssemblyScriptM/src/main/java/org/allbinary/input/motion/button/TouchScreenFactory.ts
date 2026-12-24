@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (TouchScreenFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); TouchScreenFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TouchScreenFactory.jclinitDone = true;
         TouchScreenFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -55,17 +58,18 @@
     this.touch = false;
     this.multiTouch = false;
     this.multiTouchDistinct = false;
-    this.touchScreenType = TouchScreenTypesFactory.getInstance()!.NOTOUCH;
+    this.touchScreenType = jnp<TouchScreenTypesFactory | null>(TouchScreenTypesFactory.getInstance()).NOTOUCH;
     }
     
 
     jinit_TouchScreenFactory_0(): TouchScreenFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TouchScreenFactory();
         do {
             this.setTouch(true); if (JThrowable.pending !== null) break;
             this.setMultiTouch(false); if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return this;
             this.logUtil!.put(commonStrings!.EXCEPTION, TouchScreenFactory.SINGLETON, commonStrings!.GET_INSTANCE, e); if (JThrowable.pending !== null) return this;
@@ -80,6 +84,7 @@
     
 
     setMultiTouch(multiTouch: bool): void {
+        if (JThrowable.pending !== null) return;
         this.multiTouch = multiTouch;
     }
     
@@ -90,6 +95,7 @@
     
 
     setTouch(touch: bool): void {
+        if (JThrowable.pending !== null) return;
         this.touch = touch;
     }
     
@@ -100,6 +106,7 @@
     
 
     setMultiTouchDistinct(multiTouchDistinct: bool): void {
+        if (JThrowable.pending !== null) return;
         this.multiTouchDistinct = multiTouchDistinct;
     }
     
@@ -110,6 +117,7 @@
     
 
     setTouchScreenType(touchScreenType: TouchScreenType | null): void {
+        if (JThrowable.pending !== null) return;
         this.touchScreenType = touchScreenType;
     }
     
@@ -120,6 +128,7 @@
     
 
     toString(): string | null {
+        if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
         stringBuffer!.append("TouchScreen: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendboolean(this.isTouch()); if (JThrowable.pending !== null) return null;
@@ -128,7 +137,7 @@
         stringBuffer!.append(" Distinct MultiTouch: "); if (JThrowable.pending !== null) return null;
         stringBuffer!.appendboolean(this.isMultiTouchDistinct()); if (JThrowable.pending !== null) return null;
         stringBuffer!.append(" TouchScreenType: "); if (JThrowable.pending !== null) return null;
-        stringBuffer!.append(StringUtil.getInstance()!.toString1(this.getTouchScreenType())); if (JThrowable.pending !== null) return null;
+        stringBuffer!.append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.getTouchScreenType())); if (JThrowable.pending !== null) return null;
         return JObject.jtoString(stringBuffer);
     }
 }

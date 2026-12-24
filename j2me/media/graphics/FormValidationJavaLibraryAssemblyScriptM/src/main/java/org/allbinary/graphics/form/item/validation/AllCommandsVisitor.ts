@@ -25,13 +25,15 @@
     
 
     jinit_AllCommandsVisitor_0(): AllCommandsVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         return this;
     }
     
 
     visit_1_Object(anyType: Object | null): Object | null {
-        return BooleanFactory.getInstance()!.TRUE;
+        if (JThrowable.pending !== null) return null;
+        return jnp<BooleanFactory | null>(BooleanFactory.getInstance()).TRUE;
     }
 }
 

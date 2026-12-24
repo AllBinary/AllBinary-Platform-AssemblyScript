@@ -34,8 +34,9 @@
     
 
     jinit_FakeLayerManager_1(gameInfo: GameInfo | null): FakeLayerManager {
-        super.jinit_AllBinaryGameLayerManager_3(BasicColorFactory.getInstance()!.BLACK, BasicColorFactory.getInstance()!.WHITE, gameInfo);
-        this.jfields_FakeLayerManager();
+        if (JThrowable.pending !== null) return this;
+        super.jinit_AllBinaryGameLayerManager_3(jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).WHITE, gameInfo);
+        this.jfields_FakeLayerManager(); if (JThrowable.pending !== null) return this;
         return this;
     }
     
@@ -46,6 +47,7 @@
     
 
     setGeographicMapInterface(geographicMapInterfaceArray: StaticArray<BasicGeographicMap | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.geographicMapInterfaceArray = geographicMapInterfaceArray;
         this.cachedGeographicMapCellTypes = new StaticArray<GeographicMapCellType | null>(this.geographicMapInterfaceArray!.length);
     }

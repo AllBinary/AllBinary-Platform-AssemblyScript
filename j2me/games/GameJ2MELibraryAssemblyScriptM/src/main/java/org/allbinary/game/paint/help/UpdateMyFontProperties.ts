@@ -31,12 +31,12 @@
     charHeight: i32 = 0;
 
     jfields_UpdateMyFontProperties(): void {
-    this.actionStringArray = StringUtil.getInstance()!.getArrayInstance();
-    this.keymappingBeginWidthArray = NullUtil.getInstance()!.NULL_INT_ARRAY;
-    this.actionStringDeltaXArray = NullUtil.getInstance()!.NULL_INT_ARRAY;
-    this.inputDeltaXArray = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
-    this.sepArray = StringUtil.getInstance()!.ONE_EMPTY_STRING_ARRAY_OF_ARRAYS;
-    this.sepWidthArray = NullUtil.getInstance()!.NULL_INT_ARRAY_ARRAY;
+    this.actionStringArray = jnp<StringUtil | null>(StringUtil.getInstance()).getArrayInstance();
+    this.keymappingBeginWidthArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY;
+    this.actionStringDeltaXArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY;
+    this.inputDeltaXArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY_ARRAY;
+    this.sepArray = jnp<StringUtil | null>(StringUtil.getInstance()).ONE_EMPTY_STRING_ARRAY_OF_ARRAYS;
+    this.sepWidthArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY_ARRAY;
     this.charHeight = 0;
     }
 

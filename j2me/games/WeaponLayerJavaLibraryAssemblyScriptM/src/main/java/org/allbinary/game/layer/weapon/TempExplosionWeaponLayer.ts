@@ -25,17 +25,19 @@
     
 
     jinit_TempExplosionWeaponLayer_6(name: string | null, movement: Movement | null, animationInterface: Animation | null, rectangle: Rectangle | null, viewPosition: ViewPositionBase | null, timeDelay: i32): TempExplosionWeaponLayer {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SimpleWeaponLayer_8(name, RemoteInfo.REMOTE_INFO, -1, movement, animationInterface, SimpleWeaponLayer.createDestroyed(), rectangle, viewPosition);
-        this.jfields_TempExplosionWeaponLayer();
+        this.jfields_TempExplosionWeaponLayer(); if (JThrowable.pending !== null) return this;
         this.timeDelayHelper!.delay = timeDelay;
         return this;
     }
     
 
     processTick(allBinaryLayerManager: AllBinaryLayerManager | null): void {
-        if (this.timeDelayHelper!.isTime(GameTickTimeDelayHelperFactory.getInstance()!.startTime)) {
-            this.getCollidableInferface()!.collide(this, this); if (JThrowable.pending !== null) return;
-            this.totalDamage = this.getInitDamage() + 1; if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        if (this.timeDelayHelper!.isTime(jnp<GameTickTimeDelayHelper | null>(GameTickTimeDelayHelperFactory.getInstance()).startTime)) { if (JThrowable.pending !== null) return;
+            jnp(this.getCollidableInferface()).collide(this, this); if (JThrowable.pending !== null) return;
+            { const jt = this.getInitDamage() + 1; if (JThrowable.pending !== null) return; this.totalDamage = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         super.processTick(allBinaryLayerManager); if (JThrowable.pending !== null) return;
     }

@@ -35,6 +35,7 @@
     
 
     jinit_ImmediateCommandFormInputProcessor_4(gameKeyEventList: BasicArrayList | null, playerInputId: i32, gameCommandCanvas: GameCommandCanvas | null, form: ScrollSelectionForm | null): ImmediateCommandFormInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CommandFormInputProcessor_4(gameKeyEventList, playerInputId, gameCommandCanvas, form);
         this.jfields_ImmediateCommandFormInputProcessor();
         this.gameCommandCanvas = gameCommandCanvas;
@@ -43,13 +44,14 @@
     
 
     onPressGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             super.onPressGameKeyEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
-            if (this.timeHelper!.isTimeTNT()) {
+            if (jnn(this.timeHelper).isTimeTNT()) { if (JThrowable.pending !== null) break;
                 this.processInputList(); if (JThrowable.pending !== null) break;
-                this.gameCommandCanvas!.repaintBehavior!.onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
+                jnn(jnn(this.gameCommandCanvas).repaintBehavior).onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.ON_PRESS_GAME_KEY, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -57,13 +59,14 @@
     
 
     onDownGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             super.onDownGameKeyEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
-            if (this.timeHelper!.isTimeTNT()) {
+            if (jnn(this.timeHelper).isTimeTNT()) { if (JThrowable.pending !== null) break;
                 this.processInputList(); if (JThrowable.pending !== null) break;
-                this.gameCommandCanvas!.repaintBehavior!.onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
+                jnn(jnn(this.gameCommandCanvas).repaintBehavior).onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.ON_DOWN_GAME_KEY, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -71,13 +74,14 @@
     
 
     onUpGameKeyEvent(gameKeyEvent: GameKeyEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             super.onUpGameKeyEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
-            if (this.timeHelper!.isTimeTNT()) {
+            if (jnn(this.timeHelper).isTimeTNT()) { if (JThrowable.pending !== null) break;
                 this.processInputList(); if (JThrowable.pending !== null) break;
-                this.gameCommandCanvas!.repaintBehavior!.onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
+                jnn(jnn(this.gameCommandCanvas).repaintBehavior).onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, this.gameInputStrings!.ON_UP_GAME_KEY, e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -85,13 +89,14 @@
     
 
     onMotionGestureEvent(motionGestureEvent: MotionGestureEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             super.onMotionGestureEvent(motionGestureEvent); if (JThrowable.pending !== null) break;
-            if (this.timeHelper!.isTimeTNT()) {
+            if (jnn(this.timeHelper).isTimeTNT()) { if (JThrowable.pending !== null) break;
                 this.processInputList(); if (JThrowable.pending !== null) break;
-                this.gameCommandCanvas!.repaintBehavior!.onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
+                jnn(jnn(this.gameCommandCanvas).repaintBehavior).onChangeRepaint(this.getCanvas()); if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             this.logUtil!.put(this.commonStrings!.EXCEPTION, this, "onMotionGestureEvent", e); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;

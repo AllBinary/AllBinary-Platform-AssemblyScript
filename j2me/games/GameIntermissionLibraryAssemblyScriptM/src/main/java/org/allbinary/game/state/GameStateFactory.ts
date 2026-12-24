@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GameStateFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameStateFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameStateFactory.jclinitDone = true;
         GameStateFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -39,7 +42,7 @@
         GameStateFactory.jv_instance = value;
     }
     static jclinit_instance(): void {
-        GameStateFactory.jv_instance = NullUtil.getInstance()!.NULL_OBJECT;
+        GameStateFactory.jv_instance = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT;
     }
     index: i32 = 0;
     NO_GAME_STATE: GameState | null = null;
@@ -57,14 +60,16 @@
     
 
     static getInstance(): GameStateFactory | null {
-        if (GameStateFactory.instance == changetype<Object | null>(NullUtil.getInstance()!.NULL_OBJECT)) {
-            GameStateFactory.instance = new GameStateFactory().jinit_GameStateFactory_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        if (GameStateFactory.instance == changetype<Object | null>(jnp<NullUtil | null>(NullUtil.getInstance()).NULL_OBJECT)) { if (JThrowable.pending !== null) return null;
+            { const jt = new GameStateFactory().jinit_GameStateFactory_0(); if (JThrowable.pending !== null) return null; GameStateFactory.instance = jt; }; if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return changetype<GameStateFactory | null>(GameStateFactory.instance);
     }
     
 
     jinit_GameStateFactory_0(): GameStateFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_GameStateFactory();
         return this;
@@ -72,6 +77,7 @@
     
 
     createGameState(name: string | null): GameState | null {
+        if (JThrowable.pending !== null) return null;
         return new GameState().jinit_GameState_2(name, this.index++);
     }
 }

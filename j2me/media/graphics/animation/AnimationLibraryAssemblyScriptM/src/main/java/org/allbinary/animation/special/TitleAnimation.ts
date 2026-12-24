@@ -58,19 +58,21 @@
     
     
     this.displayInfoSingleton = DisplayInfoSingleton.getInstance();
-    this.CLEAR_COLOR = BasicColorFactory.getInstance()!.CLEAR_COLOR;
+    this.CLEAR_COLOR = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).CLEAR_COLOR;
     }
     
 
     static createAnimation(animationInterfaceArray: StaticArray<IndexedAnimation | null> | null, basicColorArray: StaticArray<BasicColor | null> | null, dxArray: StaticArray<i32> | null, dyArray: StaticArray<i32> | null, y: i32, width: i32): TitleAnimation | null {
+        if (JThrowable.pending !== null) return null;
         return new TitleAnimation().jinit_TitleAnimation_7(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, new IndexedAnimationBehavior().jinit_IndexedAnimationBehavior_2(1, 250));
     }
     
 
     jinit_TitleAnimation_7(animationInterfaceArray: StaticArray<IndexedAnimation | null> | null, basicColorArray: StaticArray<BasicColor | null> | null, dxArray: StaticArray<i32> | null, dyArray: StaticArray<i32> | null, y: i32, width: i32, animationBehavior: AnimationBehavior | null): TitleAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SpecialAnimation_1(animationBehavior);
         this.jfields_TitleAnimation();
-        this.lastFrameStartTime = this.systemWrapper!.currentTimeMillis(); if (JThrowable.pending !== null) return this;
+        { const jt = this.systemWrapper!.currentTimeMillis(); if (JThrowable.pending !== null) return this; this.lastFrameStartTime = jt; }; if (JThrowable.pending !== null) return this;
         this.animationInterfaceArray = animationInterfaceArray;
         this.sizeP = this.animationInterfaceArray!.length;
         this.basicColorArray = basicColorArray;
@@ -84,6 +86,7 @@
     
 
     nextFrame(): void {
+        if (JThrowable.pending !== null) return;
         let currentTime: i64 = this.systemWrapper!.currentTimeMillis(); if (JThrowable.pending !== null) return;
         let totalTimeElapsed: i64 = currentTime - this.lastFrameStartTime;
         let indexedAnimationBehavior: IndexedAnimationBehavior | null = changetype<IndexedAnimationBehavior | null>(this.getAnimationBehavior()); if (JThrowable.pending !== null) return;
@@ -91,17 +94,18 @@
             this.previousFrame(); if (JThrowable.pending !== null) return;
             this.lastFrameStartTime = currentTime;
         } if (JThrowable.pending !== null) return;
-        if (this.animationInterfaceArray![0]!.getFrame() == 0) {
+        if (jnp(JArrays.get(this.animationInterfaceArray, 0)).getFrame() == 0) { if (JThrowable.pending !== null) return;
             indexedAnimationBehavior!.loopIndex++;
         } if (JThrowable.pending !== null) return;
     }
     
 
     isComplete(): bool {
+        if (JThrowable.pending !== null) return false;
         let indexedAnimationBehavior: IndexedAnimationBehavior | null = changetype<IndexedAnimationBehavior | null>(this.getAnimationBehavior()); if (JThrowable.pending !== null) return false;
-        if (indexedAnimationBehavior!.loopTotal == -1 || indexedAnimationBehavior!.loopIndex < indexedAnimationBehavior!.loopTotal || this.getFrame() != 0) {
+        if (indexedAnimationBehavior!.loopTotal == -1 || indexedAnimationBehavior!.loopIndex < indexedAnimationBehavior!.loopTotal || this.getFrame() != 0) { if (JThrowable.pending !== null) return false;
             return false;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return true;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -113,33 +117,39 @@
     
 
     getSequence(): StaticArray<i32> | null {
+        if (JThrowable.pending !== null) return null;
         return PrimitiveIntUtil.getArrayInstance();
     }
     
 
     getSize(): i32 {
-        return this.animationInterfaceArray![0]!.getSize();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, 0)).getSize();
     }
     
 
     getFrame(): i32 {
-        return this.animationInterfaceArray![0]!.getFrame();
+        if (JThrowable.pending !== null) return 0;
+        return jnp(JArrays.get(this.animationInterfaceArray, 0)).getFrame();
     }
     
 
     setFrame(frame: i32): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < this.sizeP; index++) {
-            this.animationInterfaceArray![index]!.setFrame(frame); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).setFrame(frame); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     setLastFrame(): void {
+        if (JThrowable.pending !== null) return;
         this.setFrame(this.getSize() - 1); if (JThrowable.pending !== null) return;
     }
     
 
     reset(): void {
+        if (JThrowable.pending !== null) return;
         this.setLastFrame(); if (JThrowable.pending !== null) return;
         let indexedAnimationBehavior: IndexedAnimationBehavior | null = (changetype<IndexedAnimationBehavior | null>(this.getAnimationBehavior())); if (JThrowable.pending !== null) return;
         indexedAnimationBehavior!.reset(); if (JThrowable.pending !== null) return;
@@ -147,32 +157,35 @@
     
 
     previousFrame(): void {
+        if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < this.sizeP; index++) {
-            this.animationInterfaceArray![index]!.previousFrame(); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).previousFrame(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     paintFrameXY(graphics: Graphics | null, frame: i32, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setFrame(frame); if (JThrowable.pending !== null) return;
         this.paintXY(graphics, x, y); if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, ax: i32, ay: i32): void {
+        if (JThrowable.pending !== null) return;
         let x: i32 = 0;
         if (this.widthP != JInteger.MIN_VALUE) {
-            x = ((this.displayInfoSingleton!.getLastWidth() - this.widthP) / 2); if (JThrowable.pending !== null) return;
+            { const jt = ((this.displayInfoSingleton!.getLastWidth() - this.widthP) / 2); if (JThrowable.pending !== null) return; x = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         let deltaX: i32 = 0;
         let deltaY: i32 = 0;
         for (let index: i32 = 0; index < this.sizeP; index++) {
-            deltaX = this.dxArray![index] + x;
-            deltaY = this.dyArray![index] + this.y;
-            if (this.basicColorArray![index] != this.CLEAR_COLOR) {
-                this.basicSetColorUtil!.setBasicColorP(graphics, this.basicColorArray![index]); if (JThrowable.pending !== null) return;
+            deltaX = JArrays.get(this.dxArray, index) + x; if (JThrowable.pending !== null) return;
+            deltaY = JArrays.get(this.dyArray, index) + this.y; if (JThrowable.pending !== null) return;
+            if (JArrays.get(this.basicColorArray, index) != this.CLEAR_COLOR) { if (JThrowable.pending !== null) return;
+                this.basicSetColorUtil!.setBasicColorP(graphics, JArrays.get(this.basicColorArray, index)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            this.animationInterfaceArray![index]!.paintXY(graphics, deltaX, deltaY); if (JThrowable.pending !== null) return;
+            jnp(JArrays.get(this.animationInterfaceArray, index)).paintXY(graphics, deltaX, deltaY); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
 }

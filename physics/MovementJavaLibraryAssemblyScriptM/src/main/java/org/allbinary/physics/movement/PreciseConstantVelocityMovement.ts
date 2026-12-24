@@ -20,11 +20,12 @@
     this.accumulatedX = 0;
     this.accumulatedY = 0;
     this.accumulatedZ = 0;
-    this.factorValue = ScaleFactorFactory.getInstance()!.DEFAULT_SCALE_VALUE;
+    this.factorValue = jnp<ScaleFactorFactory | null>(ScaleFactorFactory.getInstance()).DEFAULT_SCALE_VALUE;
     }
     
 
     jinit_PreciseConstantVelocityMovement_2(basicDecimal: BasicDecimal | null, velocityProperties: BasicVelocityProperties | null): PreciseConstantVelocityMovement {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicConstantVelocityMovement_2(basicDecimal, velocityProperties);
         this.jfields_PreciseConstantVelocityMovement();
         return this;
@@ -36,19 +37,20 @@
     
 
     process(layer: AllBinaryGameLayer | null): void {
+        if (JThrowable.pending !== null) return;
         let mathUtil: MathUtil | null = MathUtil.getInstance(); if (JThrowable.pending !== null) return;
         let velocityProperties: BasicVelocityProperties | null = this.getVelocityProperties(); if (JThrowable.pending !== null) return;
-        this.accumulatedX = (<i32>(((<i64>(this.accumulatedX)) + velocityProperties!.getVelocityXBasicDecimalP()!.getUnscaled()))); if (JThrowable.pending !== null) return;
-        this.accumulatedY = (<i32>(((<i64>(this.accumulatedY)) + velocityProperties!.getVelocityYBasicDecimalP()!.getUnscaled()))); if (JThrowable.pending !== null) return;
-        this.accumulatedZ = (<i32>(((<i64>(this.accumulatedZ)) + velocityProperties!.getVelocityZBasicDecimalP()!.getUnscaled()))); if (JThrowable.pending !== null) return;
-        layer!.moveDXYZ(this.accumulatedX / this.factorValue, this.accumulatedY / this.factorValue, this.accumulatedZ / this.factorValue); if (JThrowable.pending !== null) return;
-        if (mathUtil!.abs(this.accumulatedX) > this.factorValue) {
+        { const jt = (<i32>(((<i64>(this.accumulatedX)) + jnp<BasicDecimal | null>(velocityProperties!.getVelocityXBasicDecimalP()).getUnscaled()))); if (JThrowable.pending !== null) return; this.accumulatedX = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (<i32>(((<i64>(this.accumulatedY)) + jnp<BasicDecimal | null>(velocityProperties!.getVelocityYBasicDecimalP()).getUnscaled()))); if (JThrowable.pending !== null) return; this.accumulatedY = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = (<i32>(((<i64>(this.accumulatedZ)) + jnp<BasicDecimal | null>(velocityProperties!.getVelocityZBasicDecimalP()).getUnscaled()))); if (JThrowable.pending !== null) return; this.accumulatedZ = jt; }; if (JThrowable.pending !== null) return;
+        layer!.moveDXYZ(jidiv(<i32>(this.accumulatedX), <i32>(this.factorValue)), jidiv(<i32>(this.accumulatedY), <i32>(this.factorValue)), jidiv(<i32>(this.accumulatedZ), <i32>(this.factorValue))); if (JThrowable.pending !== null) return;
+        if (mathUtil!.abs(this.accumulatedX) > this.factorValue) { if (JThrowable.pending !== null) return;
             this.accumulatedX = 0;
         } if (JThrowable.pending !== null) return;
-        if (mathUtil!.abs(this.accumulatedY) > this.factorValue) {
+        if (mathUtil!.abs(this.accumulatedY) > this.factorValue) { if (JThrowable.pending !== null) return;
             this.accumulatedY = 0;
         } if (JThrowable.pending !== null) return;
-        if (mathUtil!.abs(this.accumulatedZ) > this.factorValue) {
+        if (mathUtil!.abs(this.accumulatedZ) > this.factorValue) { if (JThrowable.pending !== null) return;
             this.accumulatedZ = 0;
         } if (JThrowable.pending !== null) return;
     }

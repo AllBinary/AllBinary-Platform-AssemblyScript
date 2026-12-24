@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (AllBinaryVibration.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryVibration.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryVibration.jclinitDone = true;
         AllBinaryVibration.jclinit_VIBRATION(); if (JThrowable.pending !== null) return;
     }
@@ -44,6 +47,7 @@
     
 
     jinit_AllBinaryVibration_0(): AllBinaryVibration {
+        if (JThrowable.pending !== null) return this;
         super.jinit_AllBinaryVibrationME_0();
         return this;
     }
@@ -55,10 +59,11 @@
     
 
     static init(): void {
-        if (GameConfigurationCentral.getInstance()!.VIBRATION!.getValue()!.intValue() == 0) {
+        if (JThrowable.pending !== null) return;
+        if (jnp(jnp<GameConfigurationCentral | null>(GameConfigurationCentral.getInstance()).VIBRATION!.getValue()).intValue() == 0) { if (JThrowable.pending !== null) return;
             AllBinaryVibration.VIBRATION = AllBinaryNoVibration.NO_VIBRATION;
-        } else {
-            AllBinaryVibration.VIBRATION = new AllBinaryVibration().jinit_AllBinaryVibration_0(); if (JThrowable.pending !== null) return;
+        } else { if (JThrowable.pending !== null) return;
+            { const jt = new AllBinaryVibration().jinit_AllBinaryVibration_0(); if (JThrowable.pending !== null) return; AllBinaryVibration.VIBRATION = jt; }; if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     

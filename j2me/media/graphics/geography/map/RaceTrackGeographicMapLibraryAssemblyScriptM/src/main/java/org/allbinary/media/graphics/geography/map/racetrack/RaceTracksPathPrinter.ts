@@ -32,18 +32,20 @@
     
 
     printPath(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
             let anyType: Object | null = list!.get(index); if (JThrowable.pending !== null) return;
-            PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("pathList.add(cellPositionFactory.getInstance")!.append(JObject.jtoString(anyType))!.append(");")), this, "printPath"); if (JThrowable.pending !== null) return;
+            PreLogUtil.put(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append("pathList.add(cellPositionFactory.getInstance")).append(JObject.jtoString(anyType))).append(");")), this, "printPath"); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }
     
 
     printPaths(list: BasicArrayList | null): void {
+        if (JThrowable.pending !== null) return;
         let size: i32 = list!.size(); if (JThrowable.pending !== null) return;
         for (let index: i32 = 0; index < size; index++) {
-            JSystem.println(jstr(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(" Path ")!.appendint(index)!.append(CommonLabels.getInstance()!.COLON_SEP)))); if (JThrowable.pending !== null) return;
+            JSystem.println(jstr(JObject.jtoString(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(" Path ")).appendint(index)).append(jnp<CommonLabels | null>(CommonLabels.getInstance()).COLON_SEP)))); if (JThrowable.pending !== null) return;
             this.printPath(changetype<BasicArrayList | null>(list!.get(index))); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

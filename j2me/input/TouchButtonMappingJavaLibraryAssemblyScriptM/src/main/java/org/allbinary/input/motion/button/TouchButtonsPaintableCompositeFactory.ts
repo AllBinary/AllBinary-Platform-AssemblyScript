@@ -31,6 +31,7 @@
     
 
     static getInstance2(inputMappingInterface: InputMappingInterface | null, basicColor: BasicColor | null): ProcessPaintable | null {
+        if (JThrowable.pending !== null) return null;
         return new TouchButtonsPaintableComposite().jinit_TouchButtonsPaintableComposite_2(inputMappingInterface, basicColor);
     }
 }

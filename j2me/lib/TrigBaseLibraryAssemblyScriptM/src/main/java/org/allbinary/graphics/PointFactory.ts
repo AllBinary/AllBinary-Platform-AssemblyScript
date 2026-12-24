@@ -29,6 +29,9 @@
 
     static jclinit(): void {
         if (PointFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); PointFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         PointFactory.jclinitDone = true;
         PointFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,6 +64,7 @@
     
 
     jinit_PointFactory_0(): PointFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_PointFactory();
         return this;
@@ -68,11 +72,13 @@
     
 
     createXY(x: i32, y: i32): GPoint | null {
+        if (JThrowable.pending !== null) return null;
         return new GPoint().jinit_GPoint_3(x, y, 0);
     }
     
 
     createXYZ(x: i32, y: i32, z: i32): GPoint | null {
+        if (JThrowable.pending !== null) return null;
         return new GPoint().jinit_GPoint_3(x, y, z);
     }
 }

@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (GameKeyCompleteMotionGestureInputEventFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameKeyCompleteMotionGestureInputEventFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameKeyCompleteMotionGestureInputEventFactory.jclinitDone = true;
         GameKeyCompleteMotionGestureInputEventFactory.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -66,14 +69,16 @@
     
 
     add(gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent | null): void {
+        if (JThrowable.pending !== null) return;
         this.eventList!.add(gameKeyCompleteMotionGestureInputEvent); if (JThrowable.pending !== null) return;
     }
     
 
     updateAll(): void {
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(CommonLabels.getInstance()!.START_LABEL)!.appendint(this.eventList!.size())), this, "updateAll"); if (JThrowable.pending !== null) return;
-        for (let index: i32 = this.eventList!.size() - 1; index >= 0; index--) {
-            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent | null = changetype<GameKeyCompleteMotionGestureInputEvent | null>(this.eventList!.objectArray![index]);
+        if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL)).appendint(this.eventList!.size())), this, "updateAll"); if (JThrowable.pending !== null) return;
+        for (let index: i32 = this.eventList!.size() - 1; (index >= 0) && JThrowable.pending === null; index--) {
+            let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent | null = changetype<GameKeyCompleteMotionGestureInputEvent | null>(JArrays.get(this.eventList!.objectArray, index)); if (JThrowable.pending !== null) return;
             gameKeyCompleteMotionGestureInputEvent!.update(); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
     }

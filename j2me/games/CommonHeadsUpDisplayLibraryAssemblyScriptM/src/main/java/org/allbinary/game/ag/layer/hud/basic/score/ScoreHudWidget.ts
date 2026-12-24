@@ -28,11 +28,13 @@
     
 
     static getInstance3(maxscore: i32, location: i32, direction: i32): ScoreHudWidget | null {
-        return new ScoreHudWidget().jinit_ScoreHudWidget_5(maxscore, location, direction, 2, BasicColorFactory.getInstance()!.GREY);
+        if (JThrowable.pending !== null) return null;
+        return new ScoreHudWidget().jinit_ScoreHudWidget_5(maxscore, location, direction, 2, jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).GREY);
     }
     
 
     jinit_ScoreHudWidget_5(maxscore: i32, location: i32, direction: i32, bufferZone: i32, basicColor: BasicColor | null): ScoreHudWidget {
+        if (JThrowable.pending !== null) return this;
         super.jinit_NumberStringHud_6("Pts ", maxscore, location, direction, bufferZone, basicColor);
         this.updateMaxHeight = 14;
         return this;
@@ -40,8 +42,9 @@
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.updateMaxWidth = font!.getSize() * 5; if (JThrowable.pending !== null) return;
+        { const jt = font!.getSize() * 5; if (JThrowable.pending !== null) return; this.updateMaxWidth = jt; }; if (JThrowable.pending !== null) return;
         super.updateMeasurement(graphics); if (JThrowable.pending !== null) return;
     }
 }

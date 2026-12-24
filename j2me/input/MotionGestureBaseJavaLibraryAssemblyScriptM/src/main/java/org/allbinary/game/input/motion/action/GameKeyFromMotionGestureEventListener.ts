@@ -46,24 +46,26 @@
     
 
     onEvent(eventObject: AllBinaryEventObject | null): void {
-        ForcedLogUtil.log(EventStrings.getInstance()!.PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        ForcedLogUtil.log(jnp<EventStrings | null>(EventStrings.getInstance()).PERFORMANCE_MESSAGE, this); if (JThrowable.pending !== null) return;
     }
     
 
     onCompleteMotionGestureInputEvent(completeMotionGestureInputEvent: CompleteMotionGestureInputEvent | null): void {
+        if (JThrowable.pending !== null) return;
         do {
             let gameKeyCompleteMotionGestureInputEvent: GameKeyCompleteMotionGestureInputEvent | null = changetype<GameKeyCompleteMotionGestureInputEvent | null>(completeMotionGestureInputEvent);
-            let gameKeyEvent: GameKeyEvent | null = gameKeyCompleteMotionGestureInputEvent!.getGameKeyEvent(); if (JThrowable.pending !== null) break;
+            let gameKeyEvent: GameKeyEvent | null = jnn(gameKeyCompleteMotionGestureInputEvent).getGameKeyEvent(); if (JThrowable.pending !== null) break;
             if (gameKeyEvent != this.previousGameKeyEvent) {
-                if (this.previousGameKeyEvent != GameKeyEvent.NONE) {
-                    UpGameKeyEventHandler.getInstance()!.fireEvent(this.previousGameKeyEvent); if (JThrowable.pending !== null) break;
+                if (this.previousGameKeyEvent != GameKeyEvent.NONE) { if (JThrowable.pending !== null) break;
+                    jnn(UpGameKeyEventHandler.getInstance()).fireEvent(this.previousGameKeyEvent); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
                 this.previousGameKeyEvent = gameKeyEvent;
-                if (gameKeyEvent != null && gameKeyEvent != GameKeyEvent.NONE) {
-                    DownGameKeyEventHandler.getInstance()!.fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
+                if (gameKeyEvent != null && gameKeyEvent != GameKeyEvent.NONE) { if (JThrowable.pending !== null) break;
+                    jnn(DownGameKeyEventHandler.getInstance()).fireEvent(gameKeyEvent); if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
             } if (JThrowable.pending !== null) break;
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
             let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
             this.logUtil!.put(commonStrings!.EXCEPTION, this, "onCompleteMotionGestureInputEvent", e); if (JThrowable.pending !== null) return;

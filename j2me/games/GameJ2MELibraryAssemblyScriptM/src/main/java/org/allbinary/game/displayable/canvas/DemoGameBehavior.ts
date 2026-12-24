@@ -30,6 +30,9 @@
 
     static jclinit(): void {
         if (DemoGameBehavior.jclinitDone) return;
+        const jsaved = JThrowable.take(); DemoGameBehavior.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         DemoGameBehavior.jclinitDone = true;
         DemoGameBehavior.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -80,6 +83,7 @@
     
 
     updateScreenButtonPaintable(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         allBinaryGameCanvas!.setTouchPaintableP(NullPaintable.getInstance()); if (JThrowable.pending !== null) return;
     }
     
@@ -101,8 +105,9 @@
     
 
     run(allBinaryGameCanvas: AllBinaryGameCanvas | null): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-        this.logUtil!.putF(JObject.jtoString(GameTypeFactory.getInstance()!.BOT), this, commonStrings!.RUN); if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp<GameTypeFactory | null>(GameTypeFactory.getInstance()).BOT), this, commonStrings!.RUN); if (JThrowable.pending !== null) return;
     }
     
 

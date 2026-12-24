@@ -33,6 +33,9 @@
 
     static jclinit(): void {
         if (MakeCountedPartsSingletonArrayFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); MakeCountedPartsSingletonArrayFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MakeCountedPartsSingletonArrayFactory.jclinitDone = true;
         MakeCountedPartsSingletonArrayFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -53,7 +56,7 @@
 
     jfields_MakeCountedPartsSingletonArrayFactory(): void {
     this.logUtil = LogUtil.getInstance();
-    this.list = BasicArrayListUtil.getInstance()!.getImmutableInstance();
+    this.list = jnp<BasicArrayListUtil | null>(BasicArrayListUtil.getInstance()).getImmutableInstance();
     }
 
     jinit_MakeCountedPartsSingletonArrayFactory_0(): MakeCountedPartsSingletonArrayFactory {
@@ -69,15 +72,16 @@
     
 
     getUpdated(partInterfaceArray: StaticArray<PartInterface | null> | null): StaticArray<PartInterface | null> | null {
-        this.list = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;
+        if (JThrowable.pending !== null) return null;
+        { const jt = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null; this.list = jt; }; if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < partInterfaceArray!.length; index++) {
-            this.list!.add(partInterfaceArray![index]); if (JThrowable.pending !== null) return null;
+            this.list!.add(JArrays.get(partInterfaceArray, index)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
-        let countedBasicArrayList: BasicArrayList | null = CountedPickedUpLayerInterfaceFactoryPool.getInstance()!.getList(); if (JThrowable.pending !== null) return null;
+        let countedBasicArrayList: BasicArrayList | null = jnp<CountedPickedUpLayerInterfaceFactoryPool | null>(CountedPickedUpLayerInterfaceFactoryPool.getInstance()).getList(); if (JThrowable.pending !== null) return null;
         let layerInterfaceFactoryInterface: CountedPickedUpLayerInterfaceFactory | null = null;
         let size: i32 = countedBasicArrayList!.size(); if (JThrowable.pending !== null) return null;
         for (let index: i32 = 0; index < size; index++) {
-            layerInterfaceFactoryInterface = changetype<CountedPickedUpLayerInterfaceFactory | null>(countedBasicArrayList!.objectArray![index]);
+            layerInterfaceFactoryInterface = changetype<CountedPickedUpLayerInterfaceFactory | null>(JArrays.get(countedBasicArrayList!.objectArray, index)); if (JThrowable.pending !== null) return null;
             this.list!.add(new CountedLayerInterfaceFactoryPart().jinit_CountedLayerInterfaceFactoryPart_2(0, layerInterfaceFactoryInterface)); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return null;
@@ -90,7 +94,7 @@
         let newPartInterfaceArray: StaticArray<PartInterface | null> | null = new StaticArray<PartInterface | null>(this.list!.size()); if (JThrowable.pending !== null) return null;
         let newSize: i32 = newPartInterfaceArray!.length;
         for (let index: i32 = 0; index < newSize; index++) {
-            newPartInterfaceArray![index] = changetype<PartInterface | null>(this.list!.get(index)); if (JThrowable.pending !== null) return null;
+            JArrays.put(newPartInterfaceArray, index, changetype<PartInterface | null>(this.list!.get(index))); if (JThrowable.pending !== null) return null;
         } if (JThrowable.pending !== null) return null;
         return newPartInterfaceArray;
     }

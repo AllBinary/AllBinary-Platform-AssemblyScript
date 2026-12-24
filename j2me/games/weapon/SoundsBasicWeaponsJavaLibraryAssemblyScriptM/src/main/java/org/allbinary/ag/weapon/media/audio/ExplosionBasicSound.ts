@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (ExplosionBasicSound.jclinitDone) return;
+        const jsaved = JThrowable.take(); ExplosionBasicSound.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ExplosionBasicSound.jclinitDone = true;
         ExplosionBasicSound.jclinit_soundInterface(); if (JThrowable.pending !== null) return;
     }
@@ -45,6 +48,7 @@
     
 
     jinit_ExplosionBasicSound_0(): ExplosionBasicSound {
+        if (JThrowable.pending !== null) return this;
         super.jinit_CompositeSound_1("resource:/wav/explosion.wav");
         return this;
     }

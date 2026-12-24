@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (OpenGLImageSpecificFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLImageSpecificFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLImageSpecificFactory.jclinitDone = true;
         OpenGLImageSpecificFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -64,8 +67,9 @@
     
 
     setImageFactory(imageFactory: OpenGLImageFactory | null): void {
+        if (JThrowable.pending !== null) return;
         this.imageFactory = imageFactory;
-        PreLogUtil.put(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Selected Image Factory: ")!.append(StringUtil.getInstance()!.toString1(this.imageFactory))), this, "setImageFactory"); if (JThrowable.pending !== null) return;
+        PreLogUtil.put(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Selected Image Factory: ")).append(jnp<StringUtil | null>(StringUtil.getInstance()).toString1(this.imageFactory))), this, "setImageFactory"); if (JThrowable.pending !== null) return;
     }
     
 

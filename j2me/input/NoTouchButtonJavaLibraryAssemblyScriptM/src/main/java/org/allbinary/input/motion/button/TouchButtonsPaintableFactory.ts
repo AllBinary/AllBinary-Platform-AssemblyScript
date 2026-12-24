@@ -30,6 +30,7 @@
     
 
     static getInstance1(basicColor: BasicColor | null): Paintable | null {
+        if (JThrowable.pending !== null) return null;
         return new Paintable().jinit_Paintable_0();
     }
 }

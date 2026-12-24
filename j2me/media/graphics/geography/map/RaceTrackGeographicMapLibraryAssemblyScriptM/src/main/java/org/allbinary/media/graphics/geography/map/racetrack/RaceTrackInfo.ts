@@ -43,6 +43,7 @@
     
 
     jinit_RaceTrackInfo_8(id: JInteger | null, name: string | null, raceTrackFrictionProperties: RaceTrackFrictionProperties | null, foregroundBasicColor: BasicColor | null, backgroundBasicColor: BasicColor | null, qualifyTime: i32, worstContinuePosition: i32, totalLaps: i32): RaceTrackInfo {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_RaceTrackInfo();
         this.id = id;
@@ -63,6 +64,7 @@
     
 
     setId(id: JInteger | null): void {
+        if (JThrowable.pending !== null) return;
         this.id = id;
     }
     
@@ -73,6 +75,7 @@
     
 
     setName(name: string | null): void {
+        if (JThrowable.pending !== null) return;
         this.name = name;
     }
     
@@ -83,6 +86,7 @@
     
 
     setQualifyTime(qualifyTime: i32): void {
+        if (JThrowable.pending !== null) return;
         this.qualifyTime = qualifyTime;
     }
     
@@ -93,6 +97,7 @@
     
 
     setWorstContinuePosition(worstContinuePosition: i32): void {
+        if (JThrowable.pending !== null) return;
         this.worstContinuePosition = worstContinuePosition;
     }
     
@@ -103,6 +108,7 @@
     
 
     setTotalLaps(totalLaps: i32): void {
+        if (JThrowable.pending !== null) return;
         this.totalLaps = totalLaps;
     }
     
@@ -113,6 +119,7 @@
     
 
     setForegroundBasicColor(foregroundBasicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.foregroundBasicColor = foregroundBasicColor;
     }
     
@@ -123,6 +130,7 @@
     
 
     setBackgroundBasicColor(backgroundBasicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.backgroundBasicColor = backgroundBasicColor;
     }
     
@@ -133,6 +141,7 @@
     
 
     setRaceTrackFrictionProperties(raceTrackFrictionProperties: RaceTrackFrictionProperties | null): void {
+        if (JThrowable.pending !== null) return;
         this.raceTrackFrictionProperties = raceTrackFrictionProperties;
     }
 }

@@ -51,6 +51,7 @@
     
 
     setRunning(isRunning: bool): void {
+        if (JThrowable.pending !== null) return;
         this.runningP = isRunning;
     }
     
@@ -60,17 +61,19 @@
     
 
     setTargetLayer(waypointLayer: PathFindingLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.targetPathFindingLayer = waypointLayer;
         this.setPriority(); if (JThrowable.pending !== null) return;
     }
     
 
     setPriority(): void {
+        if (JThrowable.pending !== null) return;
         let pathFindingLayer: AllBinaryLayer | null = changetype<AllBinaryLayer | null>(this.pathFindingLayer);
         let targetLayer: AllBinaryLayer | null = changetype<AllBinaryLayer | null>(this.targetPathFindingLayer);
         if (targetLayer != null) {
             let distance: i32 = this.layerDistanceUtil!.getDistance(targetLayer, pathFindingLayer); if (JThrowable.pending !== null) return;
-            let distanceCategory: i32 = distance / 70;
+            let distanceCategory: i32 = distance / 70; if (JThrowable.pending !== null) return;
             this.priorityP = distanceCategory;
         } if (JThrowable.pending !== null) return;
     }
@@ -82,6 +85,7 @@
     
 
     setUnitLayer(unitLayer: PathFindingLayerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         this.pathFindingLayer = unitLayer;
     }
     

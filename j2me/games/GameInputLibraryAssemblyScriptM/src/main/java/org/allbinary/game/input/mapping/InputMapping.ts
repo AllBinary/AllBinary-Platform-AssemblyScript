@@ -38,12 +38,13 @@
     jfields_InputMapping(): void {
     this.logUtil = LogUtil.getInstance();
     this.commonStrings = CommonStrings.getInstance();
-    this.hashtable = StdUtil.getInstance()!.createHashtable();
+    this.hashtable = jnp<StdUtil | null>(StdUtil.getInstance()).createHashtable();
     this.mappedList = new BasicArrayListD().jinit_BasicArrayListD_0();
     }
     
 
     jinit_InputMapping_0(): InputMapping {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InputMapping();
         return this;
@@ -51,6 +52,7 @@
     
 
     getTotalMapped(): i32 {
+        if (JThrowable.pending !== null) return 0;
         return this.hashtable!.size();
     }
     
@@ -61,26 +63,29 @@
     
 
     getDefault(): InputToGameKeyMapping | null {
+        if (JThrowable.pending !== null) return null;
         return InputToGameKeyMapping.getNullInstance();
     }
     
 
     removeAll(): void {
+        if (JThrowable.pending !== null) return;
         this.hashtable!.clear(); if (JThrowable.pending !== null) return;
         this.mappedList!.clear(); if (JThrowable.pending !== null) return;
     }
     
 
     remove(input: Input | null, mappedToInput: Input | null): void {
+        if (JThrowable.pending !== null) return;
         let stringBuffer: StringMaker | null = new StringMaker().jinit_StringMaker_0(); if (JThrowable.pending !== null) return;
         let stringUtil: StringUtil | null = StringUtil.getInstance(); if (JThrowable.pending !== null) return;
-        stringBuffer!.append(CommonLabels.getInstance()!.START_LABEL); if (JThrowable.pending !== null) return;
+        stringBuffer!.append(jnp<CommonLabels | null>(CommonLabels.getInstance()).START_LABEL); if (JThrowable.pending !== null) return;
         stringBuffer!.append(stringUtil!.toString1(input)); if (JThrowable.pending !== null) return;
         stringBuffer!.append(" == "); if (JThrowable.pending !== null) return;
         stringBuffer!.append(stringUtil!.toString1(mappedToInput)); if (JThrowable.pending !== null) return;
         this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "InputMapping::remove"); if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.getMappedInput(input); if (JThrowable.pending !== null) return;
-        if (list!.contains(mappedToInput)) {
+        if (list!.contains(mappedToInput)) { if (JThrowable.pending !== null) return;
             list!.remove(mappedToInput); if (JThrowable.pending !== null) return;
             this.mappedList!.remove(mappedToInput); if (JThrowable.pending !== null) return;
             stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
@@ -89,7 +94,7 @@
             stringBuffer!.append(" == "); if (JThrowable.pending !== null) return;
             stringBuffer!.append(stringUtil!.toString1(mappedToInput)); if (JThrowable.pending !== null) return;
             this.logUtil!.putF(JObject.jtoString(stringBuffer), this, "InputMapping::remove"); if (JThrowable.pending !== null) return;
-        } else {
+        } else { if (JThrowable.pending !== null) return;
             stringBuffer!.delete_(0, stringBuffer!.length()); if (JThrowable.pending !== null) return;
             stringBuffer!.append("Not Deleted: "); if (JThrowable.pending !== null) return;
             stringBuffer!.append(stringUtil!.toString1(input)); if (JThrowable.pending !== null) return;
@@ -101,13 +106,15 @@
     
 
     addMapping(inputToGameKeyMapping: InputToGameKeyMapping | null): void {
+        if (JThrowable.pending !== null) return;
         { JThrowable.raise(new JException().jinit_JException_1(this.commonStrings!.NOT_IMPLEMENTED)); return; }
     }
     
 
     add(input: Input | null, mappedToInput: Input | null): void {
+        if (JThrowable.pending !== null) return;
         let list: BasicArrayList | null = this.getMappedInput(input); if (JThrowable.pending !== null) return;
-        if (!list!.contains(mappedToInput)) {
+        if (!list!.contains(mappedToInput)) { if (JThrowable.pending !== null) return;
             list!.add(mappedToInput); if (JThrowable.pending !== null) return;
             this.mappedList!.add(mappedToInput); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
@@ -115,11 +122,13 @@
     
 
     isMapped(input: Input | null): bool {
+        if (JThrowable.pending !== null) return false;
         return this.mappedList!.contains(input);
     }
     
 
     getMappedInput(id: Input | null): BasicArrayList | null {
+        if (JThrowable.pending !== null) return null;
         let mappingInputCanBeNullList: Object | null = changetype<Object | null>(this.hashtable!.get(id)); if (JThrowable.pending !== null) return null;
         if (mappingInputCanBeNullList == null) {
             let list: BasicArrayList | null = new BasicArrayListD().jinit_BasicArrayListD_0(); if (JThrowable.pending !== null) return null;

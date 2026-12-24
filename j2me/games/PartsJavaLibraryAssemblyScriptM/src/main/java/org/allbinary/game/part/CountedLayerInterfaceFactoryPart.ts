@@ -37,6 +37,9 @@
 
     static jclinit(): void {
         if (CountedLayerInterfaceFactoryPart.jclinitDone) return;
+        const jsaved = JThrowable.take(); CountedLayerInterfaceFactoryPart.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         CountedLayerInterfaceFactoryPart.jclinitDone = true;
         CountedLayerInterfaceFactoryPart.jclinit_NULL_COUNTED_LAYER_INTERFACE_FACTORY(); if (JThrowable.pending !== null) return;
     }
@@ -64,9 +67,9 @@
     jfields_CountedLayerInterfaceFactoryPart(): void {
     this.updateMyFontProcessor = new UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
     this.myFontProcessor = this.updateMyFontProcessor;
-    this.animationInterface = NullAnimationFactory.getFactoryInstance()!.getInstance1(0);
+    this.animationInterface = jnp<NullAnimationFactory | null>(NullAnimationFactory.getFactoryInstance()).getInstance1(0);
     this.total = 0;
-    this.totalString = NullUtil.getInstance()!.NULL_CHAR_ARRAY;
+    this.totalString = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_CHAR_ARRAY;
     this.xOffset = 0;
     this.countedPickedUpLayerInterfaceFactory = CountedPickedUpLayerInterfaceFactory.NULL_COUNTED_PICKUP_LAYER_FACTORY;
     
@@ -74,31 +77,35 @@
     
 
     jinit_CountedLayerInterfaceFactoryPart_2(total: i32, countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory | null): CountedLayerInterfaceFactoryPart {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_CountedLayerInterfaceFactoryPart();
-        this.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(1000); if (JThrowable.pending !== null) return this;
+        { const jt = PrimitiveLongUtil.createPowerOfTen(1000); if (JThrowable.pending !== null) return this; this.primitiveLongUtil = jt; }; if (JThrowable.pending !== null) return this;
         this.init(total, countedPickedUpLayerInterfaceFactory); if (JThrowable.pending !== null) return this;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         this.setXOffset(font!.charsWidth(this.totalString, 0, this.primitiveLongUtil!.getCurrentTotalDigits()) + (font!.getSize() >> 1)); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     init(total: i32, countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory | null): void {
+        if (JThrowable.pending !== null) return;
         this.setCountedPickedUpLayerInterfaceFactory(countedPickedUpLayerInterfaceFactory); if (JThrowable.pending !== null) return;
         this.total = total;
     }
     
 
     getInstance4(hashtable: ABHashtable | null, x: i32, y: i32, z: i32): AllBinaryLayer | null {
+        if (JThrowable.pending !== null) return null;
         if (this.total > 0) {
             this.setTotal(this.total - 1); if (JThrowable.pending !== null) return null;
-            return this.getCountedPickedUpLayerInterfaceFactory()!.getNextInstance(hashtable, x, y, z);
+            return jnp(this.getCountedPickedUpLayerInterfaceFactory()).getNextInstance(hashtable, x, y, z);
         } else {
             { JThrowable.raise(new JException().jinit_JException_1("No more left. Could use a listener to automatically remove")); return null; }
         } if (JThrowable.pending !== null) return null;
@@ -112,13 +119,15 @@
     
 
     setTotal(total: i32): void {
+        if (JThrowable.pending !== null) return;
         this.total = total;
-        this.totalString = this.primitiveLongUtil!.getCharArray(total); if (JThrowable.pending !== null) return;
+        { const jt = this.primitiveLongUtil!.getCharArray(total); if (JThrowable.pending !== null) return; this.totalString = jt; }; if (JThrowable.pending !== null) return;
         this.myFontProcessor = this.updateMyFontProcessor;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
     }
     
@@ -133,6 +142,7 @@
     
 
     setAnimationInterface(animationInterface: Animation | null): void {
+        if (JThrowable.pending !== null) return;
         this.animationInterface = animationInterface;
     }
     
@@ -143,6 +153,7 @@
     
 
     setXOffset(totalStringWidth: i32): void {
+        if (JThrowable.pending !== null) return;
         this.xOffset = totalStringWidth;
     }
     
@@ -158,6 +169,7 @@
     
 
     setCountedPickedUpLayerInterfaceFactory(countedPickedUpLayerInterfaceFactory: CountedPickedUpLayerInterfaceFactory | null): void {
+        if (JThrowable.pending !== null) return;
         this.countedPickedUpLayerInterfaceFactory = countedPickedUpLayerInterfaceFactory;
     }
 }

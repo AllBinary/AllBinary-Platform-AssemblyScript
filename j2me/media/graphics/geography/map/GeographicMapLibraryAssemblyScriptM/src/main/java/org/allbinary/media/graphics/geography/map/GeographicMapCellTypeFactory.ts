@@ -26,6 +26,9 @@
 
     static jclinit(): void {
         if (GeographicMapCellTypeFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); GeographicMapCellTypeFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GeographicMapCellTypeFactory.jclinitDone = true;
         GeographicMapCellTypeFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -62,7 +65,7 @@
     
 
     get(type: i32): GeographicMapCellType | null {
-        return this.geographicMapCellTypeArray![type];
+        return JArrays.get(this.geographicMapCellTypeArray, type);
     }
     
 
@@ -72,24 +75,28 @@
     
 
     getStartType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     getEndType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     getEmptyType(): i32 {
+        if (JThrowable.pending !== null) return 0;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return 0; }
         return 0;
     }
     
 
     isPath(cellType: GeographicMapCellType | null): bool {
+        if (JThrowable.pending !== null) return false;
         { JThrowable.raise(new JRuntimeException().jinit_JRuntimeException_0()); return false; }
         return false;
     }

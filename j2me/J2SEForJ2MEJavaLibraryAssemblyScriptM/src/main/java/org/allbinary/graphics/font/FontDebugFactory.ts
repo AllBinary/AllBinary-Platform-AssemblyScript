@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (FontDebugFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); FontDebugFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         FontDebugFactory.jclinitDone = true;
         FontDebugFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -55,6 +58,7 @@
     
 
     setFont(font: Font | null, graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         graphics!.setFont(font); if (JThrowable.pending !== null) return;
     }
 }

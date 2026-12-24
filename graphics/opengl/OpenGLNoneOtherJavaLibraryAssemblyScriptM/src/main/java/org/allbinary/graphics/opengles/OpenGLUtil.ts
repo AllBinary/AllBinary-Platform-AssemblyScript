@@ -12,6 +12,9 @@
 
     static jclinit(): void {
         if (OpenGLUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLUtil.jclinitDone = true;
         OpenGLUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

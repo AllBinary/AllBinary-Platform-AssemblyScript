@@ -49,6 +49,7 @@
     
 
     jinit_PopupMenuInputProcessor_4(gameKeyEventList: BasicArrayList | null, playerInputId: i32, gameCanvas: MyCanvas | null, rectangle: Rectangle | null): PopupMenuInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicMenuInputProcessor_3(gameKeyEventList, playerInputId, gameCanvas);
         this.jfields_PopupMenuInputProcessor();
         this.rectangle = rectangle;
@@ -57,11 +58,13 @@
     
 
     init(rectangle: Rectangle | null): void {
+        if (JThrowable.pending !== null) return;
         this.rectangle = rectangle;
     }
     
 
     processInput(key: i32): i32 {
+        if (JThrowable.pending !== null) return 0;
         if (key == Canvas.KEY_STAR) {
             let gameCanvas: AllBinaryGameCanvas | null = changetype<AllBinaryGameCanvas | null>(this.getCanvas()); if (JThrowable.pending !== null) return 0;
             gameCanvas!.toggleMenu(); if (JThrowable.pending !== null) return 0;
@@ -72,17 +75,18 @@
     
 
     processInputList(): i32 {
+        if (JThrowable.pending !== null) return 0;
         do {
             let motionInputsIndex: i32 = this.processMotionInputs(); if (JThrowable.pending !== null) break;
             let list: BasicArrayList | null = this.getGameKeyEventList(); if (JThrowable.pending !== null) break;
-            let size: i32 = list!.size(); if (JThrowable.pending !== null) break;
+            let size: i32 = jnn(list).size(); if (JThrowable.pending !== null) break;
             let key: i32 = 0;
             let gameKeyEvent: GameKeyEvent | null = null;
             for (let index: i32 = 0; index < size; index++) {
-                gameKeyEvent = changetype<GameKeyEvent | null>(list!.objectArray![index]);
+                { const jt = changetype<GameKeyEvent | null>(JArrays.getn(jnn(list).objectArray, index)); if (JThrowable.pending !== null) break; gameKeyEvent = jt; }; if (JThrowable.pending !== null) break;
                 if (gameKeyEvent != null) {
-                    key = gameKeyEvent!.getKey(); if (JThrowable.pending !== null) break;
-                    if (this.processInput(key) == 1) {
+                    { const jt = jnn(gameKeyEvent).getKey(); if (JThrowable.pending !== null) break; key = jt; }; if (JThrowable.pending !== null) break;
+                    if (this.processInput(key) == 1) { if (JThrowable.pending !== null) break;
                         break;
                     } if (JThrowable.pending !== null) break;
                 } if (JThrowable.pending !== null) break;
@@ -93,9 +97,9 @@
             } else {
                 return -1;
             }
-        } while (false); if (JThrowable.pending != null) {
+        } while (false); if (JThrowable.pending != null && JThrowable.pending !== JThrowable.RETURN_SIGNAL) {
             let e: JException | null = changetype<JException | null>(JThrowable.take());
-            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, GameInputStrings.getInstance()!.PROCESS_INPUT, e); if (JThrowable.pending !== null) return 0;
+            this.logUtil!.put(this.commonStrings!.EXCEPTION, this, jnp<GameInputStrings | null>(GameInputStrings.getInstance()).PROCESS_INPUT, e); if (JThrowable.pending !== null) return 0;
             return -1;
         } if (JThrowable.pending !== null) return 0;
         return 0;
@@ -103,9 +107,10 @@
     
 
     processMotionInputs(): i32 {
+        if (JThrowable.pending !== null) return 0;
         let lastIndex: i32 = this.motionGestureEventList!.size() - 1; if (JThrowable.pending !== null) return 0;
         if (lastIndex >= 0) {
-            let motionGestureEvent: MotionGestureEvent | null = changetype<MotionGestureEvent | null>(this.motionGestureEventList!.objectArray![lastIndex]);
+            let motionGestureEvent: MotionGestureEvent | null = changetype<MotionGestureEvent | null>(JArrays.get(this.motionGestureEventList!.objectArray, lastIndex)); if (JThrowable.pending !== null) return 0;
             this.processMotionInput(motionGestureEvent); if (JThrowable.pending !== null) return 0;
         } if (JThrowable.pending !== null) return 0;
         this.motionGestureEventList!.clear(); if (JThrowable.pending !== null) return 0;
@@ -114,6 +119,7 @@
     
 
     processMotionInput(motionGestureEvent: MotionGestureEvent | null): void {
+        if (JThrowable.pending !== null) return;
         if (motionGestureEvent == null) {
             this.logUtil!.putF("Exception: Bug", this, this.gameInputStrings!.PROCESS_MOTION_INPUT); if (JThrowable.pending !== null) return;
             return;
@@ -123,8 +129,8 @@
         if (motionGestureInput == touchMotionGestureFactory!.RELEASED) {
             let point: GPoint | null = motionGestureEvent!.getCurrentPoint(); if (JThrowable.pending !== null) return;
             let rectPoint: GPoint | null = this.rectangle!.getPoint(); if (JThrowable.pending !== null) return;
-            if (this.rectangleCollisionUtil!.isInside(rectPoint!.getX(), rectPoint!.getY(), this.rectangle!.getMaxX() + 20, this.rectangle!.getMaxY(), point!.getX(), point!.getY())) {
-                if (this.clickTimeHelper!.isTimeTNT()) {
+            if (this.rectangleCollisionUtil!.isInside(rectPoint!.getX(), rectPoint!.getY(), this.rectangle!.getMaxX() + 20, this.rectangle!.getMaxY(), point!.getX(), point!.getY())) { if (JThrowable.pending !== null) return;
+                if (this.clickTimeHelper!.isTimeTNT()) { if (JThrowable.pending !== null) return;
                     let gameCanvas: AllBinaryGameCanvas | null = changetype<AllBinaryGameCanvas | null>(this.getCanvas()); if (JThrowable.pending !== null) return;
                     gameCanvas!.toggleMenu(); if (JThrowable.pending !== null) return;
                 } if (JThrowable.pending !== null) return;

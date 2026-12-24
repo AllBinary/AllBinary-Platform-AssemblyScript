@@ -28,6 +28,9 @@
 
     static jclinit(): void {
         if (ScrollMapEventHandler.jclinitDone) return;
+        const jsaved = JThrowable.take(); ScrollMapEventHandler.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         ScrollMapEventHandler.jclinitDone = true;
         ScrollMapEventHandler.jclinit_SINGLETON(); if (JThrowable.pending !== null) return;
     }
@@ -46,6 +49,7 @@
     
 
     jinit_ScrollMapEventHandler_0(): ScrollMapEventHandler {
+        if (JThrowable.pending !== null) return this;
         super.jinit_BasicEventHandler_0();
         return this;
     }
@@ -57,6 +61,7 @@
     
 
     process(eventObject: AllBinaryEventObject | null, eventListenerInterface: EventListenerInterface | null): void {
+        if (JThrowable.pending !== null) return;
         let scrollMapEventListenerInterface: ScrollMapEventListenerInterface | null = (changetype<ScrollMapEventListenerInterface | null>(eventListenerInterface));
         scrollMapEventListenerInterface!.onMoveEvent(changetype<ScrollMapEvent | null>(eventObject)); if (JThrowable.pending !== null) return;
     }

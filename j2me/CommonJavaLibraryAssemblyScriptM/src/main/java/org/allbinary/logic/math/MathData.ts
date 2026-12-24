@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (MathData.jclinitDone) return;
+        const jsaved = JThrowable.take(); MathData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         MathData.jclinitDone = true;
         MathData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -65,13 +68,14 @@
     
 
     jinit_MathData_0(): MathData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_MathData();
         let commonSeps: CommonSeps | null = CommonSeps.getInstance(); if (JThrowable.pending !== null) return this;
         this.EQUALS = commonSeps!.EQUALS;
         this.MINUS = commonSeps!.DASH;
         this.DIVIDE = commonSeps!.FORWARD_SLASH;
-        this.MULTIPLY = CommonPhoneStrings.getInstance()!.STAR; if (JThrowable.pending !== null) return this;
+        { const jt = jnp<CommonPhoneStrings | null>(CommonPhoneStrings.getInstance()).STAR; if (JThrowable.pending !== null) return this; this.MULTIPLY = jt; }; if (JThrowable.pending !== null) return this;
         return this;
     }
 }

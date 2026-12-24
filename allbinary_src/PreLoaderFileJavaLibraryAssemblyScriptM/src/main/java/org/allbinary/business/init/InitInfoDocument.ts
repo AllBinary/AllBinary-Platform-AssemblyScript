@@ -29,6 +29,7 @@
     
 
     jinit_InitInfoDocument_0(): InitInfoDocument {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_InitInfoDocument();
         return this;

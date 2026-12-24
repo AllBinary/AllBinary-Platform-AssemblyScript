@@ -24,6 +24,7 @@
     
 
     jinit_SelectRTSLayerVisitor_0(): SelectRTSLayerVisitor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Visitor_0();
         return this;
     }

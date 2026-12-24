@@ -63,39 +63,42 @@
     
     this.updateMyFontProcessor = new UpdateMyFontProcessor().jinit_UpdateMyFontProcessor_1(this);
     this.myFontProcessor = this.updateMyFontProcessor;
-    this.basicColor = BasicColorFactory.getInstance()!.BLACK;
+    this.basicColor = jnp<BasicColorFactory | null>(BasicColorFactory.getInstance()).BLACK;
     
-    this.lineYOffsetArray = NullUtil.getInstance()!.NULL_INT_ARRAY;
+    this.lineYOffsetArray = jnp<NullUtil | null>(NullUtil.getInstance()).NULL_INT_ARRAY;
     this.hasChanged = true;
     this.anchor = Anchor.TOP_LEFT;
     this.fontHeightP = 0;
     this.BEGIN_LEVEL = "Begin Level ";
-    this.EMPTY_STRING = StringUtil.getInstance()!.EMPTY_STRING;
+    this.EMPTY_STRING = jnp<StringUtil | null>(StringUtil.getInstance()).EMPTY_STRING;
     }
     
 
     jinit_StartIntermissionPaintable_4(gameCanvas: AllBinaryGameCanvas | null, stringArray: StaticArray<string | null> | null, basicColor: BasicColor | null, font: Font | null): StartIntermissionPaintable {
+        if (JThrowable.pending !== null) return this;
         super.jinit_InitUpdatePaintable_0();
         this.jfields_StartIntermissionPaintable();
         this.gameCanvas = gameCanvas;
         this.stringArray = stringArray;
         this.lastWidth = new StaticArray<i32>(this.stringArray!.length);
         this.setBasicColorP(basicColor); if (JThrowable.pending !== null) return this;
-        this.color = basicColor!.intValue(); if (JThrowable.pending !== null) return this;
-        this.fontSize = font!.getSize(); if (JThrowable.pending !== null) return this;
+        { const jt = basicColor!.intValue(); if (JThrowable.pending !== null) return this; this.color = jt; }; if (JThrowable.pending !== null) return this;
+        { const jt = font!.getSize(); if (JThrowable.pending !== null) return this; this.fontSize = jt; }; if (JThrowable.pending !== null) return this;
         this.font = font;
         return this;
     }
     
 
     updateMeasurement(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         let font: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
-        this.fontHeightP = font!.getHeight(); if (JThrowable.pending !== null) return;
-        this.myFontProcessor = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return;
+        { const jt = font!.getHeight(); if (JThrowable.pending !== null) return; this.fontHeightP = jt; }; if (JThrowable.pending !== null) return;
+        { const jt = MyFontProcessor.getInstance(); if (JThrowable.pending !== null) return; this.myFontProcessor = jt; }; if (JThrowable.pending !== null) return;
     }
     
 
     paint(graphics: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.myFontProcessor!.process(graphics); if (JThrowable.pending !== null) return;
         let existingFont: Font | null = graphics!.getFont(); if (JThrowable.pending !== null) return;
         this.fontDebugFactory!.setFont(this.font, graphics); if (JThrowable.pending !== null) return;
@@ -104,10 +107,10 @@
         let beginWidth: i32 = 0;
         for (let index: i32 = this.lineYOffsetArray!.length - 1; index >= 0; index--) {
             if (this.hasChanged) {
-                this.lastWidth![index] = (graphics!.getFont()!.stringWidth(this.stringArray![index]) >> 1); if (JThrowable.pending !== null) return;
+                JArrays.put(this.lastWidth, index, (jnp<Font | null>(graphics!.getFont()).stringWidth(JArrays.get(this.stringArray, index)) >> 1)); if (JThrowable.pending !== null) return;
             } if (JThrowable.pending !== null) return;
-            beginWidth = this.lastWidth![index];
-            graphics!.drawString(this.stringArray![index], displayInfo!.getLastHalfWidth() - beginWidth, displayInfo!.getLastHalfHeight() - this.lineYOffsetArray![index], this.anchor); if (JThrowable.pending !== null) return;
+            beginWidth = JArrays.get(this.lastWidth, index); if (JThrowable.pending !== null) return;
+            graphics!.drawString(JArrays.get(this.stringArray, index), displayInfo!.getLastHalfWidth() - beginWidth, displayInfo!.getLastHalfHeight() - JArrays.get(this.lineYOffsetArray, index), this.anchor); if (JThrowable.pending !== null) return;
         } if (JThrowable.pending !== null) return;
         this.hasChanged = false;
         this.fontDebugFactory!.setFont(existingFont, graphics); if (JThrowable.pending !== null) return;
@@ -115,15 +118,17 @@
     
 
     update(): void {
-        let level: i32 = this.gameCanvas!.getLayerManager()!.getGameInfo()!.getCurrentLevel(); if (JThrowable.pending !== null) return;
-        this.stringArray![0] = JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(this.BEGIN_LEVEL)!.appendint(level)); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        let level: i32 = jnp<GameInfo | null>(jnp<AllBinaryGameLayerManager | null>(this.gameCanvas!.getLayerManager()).getGameInfo()).getCurrentLevel(); if (JThrowable.pending !== null) return;
+        JArrays.put(this.stringArray, 0, JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append(this.BEGIN_LEVEL)).appendint(level))); if (JThrowable.pending !== null) return;
         for (let index: i32 = this.stringArray!.length - 1; index >= 1; index--) {
-            this.stringArray![index] = this.EMPTY_STRING;
-        }
+            JArrays.put(this.stringArray, index, this.EMPTY_STRING); if (JThrowable.pending !== null) return;
+        } if (JThrowable.pending !== null) return;
     }
     
 
     setBasicColorP(basicColor: BasicColor | null): void {
+        if (JThrowable.pending !== null) return;
         this.basicColor = basicColor;
     }
     

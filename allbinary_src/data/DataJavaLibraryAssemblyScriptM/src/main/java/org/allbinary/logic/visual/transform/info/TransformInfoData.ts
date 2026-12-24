@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (TransformInfoData.jclinitDone) return;
+        const jsaved = JThrowable.take(); TransformInfoData.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TransformInfoData.jclinitDone = true;
         TransformInfoData.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -83,6 +86,7 @@
     
 
     jinit_TransformInfoData_0(): TransformInfoData {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_TransformInfoData();
         return this;

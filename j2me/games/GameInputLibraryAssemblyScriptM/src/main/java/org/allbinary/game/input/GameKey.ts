@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (GameKey.jclinitDone) return;
+        const jsaved = JThrowable.take(); GameKey.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         GameKey.jclinitDone = true;
         GameKey.jclinit_NULL_GAME_KEY(); if (JThrowable.pending !== null) return;
     }
@@ -40,18 +43,20 @@
         GameKey.jv_NULL_GAME_KEY = value;
     }
     static jclinit_NULL_GAME_KEY(): void {
-        GameKey.jv_NULL_GAME_KEY = new GameKey().jinit_GameKey_2(-1, StringUtil.getInstance()!.NULL_STRING);
+        GameKey.jv_NULL_GAME_KEY = new GameKey().jinit_GameKey_2(-1, jnp<StringUtil | null>(StringUtil.getInstance()).NULL_STRING);
     }
     
 
     jinit_GameKey_2(key: i32, name: string | null): GameKey {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Input_2(key, name);
         return this;
     }
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("GameKey ")!.append(super.toString()));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("GameKey ")).append(super.toString()));
     }
 }
 

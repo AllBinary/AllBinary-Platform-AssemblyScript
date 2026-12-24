@@ -11,6 +11,9 @@
 
     static jclinit(): void {
         if (OpenGLThreadUtil.jclinitDone) return;
+        const jsaved = JThrowable.take(); OpenGLThreadUtil.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         OpenGLThreadUtil.jclinitDone = true;
         OpenGLThreadUtil.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

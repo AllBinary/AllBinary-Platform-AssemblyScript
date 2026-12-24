@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (AllBinaryNoVibration.jclinitDone) return;
+        const jsaved = JThrowable.take(); AllBinaryNoVibration.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         AllBinaryNoVibration.jclinitDone = true;
         AllBinaryNoVibration.jclinit_NO_VIBRATION(); if (JThrowable.pending !== null) return;
     }

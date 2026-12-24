@@ -27,6 +27,9 @@
 
     static jclinit(): void {
         if (TrackingEventCircularStaticPool.jclinitDone) return;
+        const jsaved = JThrowable.take(); TrackingEventCircularStaticPool.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         TrackingEventCircularStaticPool.jclinitDone = true;
         TrackingEventCircularStaticPool.jclinit_instance(); if (JThrowable.pending !== null) return;
     }
@@ -61,11 +64,13 @@
     
 
     init(): void {
+        if (JThrowable.pending !== null) return;
         this.EVENT_POOL!.initAllBinaryEventCircularPool(new TrackingEventFactory().jinit_TrackingEventFactory_0()); if (JThrowable.pending !== null) return;
     }
     
 
     getNextInstance(layerInterface: AllBinaryLayer | null): TrackingEvent | null {
+        if (JThrowable.pending !== null) return null;
         let trackingEvent: TrackingEvent | null = changetype<TrackingEvent | null>(this.EVENT_POOL!.getNextInstance()); if (JThrowable.pending !== null) return null;
         trackingEvent!.setLayerInterfaceForCircularStaticPool(layerInterface); if (JThrowable.pending !== null) return null;
         return trackingEvent;

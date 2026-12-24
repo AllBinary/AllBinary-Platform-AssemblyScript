@@ -28,6 +28,7 @@
     
 
     create(raceTrackGeographicMap: RaceTrackGeographicMap | null): CustomMapGeneratorBase | null {
+        if (JThrowable.pending !== null) return null;
         return new CustomMapGenerator().jinit_CustomMapGenerator_1(raceTrackGeographicMap);
     }
 }

@@ -23,6 +23,7 @@
     
 
     jinit_AndroidUtil_0(): AndroidUtil {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         return this;
     }

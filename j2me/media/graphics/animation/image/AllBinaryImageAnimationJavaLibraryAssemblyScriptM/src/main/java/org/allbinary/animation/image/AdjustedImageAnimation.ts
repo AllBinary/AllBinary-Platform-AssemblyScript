@@ -33,6 +33,7 @@
     
 
     jinit_AdjustedImageAnimation_4(image: Image | null, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustedImageAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_ImageAnimation_2(image, animationBehavior);
         this.jfields_AdjustedImageAnimation();
         this.init(dx, dy); if (JThrowable.pending !== null) return this;
@@ -41,17 +42,20 @@
     
 
     init(dx: i32, dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setDx(dx); if (JThrowable.pending !== null) return;
         this.setDy(dy); if (JThrowable.pending !== null) return;
     }
     
 
     paintXY(graphics: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         super.paintXY(graphics, x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
     }
     
 
     setDx(dx: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dx = dx;
     }
     
@@ -62,6 +66,7 @@
     
 
     setDy(dy: i32): void {
+        if (JThrowable.pending !== null) return;
         this.dy = dy;
     }
     

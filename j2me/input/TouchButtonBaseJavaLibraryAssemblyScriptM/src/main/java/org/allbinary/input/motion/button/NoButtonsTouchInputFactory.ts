@@ -25,6 +25,9 @@
 
     static jclinit(): void {
         if (NoButtonsTouchInputFactory.jclinitDone) return;
+        const jsaved = JThrowable.take(); NoButtonsTouchInputFactory.jclinitRun(); if (jsaved !== null) JThrowable.pending = jsaved;
+    }
+    static jclinitRun(): void {
         NoButtonsTouchInputFactory.jclinitDone = true;
         NoButtonsTouchInputFactory.jclinit_instance(); if (JThrowable.pending !== null) return;
     }

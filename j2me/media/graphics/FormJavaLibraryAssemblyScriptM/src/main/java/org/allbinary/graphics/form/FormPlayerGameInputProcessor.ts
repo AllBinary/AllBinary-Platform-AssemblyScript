@@ -30,6 +30,7 @@
     
 
     jinit_FormPlayerGameInputProcessor_1(playerGameInputCompositeInterface: PlayerGameInputCompositeInterface | null): FormPlayerGameInputProcessor {
+        if (JThrowable.pending !== null) return this;
         super.jinit_Processor_0();
         this.jfields_FormPlayerGameInputProcessor();
         this.playerGameInputCompositeInterface = playerGameInputCompositeInterface;
@@ -38,7 +39,8 @@
     
 
     process(): void {
-        this.playerGameInputCompositeInterface!.getPlayerGameInput()!.update(); if (JThrowable.pending !== null) return;
+        if (JThrowable.pending !== null) return;
+        jnp<PlayerGameInput | null>(this.playerGameInputCompositeInterface!.getPlayerGameInput()).update(); if (JThrowable.pending !== null) return;
     }
 }
 

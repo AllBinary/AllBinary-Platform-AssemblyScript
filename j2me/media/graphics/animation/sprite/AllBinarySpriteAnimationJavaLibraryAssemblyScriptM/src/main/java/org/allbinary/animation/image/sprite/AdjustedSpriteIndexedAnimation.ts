@@ -36,6 +36,7 @@
     
 
     jinit_AdjustedSpriteIndexedAnimation_6(sprite: Sprite | null, image: Image | null, basicColorArray: StaticArray<BasicColor | null> | null, dx: i32, dy: i32, animationBehavior: AnimationBehavior | null): AdjustedSpriteIndexedAnimation {
+        if (JThrowable.pending !== null) return this;
         super.jinit_SpriteIndexedAnimation_4(sprite, image, basicColorArray, animationBehavior);
         this.jfields_AdjustedSpriteIndexedAnimation();
         this.dx = dx;
@@ -45,6 +46,7 @@
     
 
     paintFrame(graphics: Graphics | null, frame: i32, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.setFrame(frame); if (JThrowable.pending !== null) return;
         this.sprite!.setPosition(x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
         super.paint(graphics); if (JThrowable.pending !== null) return;
@@ -52,12 +54,14 @@
     
 
     paintXY(g: Graphics | null, x: i32, y: i32): void {
+        if (JThrowable.pending !== null) return;
         this.sprite!.setPosition(x + this.dx, y + this.dy); if (JThrowable.pending !== null) return;
         super.paint(g); if (JThrowable.pending !== null) return;
     }
     
 
     paint(g: Graphics | null): void {
+        if (JThrowable.pending !== null) return;
         this.sprite!.setPosition(this.dx, this.dy); if (JThrowable.pending !== null) return;
         super.paint(g); if (JThrowable.pending !== null) return;
     }

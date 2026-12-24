@@ -51,6 +51,7 @@
     
 
     jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory_4(name: string | null, hashtable: ABHashtable | null, rectangleHashtable: ABHashtable | null, rectangleArrayHashtable: ABHashtable | null): BaseResourceAnimationInterfaceFactoryInterfaceFactory {
+        if (JThrowable.pending !== null) return this;
         super.jinit_JObject_0();
         this.jfields_BaseResourceAnimationInterfaceFactoryInterfaceFactory();
         this.hashtable = hashtable;
@@ -67,8 +68,9 @@
     
 
     init(level: i32): void {
+        if (JThrowable.pending !== null) return;
         let commonStrings: CommonStrings | null = CommonStrings.getInstance(); if (JThrowable.pending !== null) return;
-        this.logUtil!.putF(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Available List of Animations: ")!.append(JObject.jtoString(this.hashtable))), this, commonStrings!.INIT); if (JThrowable.pending !== null) return;
+        this.logUtil!.putF(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Available List of Animations: ")).append(JObject.jtoString(this.hashtable))), this, commonStrings!.INIT); if (JThrowable.pending !== null) return;
         this.setInitialized(true); if (JThrowable.pending !== null) return;
     }
     
@@ -78,14 +80,16 @@
     
 
     add(resource: string | null, animationInterfaceFactoryInterface: BasicAnimationInterfaceFactoryInterface | null): void {
-        if (this.hashtable!.containsKey(changetype<Object | null>(resource))) {
-            { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append("Resource Already Created: ")!.append(resource)))); return; }
+        if (JThrowable.pending !== null) return;
+        if (this.hashtable!.containsKey(changetype<Object | null>(resource))) { if (JThrowable.pending !== null) return;
+            { JThrowable.raise(new JException().jinit_JException_1(JObject.jtoString(jnp(new StringMaker().jinit_StringMaker_0()!.append("Resource Already Created: ")).append(resource)))); return; }
         } if (JThrowable.pending !== null) return;
         this.hashtable!.put(resource, animationInterfaceFactoryInterface); if (JThrowable.pending !== null) return;
     }
     
 
     getBasicAnimationInterfaceFactoryInstance(resource: string | null): BasicAnimationInterfaceFactoryInterface | null {
+        if (JThrowable.pending !== null) return null;
         let basicAnimationInterfaceFactoryInterfaceCanBeNull: Object | null = changetype<Object | null>(this.hashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (basicAnimationInterfaceFactoryInterfaceCanBeNull == null) {
             return NullAnimationFactory.NULL_NOT_FOR_USE_ANIMATION_FACTORY;
@@ -95,6 +99,7 @@
     
 
     getRectangle(resource: string | null): Rectangle | null {
+        if (JThrowable.pending !== null) return null;
         let rectangleCanBeNull: Object | null = changetype<Object | null>(this.rectangleHashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (rectangleCanBeNull == null) {
             return RectangleFactory.SINGLETON;
@@ -104,11 +109,13 @@
     
 
     addRectangle(resource: string | null, rectangle: Rectangle | null): void {
+        if (JThrowable.pending !== null) return;
         this.rectangleHashtable!.put(resource, rectangle); if (JThrowable.pending !== null) return;
     }
     
 
     getRectangleArrayOfArrays(resource: string | null): StaticArray<StaticArray<Rectangle | null> | null> | null {
+        if (JThrowable.pending !== null) return null;
         let valueCanBeNull: Object | null = changetype<Object | null>(this.rectangleArrayOfArraysHashtable!.get(resource)); if (JThrowable.pending !== null) return null;
         if (valueCanBeNull != null) {
             let rectangleArrayOfArrays: StaticArray<StaticArray<Rectangle | null> | null> | null = changetype<StaticArray<StaticArray<Rectangle | null> | null> | null>(valueCanBeNull);
@@ -121,6 +128,7 @@
     
 
     addRectangleArrayOfArrays(resource: string | null, rectangleArrayOfArrays: StaticArray<StaticArray<Rectangle | null> | null> | null): void {
+        if (JThrowable.pending !== null) return;
         this.rectangleArrayOfArraysHashtable!.put(resource, rectangleArrayOfArrays); if (JThrowable.pending !== null) return;
     }
     
@@ -131,10 +139,11 @@
     
 
     isLoadingLevel(level: i32): bool {
+        if (JThrowable.pending !== null) return false;
         let resourceLoadingLevelFactory: ResourceLoadingLevelFactory | null = ResourceLoadingLevelFactory.getInstance(); if (JThrowable.pending !== null) return false;
-        if (level == resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()) {
+        if (level == resourceLoadingLevelFactory!.LOAD_ALL!.getLevel()) { if (JThrowable.pending !== null) return false;
             return true;
-        } else {
+        } else { if (JThrowable.pending !== null) return false;
             return false;
         } if (JThrowable.pending !== null) return false;
         return false;
@@ -142,7 +151,8 @@
     
 
     toString(): string | null {
-        return JObject.jtoString(new StringMaker().jinit_StringMaker_0()!.append(JObject.jclassOf(this)!.getName())!.append(CommonSeps.getInstance()!.SEMICOLON)!.append(CommonSeps.getInstance()!.SPACE)!.append(this.name));
+        if (JThrowable.pending !== null) return null;
+        return JObject.jtoString(jnp(jnp(jnp(new StringMaker().jinit_StringMaker_0()!.append(jnp(JObject.jclassOf(this)).getName())).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SEMICOLON)).append(jnp<CommonSeps | null>(CommonSeps.getInstance()).SPACE)).append(this.name));
     }
     
 
@@ -162,6 +172,7 @@
     
 
     setInitialized(initialized: bool): void {
+        if (JThrowable.pending !== null) return;
         this.initialized = initialized;
     }
     

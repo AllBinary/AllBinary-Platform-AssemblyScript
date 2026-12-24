@@ -31,8 +31,9 @@
     
 
     visit(tiledLayer: AllBinaryTiledLayer | null, cellPosition: GeographicMapCellPosition | null): void {
+        if (JThrowable.pending !== null) return;
         let geologicalGeographicMapCellPosition: GeologicalGeographicMapCellPosition | null = (changetype<GeologicalGeographicMapCellPosition | null>(cellPosition));
-        geologicalGeographicMapCellPosition!.getGeologicalResource()!.init(); if (JThrowable.pending !== null) return;
+        jnp<GeologicalResource | null>(geologicalGeographicMapCellPosition!.getGeologicalResource()).init(); if (JThrowable.pending !== null) return;
     }
 }
 
